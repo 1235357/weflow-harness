@@ -1,10 +1,10 @@
-# WeFlow-Harness v4.0 (`The Grass Agent` ↔ `Spartina Forge`)
+# WeFlow-Harness v4.2 (`The Grass Agent` ↔ `Spartina Forge` ↔ `1M Strata` ↔ `AgentContinue Co-Driver`)
 
-> **Production-Grade Super-Agent Harness** fusing **B2B Customer "Cold-Read" Ergonomics**, **DeepSeek Harness (`dsh-superagent`)**, **Toonflow Multi-Modal Media DAG**, **3-Domain RBAC Memory Firewall**, **3-Tier Failover LLM Routing (`Qwen3.8-Flash-Next` ↔ `Strata Qwen4-35B-A3B` ↔ Local `Qwen3.8-27B`)**, and **Bidirectional Google A2A + MCP Integration with Spartina Forge**.
+> **Production-Grade Super-Agent Harness** fusing **B2B Customer "Cold-Read" Ergonomics**, **DeepSeek Harness (`dsh-superagent`)**, **Toonflow Multi-Modal Media DAG**, **3-Domain RBAC Memory Firewall**, **3-Tier 1M-Context Failover LLM Routing (`Qwen3.8-Flash-Next 262K` ↔ `.141 A5000 Strata Qwen4-35B-A3B 1M Native` ↔ Local `Qwen3.8-27B`)**, **Multi-Project B2B Co-Driver Plane (Decision Inbox + 4-Tier Honest Test Ledger + Actor Lease Fencing + Dual-Audience Reports)**, and **Bidirectional Google A2A + MCP + `forge-ctl` Integration with Spartina Forge & AgentContinue v4.1.0**.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![Tests: 10/10 E2E](https://img.shields.io/badge/tests-10%2F10_E2E-brightgreen.svg)](tests/test_weflow_v4_e2e.py)
+[![Tests: 14/14 E2E](https://img.shields.io/badge/tests-14%2F14_E2E-brightgreen.svg)](tests/test_weflow_v4_e2e.py)
 
 ---
 

@@ -21,10 +21,12 @@ from weflow.orchestration import ChannelGuard, ChannelViolation, InlineSpillGrap
 from weflow.memory import DomainIsolationError, MemoryRecord, RBACMemoryFirewall
 from weflow.media import CanvasNode, MediaBudgetError, ToonflowMediaCanvas
 from weflow.forge_bridge import (
+    B2BCoDriverHub,
     FailoverRouter,
     ModelTier,
     RoutingMode,
     build_agent_card,
+    sanitize_for_client,
     sign_payload,
     translate_for_client,
     verify_signature,
@@ -289,3 +291,75 @@ def test_10_forge_3_tier_failover_and_a2a_hmac_bus():
     assert verify_signature(raw, "sha256=deadbeef", "shared-secret") is False
     msg = translate_for_client({"task_id": "p12_a2a_01", "forge_state": "COMPLETED", "final_summary": "All tests green"})
     assert "p12_a2a_01" in msg and len(msg) <= 180
+
+
+def test_11_1m_native_strata_ultra_long_context_and_relay_failover():
+    tiers = [
+        ModelTier("qwen38-flash-next", "https://192.168.51.18:19443/v1", "nvidia/Qwen3.8-Flash-Next-FP4-Local", 262144, "campus_gateway"),
+        ModelTier("qwen4-a5000", "http://10.33.112.141:18085/v1", "qwen4-35b-a3b-ud-q4_k_m", 1048576, "lan_a5000"),
+        ModelTier("qwen38-27b", "http://127.0.0.1:8763/v1", "default", 32768, "local"),
+    ]
+    router = FailoverRouter(tiers, mode=RoutingMode.FLASH_PRIMARY)
+    # 400K-token prompt overflows 262K Tier-1 and automatically routes straight to 1M Native Strata!
+    r = router.invoke(prompt_tokens=400_000, caller=lambda t: f"OK_1M_{t.alias}")
+    assert r["resolved_alias"] == "qwen4-a5000"
+    assert r["attempts"][0]["skipped"] == "context_overflow"
+
+
+def test_12_b2b_mission_blocker_partitioning_and_idempotency():
+    hub = B2BCoDriverHub()
+    phases = [
+        {"id": "P1", "title": "Complete backend checkout", "human_gate": "none"},
+        {"id": "P2", "title": "WeChat DevTools QR login", "human_gate": "wechat_qr", "audience": "owner"},
+        {"id": "P3", "title": "Generate 12 OA drafts", "human_gate": "none"},
+    ]
+    m1 = hub.submit_mission("hongmeiren", "V1.6 Sprint", phases, actor_id="dot", idempotency_key="k-001")
+    assert m1["runnable_count"] == 2
+    assert m1["blocked_count"] == 1
+    assert m1["status"] == "queued"
+    assert "[FORGE_MILESTONE_COMPLETE:hongmeiren]" in m1["stop_markers"]
+
+    # Idempotent replay (AgentContinue retry) does not duplicate blockers or missions
+    m2 = hub.submit_mission("hongmeiren", "V1.6 Sprint", phases, actor_id="dot", idempotency_key="k-001")
+    assert m2["idempotent_replay"] is True
+    assert len(hub.blockers) == 1
+
+
+def test_13_four_tier_test_honesty_and_drift_detector():
+    hub = B2BCoDriverHub()
+    with pytest.raises(ValueError):
+        hub.record_test_run("hongmeiren", "native_simulator", passed=12, environment_tag="PREVIEW_TEST")
+
+    hub.record_test_run("hongmeiren", "browser_preview", passed=235, environment_tag="PREVIEW_TEST")
+    drifted = hub.record_test_run("hongmeiren", "browser_preview", passed=229, environment_tag="PREVIEW_TEST")
+    assert drifted.drift_detected is True
+    assert "235 -> 229" in drifted.drift_reason
+
+    reconciled = hub.record_test_run(
+        "hongmeiren", "browser_preview", passed=229, environment_tag="PREVIEW_TEST",
+        reconciliation_note="V1.5 reconciled: 235 cumulative vs 229 V1.4 run",
+    )
+    assert reconciled.drift_detected is False
+
+
+def test_14_codriver_lease_fencing_and_client_sanitization():
+    hub = B2BCoDriverHub()
+    ok1, l1, _ = hub.acquire_lease("hongmeiren", "dot", branch="dev", now=100.0)
+    assert ok1 and l1.generation == 1
+    # Competing local agent blocked on same branch, allowed on isolated worktree
+    ok2, _, msg2 = hub.acquire_lease("hongmeiren", "qwen4-a5000", branch="dev", now=120.0)
+    assert not ok2 and "conflict" in msg2
+    ok3, _, _ = hub.acquire_lease("hongmeiren", "qwen4-a5000", branch="wt/posters", now=120.0)
+    assert ok3
+
+    # Dual-audience client report strips IPs, internal paths, and pricing
+    hub.submit_mission(
+        "hongmeiren", "Confirm",
+        [{"id": "C1", "title": "Confirm SKU on 192.168.51.18:8810 price ¥396/3年 /data/yingda/db", "human_gate": "client_confirm", "audience": "client"}],
+    )
+    rep = hub.build_client_report("hongmeiren", ["Milestone V1.5 deployed at 10.33.112.141:18085"])
+    joined = " ".join(rep["milestones"] + rep["client_confirmations"])
+    assert "192.168.51.18" not in joined
+    assert "10.33.112.141" not in joined
+    assert "/data/yingda" not in joined
+    assert "¥396" not in joined

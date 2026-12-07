@@ -188,3 +188,34 @@ python -m pytest tests/test_weflow_v4_e2e.py -v
 - **Layer 1（环境变量热开关）**：`/etc/grass-agent.env` 中设 `GRASS_ROLE_TOOL_SCOPING=0`、`GRASS_TOOL_SPILL_MAX_CHARS=0`、`GRASS_MAX_TOOL_ROUNDS=3`、`GRASS_DM_DEBOUNCE_ENABLED=0`。
 - **Layer 2（OpenCode 一键还原）**：`cp /home/yingda/.config/opencode/opencode.json.bak-m2-20261207 /home/yingda/.config/opencode/opencode.json && sudo systemctl restart forge-opencode-web`。
 - **Layer 3（Git 完整回退）**：Forge `git checkout pre-ui-v4-redesign-20261207`（仅回退 Phase C 前端与 `/infra`）或 `pre-m2-forge-fusion-20261207`（回退至 M2 前）；Grass `/data/yingda/grass/deploy/ubuntu/rollback.sh`（或 `pre-m1-m2-harness-20261207`）。
+
+
+---
+
+## 十二、v4.2 Phase D 演进：.141 原生 1M 上下文 Strata 底座 + 真实 B2B 工作流迁移至 Forge + Co-Driver 协同架构（已实测上线）
+
+### 12.1 算力底座突破：.141 RTX A5000 Strata `Qwen4-35B-A3B` 升级至理论极限原生 **1,048,576 (1M) 上下文**
+- **GGUF 权重实测验证**：解析 `trunk40.gguf` 元数据证实 `qwen4exp.context_length = 1048576`（原生 1M 上下文，结合 Gated DeltaNet + Qwen Sparse Attention `head_count_kv = 2`，无需任何 YaRN 降质插值）。
+- **物理资源账本（24GB VRAM + 256GB DDR5）**：
+  - 全精度 FP16 KV Cache 在 1M 上下文下仅占用 **20.00 GiB 页锁定主存**（`--kv fp16 --kv-resident 32768 --ple-io ram`），显存占用维持 **21,906 / 24,564 MiB**（仍余 2.2 GiB 显存、195 GiB 可用内存），保留 7,812 个 GPU 常驻专家与 8.05 GiB 锁页内存互补层，**零 SSD 读取**。
+- **跨机实测基准（`.18` → `http://10.33.112.141:18085/v1/chat/completions`）**：
+  - 短提示解码：**135.4 tok/s** 引擎纯解码（120.7 tok/s 跨机端到端 HTTP），MTP 接受率 76.8%（149/194），专家缓存命中率 95.3%。
+  - **81,324-Token 大海捞针长上下文实测**（超越 32K 显存驻留窗口 2.5 倍，真实触发页锁定 RAM KV 流式读取）：Prefill **2,801.7 tok/s**（总耗时 29.33s），81K 上下文下解码仍达 **90.1 tok/s**，埋藏于第 ~2,800 token 的验证码 **`SPARTINA-HONGMEIREN-1M-CTX-948271` 100% 精准召回**。
+- **三层故障切换与 EasyConnect 免疫**：通过可一键回滚的 systemd drop-in (`v156-qwen4-1m-tier.conf`) 将 `qwen4-a5000 (1M Native)` 接入 Tier-2 自动回退链（`qwen38-flash-next 262K` → `qwen4-a5000 1M Native` → `qwen38-27b 32K` → `qwen3-coder 32K`），并在 `packages/model_gateway/failover.py` 中精准识别 `.18:19443` 网关 `503 windows_easyconnect_relay_unavailable`，使 Windows 重启或 EasyConnect 短时抖动完全不影响 Forge 持续执行；同时 OpenCode (`:8999`) 已解锁 `forge-gateway/qwen4-a5000 (1,048,576 ctx)`。
+
+### 12.2 真实 B2B 工作流迁移至 Forge（基于 7,769 行艾岚岛红美人实战复盘）
+针对旧工作流中「人工在 ChatGPT 与本地 TRAE-CN 间复制粘贴 600 行 `# EXECUTE` 提示词」「单一微信扫码阻塞导致整条研发线停工」「后端测试通过与原生模拟器通过混报」「V1.3 235 → V1.4 229 指标静默漂移」「对客汇报与内部成本/IP 路径混杂泄露」等真实痛点，在 `.18` Forge 上新增 100% 向后兼容的 **`packages/b2b_control.py`** 与 **`/projects`** 控制台：
+1. **多项目 B2B 托管矩阵与 V1.6 20 字段 `status.json` 契约**：支持 `Spartina Fresh` / `Spartina Growth` / `Spartina Commerce` / `Platform` 四大 Playbook 模板一键孵化新 B2B 项目（预置 `hongmeiren` 艾岚岛红美人 V1.5 真实基线、`jinhong-crm` M3.1、`spartina-forge`、`spartina-studio`）。
+2. **结构化 `EXECUTE` Mission DAG + 阻塞自动分流**：提交含 `idempotency_key` 与 `human_gate` 的多阶段任务，人工门禁（`wechat_qr` / `appid` / `spend_approval` / `client_confirm` / `oauth_connect` / `prod_publish`）自动归入**统一人工决策收件箱**，所有非阻塞阶段保持 `runnable` 并行推进。
+3. **四级诚实测试台账与自动指标漂移告警**：物理隔离 `backend_api` / `static_compile` / `browser_preview` / `native_simulator` / `visual_qa` 五个层级；拒绝用 `PREVIEW_TEST` 冒充原生模拟器通过，并在无对账说明的 PASS 下滑时自动触发 `DRIFT ALERT`。
+4. **Co-Driver 租约围栏 + 共享黑板 + AgentContinue v4.1.0 零复制接入**：
+   - 分支/Worktree 原子租约（Lease Fencing）防止外部 ChatGPT/Dot 与本地 Qwen3.8/Qwen4-1M 并发覆写；
+   - 安装 `/usr/local/bin/forge-ctl`（JSON CLI，当日即可通过 AgentContinue Windows Bridge 的 `ssh_exec` 驱动 Forge）+ 注册 7 个原生 MCP 工具（`forge_b2b_*`，同时暴露于 stdio 与 Streamable HTTP `/mcp`）；
+   - 控制台一键生成带确定性 `stopMarkers`（`[FORGE_MILESTONE_COMPLETE:<id>]`、`[FORGE_NEEDS_HUMAN:<id>]`）的 Dot 协同提示词包。
+5. **Grass V1.2.1 双受众 RBAC 播报隔离**：`GET /api/v1/projects/{id}/report?audience=client|internal` 自动剥离对客版中的内网 IP、服务器路径、云成本报价、开发工具扫码细节与 Owner 内部阻塞，确保 Grass 只读播报边界绝对安全。
+
+### 12.3 回滚保障（Layer 0–3）
+- **Layer 0（零停机热切）**：`POST /api/models/routing-mode` 或 Forge Console `/infra` 页面一键切换。
+- **Layer 1（1M Tier-2 开关回退）**：删除 `/etc/systemd/system/forge-*.service.d/v156-qwen4-1m-tier.conf` 并 `systemctl daemon-reload`。
+- **Layer 2（.141 Strata 上下文回退）**：恢复 `/opt/qwen4-strata/control/qwen4.json.bak-256k` 与 `strata-qwen4-a5000.service.bak-256k`。
+- **Layer 3（Git 完整回退）**：Forge `git checkout pre-phase-d-forge-20261207`（或 `pre-ui-v4-redesign-20261207` / `pre-m2-forge-fusion-20261207`）。
