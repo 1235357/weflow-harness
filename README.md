@@ -1,10 +1,14 @@
-# WeFlow-Harness v4.3 (`The Grass Agent` ↔ `Spartina Forge` ↔ `1M Strata` ↔ `LoopForge RSI` ↔ `C-End Studio`)
+# WeFlow-Harness v4.4 (`The Grass Agent` ↔ `Spartina Forge` ↔ `4-Tier RBAC RAG` ↔ `Multimodal Co-Edit Studio` ↔ `AST Concurrent Git Pool`)
 
-> **Production-Grade Super-Agent Harness** fusing **B2B Customer "Cold-Read" Ergonomics**, **DeepSeek Harness (`dsh-superagent`)**, **Tencent LoopForge (5-Layer SOP + 0-Token Objective Gates + Engineering RSI + Watermark-Braked Crons)**, **Toonflow Multi-Modal Media DAG**, **3-Domain RBAC Memory Firewall**, **3-Tier 1M-Context Failover LLM Routing (`Qwen3.8-Flash-Next 262K` ↔ `.141 A5000 Strata Qwen4-35B-A3B 1M Native` ↔ Local `Qwen3.8-27B`)**, **Multi-Project B2B & C-End Studio Co-Driver Plane (`studio.spartina.tech` + ComfyUI + Video MCP)**, and **Bidirectional Google A2A + MCP + `forge-ctl` Integration**.
+> **Production-Grade Super-Agent Harness** empowering existing models (rather than premature fine-tuning) with:
+> - **Pillar 1 (`weflow/rag/`)**: 4-Tier Fail-Closed RBAC Hybrid RAG (`public_client`, `welcoming_showcase`, `private_company`, `internal_dev`), Toonflow Provenance Locking (`user_fact > verified_system > ai_candidate`), calibrated 0-token Hard Abstention Gate, deterministic Hard Constraints & Post-Gen Numeric Faithfulness.
+> - **Pillar 2 (`weflow/media/` & `.18` Forge Studio)**: Multi-GPU ComfyUI SOTA Router (`Z-Image-Turbo`, `Qwen-Image-2512`, `Qwen-Image-Edit-2511 FP8`, `FireRed-Image-Edit-1.1`), Playwright Chromium HTML/CSS editorial posters & Xiaohongshu 3-slide carousels, and Two-Stage Vision Understanding + Post-Render Visual QC.
+> - **Pillar 3 (`weflow/distribution/`)**: Cross-Platform Social Publishing Compliance & Adapters (WeChat OA `25`, Xiaohongshu `29`, Instagram `03`, Pinterest `08`, LinkedIn `01` Image Upload) + LoopForge Queue-Depth Watermark Brake.
+> - **Pillar 4 (`weflow/git_pool/`)**: Multi-Agent Concurrent Git Worktrees + Spec-First Footprint Leases + **Cross-File Python AST Semantic Arity Gate** + Bors Sequential Rebase / 0-Token Test Gate / Conflict-Heal Packet Merge Queue.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![Tests: 17/17 E2E](https://img.shields.io/badge/tests-17%2F17_E2E-brightgreen.svg)](tests/test_weflow_v4_e2e.py)
+[![Tests: 20/20 E2E](https://img.shields.io/badge/tests-20%2F20_E2E-brightgreen.svg)](tests/)
 
 ---
 
@@ -60,8 +64,8 @@ External IM / GitHub / Cron Sources
 ## Quick Start & Verification
 
 ```bash
-# Run the complete 10-scenario v4.0 E2E suite (zero external dependencies)
-python -m pytest tests/test_weflow_v4_e2e.py -v
+# Run the complete 20-scenario v4.4 E2E suite (zero external dependencies)
+python -m pytest tests/ -v
 ```
 
 ## Full Technical Documentation

@@ -240,3 +240,24 @@ python -m pytest tests/test_weflow_v4_e2e.py -v
 - **Spartina 未来双引擎战略（一套 Forge + 1M Strata + LoopForge 底座同时驱动 B/C 两端）**：
   - **B 端现金流引擎（Spartina Fresh + Growth）**：`HongMeiRen`（已验证推送至 `Spartina-Technology/HongMeiRen` 167MB，冲刺前 10 笔真实成交）+ `JinHong CRM / Universal Email MCP` → 用标准化 Playbook 复制 5→30→100 家果园与工业外贸客户，赚取实施费 + 佣金现金流。
   - **C 端高毛利品牌引擎（Spartina Studio / Commerce）**：用 `.18` 空闲 3090 算力 + LoopForge C 端 3 环 SOP 夜间自动产出 **原生 4K 壁纸 + 3D 手机壳 UV 套装 + 15s IG/Pinterest Reels**，优先跑通「4K 壁纸 Club 邮箱解锁留资 → Printful/Gelato POD 配套手机壳 Stripe 真实结账」的首 10 单 C 端闭环。
+
+
+---
+
+## 10. Phase F Deep Harness Engineering (v4.4 — Live on `.18` Forge `544d1ca` + `.141` Strata)
+
+Directly aligned to real production deployment & data-feedback priorities (empowering existing models with harness infrastructure instead of blind fine-tuning):
+
+1. **Pillar 1 — Production Dataflow ETL + 4-Tier Fail-Closed RBAC Hybrid RAG (`packages/rag_engine.py`, `weflow/rag/rbac_hybrid_rag.py`)**
+   - Multi-format incremental ETL (`.md`, `.txt`, `.json`, `.pdf` PyMuPDF, `.docx` python-docx) with Anthropic-style Contextual Headers and Toonflow Provenance Locking (`user_fact > verified_system > ai_candidate`).
+   - **924 / 924 chunks 100% embedded** via live `.18` `bge-m3 (:8764)` + SQLite FTS5 CJK-bigram BM25 + RRF + `bge-m3` Semantic Intent Router.
+   - 4-tier storage-level RBAC (`public_client`, `welcoming_showcase` 迎宾群, `private_company`, `internal_dev`), empirically calibrated **0-token Hard Abstention Gate (`0.64`)**, 5 deterministic policy guardrails + Post-Gen Numeric Faithfulness audit + SQLite audit log.
+2. **Pillar 2 — SOTA Multimodal Graphic-Text Co-Editing Studio (`packages/multimodal_studio.py`)**
+   - Multi-GPU ComfyUI Pool Load Balancer (`:8401` GPU#0 / `:8402` GPU#2 / `:8400` GPU#3) running Yingda's installed **`Z-Image-Turbo` (8-step)**, **`Qwen-Image-2512` (4-step Lightning)**, **`Qwen-Image-Edit-2511 FP8` (4-step Lightning — `27.33s` on 24 GB RTX 3090!)**, and **`FireRed-Image-Edit-1.1` (8-step)** + `no_ai_allowed` immutable real-photo anchor protection.
+   - **Playwright Chromium `156`** HTML/CSS -> 2x Retina editorial posters (Xiaohongshu 3-slide carousel, WeChat OA 16:9 + Wenyan inline-CSS HTML, Instagram 4:5, LinkedIn 1.91:1 executive split card, Pinterest 2:3) in `5.56s`.
+   - **Two-Stage `.141 Qwen4-35B-A3B` Vision Loop**: Stage-1 scene understanding + Stage-2 Post-Render Visual QC (**live score `92/100 PASS`** on `camp_20261207_230600_bef206aa`).
+3. **Pillar 3 — Cross-Platform Social Publishing Adapters (`packages/distribution/adapters/`, `weflow/distribution/social_adapters.py`)**
+   - Added **WeChat OA (`25`, native drafts + mandatory 2025-07 AI disclosure)**, **Xiaohongshu (`29`, 20-char/ad-law guard + 1-click Creator Studio export pack + optional controlled bridge)**, **Instagram (`03`, Graph API v22.0 3-step container + public HTTPS check)**, **Pinterest (`08`, v5 pins)**, upgraded **LinkedIn (`01`, native binary image upload)**, and added LoopForge Queue-Depth Watermark Brake (**12 total registered adapters**).
+4. **Pillar 4 — Multi-Agent Concurrent Git/AST Worktree Coordinator & Bors Merge Queue (`packages/workspace_manager/concurrent_coordinator.py`, `weflow/git_pool/concurrent_coordinator.py`)**
+   - Spec-First Footprint & Python AST Symbol Leases + per-repo `fcntl.flock` mutex + DeepSeek-style peer commit broadcast + zero-touch `git merge-tree --write-tree` + **Cross-File Python AST Semantic Arity Gate** + Bors sequential rebase / 0-token verify gate / `conflict_heal_packet` auto-eject.
+5. **Verification**: **148 / 148 Forge unit & integration tests** passing on `.18`, **20 / 20 WeFlow-Harness v4.4 E2E tests** passing locally, **42 Forge MCP tools**, `forge-ctl` CLI, and `/harness` Console UI visually verified in Light & Dark modes with 0 console errors.
