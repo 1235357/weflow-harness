@@ -1,9 +1,9 @@
-# WeFlow-Harness v4.0（旗舰实例：The Grass Agent）全栈开源架构与 The Forge 生产融合工程全书
+# WeFlow-Harness v4.1（旗舰实例：The Grass Agent）全栈开源架构与 The Forge 生产融合工程全书
 
-> **版本演进**：`v3.0 (Gateway + 基础状态机)` → **`v4.0 (Super-Agent Harness + DeepSeek dsh-superagent + Toonflow Media DAG + 三层容灾 LLM + The Forge 原生融合)`**  
+> **版本演进**：`v3.0 (Gateway)` → `v4.0 (DeepSeek dsh-superagent + Toonflow + 三层 LLM + Forge A2A 融合)` → **`v4.1 (对齐米草科技 Grass/Forge/Org-Data-Hub 三元组织架构 + Forge Console Linear/Vercel 级重塑与 /infra 基础设施控制台)`**  
 > **联合研发**：Zhentong Ye · Yingda Yu (`Spartina Technology`)  
 > **开源代码库**：本目录即规范开源 Git 仓库（`weflow/` 模块化 Python 包 + `tests/test_weflow_v4_e2e.py` 10 大端到端验收套件）  
-> **生产锚点**：`.18` 服务器（`The Forge :8767/:8030` + `The Grass Agent :8900` + `OpenCode :8999` + `ComfyUI :8400` + `spartina-video-mcp :8010`）与 `.141` A5000 节点（`Strata Qwen4-35B-A3B :18085`）
+> **生产锚点**：`.18` 服务器（`Forge Console :3001` + `Forge API :8767` + `Forge MCP :8030` + `Grass :8900` + `OpenCode :8999` + `ComfyUI :8400` + `Video MCP :8010`）与 `.141` A5000 节点（`Strata Qwen4-35B-A3B :18085`）
 
 ---
 
@@ -16,7 +16,8 @@
 5. **第五卷：多模态内容生产层 —— 基于 Toonflow 的 Asset/Canvas/Task-Identity 治理（桥接 ComfyUI & Video MCP）**
 6. **第六卷：三层高可用 LLM 算力底座 —— 西北大学 `Qwen3.8-Flash-Next` ↔ `.141` Strata `Qwen4-35B-A3B` ↔ `.18` 本地兜底**
 7. **第七卷：与 `The Forge` 无缝有机融合 —— 统一 `/v1` 代理、OpenCode 262K 跃迁与双向 Google A2A 异步总线**
-8. **第八卷：开源工程结构、10 大场景 E2E 自动化验证与生产可回退发布清单**
+8. **第八卷：忠实对齐 Yingda 组织架构本意 —— Grass / Forge / Organization Data Hub 三元分工与 Console UI 重塑（Phase C）**
+9. **第九卷：开源工程结构、10 大场景 E2E 自动化验证与生产可回退发布清单**
 
 ---
 
@@ -154,7 +155,27 @@ v4.0 在 `.18` 生产环境通过四大契约打通 `The Grass Agent (:8900)`、
 
 ---
 
-## 第八卷：开源工程验证与回滚清单
+## 第八卷：忠实对齐 Yingda 组织架构本意 —— 三元分工、Grass V1.2 演进与 Forge Console 重塑
+
+技术可扩展性（Scalability）充分借鉴 DeepSeek Harness、Toonflow 与业界前沿开源范式，但在**产品本意、职责边界与管理界面克制原则**上严格忠实于 Yingda 的组织架构设计：
+
+### 8.1 米草科技三大核心系统职责边界（绝不互相吞并）
+| 核心系统 | 产品定位 | 核心动作 | 明确边界（绝不越界） |
+|---|---|---|---|
+| **Grass（小草，`:8900`）** | **Organization Intelligence Assistant（组织信息官）** | `Read & Report`（`Query / Retrieve / Summarize / Notify`） | 仅读取授权的组织项目/GitHub/Forge/CRM/GPU/知识库并主动汇报；**默认不修改代码、不发营销邮件、不执行任意 Shell**；已落地 V1.1（品牌形象 + 6 项目同步 + 分层记忆隔离 + 投递回执），V1.2 演进独立 Linux `grass` 只读服务账户、GitHub App 只读接入与 L1–L4 四层渐进检索 |
+| **Forge（`:3001` / `:8767`）** | **24h Continuous Production Platform（持续生产中心）** | `Schedule & Execute`（One-time / Scheduled / Continuous 任务） | 统一管理商业软文、短视频、客户开发、邮件运营、科研实验监控与代码任务的 Task/Executor/Project/Artifact/Timeline；不接管各专业模型内部实现，通过标准 MCP 与 A2A 调度专业 Agent 与确定性程序 |
+| **Organization Data Hub** | **Federated Organization Data Layer（联邦式组织数据层）** | `Discover & Retrieve`（零冗余搬迁，统一 `project_id` 目录） | 跨越 Ubuntu `.18`、Windows 工作站、GitHub、Vercel 与业务库，分为 Organization Registry / Operational DB / Knowledge Store / Artifact Store / Event Store 五类权威数据源，Grass 消费事实、Forge 产出新事实 |
+
+### 8.2 三大人类管理控制台克制原则 & Phase C Forge Console UI 重塑
+遵循「不堆砌臃肿多套 GUI，仅保留 **Grass Console**、**Forge Console** 与**内嵌于 Forge 的 Infrastructure Console**」原则，我们对 `http://192.168.51.18:3001` 完成了全栈视觉冷读与生产级重塑：
+- **根治暗黑/浅色 CSS 碰撞与不可见标题**：消除 `globals.css` 未分层 `body` 规则覆盖 Tailwind 工具类的致命缺陷，引入 **Daylight Porcelain（默认浅色）+ Obsidian Dark（一键切换、AAA 徽章对比度校准）** 设计 Token 体系。
+- **Linear / Vercel / Trigger.dev 级侧边栏应用壳（`AppShell`）**：彻底淘汰拥挤顶栏与重叠「更多 ▾」菜单，按「核心控制 / 持续生产 / 基础设施」三组收束全部路由，顶栏与侧栏底部实时展示主力 LLM（`qwen38-flash-next · 256K`）与 GPU 空闲数，并一键直达 `Grass 小草助手 (:8900/ui)`。
+- **消除陈旧硬编码与工程噪声**：总览页将写死的 `LLM: llama.cpp :8762` 替换为实时 `/api/infra/overview` 脉搏条；`/progress` 与 `/tasks` 完成语义徽章、中文相对时间、防列头竖排换行与可折叠原始遥测重绘（仍严格遵守「无遥测不推算进度、完成不代表已验收」的真实性铁律）；`/opencode` 增加已注册工作区智能首选、加载遮罩与新窗口兜底；`/chat` 修正默认模型文案。
+- **落地第 3 控制台支柱 `/infra`（算力与模型基础设施）**：基于新增的 `GET /api/infra/overview`（5s 缓存并行探活），一站式提供 **三层 LLM 零停机热切换交互按钮**、**10× RTX 3090 显存/算力/温度网格**、以及 **Forge / OpenCode / Grass A2A / ComfyUI / Video MCP / `.141` Strata Qwen4** 全链路实时健康监控。
+
+---
+
+## 第九卷：开源工程验证与回滚清单
 
 ### 8.1 本地开源包 10 大端到端场景验证
 ```bash
@@ -166,4 +187,4 @@ python -m pytest tests/test_weflow_v4_e2e.py -v
 - **Layer 0（零重启热切 LLM）**：`POST /api/models/routing-mode` / `POST /api/v1/agent/llm_mode`（`flash_primary` ↔ `local_primary` ↔ `local_only`）。
 - **Layer 1（环境变量热开关）**：`/etc/grass-agent.env` 中设 `GRASS_ROLE_TOOL_SCOPING=0`、`GRASS_TOOL_SPILL_MAX_CHARS=0`、`GRASS_MAX_TOOL_ROUNDS=3`、`GRASS_DM_DEBOUNCE_ENABLED=0`。
 - **Layer 2（OpenCode 一键还原）**：`cp /home/yingda/.config/opencode/opencode.json.bak-m2-20261207 /home/yingda/.config/opencode/opencode.json && sudo systemctl restart forge-opencode-web`。
-- **Layer 3（Git 完整回退）**：Forge `git checkout pre-m2-forge-fusion-20261207`（或 `pre-qwen38-flash-next-rollback`）；Grass `/data/yingda/grass/deploy/ubuntu/rollback.sh`（或 `pre-m1-m2-harness-20261207`）。
+- **Layer 3（Git 完整回退）**：Forge `git checkout pre-ui-v4-redesign-20261207`（仅回退 Phase C 前端与 `/infra`）或 `pre-m2-forge-fusion-20261207`（回退至 M2 前）；Grass `/data/yingda/grass/deploy/ubuntu/rollback.sh`（或 `pre-m1-m2-harness-20261207`）。
