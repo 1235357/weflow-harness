@@ -1,0 +1,169 @@
+# WeFlow-Harness v4.0（旗舰实例：The Grass Agent）全栈开源架构与 The Forge 生产融合工程全书
+
+> **版本演进**：`v3.0 (Gateway + 基础状态机)` → **`v4.0 (Super-Agent Harness + DeepSeek dsh-superagent + Toonflow Media DAG + 三层容灾 LLM + The Forge 原生融合)`**  
+> **联合研发**：Zhentong Ye · Yingda Yu (`Spartina Technology`)  
+> **开源代码库**：本目录即规范开源 Git 仓库（`weflow/` 模块化 Python 包 + `tests/test_weflow_v4_e2e.py` 10 大端到端验收套件）  
+> **生产锚点**：`.18` 服务器（`The Forge :8767/:8030` + `The Grass Agent :8900` + `OpenCode :8999` + `ComfyUI :8400` + `spartina-video-mcp :8010`）与 `.141` A5000 节点（`Strata Qwen4-35B-A3B :18085`）
+
+---
+
+## 目录
+
+1. **第一卷：真实 B2B 客户「冷读」视角 —— 为什么旧版 Agent 在真实群聊里活不过 3 分钟？**
+2. **第二卷：从 Gateway 到 Super-Agent Harness —— 融合五大特性、DeepSeek `dsh-superagent` 与 Toonflow**
+3. **第三卷：事件、准入与授权内核 —— `Source → Trigger → Thread → Eval(Gate/Assessment) → Mandate → Ticket → Channel`**
+4. **第四卷：双层调度与上下文缓存 —— `Router ↔ Worker`、多对多订阅直通、`Inline & Spill` 链式召回与角色工具裁剪**
+5. **第五卷：多模态内容生产层 —— 基于 Toonflow 的 Asset/Canvas/Task-Identity 治理（桥接 ComfyUI & Video MCP）**
+6. **第六卷：三层高可用 LLM 算力底座 —— 西北大学 `Qwen3.8-Flash-Next` ↔ `.141` Strata `Qwen4-35B-A3B` ↔ `.18` 本地兜底**
+7. **第七卷：与 `The Forge` 无缝有机融合 —— 统一 `/v1` 代理、OpenCode 262K 跃迁与双向 Google A2A 异步总线**
+8. **第八卷：开源工程结构、10 大场景 E2E 自动化验证与生产可回退发布清单**
+
+---
+
+## 第一卷：真实 B2B 客户「冷读」视角 —— 为什么旧版 Agent 在真实群聊里活不过 3 分钟？
+
+在把「The Grass Agent」真正放进企业微信/微信客户群（如「艾岚岛红美人」项目交付群、外贸 B2B 询盘群、内部研发群「自适应」）之前，我们必须切换到一个**完全不懂代码、极度珍惜注意力的真实 B2B 客户/老板的「冷读（Cold-Read）」视角**来审视旧版 v3.0 与早期 Grass 的致命短板：
+
+| 真实 B2B 现场场景 | 客户的直觉体验（冷读痛点） | 底层根因 | v4.0 架构级根治方案 |
+|---|---|---|---|
+| **客户连续发 3 条碎句**（「在吗」→「上次那个报价」→「能发我 PDF 吗？」） | 机器人第一秒就抢答「我在，请问有什么可以帮您？」，紧接着三条并发回复把群刷屏，显得极其智障 | 缺乏自适应碎句防抖（Debounce）与在途推理抢占（Preemption Epoch） | `AdaptiveBurstDebouncer`：非句末标点自动延长合并窗口（`2.5s`），句末标点极速收口（`0.5s`），新消息递增 epoch 抢占旧草稿 |
+| **研发在群里讨论架构**，突然弹出一段 600 字的 JSON / Traceback / 工具调用日志 | 客户和老板瞬间丧失信任——「这玩意太吵、太技术黑话，还把内部报错全抖出来了」 | 直接把单人终端 ReAct 输出塞进同步 IM 群，没有区分同步 IM 与异步 PR 信道 | DeepSeek **Channel 硬约束**：IM 强制 `≤100` 词、禁止分号拼接长句、仅允许「确认/交付/受阻/答疑」四类结构化用途；**Tech-to-Client 翻译器**自动把 Forge 工程回执转成人话 |
+| **客户群里问了一句内部进度**，Agent 顺嘴提到了公司另一个客户的底价或服务器路径 | **灾难级商业事故**（一次串群泄密直接丢单） | 只靠 System Prompt 叮嘱「不要泄露」，没有物理数据层隔离 | **三域 RBAC 物理记忆防火墙**（`Public_Client` / `Private_Company` / `Internal_Dev`）+ `AgentProfile` 数据层工具白名单硬拒绝 |
+| **Agent 挂载 96 个 MCP 工具**，问「今天星期几 / 上周任务进展」却直接胡编日期或跳过工具 | 老板觉得「AI 在一本正经胡说八道」 | 96 个 Tool Schema 淹没 3K 上下文窗口 + `MAX_TOOL_ROUNDS=3` 过早截断 + 超长工具返回直接撑爆窗口 | **角色动态工具裁剪**（96 → 12–22 工具，严格子集交集）+ 上下文升至 `24K` + 工具循环升至 `8` 轮 + **`Inline & Spill`** 超长返回落盘卡片 |
+| **后台跑代码/生成视频任务**，Grass 死等 15 秒轮询，期间群里发新问题全卡死 | 客户以为机器人死机了 | 单 Session 串行阻塞 + 同步轮询 Forge MCP | **Router ↔ Worker 双层解耦** + **Google A2A HMAC 异步推送 Webhook**（Forge 完结主动推回 Grass） |
+| **做短剧/宣传视频只改第 7 镜**，结果女主换脸、整集重渲、算力账单对不上 | 内容团队觉得「只能做 Demo，不能进生产」 | 把昂贵多模态生成当普通函数调用，无资产锚点与依赖图 | **Toonflow 三层架构**（不可变 Asset 锚点 + DAG 画布局部标脏 + Task-Identity 确认/提交/验收/采用状态机） |
+
+> **v4.0 第一宪法（源自 DeepSeek Harness）**：**占用尽量少的人类注意力，交付尽量高的确定性价值。** 每一条发往微信群的消息、每一次后台任务的立项，都必须按它消耗的人类注意力来计价。
+
+---
+
+## 第二卷：从 Gateway 到 Super-Agent Harness —— 三大前沿体系的有机融合
+
+v4.0 不再做零散补丁，而是将业界最成熟的三条技术脉络收束为一套自洽的工程内核：
+
+1. **Super Agent 五大产品特性（腾讯技术工程体系）**：
+   - **统一性**：跨微信、飞书、GitHub、Forge Console，用户面对的是同一个持续在线的「小草（Grass）」，Session 彻底退化为系统内部细节。
+   - **连续性**：跨天/跨周的长期任务由 `Ticket` + `Layered Memory` + `Mandate` 承载，不因对话中断而失忆。
+   - **机动性**：前台 `Router` 非阻塞、自动批处理（Batching），后台千帆竞发、前台随时秒回。
+   - **统筹性**：`Router` 负责意图分派（`<30` 词轻量指令）与跨任务汇总，绝不亲自下场写代码或等渲染。
+   - **主动性**：围绕团队预设 `Policy` 与三档接单模式（`Observe` / `Auto` / `Off`），在经过冷启动验证后主动接住线上报错与群聊待办。
+2. **DeepSeek Harness (`dsh-superagent`) 控制流与并发范式**：
+   - 严格区分 **控制面 vs 数据面**、**Fast Path（确定性代码）vs Slow Path（大模型语义研判）**。
+   - 用 `Trigger → Thread → Eval(Gate+Assessment) → Mandate → Ticket → Channel` 管住「何时介入、授权边界、何时发声」。
+   - 用 **多对多订阅直通（Subscription Fast-Path）** 省去 ~37% 重复路由 Token，用 **Worker 交回（Handback）** 守住单任务边界，用 **`Inline & Spill` 对象引用图** 实现有限窗口下的按需链式召回（Chain of Recall）。
+3. **Toonflow 多模态内容生产范式**：
+   - 为 `.18` 自建的 `ComfyUI (:8400)` 与 `spartina-video-mcp (:8010)` 引入 **Asset 层（不可变形象锚点 + 事实/候选账本）**、**Canvas 层（DAG 局部失活）**、**Task-Identity 层（花费确认→提交→运行→待复核→采用/退回）** 与 **Code / System Prompt / On-Demand Skill 三层规则分工**。
+
+---
+
+## 第三卷：事件、准入与授权内核（`weflow/pipeline/`）
+
+```mermaid
+flowchart LR
+    S["Source (WeChat/Feishu/GitHub/Forge)"] --> TR["Trigger (不可变+幂等)"]
+    TR --> DB["AdaptiveBurstDebouncer & ReplyDAG"]
+    DB --> TH["Thread (平台原生序列点)"]
+    TH --> SUB{"已订阅 Ticket?"}
+    SUB -- "Yes (Fast Path)" --> WK["直通 Worker (对照 Mandate)"]
+    WK -- "超范围 Handback" --> EV["Eval"]
+    SUB -- "No (Slow Path)" --> EV["Eval"]
+    subgraph EV [两层准入 Eval]
+      G["1. Fast-Path Gate (零LLM, 仅读元数据)"]
+      A1["2a. 卡片快筛 (固定截断预览)"]
+      A2["2b. 完整研判 (只读+三前提核验)"]
+      G -- "明确请求" --> OK["创建 Ticket + 冻结 Mandate"]
+      G -- "推断候选" --> A1 --> A2
+      A2 -- "OBSERVE 默认" --> LOG["仅记后台观察日志"]
+      A2 -- "AUTO 模式" --> OK
+    end
+    OK --> CH["Channel Guard (<=100词 / 静默投机 / 4类用途)"]
+```
+
+### 3.1 Fast-Path Gate（零 LLM 权限屏障）
+- **铁律**：`FastPathGate.evaluate(trigger, policy)` **绝不读取消息正文**（彻底免疫 Prompt Injection 提权），仅依据平台提取的结构化三元组——`sender_kind/sender_id`、`scope_id`（群/仓库）、`addressed_directly`（是否 `@`/私聊）——查表输出 `EXPLICIT_REQUEST` / `INFERRED_CANDIDATE` / `REJECTED`。
+- 名单内成员直接 `@` 或私聊固定为 `EXPLICIT_REQUEST`；其余组合按群/仓库准入表决定（例如核心研发群允许旁听未 `@` 讨论，普通大群忽略，外部客户群仅允许显式求助）。
+
+### 3.2 Slow-Path Assessment 与三档接单模式
+- 仅 `INFERRED_CANDIDATE` 进入两步研判：
+  1. **卡片快筛（Card Fast-Filter）**：确定性代码截取前 160 字拼装候选卡片（不调模型摘要），快速过滤掉 80%+ 日常寒暄。
+  2. **完整研判（Full Judgement）**：仅开放只读权限，逐项核实**三前提**——(1) 针对当前项目提出明确诉求；(2) 已确立客观目标状态；(3) 不涉及未决产品/视觉设计取舍。
+- **三档模式**：默认 `OBSERVE`（只写后台影子日志，零打扰）；维护者抽检影子日志确认误报率合格后切至 `AUTO`；高压封版期一键切 `OFF`。
+
+### 3.3 不可变 `Mandate` 与唤醒重验
+- `Ticket` 立项时将当时策略版本号、准入级别、触发者、命中规则、核准范围冻结为不可变 `Mandate`。
+- **策略中途变更**：运行中的 Ticket 不强行中止（避免留下脏分支），但收紧剩余范围；已结束的 Ticket 收到后续人类跟帖准备唤醒时，必须调用 `reverify_mandate_for_wakeup` 对照最新 `PolicySnapshot` 逐项重验（机器人/CI 消息永不唤醒已结束 Ticket）。
+
+### 3.4 Channel 护栏与投机静默执行（Speculative Silent Execution）
+- 代码层强制校验 `ChannelGuard.send()`：
+  - 仅放行 `confirm`（每 Ticket 至多 1 条）、`deliver`（仅 `READY/CLOSED` 状态）、`blocked_ask`（仅 `BLOCKED` 状态且单一结构化问题）、`answer`（绑定原 `trigger_id`）。
+  - 同步 IM 信道硬性上限 **`≤100` 词**，禁止分号拼接长句；详细 diff/日志/对比方案统一沉降到异步 GitHub PR 或 Forge 控制台。
+  - **投机静默执行**：对于报错排查等根因未明的主动规则，立项不发回执，后台先尝试复现修复；验证通过才首次发交付消息，无法复现则静默关闭（`SILENT_DROPPED`），人类零打扰。
+
+---
+
+## 第四卷：双层调度、上下文缓存与角色工具裁剪（`weflow/orchestration/`）
+
+1. **单常驻 `Router` + 多隔离 `Worker`**：
+   - `Router` 永不亲自执行重耗时工具，分派指令限制 **`<30` 词**，非阻塞并支持密集事件自动批处理（Batching，利用模型 Prefill 并行把均摊决策耗时从 6.4s 压至 1.6s）。
+   - **多对多订阅直通（Fast-Path）**：Ticket 立项自动订阅源头群 Thread，Worker 提 PR 后自动订阅 PR Thread；后续评论与 CI 状态直通订阅该 Thread 的所有 Worker，省去 Router 重复转发与约 **37%** 读缓存 Token。
+   - **Worker 范围交回（Handback）**：直通跟帖若偏离原 `Mandate`（例如修超时顺便要求改分页），由熟悉代码上下文的 Worker 主动交回 `Eval` 重新立项，严防需求蔓延。
+2. **`Inline & Spill` 链式召回对象图（`InlineSpillGraph`）**：
+   - 任何超长消息或工具输出（生产默认阈值 `GRASS_TOOL_SPILL_MAX_CHARS=6000`）原子写入磁盘 `data/tool_spills/<spill_id>.txt`，会话内只注入 **首尾预览 + 总字数 + `spill_id` + 下一跳关联对象 ID（`next_hop_ids`）**，模型按需沿引用图逐跳展开，永不撑爆 32K 本地备援窗口。
+3. **角色动态工具裁剪（`RoleToolPruner` / 生产已部署 `agent/tool_pruner.py`）**：
+   - 严格保持 `scoped ⊆ allowed_tools`（永不突破 `AgentProfile` 权限边界）；针对内部研发群 `["*"]` 的 95+ 工具集，按意图动态裁剪至 **12–22 个**核心+领域工具；问及「有哪些工具」自动跳过裁剪以保证自知接地。
+
+---
+
+## 第五卷：多模态内容生产层 —— Toonflow 架构映射（`weflow/media/`）
+
+面向 `.18` 自建的 **ComfyUI (`:8400`, GPU 3)**、**`spartina-video-mcp (:8010)`** 与 **`Story` / `spartina-video-engine`**，v4.0 引入 Toonflow 四大支柱：
+1. **Asset 层（`MediaAsset`）**：角色脸型/服装、场景空间、品牌视觉规范全部固化为带版本号的不可变参考锚点；明确区分 `user_fact`（人类确认事实）与 `ai_candidate`（AI 候选），代码层禁止 AI 静默覆盖 `user_fact`。
+2. **Canvas DAG 层（`ToonflowMediaCanvas`）**：以有向无环图记录 `Setting → AssetRef → RenderShot → Assembly` 依赖；上游任意一镜改动调用 `mark_upstream_changed()`，**仅把受影响的下游节点标脏（`stale=True`）**，未受影响分镜直接复用，杜绝整集重渲。
+3. **Task-Identity 媒体任务状态机（`MediaTask`）**：严格拆分为 `DRAFT_PENDING_CONFIRM → SUBMITTED → RUNNING → GENERATED_UNVERIFIED → ADOPTED | REJECTED | FAILED_REFUNDED`，未获显式算力预算确认（`user_confirmed=True`）禁止向 ComfyUI 提交；未通过人工/QC 复核的产物绝不进入下游画布。
+4. **三层规则分工**：参数校验/幂等/文件校验/预算闸写进 **Code**；每轮必须遵守的确认与状态纪律写进 **System Prompt**；分镜脚本/运镜/行业视觉规范写进按需加载的 **Skill**。
+
+---
+
+## 第六卷：三层高可用 LLM 算力底座（`.18` + 西北大学 `c3dgx0` + `.141` RTX A5000）
+
+| 层级 | 节点与端点 | 模型与推理引擎 | 上下文 / 思考模式 | 角色与实测特征 |
+|---|---|---|---|---|
+| **Tier 1 主力** | 西北大学 `c3dgx0` → Windows EasyConnect 反向隧道 → `.18` Caddy `https://192.168.51.18:19443/v1` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` (vLLM) | **262,144** / `reasoning_effort=xhigh` / 严格 CA 校验 | 生产主力；64 次完整推理 **100% HTTP 200**，p50=6.03s，零错误 |
+| **Tier 2 高速局域网备援** | `.141` (`w-Precision-7960-Tower`, RTX A5000 24GB + **256GB 8通道 DDR5** + Xeon w5-3423 AMX) → `http://10.33.112.141:18085/v1` | **`Qwen4-35B-A3B` (`UD-Q4_K_M`)** on **Strata `v0.2.28` (`strata-q4-lite` CUDA 13)** | **262,144** / FP16 KV 流式 (`--kv-resident 32768`) / **`--ple-io ram`** / **MTP 草稿层 (`--spec 3`)** | 按实证成功方案部署：动态热专家缓存池 + 20B PLE 表锁入 256GB 内存零磁盘 I/O + MTP 投机解码，突破 `llama.cpp` 瓶颈 |
+| **Tier 3 本机兜底** | `.18` 本机 loopback `:8763` / `:8762` | `Qwen3.8-27B Q4_K_M` (`:8763`) & `Qwen3-Coder-30B-A3B` (`:8762`) | 32,768 / `enable_thinking=false` | 校园 VPN 与局域网双断时的最后防线，零外部依赖 |
+
+- **双向互备与零重启热切换**：Forge (`POST /api/models/routing-mode`) 与 Grass (`POST /api/v1/agent/llm_mode`) 支持 `flash_primary` / `local_primary` / `local_only` 毫秒级热切换 + 熔断器（`cooldown=45s`, `threshold=1`）+ 32K 备援窗口溢出的 `413` 显式保护（绝不静默截断）。
+
+---
+
+## 第七卷：与 `The Forge` 无缝有机融合（`.18` 生产已上线验证）
+
+v4.0 在 `.18` 生产环境通过四大契约打通 `The Grass Agent (:8900)`、`The Forge (:8767/:8030)`、`OpenCode (:8999)` 与自建媒体服务（`ComfyUI :8400` / `spartina-video-mcp :8010`）：
+
+1. **统一 OpenAI 容灾代理（Forge `GET /v1/models` + `POST /v1/chat/completions`）**：
+   - 双认证（`X-Forge-Token` 或标准 `Authorization: Bearer`），支持 `stream=True` SSE 与 `tools`，底层直连 `FailoverOpenAIGateway`。
+   - **立竿见影的红利**：已将 `.18` 的 **OpenCode (`:8999`)** 接入 `forge-gateway/qwen38-flash-next`（保留 `local-qwen` 备份与 `opencode.json.bak-m2-20261207`），编码上下文从 **4K 暴涨至 262K**（64×）且天然继承自动容灾与零重启热切！
+2. **双向 Google A2A 异步总线**：
+   - 双方均暴露标准 `GET /.well-known/agent.json`。
+   - Grass 通过 Forge `POST /a2a/tasks/send`（或 MCP `forge_a2a_dispatch`）派单，Forge 自动补全 `p12_` 认领前缀并持久化 `callback_url`，彻底消灭脆弱前缀硬编码。
+   - Forge `worker_daemon.py` 在 `q.complete()` 后通过非阻塞线程向 Grass `POST /a2a/webhook` 发送 **HMAC-SHA256 签名（`X-Forge-Signature`）** 终态推送，Grass 自动入库 `forge_review`、记录通知并完成 **Tech-to-Client 人话翻译**，彻底淘汰 15 秒阻塞轮询！
+3. **媒体与工作流 MCP 桥接（Forge MCP `:8030`）**：
+   - 新增只读安全工具 `forge_media_health`（实时探测 ComfyUI `:8400` 显存/队列与 `spartina-video-mcp :8010`）与 `forge_media_list_workflows`，为后续 Toonflow Canvas 媒体编排铺平道路。
+4. **Grass M1 生产升级（已合并部署于 `/data/yingda/grass` `main`）**：
+   - `agent/tool_pruner.py`（角色动态裁剪 + `Inline & Spill` 落盘卡片）、`context_max_tokens: 3000 → 24000`、`MAX_TOOL_ROUNDS: 3 → 8`、`processor/debounce.py`（Fast-Path `EvalGate` + `AdaptiveBurstDebouncer`），全部配备环境变量一键热回退开关。
+
+---
+
+## 第八卷：开源工程验证与回滚清单
+
+### 8.1 本地开源包 10 大端到端场景验证
+```bash
+python -m pytest tests/test_weflow_v4_e2e.py -v
+```
+覆盖：(1) DM 碎句防抖与抢占；(2) Reply-DAG 与环境流局部性；(3) DeepSeek Gate + Observe/Auto/Off 三档；(4) Router↔Worker 订阅直通与 Worker Handback；(5) 策略变更后已关闭 Ticket 唤醒重验；(6) Channel 100 词上限与投机静默执行；(7) `Inline & Spill` 链式召回与角色工具裁剪；(8) 三域 RBAC 物理防火墙；(9) Toonflow 不可变资产、DAG 局部标脏与任务身份状态机；(10) 三层 LLM 容灾热切与 Google A2A HMAC 签名。
+
+### 8.2 `.18` 生产可随时回退矩阵
+- **Layer 0（零重启热切 LLM）**：`POST /api/models/routing-mode` / `POST /api/v1/agent/llm_mode`（`flash_primary` ↔ `local_primary` ↔ `local_only`）。
+- **Layer 1（环境变量热开关）**：`/etc/grass-agent.env` 中设 `GRASS_ROLE_TOOL_SCOPING=0`、`GRASS_TOOL_SPILL_MAX_CHARS=0`、`GRASS_MAX_TOOL_ROUNDS=3`、`GRASS_DM_DEBOUNCE_ENABLED=0`。
+- **Layer 2（OpenCode 一键还原）**：`cp /home/yingda/.config/opencode/opencode.json.bak-m2-20261207 /home/yingda/.config/opencode/opencode.json && sudo systemctl restart forge-opencode-web`。
+- **Layer 3（Git 完整回退）**：Forge `git checkout pre-m2-forge-fusion-20261207`（或 `pre-qwen38-flash-next-rollback`）；Grass `/data/yingda/grass/deploy/ubuntu/rollback.sh`（或 `pre-m1-m2-harness-20261207`）。
