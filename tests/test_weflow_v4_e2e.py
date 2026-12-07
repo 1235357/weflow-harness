@@ -23,6 +23,8 @@ from weflow.media import CanvasNode, MediaBudgetError, ToonflowMediaCanvas
 from weflow.forge_bridge import (
     B2BCoDriverHub,
     FailoverRouter,
+    LoopForgeRSIHub,
+    LoopSOP,
     ModelTier,
     RoutingMode,
     build_agent_card,
@@ -363,3 +365,34 @@ def test_14_codriver_lease_fencing_and_client_sanitization():
     assert "10.33.112.141" not in joined
     assert "/data/yingda" not in joined
     assert "¥396" not in joined
+
+
+def test_15_loopforge_zero_token_gate_and_rsi_prescription_evolution():
+    hub = LoopForgeRSIHub()
+    hub.register_sop(LoopSOP("c_end_studio_4k_drop", domain="c_end"))
+    r1 = hub.evaluate_run(
+        "c_end_studio_4k_drop",
+        [{"gate_id": "G_4K_RES", "exit_code": 1, "rework_attempts": 1}],
+    )
+    assert r1["health_score"] == 60
+    assert len(r1["prescriptions"]) == 1
+    evolved = hub.apply_prescription(r1["prescriptions"][0].prescription_id)
+    assert evolved.version == 2
+    assert len(evolved.quality_gates) == 1 and evolved.quality_gates[0]["zero_token"] is True
+    assert len(evolved.role_rules) == 1
+
+
+def test_16_loopforge_watermark_brake_zero_token_noop():
+    hub = LoopForgeRSIHub()
+    hub.register_schedule("cron_05_arch_guard", max_watermark=10)
+    assert hub.tick_schedule("cron_05_arch_guard", pending_queue_depth=4)["outcome"] == "DISPATCHED"
+    braked = hub.tick_schedule("cron_05_arch_guard", pending_queue_depth=10)
+    assert braked["outcome"] == "NOOP_WATERMARK_BRAKE"
+    assert braked["zero_token_braked"] is True
+
+
+def test_17_c_end_studio_4k_drop_brake_protects_review_queue():
+    hub = LoopForgeRSIHub()
+    hub.register_schedule("cron_06_studio_4k_drop", max_watermark=10)
+    assert hub.tick_schedule("cron_06_studio_4k_drop", pending_queue_depth=3)["outcome"] == "DISPATCHED"
+    assert hub.tick_schedule("cron_06_studio_4k_drop", pending_queue_depth=10)["zero_token_braked"] is True

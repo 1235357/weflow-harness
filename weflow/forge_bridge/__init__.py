@@ -1,4 +1,4 @@
-"""Forge Bridge subpackage: 3-Tier 1M Failover LLM Router, Google A2A Webhook Bus & B2B Co-Driver Hub."""
+"""Forge Bridge subpackage: 3-Tier 1M Failover LLM Router, A2A Bus, B2B Co-Driver Hub & LoopForge RSI."""
 from .a2a_hub import build_agent_card, sign_payload, translate_for_client, verify_signature
 from .b2b_codriver import (
     ActorLease,
@@ -8,13 +8,17 @@ from .b2b_codriver import (
     sanitize_for_client,
 )
 from .llm_failover import FailoverRouter, ModelTier, RoutingMode
+from .loopforge_rsi import LoopForgeRSIHub, LoopSOP, RSIPrescription
 
 __all__ = [
     "ActorLease",
     "B2BCoDriverHub",
     "DecisionBlocker",
     "FailoverRouter",
+    "LoopForgeRSIHub",
+    "LoopSOP",
     "ModelTier",
+    "RSIPrescription",
     "RoutingMode",
     "TestTierRecord",
     "build_agent_card",

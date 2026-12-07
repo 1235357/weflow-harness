@@ -1,10 +1,10 @@
-# WeFlow-Harness v4.2 (`The Grass Agent` ↔ `Spartina Forge` ↔ `1M Strata` ↔ `AgentContinue Co-Driver`)
+# WeFlow-Harness v4.3 (`The Grass Agent` ↔ `Spartina Forge` ↔ `1M Strata` ↔ `LoopForge RSI` ↔ `C-End Studio`)
 
-> **Production-Grade Super-Agent Harness** fusing **B2B Customer "Cold-Read" Ergonomics**, **DeepSeek Harness (`dsh-superagent`)**, **Toonflow Multi-Modal Media DAG**, **3-Domain RBAC Memory Firewall**, **3-Tier 1M-Context Failover LLM Routing (`Qwen3.8-Flash-Next 262K` ↔ `.141 A5000 Strata Qwen4-35B-A3B 1M Native` ↔ Local `Qwen3.8-27B`)**, **Multi-Project B2B Co-Driver Plane (Decision Inbox + 4-Tier Honest Test Ledger + Actor Lease Fencing + Dual-Audience Reports)**, and **Bidirectional Google A2A + MCP + `forge-ctl` Integration with Spartina Forge & AgentContinue v4.1.0**.
+> **Production-Grade Super-Agent Harness** fusing **B2B Customer "Cold-Read" Ergonomics**, **DeepSeek Harness (`dsh-superagent`)**, **Tencent LoopForge (5-Layer SOP + 0-Token Objective Gates + Engineering RSI + Watermark-Braked Crons)**, **Toonflow Multi-Modal Media DAG**, **3-Domain RBAC Memory Firewall**, **3-Tier 1M-Context Failover LLM Routing (`Qwen3.8-Flash-Next 262K` ↔ `.141 A5000 Strata Qwen4-35B-A3B 1M Native` ↔ Local `Qwen3.8-27B`)**, **Multi-Project B2B & C-End Studio Co-Driver Plane (`studio.spartina.tech` + ComfyUI + Video MCP)**, and **Bidirectional Google A2A + MCP + `forge-ctl` Integration**.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![Tests: 14/14 E2E](https://img.shields.io/badge/tests-14%2F14_E2E-brightgreen.svg)](tests/test_weflow_v4_e2e.py)
+[![Tests: 17/17 E2E](https://img.shields.io/badge/tests-17%2F17_E2E-brightgreen.svg)](tests/test_weflow_v4_e2e.py)
 
 ---
 

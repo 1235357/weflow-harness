@@ -219,3 +219,24 @@ python -m pytest tests/test_weflow_v4_e2e.py -v
 - **Layer 1（1M Tier-2 开关回退）**：删除 `/etc/systemd/system/forge-*.service.d/v156-qwen4-1m-tier.conf` 并 `systemctl daemon-reload`。
 - **Layer 2（.141 Strata 上下文回退）**：恢复 `/opt/qwen4-strata/control/qwen4.json.bak-256k` 与 `strata-qwen4-a5000.service.bak-256k`。
 - **Layer 3（Git 完整回退）**：Forge `git checkout pre-phase-d-forge-20261207`（或 `pre-ui-v4-redesign-20261207` / `pre-m2-forge-fusion-20261207`）。
+
+
+---
+
+## 十三、v4.3 Phase E 演进：吸收腾讯 LoopForge 工程级 RSI + 打通 B 端与 C 端 (`studio.spartina.tech`) 双引擎商业飞轮
+
+### 13.1 深度对标腾讯开源 `LoopForge` (`github.com/Tencent/LoopForge`) 的五项落地吸收
+腾讯轻量云团队用 LoopForge 支撑内部 20+ 业务、单月 200+ 需求交付并用它 24 小时维护自身仓库，其与 DeepSeek `dsh-superagent` 相比最关键的跃迁在于**“把人的工程好习惯沉淀成带硬门禁、可自进化的系统运行秩序”**。Spartina Forge 在 Phase E 新增 **`packages/loopforge_engine.py`**、**`/api/v1/loops/*`**、4 个 **`forge_loop_*` MCP 工具**与全新 **`/loops`** 控制台，完整吸收其五大核心机制：
+1. **五层解耦 SOP 蓝图（岗位角色 / 流程拓扑 / 执行引擎 / 运行沙箱 / 交付契约）** + **三挡权限模式**（`confirm_every` 每次确认 / `smart_delegate` 独立无工具风险代批 / `auto_bounded` 授权边界直通）。
+2. **内环 0-Token 客观脚本门禁**：绝不听信模型自称“我测过了”，只认编译器、单测、密钥扫描与 4K 分辨率校验脚本的 `Exit Code = 0`，未过关自动携带实证日志打回上游节点在重试上限内自愈。
+3. **主副驾随时介入（Pause / Resume / Takeover）**：人类运维可在任意 SOP 运行轨迹上执行「暂停介入 → 修改 → 恢复续跑」或「直接接管」，不破坏现场上下文。
+4. **外环工程级 RSI（Recursive Self-Improvement 递归自进化）**：每次运行结束后自动基于门禁结果与返工次数计算 `0–100` 健康度评分，面向 `quality_gate / role_rule / sop_topology` 三类目标自动开出结构化「改进处方」；人工审阅后点击 **「一键应用处方」** 即原子升级 SOP 版本（`v1 → v2 → ...`）并同步写入项目黑板，实现“单次运行靠内环改对代码，跨次运行靠外环改强流程”。
+5. **八环错峰定时自转 + 队列水位刹车片（Watermark Brake）**：“敢于回答「本轮无事可做」才靠谱”——除 LoopForge 经典 5 环研发自举（09:00 只读调研、整点禁 LGTM 初审、半点 Bot CI 自愈、02:00 只增单测、周一 03:00 满 10 刹车架构守护）外，原创接入 **3 环 Spartina Studio C 端视觉与站群自转工厂**（04:00 4K 壁纸+壳配对、08:00 站群冷读巡检、10:00 IG/Pinterest 短视频），待审队列达到水位上限立刻 0-Token 熔断停手。
+
+### 13.2 C 端旗舰 `Spartina Studio` (`https://studio.spartina.tech/zh/wallpapers`) 冷读诊断与双引擎未来路线
+通过真实浏览器逐页冷读 `studio.spartina.tech`（仓库 `Yingda-Yu/wallmock-storefront@ba09daa`，PR #88），识别出 4 项最核心的 C 端商业卡点与 Forge 闭环解法：
+- **现状亮点**：温暖高端极简视觉定位（「同一设计。由内而外。」），已上线 10 大主题 160 款壁纸预览（0 死图）、Live 3D Case Studio（iPhone 15/17 实时旋转）与 5 款真实供应商壳预览；且 `.18` ComfyUI `:8400` 已就绪 `flux1-krea-dev`、`hidream_i1_full`、`qwen_image_2512`、`hunyuan_3d_v2.1`、`wan2.2_14B`、`ltx-2.3-22b` 完整多模态算力集群。
+- **核心卡点（P0/P1）**：① **可售 SKU = 0**（壁纸不可下载、手机壳暂不可加购，IG/Pinterest 流量落地无转化）；② 预览图仅 `359×639` 非原生 4K 且缺 `blurDataURL` 导致长页滚动出现黑框占位；③ 3D Studio 仅 2 款概念图案，尚未打通 160 款壁纸库同图案配对；④ 缺少持续 15s 种草短视频供给。
+- **Spartina 未来双引擎战略（一套 Forge + 1M Strata + LoopForge 底座同时驱动 B/C 两端）**：
+  - **B 端现金流引擎（Spartina Fresh + Growth）**：`HongMeiRen`（已验证推送至 `Spartina-Technology/HongMeiRen` 167MB，冲刺前 10 笔真实成交）+ `JinHong CRM / Universal Email MCP` → 用标准化 Playbook 复制 5→30→100 家果园与工业外贸客户，赚取实施费 + 佣金现金流。
+  - **C 端高毛利品牌引擎（Spartina Studio / Commerce）**：用 `.18` 空闲 3090 算力 + LoopForge C 端 3 环 SOP 夜间自动产出 **原生 4K 壁纸 + 3D 手机壳 UV 套装 + 15s IG/Pinterest Reels**，优先跑通「4K 壁纸 Club 邮箱解锁留资 → Printful/Gelato POD 配套手机壳 Stripe 真实结账」的首 10 单 C 端闭环。
