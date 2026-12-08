@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.6.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.7.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.6.0"
+__version__ = "5.7.0"
 
 from .models import (
     AgentProfile,
@@ -138,6 +138,12 @@ from .ecosystem import (
     SystemdHealthSentinel,
     WeChatGatewayHealthDiagnostic,
 )
+from .aigc_bridge import (
+    NODE15_DEFAULT_SPEC,
+    Node15WorkerClient,
+    Storefront4KPreflightGate,
+    VoiceMusicVideoCatalog,
+)
 
 __all__ = [
     "__version__",
@@ -188,6 +194,8 @@ __all__ = [
     "MockWeChatBackend",
     "MultimodalStudio",
     "NINE_AGENT_COMMERCE_MATRIX",
+    "NODE15_DEFAULT_SPEC",
+    "Node15WorkerClient",
     "OffloadedArtifact",
     "PinterestConnector",
     "PolicySnapshot",
@@ -206,6 +214,7 @@ __all__ = [
     "SkillDiscoveryResult",
     "SkuCategorySpec",
     "SocialDistributionHub",
+    "Storefront4KPreflightGate",
     "SystemdHealthSentinel",
     "Thread",
     "Ticket",
@@ -214,6 +223,7 @@ __all__ = [
     "Trigger",
     "UnitEconomicsCalculator",
     "VisionVLMClient",
+    "VoiceMusicVideoCatalog",
     "WECHAT_CAPABILITY_MATRIX",
     "WeChatBackend",
     "WeChatCapabilityUnsupportedError",

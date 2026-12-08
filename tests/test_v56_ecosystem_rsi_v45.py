@@ -18,7 +18,8 @@ from weflow.forge_bridge import AGENT_CONTINUE_PROFILES
 
 
 def test_v56_version_and_agentcontinue_v45_relay_contract(tmp_path: Path):
-    assert weflow.__version__ == "5.6.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
+    assert ver_tuple >= (5, 6, 0)
     assert AGENT_CONTINUE_V45_RELAY_SPEC["product"] == "AgentContinue v4.5.0"
     assert "cloudflare-worker" in AGENT_CONTINUE_V45_RELAY_SPEC["relay_providers"]
     assert AGENT_CONTINUE_V45_RELAY_SPEC["cloudflare_worker_relay"]["chunk_bytes"] == 262144

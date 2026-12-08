@@ -93,3 +93,13 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
   - `SystemdHealthSentinel`：严格区分 `healthy`、`oneshot_idle`（定时一次性任务）、`standalone_port_active` 与真正 `failed` 服务。
   - `ResearchEnterpriseObservatory`：联动扫描 10 个活跃科研实验仓与 ComfyUI/Video Engine/Studio/Email MCP/Ophthalmic 微服务矩阵，汇总 5 通道自愈 RSI 信号。
 - **`AgentContinue v4.5.0` 永久 Cloudflare Workers 中继对齐**：`AGENT_CONTINUE_V45_RELAY_SPEC` 与 `AGENT_CONTINUE_PROFILES` 全面支持 `cloudflare-worker` 永久 `https://<worker>.workers.dev/mcp`（`256 KiB` Chunking + `X-Agent-Continue-Relay: 1` 隔离），与 `.18` Forge Phase M（**82 项生产 MCP 工具** + `/infra` 四大观测新面板 + `@ecosystem` / `@research` / `@wechat`）同步。
+
+---
+
+## 七、 `v5.7.0` 升级说明（同步 Spartina Forge Phase N `.15` 8卡实时算力节点与音视频/壁纸商城产线）
+
+- **轻量级 Zero-Idle-VRAM 跨节点客户端与规格（`weflow/aigc_bridge/node_worker.py`）**：
+  - `NODE15_DEFAULT_SPEC` & `Node15WorkerClient`：标准库零依赖对接 `.15`（`192.168.51.15:8775`，`6x RTX 3090 + 2x Tesla V100S = 208.0 GB` 显存池），常驻 `0 MiB` 空闲显存以免阻塞 `.15` 科研训练，提供 `/health`、`/v1/telemetry`、`/v1/media/upscale-4k`（按需 CPU 4K WebP 超分 + `blurDataURL` LQIP 生成）与 `/v1/media/audio-inspect`（采样率 / peak dBFS / RMS 检查）。
+- **`.18` 语音 / 音乐 / ASR / 视频引擎目录与 C 端 4K 前置门禁**：
+  - `VoiceMusicVideoCatalog`：建模 `.18` `CosyVoice-300M-Instruct`（TTS）、`ACE-Step`（音乐生成）、`Whisper`（ASR）、`FFmpeg/FFprobe v7.0.2` 与 `Video Engine (:8021)` 组件就绪汇总。
+  - `Storefront4KPreflightGate`：确定性 `0-Token` 门禁 `G_4K_RES_STRICT_V2`，强制校验 `>= 2160x3840` 与 `blurDataURL` 后再分发或上架 `wallmock-storefront`，并与 `.18` Forge Phase N（**90 项生产 MCP 工具** + 6 条 `/api/v1/aigc/*` 路由 + `/infra` 交互式 `.15` 4K 实测面板 + `@node15` / `@wallmock`）全面同步。
