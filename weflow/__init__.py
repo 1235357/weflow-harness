@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.1.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.2.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.1.0"
+__version__ = "5.2.0"
 
 from .models import (
     AgentProfile,
@@ -87,22 +87,56 @@ from .wechat import (
 )
 from .harness_proxy import HARNESS_PROFILES, HarnessedAgentProxy
 from .mcp_server import WeFlowMCPServer
+from .context_compiler import (
+    CompiledContext,
+    DEFAULT_SKILL_CARDS,
+    DynamicContextCompiler,
+    OffloadedArtifact,
+    ProgressiveSkillRegistry,
+    ScratchpadOffloader,
+    SkillCard,
+    SkillDiscoveryResult,
+    estimate_tokens,
+)
+from .agentops import (
+    EvalReport,
+    EvolutionGateDecision,
+    GoldenCase,
+    GoldenEvalFlywheel,
+    TrajectoryStore,
+    redact_sensitive,
+)
+from .c_end_studio import (
+    C_END_SKU_CATALOG,
+    CEndSeriesVideoOrchestrator,
+    SkuCategorySpec,
+    plan_sku_drop,
+)
 
 __all__ = [
     "__version__",
     "ActionRisk",
     "ALLOWED_DOMAINS_BY_ROLE",
     "AgentProfile",
+    "C_END_SKU_CATALOG",
+    "CEndSeriesVideoOrchestrator",
     "CapabilitySpec",
     "ChatWindowInfo",
     "ClientProfile",
     "ComfyUIPoolClient",
+    "CompiledContext",
     "ConcurrentGitCoordinator",
+    "DEFAULT_SKILL_CARDS",
+    "DynamicContextCompiler",
     "EGMGateError",
     "EvalMode",
+    "EvalReport",
+    "EvolutionGateDecision",
     "FORBIDDEN_FINANCIAL_ACTIONS",
     "GateVerdict",
     "GatewayMode",
+    "GoldenCase",
+    "GoldenEvalFlywheel",
     "HARNESS_PROFILES",
     "HarnessedAgentProxy",
     "HybridRAGStore",
@@ -116,17 +150,24 @@ __all__ = [
     "MemoryDomain",
     "MockWeChatBackend",
     "MultimodalStudio",
+    "OffloadedArtifact",
     "PinterestConnector",
     "PolicySnapshot",
     "PopoutWindowManager",
+    "ProgressiveSkillRegistry",
     "ProvenanceLockError",
     "PublicationGateError",
     "RealPhotoAnchorViolation",
     "SafetyPolicy",
+    "ScratchpadOffloader",
+    "SkillCard",
+    "SkillDiscoveryResult",
+    "SkuCategorySpec",
     "SocialDistributionHub",
     "Thread",
     "Ticket",
     "TicketState",
+    "TrajectoryStore",
     "Trigger",
     "VisionVLMClient",
     "WECHAT_CAPABILITY_MATRIX",
@@ -152,12 +193,15 @@ __all__ = [
     "build_wenyan_wechat_html",
     "check_cross_file_python_ast",
     "cold_review_input_paths",
+    "estimate_tokens",
     "fingerprint_item",
     "freeze_manifest",
     "issue_completion_receipt",
     "issue_readiness_receipt",
     "list_capabilities",
     "parse_member_count",
+    "plan_sku_drop",
+    "redact_sensitive",
     "tail_anchor",
     "validate_completion",
     "validate_hard_guardrails",

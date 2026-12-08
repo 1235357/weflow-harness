@@ -11,6 +11,9 @@ import sys
 from typing import Any, Callable
 
 from weflow import __version__
+from weflow.agentops import EvalReport, GoldenEvalFlywheel, TrajectoryStore
+from weflow.c_end_studio import C_END_SKU_CATALOG, CEndSeriesVideoOrchestrator, plan_sku_drop
+from weflow.context_compiler import DynamicContextCompiler, ProgressiveSkillRegistry, ScratchpadOffloader
 from weflow.distribution.connectors import SocialDistributionHub
 from weflow.egm import run_egm_packet, run_egm_verify
 from weflow.git_pool.coordinator import ConcurrentGitCoordinator
@@ -30,12 +33,18 @@ class WeFlowMCPServer:
         dist: SocialDistributionHub | None = None,
         git_coord: ConcurrentGitCoordinator | None = None,
         wechat_driver: WeChatSuperDriver | None = None,
+        compiler: DynamicContextCompiler | None = None,
+        trace_store: TrajectoryStore | None = None,
     ) -> None:
         self.rag = rag or HybridRAGStore()
         self.studio = studio or MultimodalStudio(rag_store=self.rag)
         self.dist = dist or SocialDistributionHub()
         self.git_coord = git_coord or ConcurrentGitCoordinator()
         self._wechat_driver = wechat_driver
+        self.compiler = compiler or DynamicContextCompiler(ScratchpadOffloader(".weflow/scratch"))
+        self.trace_store = trace_store or TrajectoryStore(".weflow/agentops.db")
+        self.flywheel = GoldenEvalFlywheel(self.trace_store)
+        self.cend_video = CEndSeriesVideoOrchestrator(dist_hub=self.dist)
         self._tools: dict[str, tuple[dict[str, Any], Callable[[dict[str, Any]], Any]]] = {}
         self._register_tools()
 
@@ -252,6 +261,170 @@ class WeFlowMCPServer:
             ["root", "stage"],
             lambda a: run_egm_verify(a["root"], a["stage"], issue_receipt=bool(a.get("issue_receipt", False)))[1],
         )
+        self._add(
+            "weflow_context_compile",
+            "Compile KV-cache-stable dynamic context with role skill disclosure and scratchpad offloading.",
+            {
+                "role": {"type": "string"},
+                "stage": {"type": "string"},
+                "intent": {"type": "string"},
+                "token_budget": {"type": "integer"},
+                "system_rules": {"type": "string"},
+                "workspace_facts": {"type": "string"},
+                "history": {"type": "array", "items": {"type": "object"}},
+                "rag_evidence": {"type": "string"},
+            },
+            ["role", "intent"],
+            lambda a: self.compiler.compile(
+                role=str(a.get("role", "dev")),
+                stage=str(a.get("stage", "execute")),
+                token_budget=int(a.get("token_budget", 2048)),
+                system_rules=str(a.get("system_rules", "Follow strict evidence & RBAC boundaries.")),
+                workspace_facts=str(a.get("workspace_facts", "")),
+                history=list(a.get("history") or []),
+                intent=str(a["intent"]),
+                rag_evidence=a.get("rag_evidence"),
+            ).to_dict(),
+        )
+        self._add(
+            "weflow_skill_discover",
+            "Progressively discover eligible Skill cards for caller role, stage, and intent.",
+            {
+                "role": {"type": "string"},
+                "stage": {"type": "string"},
+                "intent": {"type": "string"},
+                "max_skills": {"type": "integer"},
+            },
+            ["role", "intent"],
+            lambda a: self.compiler.skill_registry.discover(
+                role=str(a.get("role", "client")),
+                stage=str(a.get("stage", "execute")),
+                intent=str(a["intent"]),
+                max_skills=int(a.get("max_skills", 3)),
+            ).to_dict(),
+        )
+        self._add(
+            "weflow_trace_record",
+            "Record redacted AgentOps execution trace and span into SQLite WAL TrajectoryStore.",
+            {
+                "run_id": {"type": "string"},
+                "role": {"type": "string"},
+                "model_tier": {"type": "string"},
+                "task_summary": {"type": "string"},
+                "outcome": {"type": "string"},
+                "badcase_category": {"type": "string"},
+                "score": {"type": "number"},
+                "span_name": {"type": "string"},
+                "latency_ms": {"type": "number"},
+                "tokens_in": {"type": "integer"},
+                "tokens_out": {"type": "integer"},
+                "payload": {"type": "object"},
+            },
+            ["run_id", "role", "task_summary"],
+            self._mcp_trace_record,
+        )
+        self._add(
+            "weflow_eval_evolution_gate",
+            "Evaluate baseline vs candidate metrics under Handbook Ch. 23 Controlled Self-Evolution Gate.",
+            {
+                "baseline_pass_rate": {"type": "number"},
+                "candidate_pass_rate": {"type": "number"},
+                "baseline_avg_tokens": {"type": "number"},
+                "candidate_avg_tokens": {"type": "number"},
+                "rbac_violations": {"type": "integer"},
+                "guardrail_regressions": {"type": "integer"},
+                "prescription": {"type": "string"},
+            },
+            ["baseline_pass_rate", "candidate_pass_rate"],
+            self._mcp_eval_gate,
+        )
+        self._add(
+            "weflow_cend_plan_sku_drop",
+            "Plan C-End digital product SKU drop across 6 AIGC categories for studio.spartina.tech.",
+            {
+                "ip_name": {"type": "string"},
+                "theme_brief": {"type": "string"},
+                "category": {"type": "string", "enum": list(C_END_SKU_CATALOG.keys())},
+                "sku_count": {"type": "integer"},
+            },
+            ["ip_name", "theme_brief"],
+            lambda a: plan_sku_drop(
+                ip_name=str(a["ip_name"]),
+                theme_brief=str(a["theme_brief"]),
+                category=str(a.get("category", "4k_wallpaper_drop")),
+                sku_count=int(a.get("sku_count", 6)),
+            ),
+        )
+        self._add(
+            "weflow_cend_plan_series_video",
+            "Generate episodic 9:16 series promo video campaign & Spartina Video MCP batch payload.",
+            {
+                "ip_name": {"type": "string"},
+                "theme_brief": {"type": "string"},
+                "category": {"type": "string"},
+                "episodes": {"type": "integer"},
+                "platforms": {"type": "array", "items": {"type": "string"}},
+            },
+            ["ip_name", "theme_brief"],
+            lambda a: self.cend_video.plan_series_promo_video(
+                ip_name=str(a["ip_name"]),
+                sku_drop=plan_sku_drop(
+                    ip_name=str(a["ip_name"]),
+                    theme_brief=str(a["theme_brief"]),
+                    category=str(a.get("category", "4k_wallpaper_drop")),
+                    sku_count=int(a.get("episodes", 4)),
+                ),
+                episodes=int(a.get("episodes", 4)),
+                platforms=tuple(a.get("platforms") or ("xiaohongshu", "douyin", "instagram_reels", "pinterest")),
+            ),
+        )
+
+    def _mcp_trace_record(self, a: dict[str, Any]) -> dict[str, Any]:
+        tid = self.trace_store.start_trace(
+            run_id=str(a["run_id"]),
+            role=str(a["role"]),
+            model_tier=str(a.get("model_tier", "flash_primary")),
+            task_summary=str(a["task_summary"]),
+        )
+        self.trace_store.record_span(
+            tid,
+            span_type="tool",
+            name=str(a.get("span_name", "execution")),
+            tokens_in=int(a.get("tokens_in", 0)),
+            tokens_out=int(a.get("tokens_out", 0)),
+            latency_ms=float(a.get("latency_ms", 0.0)),
+            payload=a.get("payload") or {},
+        )
+        trace = self.trace_store.finish_trace(
+            tid,
+            outcome=str(a.get("outcome", "passed")),
+            badcase_category=a.get("badcase_category"),
+            score=float(a.get("score", 1.0)),
+        )
+        return {"trace": trace, "stats": self.trace_store.stats()}
+
+    def _mcp_eval_gate(self, a: dict[str, Any]) -> dict[str, Any]:
+        base = EvalReport(
+            total=10,
+            passed=int(round(float(a["baseline_pass_rate"]) * 10)),
+            pass_rate=float(a["baseline_pass_rate"]),
+            rbac_violations=0,
+            guardrail_regressions=0,
+            avg_latency_ms=100.0,
+            avg_tokens=float(a.get("baseline_avg_tokens", 1000.0)),
+        )
+        cand = EvalReport(
+            total=10,
+            passed=int(round(float(a["candidate_pass_rate"]) * 10)),
+            pass_rate=float(a["candidate_pass_rate"]),
+            rbac_violations=int(a.get("rbac_violations", 0)),
+            guardrail_regressions=int(a.get("guardrail_regressions", 0)),
+            avg_latency_ms=100.0,
+            avg_tokens=float(a.get("candidate_avg_tokens", a.get("baseline_avg_tokens", 1000.0))),
+        )
+        return self.flywheel.evaluate_evolution_candidate(
+            base, cand, prescription=str(a.get("prescription", ""))
+        ).to_dict()
 
     def _mcp_wechat_probe(self, a: dict[str, Any]) -> dict[str, Any]:
         drv = self._get_wechat()

@@ -1,19 +1,19 @@
-# WeFlow-Harness v5.1.0
+# WeFlow-Harness v5.2.0
 
-**Production Super-Agent Harness Framework fusing DeepSeek `dsh-superagent`, Toonflow Multimodal Asset Governance, 4-Tier Fail-Closed RBAC Hybrid RAG, Governed Multi-Platform Social Publishing, Multi-Agent Concurrent Git Worktree Auto-Healing, Elephant-Goldfish Method (`EGM`) Verification Gates, and Pure-Win32/UIA Personal WeChat Super-Driver.**
+**Production Super-Agent Harness Framework fusing `aliyun/ai-agent-handbook` (Context Engineering & AgentOps Eval/Evolution Flywheel), DeepSeek `dsh-superagent`, `Tencent/LoopForge`, Toonflow Multimodal Asset Governance, 4-Tier Fail-Closed RBAC Hybrid RAG, C-End Digital Product SKU & Series Promo Video Factory, Governed Multi-Platform Social Publishing, Concurrent Git Worktree Auto-Healing, `EGM` Gates, and Pure-Win32/UIA Personal WeChat Super-Driver.**
 
-[![Version](https://img.shields.io/badge/version-5.1.0-1E6F5C)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-5.2.0-1E6F5C)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-43%20passed-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-49%20passed-brightgreen)](tests/)
 
 ---
 
-## Why WeFlow-Harness v5.1?
+## Why WeFlow-Harness v5.2?
 
 Deploying powerful local or cloud LLMs (`Qwen3.8`, `Qwen4-35B-A3B 1M Strata`, `DeepSeek`, `vLLM`, `llama.cpp`) solves **token generation**, not **production trustworthiness or cross-platform execution**. Raw models still hallucinate unverified commercial facts, leak internal context across customer channels, generate cheap/unverified marketing graphics without platform compliance, and collide when multiple coding agents edit the same Git repository concurrently.
 
-**WeFlow-Harness v5.1.0** wraps any OpenAI-compatible LLM, CLI agent, or IM assistant (*The Grass Agent* <-> *Spartina Forge*) with deterministic, runnable runtime pillars plus an **OpenAI-Compatible Harness Proxy (`weflow serve`)**, **JSON-RPC 2.0 MCP Server (`weflow mcp`, 18 tools)**, **Personal WeChat HTTP Gateway (`weflow wechat-gateway`)**, and **Unified CLI (`weflow`)**:
+**WeFlow-Harness v5.2.0** (`Agent = Model + Harness`) wraps any OpenAI-compatible LLM, CLI agent, or IM assistant (*The Grass Agent* <-> *Spartina Forge*) with deterministic, runnable runtime pillars plus an **OpenAI-Compatible Harness Proxy (`weflow serve`)**, **JSON-RPC 2.0 MCP Server (`weflow mcp`, 24 tools)**, **Personal WeChat HTTP Gateway (`weflow wechat-gateway`)**, and **Unified CLI (`weflow`)**:
 
 | Pillar | Module | Core Engineering Guarantees |
 | :--- | :--- | :--- |
@@ -24,12 +24,15 @@ Deploying powerful local or cloud LLMs (`Qwen3.8`, `Qwen4-35B-A3B 1M Strata`, `D
 | **5. Event-Driven IM & LoopForge RSI Governance** | `weflow/pipeline/`, `weflow/orchestration/`, `weflow/forge_bridge/` | DeepSeek `dsh-superagent` Fast-Path Gate (`OBSERVE / AUTO / OFF`), Adaptive DM Debouncer, Reply-DAG Compiler, `<100`-word IM Channel Guard, Inline & Spill Chain-of-Recall, 3-Tier 1M Failover LLM Router, Google A2A HMAC Bus, and LoopForge 0-Token Subprocess Gate RSI. |
 | **6. Elephant-Goldfish Method (`EGM`) Verification Harness** | `weflow/egm/` | Self-contained design & implementation manifest freezing (`sha256` digests), stripped cold-review packet builder (`concepts.md` isolated), independent readiness & completion cryptographic receipts (`EGMGateError` fail-closed on dirty/unverified evidence). |
 | **7. Pure-Win32/UIA Personal WeChat Super-Driver** | `weflow/wechat/` | Safe desktop client automation (`Weixin.exe` 4.x Qt / UIA + Win32), visual/UIA anchor cascade, anti-ban rate/jitter/quiet-hours/circuit-breaker governor, **hard financial-action block** (`FORBIDDEN_FINANCIAL`), **strict redlines (zero DB decryption / zero SQLCipher key extraction / zero DLL or memory hooks)**, `GrassGatewayAdapter`-compatible HTTP gateway (`weflow wechat-gateway`), and live non-intrusive client probe (`weflow wechat-probe`). |
+| **8. Handbook Context Engineering Compiler** | `weflow/context_compiler/` | KV-cache-prefix-stable `DynamicContextCompiler`, role-scoped `ProgressiveSkillRegistry` (prevents internal skill leakage to clients), and content-addressed SHA-256 `ScratchpadOffloader` with lossless slice pointers. |
+| **9. AgentOps Trajectory & Controlled Self-Evolution** | `weflow/agentops/` | SQLite WAL `TrajectoryStore` with automatic secret/IP redaction, idempotent `GoldenEvalFlywheel` badcase harvesting, and strict `PROMOTE` / `REJECT_ROLLBACK` evolution gate (0 RBAC leaks, 0 guardrail regressions, `<= 25%` token bloat). |
+| **10. C-End Digital Product SKU & Series Video Factory** | `weflow/c_end_studio/` | 6 AIGC digital-product SKU categories for `studio.spartina.tech` (`4k_wallpaper_drop`, `live_animated_wallpaper`, `printable_wall_art_set`, `icon_widget_theme_pack`, `creator_notion_template_pack`, `phone_case_merch_art`), CN Ad-Law guardrails, and episodic 9:16 series promo video batches targeting `Spartina Video MCP (:8010/mcp)`. |
 
 ### Live Private Production Reference: **Spartina Forge**
 **Spartina Forge** serves as the live private cluster deployment of **WeFlow-Harness** across `.18` (`10x RTX 3090`, Forge Control Plane + OpenCode 262K + Grass Agent) and `.141` (`RTX A5000`, 1M Native Strata inference):
 - **3-Tier Failover LLM Bus** (`flash_primary` / `a5000_primary` modes with strict Jinja system-message coalescing and context-overflow failover)
 - **EGM Completion Gates** wired into Forge API, OpenCode executors, and Grass Agent A2A/MCP runtime
-- **Studio Console UI** (`/`, `/progress`, `/tasks`, `/infra`, `/opencode`, `/distribution`) with light/dark theme tokens and bounded OpenCode SSE proxy
+- **Studio Console UI** (`/`, `/progress`, `/tasks`, `/infra`, `/opencode`, `/harness`, `/loops`, `/projects`, `/distribution`, `/autopilot`, `/prospecting`, `/chat`) with Light/Dark themes and global bounded SSE proxy (`MAX_GLOBAL_SSE=2`)
 
 ---
 
@@ -43,11 +46,13 @@ flowchart TB
         API["OpenAI SDK Clients (/v1/chat/completions)"]
     end
 
-    subgraph Harness["WeFlow-Harness v5.1 Runtime"]
+    subgraph Harness["WeFlow-Harness v5.2 Runtime"]
         Proxy["HarnessedAgentProxy (weflow serve)\nweflow-rag-* | weflow-agent-publisher"]
-        MCP["WeFlowMCPServer (weflow mcp)\n18 Stdio / Streamable-HTTP Tools"]
+        MCP["WeFlowMCPServer (weflow mcp)\n24 Stdio / Streamable-HTTP Tools"]
+        Ctx["Pillar 8: Dynamic Context Compiler\nKV-Prefix + Skill Disclosure + Scratchpad Offload"]
+        Ops["Pillar 9: AgentOps Flywheel\nRedacted Traces + Golden Evals + Evolution Gate"]
         RAG["Pillar 1: 4-Tier Fail-Closed RBAC RAG\nFTS5 CJK BM25 + Dense Vector RRF + 0-Token Abstain"]
-        Studio["Pillar 2: Multimodal Vision & Poster Studio\nComfyUI Pool + Real-Photo Lock + VLM Auto-Repair"]
+        Studio["Pillar 2 & 10: Multimodal + C-End Video Factory\nComfyUI + Real-Photo Lock + 6 SKU Drops + Series Video"]
         Dist["Pillar 3: Social Distribution Hub\nWeChat OA / XHS Pack / IG / LinkedIn + Approval Gate"]
         GitPool["Pillar 4: Concurrent Git Coordinator\nWorktree Leases + Cross-File AST + 3-Way LLM Healer"]
         EGM["Pillar 6: EGM Verification Harness\nSpec Freeze + Cold-Review Packet + Fail-Closed Receipts"]
@@ -91,7 +96,7 @@ pip install -e ".[dev]"
 # Optional extras for Retina Playwright posters & PDF/DOCX ETL:
 # pip install -e ".[multimodal,docs,dev]"
 
-# 2. Run the 43-scenario end-to-end verification suite
+# 2. Run the 49-scenario end-to-end verification suite
 python -m pytest -v
 
 # 3. Run the 30-second interactive quickstart demo
@@ -136,6 +141,12 @@ weflow egm-verify --root .weflow/egm_demo --stage completion --issue-receipt
 weflow wechat-probe
 weflow wechat-capabilities
 weflow wechat-gateway --host 127.0.0.1 --port 8765 --mock
+
+# Context Compiler, AgentOps Evolution Gate & C-End SKU/Series Video Factory (Handbook + studio.spartina.tech)
+weflow context-compile --role sales --stage execute --intent "plan 4k wallpaper sku and promo video"
+weflow agentops-eval --baseline-pass 0.80 --candidate-pass 0.92
+weflow cend-sku-plan --ip SpartinaAurora --brief "Minimalist coastal 4K wall collection" --category 4k_wallpaper_drop --count 6
+weflow cend-video-series --ip SpartinaAurora --brief "Minimalist coastal 4K wall collection" --episodes 4
 ```
 
 ---
@@ -165,10 +176,10 @@ weflow wechat-gateway --host 127.0.0.1 --port 8765 --mock
 
 ```text
 weflow/
-├── __init__.py                 # Public v5.1.0 API exports
+├── __init__.py                 # Public v5.2.0 API exports
 ├── cli.py                      # Unified `weflow` CLI entry point
 ├── harness_proxy.py            # OpenAI-compatible `/v1/chat/completions` Harness Proxy & Autonomous Publisher
-├── mcp_server.py               # JSON-RPC 2.0 Stdio MCP Server (18 tools)
+├── mcp_server.py               # JSON-RPC 2.0 Stdio MCP Server (24 tools)
 ├── models.py                   # Core domain dataclasses (Trigger, Ticket, Mandate, MediaAsset, MemoryDomain)
 ├── rag/
 │   └── engine.py               # Pillar 1: 4-Tier Fail-Closed RBAC Hybrid SQLite FTS5 + Dense Vector RAG & Guardrails
@@ -184,7 +195,10 @@ weflow/
 ├── media/                      # Toonflow Asset Anchor & Task-Identity DAG state machine
 ├── forge_bridge/               # 3-Tier 1M Failover LLM Router, Google A2A HMAC Bus, B2B Co-Driver, LoopForge 0-Token Gate RSI
 ├── egm/                        # Pillar 6: Elephant-Goldfish Method (EGM) Spec Freeze, Cold Review Packet, Gate & Receipts
-└── wechat/                     # Pillar 7: Pure-Win32/UIA Personal WeChat Super-Driver, Anti-Ban Governor & Gateway Server
+├── wechat/                     # Pillar 7: Pure-Win32/UIA Personal WeChat Super-Driver, Anti-Ban Governor & Gateway Server
+├── context_compiler/           # Pillar 8: Handbook DynamicContextCompiler, ProgressiveSkillRegistry & ScratchpadOffloader
+├── agentops/                   # Pillar 9: SQLite WAL TrajectoryStore, GoldenEvalFlywheel & Controlled Self-Evolution Gate
+└── c_end_studio/               # Pillar 10: studio.spartina.tech 6-Category Digital SKU Planner & Series Promo Video Factory
 examples/
 └── quickstart_demo.py          # Self-contained runnable demo across RAG, Multimodal Studio, Distribution & MCP
 tests/
@@ -192,7 +206,8 @@ tests/
 ├── test_weflow_v44.py          # Extended workflow governance tests
 ├── test_weflow_v5_e2e.py       # Production v5 SQLite RAG, Vision Auto-Repair, Distribution Gate, Git Auto-Healer, MCP & CLI E2E tests
 ├── test_egm_runtime.py         # EGM freeze, stripped packet, readiness & completion gate receipt tests
-└── test_wechat_driver.py       # Personal WeChat pure-Win32/UIA driver, anti-ban, financial block & gateway tests
+├── test_wechat_driver.py       # Personal WeChat pure-Win32/UIA driver, anti-ban, financial block & gateway tests
+└── test_handbook_and_cend_v52.py # Context Compiler, AgentOps Evolution Gate, C-End SKU & Video MCP, 24 MCP & CLI tests
 ```
 
 ## License

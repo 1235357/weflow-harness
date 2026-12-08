@@ -1,81 +1,97 @@
-# WeFlow-Harness v5.0.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
+# WeFlow-Harness v5.2.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
 
-> **版本**：`v5.0.0`（可运行开源生产级框架 + `.18` / `.141` 全栈实装同步版）  
-> **核心定位**：把部署好的本地/集群大模型（`Qwen3.8-Flash-Next`、`.141` `Qwen4-35B-A3B` 1M 原生上下文 + Vision、`bge-m3`、多卡 `ComfyUI`）从「只会聊天生成文本的裸模型」，升级为**有组织级数据流记忆与硬性事实护栏、能看图作图并跨平台合规投递草稿、能多 Agent 并发写代码且自动消解 Git 冲突**的完整 Super-Agent 系统。
-
----
-
-## 一、 核心问题审视：大模型实地部署真正缺的是什么？
-
-在完成高性能推理底座（262K `Qwen3.8-Flash-Next` 与 `.141` `Qwen4-35B-A3B` 1M Strata + Vision）部署之后，真实业务落地面临的并不是「算力微调」，而是四个硬性的 **Harness（系统工程缰绳与外部连接器）** 缺口：
-
-1. **整一个数据流与硬性事实约束（RAG + Hard Guardrails）**：
-   - 跨仓库（电商业务、外贸 B2B SEO 资产库、创意视觉商城、科研代码库）知识分散，裸模型回答问题缺乏组织事实锚定，容易在客户群或迎宾群发生跨客户报价串味、内网 IP/路径泄露或广告法绝对化用语违规。
-   - **解法**：建立增量文件数据流同步引擎 + **4 级默认拒绝（Fail-Closed）RBAC 混合检索库**（SQLite WAL + FTS5 中英双字切分 BM25 + `bge-m3` 稠密向量 RRF 融合），在 SQL `WHERE domain IN (...)` 层物理阻断越权召回；在低置信度区间（经实测校准的余弦阈值 `< 0.64` 且低词法命中）执行 **0-Token 硬拒答（Hard Abstention）**；在生成后执行 **5 重确定性脱敏护栏 + 数字忠实度校验**。
-
-2. **多模态理解、交互改图与杂志级排版闭环（Closed-Loop Multimodal Studio）**：
-   - 传统脚本用 Pillow 在图片正中央硬贴半透明黑条白字，既丑陋又缺乏视觉审美品控；电商实拍商品图绝不允许被扩散模型擅自重绘篡改，而创意海报则需要支持自然语言指令改图。
-   - **解法**：
-     - **多 GPU ComfyUI 负载均衡池**：自动探测空闲显卡节点调度 `Z-Image-Turbo`（8 步快生）、`Qwen-Image-2512`（4 步 Lightning 原生海报构图）与 `Qwen-Image-Edit-2511`（`fp8_e4m3fn` 4 步指令精细改图）；
-     - **实拍原图密码学锁定（`no_ai_allowed=True`）**：严格校验原图 SHA-256 字节零篡改，仅走视觉理解与外部画框版式包装；
-     - **两阶段 Vision VLM 闭环**：第一阶段由多模态视觉模型提取画面场景、色调与双语卖点锚点，结合 RAG 真实商品规格生成文案；由 **HTML/CSS + Headless Chromium（Playwright 2x Retina）** 渲染小红书 3:4 多图轮播、微信公众号 16:9 头图与内联 CSS 正文、Instagram 4:5、LinkedIn 1.91:1 非对称杂志分栏卡；第二阶段由视觉模型对成片打分（可读性、重叠度、排版层级），若 `< 85` 分自动触发精简标题与二次重排（Auto-Repair）。
-
-3. **合规、诚实的全平台内容分发中枢（Governed Social Publishing Hub）**：
-   - 真正的生产系统绝不能依赖高封号风险的「无头浏览器强扫个人小红书二维码」，也绝不能让 AI 绕过人类审核直接在公网账号群发。
-   - **解法**：
-     - 统一接入 `REVIEW_REQUIRED` 人工审批台账与 **队列水位刹车（Watermark Brake）**：待审草稿达到上限时自动 `0-Token` 空转刹车，绝不刷屏淹没审核人；
-     - **微信公众号（`wechat_oa`）**：走官方 `/cgi-bin/draft/add` 原生草稿箱 API，内联 Wenyan 风格排版并强制注入 **2025 年 9 月《人工智能生成合成内容标识办法》合规声明**；
-     - **小红书（`xiaohongshu`）**：严格校验 `<=20` 字标题、`<=1000` 字正文与广告法违禁词，一键导出**创作者服务平台标准发布包**（`01_slide.png..0N_slide.png` + `copy_ready.txt` + `manifest.json`）并支持受控自建 Bridge；
-     - **海外矩阵（`instagram` Graph v22.0 三步容器、`linkedin` 二步二进制图片上传、`pinterest` v5）**：全部走官方 API 契约与前置公网 HTTPS 校验。
-
-4. **多 Agent 并发编辑与 Git 语义冲突自愈（Concurrent Git Worktree Auto-Healer）**：
-   - 两个 Agent 同时改同一个仓库甚至同一个文件时，单纯开分支仍会在合并时撞上文本冲突或「Git 无冲突但跨文件函数签名/参数个数不匹配」的静默语义破坏。
-   - **解法**：
-     - **事前预防（Interface-Contract Pinning & Spec-First Footprint Leases）**：主架构师先锁定共享接口契约文件（`pin_interface_contract`），并发 Worker 各自进入独立 `git worktree`（`agent/<agent_id>/<task_id>`），在 SQLite 登记路径与 AST 符号租约并广播提交动态（`peer_commits`）；
-     - **事中拦截（`git merge-tree` + Cross-File Python AST Semantic Arity Gate）**：无需污染工作区即可探测文本冲突，并用跨文件 Python AST 静态分析拦截「A 文件改了函数签名、B 文件仍按旧参数调用」的语义冲突；
-     - **事后自愈（Autonomous 3-Way LLM + AST + 0-Token Pytest Conflict-Healer）**：当并发修改撞上同一文件 Rebase 冲突时，自动提取 `(Base, Target, Agent)` 三路源码交由大模型无损融合双方意图，随后**强制通过跨文件 AST 校验 + `pytest` 0-Token 客观测试门禁（`exit_code == 0`）** 后才允许快进更新主干，否则安全回滚确保主分支 100% 纯净。
+> **版本**：`v5.2.0`（可运行开源生产级框架 · `24` 项本地 MCP 工具 · `49/49` 无 Mock 测试通过 · `.18` / `.141` 集群 `52` 项生产 MCP 工具实装同步版）  
+> **参考工程体系**：`aliyun/ai-agent-handbook`（全生命周期 `Agent = Model + Harness`）、`Tencent/LoopForge`（分权 SOP + `0-Token` 确定性门禁 + 受控 RSI）、`DeepSeek dsh-superagent`（事件驱动极速路由与有向无环图编排）与 `studio.spartina.tech`（C 端数字商品与系列短视频增长引擎）
 
 ---
 
-## 二、 模型原生赋能：让「部署的模型本身」直接拥有上述全部能力
+## 一、 核心认知升级：为什么 `Agent = Model + Harness`？
 
-为了让任何接入方（IM 机器人、OpenCode Web IDE、CLI 脚本、第三方 OpenAI SDK 客户端）无需重复造轮子，整个 Harness 被直接下沉到了 **OpenAI `/v1/chat/completions` 网关层** 与 **MCP 协议层**：
+当底层推理基础设施（`.18` 262K `Qwen3.8-Flash-Next` + 10× RTX 3090 节点与 `.141` RTX A5000 1M 原生上下文 `Qwen4-35B-A3B` Strata + MTP + Vision）就绪之后，企业与个人开发者在**真实生产环境中最稀缺的不是继续微调权重，而是围绕模型构建工业级 Harness（驾驭系统、上下文编译引擎、安全隔离围栏与全平台连接器）**。
 
-1. **网关级虚拟受控模型（Harnessed Virtual Models）**：
-   - `spartina-rag-client` / `weflow-rag-client`：客户群专用（`public_client` 域 + 0.64 硬拒答 + 隐私/广告法脱敏）；
-   - `spartina-rag-welcoming` / `weflow-rag-welcoming`：迎宾群专用（公开宣传域 + 跨客户报价自动抹除）；
-   - `spartina-rag-sales` / `weflow-rag-sales`：商务外贸专用（`public_client + private_company`）；
-   - `spartina-rag-dev` / `weflow-rag-dev`：跨全量工程与科研仓库的混合检索增强模型；
-   - `spartina-agent-publisher` / `weflow-agent-publisher`：**模型原生自主工具调用多模态发布官**——客户端只需向 `/v1/chat/completions` 发送一句自然语言需求，底层模型自主调用 `rag_query_facts` -> `vision_understand_image` -> `create_and_stage_multimodal_campaign`，驱动 ComfyUI 生图/改图、Qwen4 Vision 审图、Playwright 渲染海报并将多平台草稿自动写入内容分发中心待审台账！
+遵循阿里云 **《AI Agent Handbook》全生命周期五阶段体系**，WeFlow-Harness v5.2.0 从原型进化为完整的生产级 AgentOS 底座：
 
-2. **统一 MCP 工具总线（Streamable-HTTP `:8030/mcp` & `weflow mcp` Stdio）**：
-   - 将 RAG 检索、数据流增量同步、多模态创作、草稿入库、契约锁定与 Git 冲突自愈统一暴露为标准 MCP 工具，使 **The Grass Agent**、**OpenCode Web 工作台** 与 **Forge Worker** 共享同一套事实库与执行底座。
+1. **Architecture（架构定界）**：`Agent = Model + Harness`，模型负责认知推理与工具决策，Harness 接管多租户权限边界、KV-Cache 前缀稳定性、故障切换与客观验收门禁。
+2. **Build（上下文工程 · Handbook Ch. 5）**：
+   - **`DynamicContextCompiler`**（`weflow/context_compiler/compiler.py`）：按「不可变系统前缀（KV-Cache 稳定哈希）→ 角色按需披露技能 → 工作区/RAG 事实 → 压缩保留近期对话」四段顺序编排，`est_tokens <= token_budget`。
+   - **`ProgressiveSkillRegistry`**（`weflow/context_compiler/skills.py`）：按调用方角色（`client / welcoming / sales / dev`）、阶段（`plan / execute / verify / reply`）与意图动态披露最小必要 Skill 契约，从根源阻断向客户群暴露 `egm_gate`、`wechat_driver` 或 `git_conflict_heal` 等内部特权技能。
+   - **`ScratchpadOffloader`**（`weflow/context_compiler/scratchpad.py`）：将超过阈值的长工具输出、长日志和早期历史对话自动卸载至基于 SHA-256 内容寻址的工作区文件，仅保留紧凑指针与无损切片句柄（`read_slice`）。
+3. **Run（三层容灾执行内核与并发工程）**：
+   - **三层异构模型路由总线**：支持 `flash_primary`（`qwen38-flash-next` → `.141` 1M `qwen4-a5000` → `qwen38-27b` → `qwen3-coder`）与 `a5000_primary` 一键切换，支持非首条/多条 `system` 消息自动合并（适配严格 Jinja 模板）与上下文溢出回退归因（`fallback_context_overflow`）。
+   - **并发 Git Worktree 与跨文件 AST 冲突自愈**（`weflow/git_pool/coordinator.py`）：接口契约锁定（`pin_interface_contract`）、隔离 `git worktree` 租约、`git merge-tree` + 跨文件 Python AST 参数个数静态检查，以及三路 LLM + `0-Token pytest` 自愈合入。
+4. **Govern（全链路可观测性、RBAC、EGM 门禁与微信安全红线）**：
+   - **4 级 Fail-Closed RBAC Hybrid RAG 与硬护栏**（`weflow/rag/engine.py`）：SQLite WAL + FTS5 CJK-Bigram BM25 + `bge-m3` 稠密向量 RRF，在 SQL `WHERE domain IN (...)` 层物理隔离 `public_client / welcoming_showcase / private_company / internal_dev`，配合 `0.64` `0-Token` 硬拒答与 5 重隐私/报价/广告法脱敏护栏。
+   - **Elephant-Goldfish Method (`EGM`) 冷审与防篡改回执门禁**（`weflow/egm/`）：规格 SHA-256 冻结（`egm-freeze`）、剥离历史草稿/概念干扰的冷审输入包（`egm-packet`）及独立 Readiness / Completion 验证回执（`egm-verify`），已穿透接入 `.18` Forge API、OpenCode 执行器与 Grass A2A/MCP 总线。
+   - **个人微信纯净 Win32/UIA 超级驱动**（`weflow/wechat/`）：严格遵守**零数据库解密 / 零 SQLCipher 密钥提取 / 零 DLL 注入**安全红线，内置 `WeChatSafetyShield`（限速、随机抖动、静默时段、连续异常熔断）与**无条件资金操作硬阻断**（红包/转账全部 `FORBIDDEN_FINANCIAL` 拒绝），提供兼容 `GrassGatewayAdapter` 的本地 HTTP 网关与非侵入式 `Weixin.exe 4.x` 探针。
+5. **Optimize（AgentOps 评估飞轮与受控自进化 · Handbook Ch. 13, 21, 23 + Tencent/LoopForge RSI）**：
+   - **`TrajectoryStore`**（`weflow/agentops/tracer.py`）：SQLite WAL 全量记录运行轨迹 `trace` 与细粒度 `span`，入库前自动脱敏 `sk-*`、`ghp_*`、`Bearer` 凭证及内网私有 IP。
+   - **`GoldenEvalFlywheel` & Controlled Self-Evolution Gate**（`weflow/agentops/eval_flywheel.py`）：一键将失败与低分 Badcase 轨迹收割为幂等 `GoldenCase` 回归集；任何 SOP 处方或策略演化必须通过严格门禁——`pass_rate` 不降、`rbac_violations == 0`、`guardrail_regressions == 0`、且平均 Token 膨胀 `<= 25%` 才允许 `PROMOTE`，否则强制 `REJECT_ROLLBACK`。
 
 ---
 
-## 三、 本地开源仓库与生产集群的对应关系
+## 二、 B 端全流程与 C 端（`studio.spartina.tech`）数字商品 + 系列短视频工厂
 
-| 架构能力模块 | 本开源仓库可运行实现 (`WeFlow-Harness v5.0.0`) | 生产集群落点 (`spartina-forge` + `grass`) |
+WeFlow-Harness 同时打通 **B 端协同交付** 与 **C 端高毛利数字商品自动化增长** 两条业务线：
+
+### 1. B 端全流程协同工作流（Co-Driver + 审批台账 + 多平台矩阵）
+- 涵盖 `4` 级 RBAC 企业知识分流、Closed-Loop 多模态图文共创（`Z-Image-Turbo` / `Qwen-Image-2512` / `Qwen-Image-Edit-2511 FP8` + 实拍原图 SHA-256 密码学锁定 + `Qwen4 Vision` 品控 `>=85` 自动重排）、`REVIEW_REQUIRED` 审批台账与队列水位刹车（`NOOP_WATERMARK_BRAKE`），以及 12 平台适配器（微信公众号 `/cgi-bin/draft/add` 含 AI 标识合规、小红书一键创作包、Instagram v22、LinkedIn v2、Pinterest v5 等）。
+
+### 2. C 端数字商品 6 大 SKU 类目与 9:16 系列短视频工厂（`weflow/c_end_studio/`）
+面向 [studio.spartina.tech/zh/wallpapers](https://studio.spartina.tech/zh/wallpapers) 打造可低边际成本持续扩展的 AIGC 数字商品产线：
+- **6 类标准化数字商品 SKU（`C_END_SKU_CATALOG`）**：
+  1. `4k_wallpaper_drop`（9:16 + 16:9 + 21:9 多端 4K/5K 壁纸套装）
+  2. `live_animated_wallpaper`（60fps 动态锁屏壁纸循环包）
+  3. `printable_wall_art_set`（300 DPI 装裱印刷艺术三联画）
+  4. `icon_widget_theme_pack`（iOS/Android 图标与组件美学套件）
+  5. `creator_notion_template_pack`（创作者 Notion 视觉操作系统与封面集）
+  6. `phone_case_merch_art`（9:16 出血线 POD 手机壳及周边衍生图库）
+- **系列推广短视频编排器（`CEndSeriesVideoOrchestrator`）**：
+  - 将单个 SKU Drop 自动编译为 3–5 集 `9:16` 系列短视频战役，每集包含**黄金 0–3s 强视觉钩子 + 3–9s 多设备真机联展 + 9–13s 商店导流收尾 + AI 内容合规声明 + 广告法极限词过滤**；
+  - 直接生成兼容 `.18` **Spartina Video MCP (`http://127.0.0.1:8010/mcp`)** 的 `video_create_batch` 分镜脚本载荷，并支持按队列水位刹车稳妥推送草稿至 `SocialDistributionHub`。
+
+---
+
+## 三、 本地开源仓库（`v5.2.0`）与生产集群（`.18` / `.141`）对照总表
+
+| 架构能力与工程模块 | 本地开源实现 (`WeFlow-Harness v5.2.0` · 24 MCP 工具) | `.18` / `.141` 生产集群落点 (`Spartina Forge` + `Grass` · 52 MCP 工具) |
 | :--- | :--- | :--- |
-| **组织数据流与 4 级 RBAC RAG** | `weflow/rag/engine.py` | `packages/org_dataflow.py` + `packages/rag_engine.py` |
-| **多模态生图/改图/Vision/海报闭环** | `weflow/multimodal/studio.py` | `packages/multimodal_studio.py` |
-| **多平台合规分发与审批水位台账** | `weflow/distribution/connectors.py` | `packages/distribution/adapters/{wechat_oa,xiaohongshu,instagram,linkedin,pinterest}.py` |
-| **多 Agent Git Worktree 与冲突自愈** | `weflow/git_pool/coordinator.py` | `packages/workspace_manager/concurrent_coordinator.py` |
-| **模型原生 `/v1` 赋能网关** | `weflow/harness_proxy.py` (`weflow serve`) | `packages/harness_gateway.py` + `apps/api/console_main.py` |
-| **MCP 协议服务与 CLI** | `weflow/mcp_server.py` + `weflow/cli.py` | `packages/mcp_adapter/server.py` (`forge-mcp-http.service :8030`) |
-| **IM 事件流、A2A 与 LoopForge RSI** | `weflow/pipeline/`, `weflow/orchestration/`, `weflow/forge_bridge/` | `grass/agent/*` + `packages/loopforge_engine.py` |
+| **动态上下文编排与按需技能披露** | `weflow/context_compiler/{compiler,skills,scratchpad}.py` | `packages/context_compiler.py` (`FORGE_DATA_ROOT/context_scratch`) |
+| **AgentOps 轨迹脱敏与受控自进化** | `weflow/agentops/{tracer,eval_flywheel}.py` | `packages/agentops_flywheel.py` (`/api/v1/agentops/overview`) |
+| **C 端 SKU 规划与系列推广短视频** | `weflow/c_end_studio/{catalog,series_video}.py` | `packages/c_end_studio.py` + `Spartina Video MCP (:8010/mcp)` (`/api/v1/cend/*`) |
+| **组织数据流与 4 级 RBAC RAG** | `weflow/rag/engine.py` | `packages/org_dataflow.py` + `packages/rag_engine.py` (`:8764 bge-m3`) |
+| **闭环多模态生图/改图/Vision/排版** | `weflow/multimodal/studio.py` | `packages/multimodal_studio.py` + 多卡 ComfyUI `:8400` + `.141` Qwen4 Vision |
+| **多平台分发与审批水位刹车** | `weflow/distribution/connectors.py` | `packages/distribution/{engine,publications,adapters/*}.py` |
+| **并发 Git Worktree 与 AST 冲突自愈** | `weflow/git_pool/coordinator.py` | `packages/workspace_manager/concurrent_coordinator.py` |
+| **EGM 规格冻结、冷审包与防篡改回执** | `weflow/egm/{gate,packet,receipts,cli}.py` | `packages/egm/` + OpenCode & Grass A2A/MCP `egm_required` 门禁 |
+| **个人微信纯净 Win32/UIA 超级驱动** | `weflow/wechat/{driver,anchor,anti_ban,backends,gateway_server}.py` | 本地 Windows 宿主网关直连 `.18` Grass `GrassGatewayAdapter` |
+| **三层大模型路由与 OpenAI Harness 代理** | `weflow/harness_proxy.py` (`weflow serve`) + `weflow/forge_bridge/` | `packages/model_gateway/gateway.py` + `packages/harness_gateway.py` + `grass/agent/` |
+| **MCP 协议与 Unified Studio 控制台** | `weflow/mcp_server.py` (24 tools) + `weflow/cli.py` | `packages/mcp_adapter/server.py` (52 tools on `:8030`) + Next.js Console `:3001` |
 
 ---
 
-## 四、 快速验证命令
+## 四、 极速验证与常用 CLI 命令
 
 ```bash
-# 1. 运行全量 27 项无 Mock 端到端测试（覆盖 SQLite FTS5+向量 RAG、实拍锁、Vision 自愈、小红书导出包、Git 冲突自愈、MCP 与 CLI）
+# 1. 运行全量 49 项零 Mock 端到端测试套件（含 Handbook Context、AgentOps 门禁、C 端系列视频、EGM 与微信驱动）
 python -m pytest -v
 
-# 2. 运行端到端演示脚本
-python examples/quickstart_demo.py
+# 2. 查看运行时状态与版本
+python -m weflow.cli status
 
-# 3. 查看 CLI 全部子命令
-python -m weflow.cli --help
+# 3. Context Engineering & AgentOps 受控演化门禁验证
+python -m weflow.cli context-compile --role sales --stage execute --intent "规划 4K 壁纸 SKU 与系列推广视频"
+python -m weflow.cli agentops-eval --baseline-pass 0.80 --candidate-pass 0.92
+
+# 4. C 端数字商品 SKU 与 9:16 系列短视频脚本规划（直出 Video MCP 批次载荷）
+python -m weflow.cli cend-sku-plan --ip "SpartinaAurora" --brief "极简海岸 4K 壁纸系列" --category 4k_wallpaper_drop --count 6
+python -m weflow.cli cend-video-series --ip "SpartinaAurora" --brief "极简海岸 4K 壁纸系列" --episodes 4
+
+# 5. EGM 门禁与纯净个人微信探针 / 网关
+python -m weflow.cli egm-verify --root .weflow/egm_demo --stage completion --issue-receipt
+python -m weflow.cli wechat-probe
+python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
+
+# 6. 启动 24 工具 Stdio MCP 服务 & OpenAI Harness 网关代理
+python -m weflow.cli mcp
+python -m weflow.cli serve --host 127.0.0.1 --port 8790
 ```

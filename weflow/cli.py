@@ -7,6 +7,9 @@ from pathlib import Path
 import sys
 
 from weflow import __version__
+from weflow.agentops import EvalReport, GoldenEvalFlywheel, TrajectoryStore
+from weflow.c_end_studio import C_END_SKU_CATALOG, CEndSeriesVideoOrchestrator, plan_sku_drop
+from weflow.context_compiler import DynamicContextCompiler, ProgressiveSkillRegistry, ScratchpadOffloader
 from weflow.distribution.connectors import SocialDistributionHub
 from weflow.egm import run_egm_freeze, run_egm_packet, run_egm_verify
 from weflow.git_pool.coordinator import ConcurrentGitCoordinator
@@ -85,7 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gh.add_argument("lease_id")
     p_gh.add_argument("--verify-cmd", default=None)
 
-    sub.add_parser("mcp", help="Run JSON-RPC 2.0 Stdio MCP Server (18 tools)")
+    sub.add_parser("mcp", help="Run JSON-RPC 2.0 Stdio MCP Server (24 tools)")
 
     p_sv = sub.add_parser("serve", help="Run OpenAI-compatible Harness Proxy HTTP Server (/v1/chat/completions)")
     p_sv.add_argument("--host", default="127.0.0.1")
@@ -115,6 +118,30 @@ def build_parser() -> argparse.ArgumentParser:
     p_wg.add_argument("--api-key", default="")
     p_wg.add_argument("--allow-all-chats", action="store_true")
     p_wg.add_argument("--mock", action="store_true", help="Use stateful MockWeChatBackend instead of live Win32")
+
+    p_cc = sub.add_parser("context-compile", help="Compile budgeted KV-stable context & progressively disclosed skills")
+    p_cc.add_argument("--role", default="dev", choices=["client", "welcoming", "sales", "dev"])
+    p_cc.add_argument("--stage", default="execute", choices=["plan", "execute", "verify", "reply"])
+    p_cc.add_argument("--intent", required=True)
+    p_cc.add_argument("--budget", type=int, default=2048)
+    p_cc.add_argument("--facts", default="")
+
+    p_ev_ops = sub.add_parser("agentops-eval", help="Harvest badcase trajectories & check Controlled Self-Evolution Gate")
+    p_ev_ops.add_argument("--baseline-pass", type=float, default=0.8)
+    p_ev_ops.add_argument("--candidate-pass", type=float, default=0.9)
+    p_ev_ops.add_argument("--prescription", default="Upgrade context compiler skill routing")
+
+    p_csku = sub.add_parser("cend-sku-plan", help="Plan C-End digital product SKU drop for studio.spartina.tech")
+    p_csku.add_argument("--ip", required=True)
+    p_csku.add_argument("--brief", required=True)
+    p_csku.add_argument("--category", default="4k_wallpaper_drop", choices=list(C_END_SKU_CATALOG.keys()))
+    p_csku.add_argument("--count", type=int, default=6)
+
+    p_cvid = sub.add_parser("cend-video-series", help="Plan 9:16 episodic promo video campaign & Video MCP batch")
+    p_cvid.add_argument("--ip", required=True)
+    p_cvid.add_argument("--brief", required=True)
+    p_cvid.add_argument("--category", default="4k_wallpaper_drop", choices=list(C_END_SKU_CATALOG.keys()))
+    p_cvid.add_argument("--episodes", type=int, default=4)
 
     return p
 
@@ -209,6 +236,32 @@ def main(argv: list[str] | None = None) -> int:
         WeFlowMCPServer(rag=rag, studio=studio, dist=dist, git_coord=git_c).serve_stdio()
     elif args.cmd == "serve":
         serve_harness_http(HarnessedAgentProxy(rag_store=rag, studio=studio, dist_hub=dist), host=args.host, port=args.port)
+    elif args.cmd == "context-compile":
+        compiler = DynamicContextCompiler(ScratchpadOffloader(sdir / "scratch"), ProgressiveSkillRegistry())
+        res = compiler.compile(
+            role=args.role,
+            stage=args.stage,
+            token_budget=args.budget,
+            system_rules="Follow fail-closed RBAC & EGM evidence requirements.",
+            workspace_facts=args.facts,
+            history=[],
+            intent=args.intent,
+        )
+        _print_json(res.to_dict())
+    elif args.cmd == "agentops-eval":
+        store = TrajectoryStore(sdir / "agentops.db")
+        fly = GoldenEvalFlywheel(store)
+        harvested = fly.harvest_badcases_to_golden()
+        base = EvalReport(10, int(round(args.baseline_pass * 10)), args.baseline_pass, 0, 0, 100.0, 1000.0)
+        cand = EvalReport(10, int(round(args.candidate_pass * 10)), args.candidate_pass, 0, 0, 95.0, 980.0)
+        gate = fly.evaluate_evolution_candidate(base, cand, prescription=args.prescription)
+        _print_json({"harvested_golden": len(harvested), "stats": store.stats(), "gate": gate.to_dict()})
+    elif args.cmd == "cend-sku-plan":
+        _print_json(plan_sku_drop(args.ip, args.brief, category=args.category, sku_count=args.count))
+    elif args.cmd == "cend-video-series":
+        drop = plan_sku_drop(args.ip, args.brief, category=args.category, sku_count=args.episodes)
+        orch = CEndSeriesVideoOrchestrator(dist_hub=dist)
+        _print_json(orch.plan_series_promo_video(args.ip, drop, episodes=args.episodes))
     return 0
 
 

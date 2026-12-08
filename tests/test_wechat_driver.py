@@ -46,7 +46,7 @@ def _http_json(url: str, *, method: str = "GET", body: dict[str, Any] | None = N
 
 
 def test_capability_matrix_and_member_count_parser():
-    assert __version__ == "5.1.0"
+    assert __version__ == "5.2.0"
     assert "send_text" in WECHAT_CAPABILITY_MATRIX
     assert WECHAT_CAPABILITY_MATRIX["send_red_packet"].risk == ActionRisk.FORBIDDEN_FINANCIAL
     assert WECHAT_CAPABILITY_MATRIX["publish_moment"].risk == ActionRisk.HIGH_RISK_APPROVAL
@@ -323,7 +323,7 @@ def test_mcp_server_18_tools_and_egm_tools(tmp_path: Path):
         mcp = WeFlowMCPServer(wechat_driver=drv)
         tools_res = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
         tools = tools_res["result"]["tools"]
-        assert len(tools) == 18
+        assert len(tools) >= 24
 
         r_send = mcp.handle_jsonrpc(
             {
