@@ -1,8 +1,8 @@
-"""WeFlow-Harness v5.4.0 — External Agent Federation & Autonomous RSI Bridge.
+"""WeFlow-Harness v5.6.0 — External Agent Federation & Autonomous RSI Bridge.
 
 Bridges standalone OSS WeFlow-Harness with:
-- Spartina Forge Phase J/K Super-Agent, Federation & 24/7 RSI Daemon (`/api/v1/super-agent/*`, `/api/v1/federation/*`, `/api/v1/rsi/*`)
-- Colleague's AgentContinue v4.4.0 Multi-Assistant Connector Hub (`127.0.0.1:39140/mcp`, `/readyz`, 26 tools)
+- Spartina Forge Phase J-M Super-Agent, Federation, Ecosystem Observatory & 24/7 RSI Daemon (`/api/v1/super-agent/*`, `/api/v1/federation/*`, `/api/v1/ecosystem/*`, `/api/v1/rsi/*`)
+- Colleague's AgentContinue v4.5.0 Multi-Assistant Connector Hub + Self-Hosted Cloudflare Workers Relay (`127.0.0.1:39140/mcp`, `/readyz`, 26 tools)
 - ChatGPT / Dot, Google Gemini, Anthropic Claude, and DeepSeek / Kimi / GLM / MiniMax
 """
 from __future__ import annotations
@@ -35,24 +35,24 @@ class BridgeCompatibilityProfile:
 
 AGENT_CONTINUE_PROFILES: tuple[BridgeCompatibilityProfile, ...] = (
     BridgeCompatibilityProfile(
-        product="AgentContinue v4.4.0 Multi-Assistant Connector Hub (Windows Companion)",
-        protocol="MCP 2025-11-25 Streamable HTTP /readyz + OAuth 2.1 PKCE / Bearer",
-        endpoint_hint="http://127.0.0.1:39140/mcp",
-        capabilities=("windows_powershell", "research_ssh", "desktop_ui_tree", "desktop_screenshot", "computer_use"),
-        auth_mode="OAuth 2.1 PKCE (Dot/Gemini/Claude) or Bearer acb_... (DeepSeek/Kimi/GLM/MiniMax)",
+        product="AgentContinue v4.5.0 (compat v4.4.0) Multi-Assistant Connector Hub & Cloudflare Workers Relay (Windows Companion)",
+        protocol="MCP 2025-11-25 Streamable HTTP /readyz + OAuth 2.1 PKCE / Bearer + Permanent Cloudflare Workers WebSocket Relay",
+        endpoint_hint="http://127.0.0.1:39140/mcp | https://<worker>.workers.dev/mcp",
+        capabilities=("windows_powershell", "research_ssh", "desktop_ui_tree", "desktop_screenshot", "computer_use", "cloudflare_worker_relay"),
+        auth_mode="OAuth 2.1 PKCE (Dot/Gemini/Claude), Permanent Cloudflare Worker Relay (Bearer RELAY_SECRET), or Bearer acb_...",
     ),
     BridgeCompatibilityProfile(
         product="ChatGPT / Dot & Google Gemini / Anthropic Claude Cloud Connectors",
-        protocol="OpenAI Tunnel + Gemini/Claude Web MCP + Opt-in Cloudflare/Tailscale HTTPS",
+        protocol="OpenAI Tunnel + Gemini/Claude Web MCP + Cloudflare Workers Relay / Tailscale HTTPS",
         endpoint_hint="research_ssh(zye-18) -> scripts/forge-agent-bridge.py",
         capabilities=("social_browser", "computer_use", "research_rsi"),
         auth_mode="OAuth 2.1 PKCE / OpenAI Tunnel + Forge API Token",
     ),
     BridgeCompatibilityProfile(
         product="DeepSeek / Kimi / GLM / MiniMax / Codex / OpenCode MCP",
-        protocol="Streamable-HTTP MCP :8030 (67 tools) + stdio `weflow mcp` (30 tools)",
+        protocol="Streamable-HTTP MCP :8030 (82 Forge tools) + stdio `weflow mcp` (30 tools)",
         endpoint_hint="http://127.0.0.1:8030/mcp",
-        capabilities=("coding_pr", "research_rsi", "aigc_media_drop", "super_agent_orchestration"),
+        capabilities=("coding_pr", "research_rsi", "aigc_media_drop", "super_agent_orchestration", "ecosystem_observatory"),
         auth_mode="Bearer FORGE_MCP_TOKEN / stdio",
     ),
 )

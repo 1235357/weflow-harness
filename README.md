@@ -1,19 +1,19 @@
-# WeFlow-Harness v5.5.0
+# WeFlow-Harness v5.6.0
 
-**Production Super-Agent Harness Framework fusing `aliyun/ai-agent-handbook` (Context Engineering & AgentOps Eval/Evolution Flywheel), DeepSeek `dsh-superagent`, `Tencent/LoopForge`, Toonflow Multimodal Asset Governance, 4-Tier Fail-Closed RBAC Hybrid RAG, Spartina Commerce & Growth OS (`3 BUs x 9 Agents`, Creative+Commerce RSI, Dual-Mode Unit Economics & Verified Order Ledger), C-End Digital Product SKU & Series Promo Video Factory, Governed Multi-Platform Social Publishing, Concurrent Git Worktree Auto-Healing, `EGM` Gates, Pure-Win32/UIA Personal WeChat Super-Driver with `SenderIdentityResolver`, Dual-Scope 1:1 DM Isolation & Proactive Event Bus, `GrassRSIDiagnostician`, and External Agent Federation (`AgentContinue v4.4.0` Multi-Assistant Hub: ChatGPT/Dot, Gemini, Claude, DeepSeek) + 24/7 RSI.**
+**Production Super-Agent Harness Framework fusing `aliyun/ai-agent-handbook` (Context Engineering & AgentOps Eval/Evolution Flywheel), DeepSeek `dsh-superagent`, `Tencent/LoopForge`, Toonflow Multimodal Asset Governance, 4-Tier Fail-Closed RBAC Hybrid RAG, Full Research/AIGC/WeChat Ecosystem Observatory & Self-Healing Sentinels, Spartina Commerce & Growth OS (`3 BUs x 9 Agents`, Creative+Commerce RSI, Dual-Mode Unit Economics & Verified Order Ledger), C-End Digital Product SKU & Series Promo Video Factory, Governed Multi-Platform Social Publishing, Concurrent Git Worktree Auto-Healing, `EGM` Gates, Pure-Win32/UIA Personal WeChat Super-Driver with `SenderIdentityResolver`, Dual-Scope 1:1 DM Isolation & Proactive Event Bus, `GrassRSIDiagnostician`, and External Agent Federation (`AgentContinue v4.5.0` Multi-Assistant Hub + Permanent Cloudflare Workers Relay) + 24/7 RSI.**
 
-[![Version](https://img.shields.io/badge/version-5.5.0-1E6F5C)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-5.6.0-1E6F5C)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-58%2B%20passed-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-60%2B%20passed-brightgreen)](tests/)
 
 ---
 
-## Why WeFlow-Harness v5.5?
+## Why WeFlow-Harness v5.6?
 
 Deploying powerful local or cloud LLMs (`Qwen3.8`, `Qwen4-35B-A3B 1M Strata`, `DeepSeek`, `vLLM`, `llama.cpp`) solves **token generation**, not **production trustworthiness or cross-platform execution**. Raw models still hallucinate unverified commercial facts, leak internal context across customer channels, generate cheap/unverified marketing graphics without platform compliance, and collide when multiple coding agents edit the same Git repository concurrently.
 
-**WeFlow-Harness v5.5.0** (`Agent = Model + Harness`) wraps any OpenAI-compatible LLM, CLI agent, or IM assistant (*The Grass Agent* <-> *Spartina Forge*) with deterministic, runnable runtime pillars plus an **OpenAI-Compatible Harness Proxy (`weflow serve`)**, **JSON-RPC 2.0 MCP Server (`weflow mcp`, 30 tools; syncing Forge Phase L 75 production MCP tools)**, **Personal WeChat HTTP Gateway (`weflow wechat-gateway`)**, and **Unified CLI (`weflow`)**:
+**WeFlow-Harness v5.6.0** (`Agent = Model + Harness`) wraps any OpenAI-compatible LLM, CLI agent, or IM assistant (*The Grass Agent* <-> *Spartina Forge*) with deterministic, runnable runtime pillars plus an **OpenAI-Compatible Harness Proxy (`weflow serve`)**, **JSON-RPC 2.0 MCP Server (`weflow mcp`, 30 tools; syncing Forge Phase M 82 production MCP tools)**, **Personal WeChat HTTP Gateway (`weflow wechat-gateway`)**, and **Unified CLI (`weflow`)**:
 
 | Pillar | Module | Core Engineering Guarantees |
 | :--- | :--- | :--- |
@@ -28,8 +28,9 @@ Deploying powerful local or cloud LLMs (`Qwen3.8`, `Qwen4-35B-A3B 1M Strata`, `D
 | **9. AgentOps Trajectory & Controlled Self-Evolution** | `weflow/agentops/` | SQLite WAL `TrajectoryStore` with automatic secret/IP redaction, idempotent `GoldenEvalFlywheel` badcase harvesting, and strict `PROMOTE` / `REJECT_ROLLBACK` evolution gate (0 RBAC leaks, 0 guardrail regressions, `<= 25%` token bloat). |
 | **10. C-End Digital Product SKU & Series Video Factory** | `weflow/c_end_studio/` | 6 AIGC digital-product SKU categories for `studio.spartina.tech` (`4k_wallpaper_drop`, `live_animated_wallpaper`, `printable_wall_art_set`, `icon_widget_theme_pack`, `creator_notion_template_pack`, `phone_case_merch_art`), CN Ad-Law guardrails, and episodic 9:16 series promo video batches targeting `Spartina Video MCP (:8010/mcp)`. |
 | **11. Dual-Scope 1:1 DM, SenderIdentityResolver & Event Bus** | `weflow/wechat/contact_context.py` | Isolates per-user 1:1 WeChat DMs (`dm:<contact_id>`), protects group chats from UIA `is_group=False` quirks via `SenderIdentityResolver`, and triggers approval-gated outreach (`ProactiveEventBus`). |
-| **12. External Agent Federation, Grass RSI & 24/7 Daemon Sync** | `weflow/rsi/grass_rsi.py`, `weflow/forge_bridge/federation_client.py` | Proposal-only `GrassRSIDiagnostician` (`sender_unknown_rate`, unmapped repos, backlog prescriptions), capability-matched `LocalFederationHub`, natively compatible with `AgentContinue v4.4.0` (`:39140/mcp` & `/readyz`, **Dot / Gemini / Claude / DeepSeek**) + Forge Phase L Super-Agent (`75` MCP tools). |
+| **12. External Agent Federation, Grass RSI & 24/7 Daemon Sync** | `weflow/rsi/grass_rsi.py`, `weflow/forge_bridge/federation_client.py` | Proposal-only `GrassRSIDiagnostician` (`sender_unknown_rate`, unmapped repos, backlog prescriptions), capability-matched `LocalFederationHub`, natively compatible with `AgentContinue v4.5.0` (`:39140/mcp` + permanent `cloudflare-worker` relay, **Dot / Gemini / Claude / DeepSeek**) + Forge Phase M Super-Agent (`82` MCP tools). |
 | **13. Spartina Commerce & Growth OS** | `weflow/commerce/growth_engine.py` | `3` Business Units (`Growth` / `Fresh` / `Commerce`) x `9` Commerce Agents, 12-month Xiangshan + Yunnan seasonal fresh calendar, `UnitEconomicsCalculator` (strictly tagged as scenario simulation), Creative+Commerce RSI winner distillation, Verified Settlement Ledger rejecting `DEMO/MOCK/TEST` orders, and `DRAFT_ONLY` B2B group-buy outreach generator. |
+| **14. Full Ecosystem Observatory & Self-Healing Sentinels** | `weflow/ecosystem/observatory.py` | Unifies `WeChatGatewayHealthDiagnostic` (`:18765` popout-window root cause vs background-ready), `SystemdHealthSentinel` (`oneshot_idle` / `standalone_port_active` / `failed`), `ResearchEnterpriseObservatory` multi-repo & AIGC RSI aggregation, and `AGENT_CONTINUE_V45_RELAY_SPEC`. |
 
 ### Live Private Production Reference: **Spartina Forge**
 **Spartina Forge** serves as the live private cluster deployment of **WeFlow-Harness** across `.18` (`10x RTX 3090`, Forge Control Plane + OpenCode 262K + Grass Agent PAM Linux Auth), `.141` (`RTX A5000 + 250GB RAM`, 1M Native Strata Qwen4 inference), and `.15` (`6x RTX 3090 + 2x Tesla V100S`, 208GB expansion pool):
@@ -202,7 +203,8 @@ weflow/
 ├── context_compiler/           # Pillar 8: Handbook DynamicContextCompiler, ProgressiveSkillRegistry & ScratchpadOffloader
 ├── agentops/                   # Pillar 9: SQLite WAL TrajectoryStore, GoldenEvalFlywheel & Controlled Self-Evolution Gate
 ├── c_end_studio/               # Pillar 10: studio.spartina.tech 6-Category Digital SKU Planner & Series Promo Video Factory
-└── commerce/                   # Pillar 13: Spartina Commerce & Growth OS (3 BUs x 9 Agents, Creative RSI, Unit Economics & Verified Ledger)
+├── commerce/                   # Pillar 13: Spartina Commerce & Growth OS (3 BUs x 9 Agents, Creative RSI, Unit Economics & Verified Ledger)
+└── ecosystem/                  # Pillar 14: Research/AIGC/Systemd/WeChat Ecosystem Sentinels & AgentContinue v4.5.0 Relay Spec
 examples/
 └── quickstart_demo.py          # Self-contained runnable demo across RAG, Multimodal Studio, Distribution & MCP
 tests/

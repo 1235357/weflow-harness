@@ -1,6 +1,6 @@
-# WeFlow-Harness v5.5.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
+# WeFlow-Harness v5.6.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
 
-> **版本**：`v5.5.0`（可运行开源生产级框架 · `30` 项本地 MCP 工具 · `.18` / `.141` / `.15` 集群 `75` 项生产 MCP 工具实装同步版）  
+> **版本**：`v5.6.0`（可运行开源生产级框架 · `30` 项本地 MCP 工具 · `.18` / `.141` / `.15` 集群 `82` 项生产 MCP 工具实装同步版）  
 > **参考工程体系**：`aliyun/ai-agent-handbook`（全生命周期 `Agent = Model + Harness`）、`Tencent/LoopForge`（分权 SOP + `0-Token` 确定性门禁 + 受控 RSI）、`DeepSeek dsh-superagent`（事件驱动极速路由）、`AgentContinue v4.4.0`（Multi-Assistant Connector Hub: ChatGPT/Dot + Google Gemini + Anthropic Claude + DeepSeek/Kimi/GLM/MiniMax）与 `studio.spartina.tech`（C 端数字商品与系列短视频增长引擎）
 
 ---
@@ -83,3 +83,13 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 - **3 大事业部 × 9 大商业 Agent 统一矩阵**（`weflow/commerce/growth_engine.py`）：统一建模 `spartina_growth` / `spartina_fresh` / `spartina_commerce` 与 9 角色流水线（`Supplier / Product / Creative / Media / Distribution / Sales / Customer / Analytics / Settlement Agent`）。
 - **12 个月象山红美人 + 云南四季水果接力日历**：覆盖全年时令产区衔接与高客单 B2B 企业团购线索 + `DRAFT_ONLY` 人工确认触达草稿。
 - **双模单元经济模型 & 严禁虚构真实分账台账**：`UnitEconomicsCalculator` 提供 `agency_commission` 与 `direct_spread` 情景模拟；`CreativeAttributionLedger` 强制拦截 `DEMO`/`TEST`/`MOCK`/`SAMPLE` 订单并支持 Creative+Commerce RSI 实投归因蒸馏，并与 `.18` Forge Phase L（`75` 项生产 MCP 工具 + `:3001/commerce` 中枢 + `:8890` 157 条红美人视频实验室）全面同步。
+
+---
+
+## 六、 `v5.6.0` 升级说明（同步 Spartina Forge Phase M 全生态自愈哨兵与 `AgentContinue v4.5.0`）
+
+- **全生态观测与真实自愈 RSI（`weflow/ecosystem/observatory.py`）**：
+  - `WeChatGatewayHealthDiagnostic`：针对 Windows `:18765` 反向网关实时区分解读 `healthy_background_ready` 与 `popout_window_required`（精确定位 `window_found=false, popout_windows=0` 引发的 `409` 后台发送失败并给出双击弹出窗口自救指引）。
+  - `SystemdHealthSentinel`：严格区分 `healthy`、`oneshot_idle`（定时一次性任务）、`standalone_port_active` 与真正 `failed` 服务。
+  - `ResearchEnterpriseObservatory`：联动扫描 10 个活跃科研实验仓与 ComfyUI/Video Engine/Studio/Email MCP/Ophthalmic 微服务矩阵，汇总 5 通道自愈 RSI 信号。
+- **`AgentContinue v4.5.0` 永久 Cloudflare Workers 中继对齐**：`AGENT_CONTINUE_V45_RELAY_SPEC` 与 `AGENT_CONTINUE_PROFILES` 全面支持 `cloudflare-worker` 永久 `https://<worker>.workers.dev/mcp`（`256 KiB` Chunking + `X-Agent-Continue-Relay: 1` 隔离），与 `.18` Forge Phase M（**82 项生产 MCP 工具** + `/infra` 四大观测新面板 + `@ecosystem` / `@research` / `@wechat`）同步。

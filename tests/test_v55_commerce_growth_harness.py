@@ -20,7 +20,7 @@ from weflow import (
 
 
 def test_v55_version_exports_and_matrix_counts(tmp_path: Path):
-    assert weflow.__version__ == "5.5.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")) >= (5, 5, 0)
     assert len(BUSINESS_UNITS) == 3
     assert len(NINE_AGENT_COMMERCE_MATRIX) == 9
     assert len(SEASONAL_FRESH_CALENDAR) == 12
