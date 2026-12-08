@@ -496,3 +496,26 @@ class AgentContinueFederationBridge:
             else:
                 time.sleep(interval)
         return records
+
+
+class ForgeZeroSecretGitHubProxy:
+    """Read-only GitHub org activity client querying Forge without storing PATs on downstream agents."""
+
+    def __init__(self, forge_base_url: str = "http://127.0.0.1:8767", token: str = "", *, timeout_s: float = 10.0) -> None:
+        self.forge_base_url = forge_base_url.rstrip("/")
+        self.token = token.strip()
+        self.timeout_s = float(timeout_s)
+
+    def fetch_org_activity(self, *, refresh: bool = False) -> dict[str, Any]:
+        headers = {"Accept": "application/json"}
+        if self.token:
+            headers["X-Forge-Token"] = self.token
+            headers["Authorization"] = f"Bearer {self.token}"
+        suffix = "?refresh=true" if refresh else ""
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/ecosystem/github-activity{suffix}",
+            headers=headers,
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))

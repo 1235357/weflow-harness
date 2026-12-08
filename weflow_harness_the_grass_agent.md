@@ -126,3 +126,11 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 - **Windows 持续联邦心跳看门狗（`AgentContinueFederationBridge.send_heartbeat` / `run_heartbeat_loop` + `weflow federation-heartbeat --watch`）**：支持定时续约与 `404` 自动重注册，并写入 JSONL 运行日志；配合 Forge 侧只读中继存活探测（不伪造 `last_seen_at`）消除 `300s stale` 衰减与重复提案抖动。
 - **0 变更只读科研仓巡检 & 审批隔离 B2B CRM 脉冲（`ResearchWorktreeAuditor` / `B2BCrmPulseBuilder`）**：只读比对 `git status --porcelain`（`zero_dirty_mutation=True`）产出各仓 checkpoint 建议，并以 `approval_gate_respected=True, rbac_isolated=True, external_messages_sent=0` 聚合红美人/艾岚岛、锦宏与桃源书院 B2B 脉冲队列。
 - **防抖闭环 `0-Token` RSI 核销 & Console SPA RSC 加固**：`ClosedLoopRSIReconciler` 新增上述两项 `0-Token` 核验谓词与重复提案 `superseded` 折叠机制；与 `.18` Forge Phase Q（**98 项生产 MCP 工具** + `/loops` ↔ `/infra` 单跳无中止路由）全面同步。
+
+---
+
+## 十一、 `v5.11.0` 升级说明（同步 Spartina Forge Phase R · Grass PR `#1` 零密钥代理自愈、`AgentContinue v4.6.0` 对齐与移动端抽屉修复）
+
+- **Grass 零密钥 Forge GitHub 代理自愈（`ForgeZeroSecretGitHubProxy`）**：配合 `Spartina-Technology/Grass` PR `#1` 在保持 `grass` 最小权限、零 GitHub PAT 的前提下，通过 `GET /api/v1/ecosystem/github-activity` 消除每 30 分钟 `HTTP 403` 采集报错并产出真实 `ActivityRecord`（Forge `grass_github_connector_error` 自动归 `False`）。
+- **`AgentContinue v4.6.0` 安全边界与智能授权策略对齐（`AGENT_CONTINUE_V46_RELAY_SPEC` + `DotAutoAllowSafetyPolicy`）**：同步同事 `dfb18a7` / `0723d09`（Issue `#16` 中英双语推荐卡片识别与 `approvalAction` IPC 契约），在 `auto_allow=True` 下仍严格 fail-closed 拦截 OAuth/仓库绑定、CAPTCHA/2FA/密码、TOS 签字与支付/破坏性操作。
+- **Console 窄屏抽屉路由修复 & 持续同步**：同步 `.18` Forge Phase R（`app-shell.tsx` `[pathname]` 卸载关闭抽屉、`/infra` v4.6.0 看板与 **98 项生产 MCP 工具**）。

@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.10.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.11.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.10.0"
+__version__ = "5.11.0"
 
 from .models import (
     AgentProfile,
@@ -120,6 +120,7 @@ from .forge_bridge import (
     AgentContinueFederationBridge,
     AgentFederationClient,
     BridgeCompatibilityProfile,
+    ForgeZeroSecretGitHubProxy,
     LocalFederationHub,
     LocalRSIEngine,
     probe_agent_continue_readyz,
@@ -135,7 +136,9 @@ from .commerce import (
 )
 from .ecosystem import (
     AGENT_CONTINUE_V45_RELAY_SPEC,
+    AGENT_CONTINUE_V46_RELAY_SPEC,
     B2BCrmPulseBuilder,
+    DotAutoAllowSafetyPolicy,
     ResearchEnterpriseObservatory,
     ResearchWorktreeAuditor,
     SystemdHealthSentinel,
@@ -153,6 +156,7 @@ __all__ = [
     "__version__",
     "AGENT_CONTINUE_PROFILES",
     "AGENT_CONTINUE_V45_RELAY_SPEC",
+    "AGENT_CONTINUE_V46_RELAY_SPEC",
     "ActionRisk",
     "AgentContinueFederationBridge",
     "AgentFederationClient",
@@ -173,6 +177,7 @@ __all__ = [
     "ContactDirectory",
     "CreativeAttributionLedger",
     "DEFAULT_SKILL_CARDS",
+    "DotAutoAllowSafetyPolicy",
     "DynamicContextCompiler",
     "EGMGateError",
     "EvalMode",
@@ -180,6 +185,7 @@ __all__ = [
     "EvolutionGateDecision",
     "FORBIDDEN_DEMO_MARKERS",
     "FORBIDDEN_FINANCIAL_ACTIONS",
+    "ForgeZeroSecretGitHubProxy",
     "GateVerdict",
     "GatewayMode",
     "GoldenCase",

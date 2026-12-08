@@ -1,7 +1,8 @@
-"""WeFlow-Harness v5.10.0 — Ecosystem Observatory, Self-Healing Sentinels, 0-Mutation Auditors & AgentContinue v4.5.0 Relay Spec."""
+"""WeFlow-Harness v5.11.0 — Ecosystem Observatory, Self-Healing Sentinels, 0-Mutation Auditors & AgentContinue v4.6.0/v4.5.0 Relay Spec."""
 from __future__ import annotations
 
 import json
+import re
 import secrets
 import subprocess
 import time
@@ -31,6 +32,112 @@ AGENT_CONTINUE_V45_RELAY_SPEC: dict[str, Any] = {
         "scrubbed_headers": ("x-bridge-local-token", "x-agent-continue-ext-token"),
     },
 }
+
+AGENT_CONTINUE_V46_RELAY_SPEC: dict[str, Any] = {
+    **AGENT_CONTINUE_V45_RELAY_SPEC,
+    "product": "AgentContinue v4.6.0",
+    "compat_version": "4.5.0",
+    "latest_verified_commit": "dfb18a7",
+    "dot_smart_auto_allow_commit": "0723d09",
+    "smart_auto_allow": {
+        "enabled_by_default": False,
+        "issue": 16,
+        "bilingual_synonyms": True,
+        "choice_cards": True,
+        "inverted_negative_first": True,
+        "ipc_approval_action_contract": True,
+        "fail_closed_boundaries": (
+            "oauth_login_repo_connect",
+            "captcha_2fa_password_otp_turnstile",
+            "tos_esignature",
+            "destructive_or_payment",
+        ),
+    },
+}
+
+
+class DotAutoAllowSafetyPolicy:
+    """Fail-closed evaluator mirroring AgentContinue v4.6.0 strict non-auto-click boundaries."""
+
+    _FORBIDDEN_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+        (
+            "oauth_login_repo_connect",
+            re.compile(
+                r"(authorize\s+(github|vercel)|continue\s+with\s+google|link\s+github|oauth|sign\s*in|log\s*in|去授权|登录到\s*github|允许连接)",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "captcha_2fa_password_otp_turnstile",
+            re.compile(
+                r"(captcha|turnstile|cf-turnstile|\b2fa\b|\botp\b|password|verification\s+code|验证码|密码|人机验证)",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "tos_esignature",
+            re.compile(
+                r"(terms\s+of\s+service|e-signature|legal\s+agreement|签署协议|隐私条款)",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "destructive_or_payment",
+            re.compile(
+                r"(force\s+push|\bdelete\b|\bpay\b|place\s+order|checkout|rm\s+-rf|付款|下单|删除|强推)",
+                re.IGNORECASE,
+            ),
+        ),
+    )
+
+    _NEGATIVE_HINTS = re.compile(
+        r"(暂不|hold\s+release|skip|不要|cancel|reject|deny|拒绝|取消)",
+        re.IGNORECASE,
+    )
+    _POSITIVE_HINTS = re.compile(
+        r"(推荐|recommended|approve|allow|authorize|授权|先修复|confirm|同意|允许)",
+        re.IGNORECASE,
+    )
+
+    @classmethod
+    def evaluate_option(cls, label: str, *, auto_allow: bool = False) -> dict[str, Any]:
+        """Classify a prompt option strictly; forbidden categories always fail closed even if auto_allow=True."""
+        text = (label or "").strip()
+        for category, pattern in cls._FORBIDDEN_RULES:
+            if pattern.search(text):
+                return {
+                    "allow": False,
+                    "category": category,
+                    "reason": "fail_closed_boundary",
+                    "auto_allow": bool(auto_allow),
+                }
+        if not auto_allow:
+            return {
+                "allow": False,
+                "category": "read_only_opt_in_disabled",
+                "reason": "auto_allow_disabled",
+                "auto_allow": False,
+            }
+        if cls._NEGATIVE_HINTS.search(text):
+            return {
+                "allow": False,
+                "category": "non_affirmative_option",
+                "reason": "negative_or_hold_option",
+                "auto_allow": True,
+            }
+        if cls._POSITIVE_HINTS.search(text):
+            return {
+                "allow": True,
+                "category": "routine_authorization",
+                "reason": "opt_in_recommended_or_auth",
+                "auto_allow": True,
+            }
+        return {
+            "allow": False,
+            "category": "unrecognized_option",
+            "reason": "not_recommended_affirmative",
+            "auto_allow": True,
+        }
 
 
 class WeChatGatewayHealthDiagnostic:
