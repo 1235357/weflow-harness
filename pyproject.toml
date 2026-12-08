@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weflow-harness"
-version = "5.0.0"
-description = "WeFlow-Harness v5.0.0 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with 4-Tier Fail-Closed RBAC Hybrid RAG, Closed-Loop Multimodal Vision/Poster Studio, Governed Social Publishing Ledger, Concurrent Multi-Agent Git Worktree Auto-Healer, OpenAI Harness Gateway, CLI & MCP Server"
+version = "5.1.0"
+description = "WeFlow-Harness v5.1.0 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with 4-Tier Fail-Closed RBAC Hybrid RAG, Closed-Loop Multimodal Vision/Poster Studio, Governed Social Publishing Ledger, Concurrent Multi-Agent Git Worktree Auto-Healer, Elephant-Goldfish Method (EGM) Verification Gates, Pure-Win32/UIA Personal WeChat Super-Driver, OpenAI Harness Gateway, CLI & 18-Tool MCP Server"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

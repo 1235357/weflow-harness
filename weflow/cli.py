@@ -8,11 +8,21 @@ import sys
 
 from weflow import __version__
 from weflow.distribution.connectors import SocialDistributionHub
+from weflow.egm import run_egm_freeze, run_egm_packet, run_egm_verify
 from weflow.git_pool.coordinator import ConcurrentGitCoordinator
 from weflow.harness_proxy import HarnessedAgentProxy, serve_harness_http
 from weflow.mcp_server import WeFlowMCPServer
 from weflow.multimodal.studio import MultimodalStudio
 from weflow.rag.engine import HybridRAGStore, validate_hard_guardrails
+from weflow.wechat import (
+    MockWeChatBackend,
+    SafetyPolicy,
+    WeChatEventStore,
+    WeChatGatewayServer,
+    WeChatSuperDriver,
+    Win32WeChatBackend,
+    list_capabilities,
+)
 
 
 def _print_json(data: object) -> None:
@@ -75,17 +85,79 @@ def build_parser() -> argparse.ArgumentParser:
     p_gh.add_argument("lease_id")
     p_gh.add_argument("--verify-cmd", default=None)
 
-    sub.add_parser("mcp", help="Run JSON-RPC 2.0 Stdio MCP Server (10 tools)")
+    sub.add_parser("mcp", help="Run JSON-RPC 2.0 Stdio MCP Server (18 tools)")
 
     p_sv = sub.add_parser("serve", help="Run OpenAI-compatible Harness Proxy HTTP Server (/v1/chat/completions)")
     p_sv.add_argument("--host", default="127.0.0.1")
     p_sv.add_argument("--port", type=int, default=8790)
+
+    p_ef = sub.add_parser("egm-freeze", help="Freeze an EGM design or implementation manifest")
+    p_ef.add_argument("--root", required=True)
+    p_ef.add_argument("--kind", required=True, choices=["design", "implementation"])
+
+    p_ep = sub.add_parser("egm-packet", help="Build a cold-review input packet (excluding concepts.md)")
+    p_ep.add_argument("--root", required=True)
+    p_ep.add_argument("--stage", required=True, choices=["design", "implementation"])
+
+    p_ev = sub.add_parser("egm-verify", help="Verify EGM readiness or completion gate")
+    p_ev.add_argument("--root", required=True)
+    p_ev.add_argument("--stage", required=True, choices=["readiness", "completion"])
+    p_ev.add_argument("--issue-receipt", action="store_true")
+
+    sub.add_parser("wechat-probe", help="Detect live desktop WeChat client without focus steal or DB access")
+
+    p_wc = sub.add_parser("wechat-capabilities", help="Print Personal WeChat Super-Driver capability matrix")
+    p_wc.add_argument("--category", default=None)
+
+    p_wg = sub.add_parser("wechat-gateway", help="Run GrassGatewayAdapter-compatible WeChat Super-Driver HTTP server")
+    p_wg.add_argument("--host", default="127.0.0.1")
+    p_wg.add_argument("--port", type=int, default=8765)
+    p_wg.add_argument("--api-key", default="")
+    p_wg.add_argument("--allow-all-chats", action="store_true")
+    p_wg.add_argument("--mock", action="store_true", help="Use stateful MockWeChatBackend instead of live Win32")
 
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.cmd == "egm-freeze":
+        code, payload = run_egm_freeze(args.root, args.kind)
+        _print_json(payload)
+        return code
+    if args.cmd == "egm-packet":
+        code, payload = run_egm_packet(args.root, args.stage)
+        _print_json(payload)
+        return code
+    if args.cmd == "egm-verify":
+        code, payload = run_egm_verify(args.root, args.stage, issue_receipt=args.issue_receipt)
+        _print_json(payload)
+        return code
+    if args.cmd == "wechat-probe":
+        _print_json(Win32WeChatBackend().detect_client().to_dict())
+        return 0
+    if args.cmd == "wechat-capabilities":
+        caps = list_capabilities(category=args.category)
+        _print_json({"count": len(caps), "db_access": "disabled-by-policy", "capabilities": caps})
+        return 0
+    if args.cmd == "wechat-gateway":
+        sdir = Path(args.state_dir)
+        backend = MockWeChatBackend() if args.mock else Win32WeChatBackend()
+        policy = SafetyPolicy(allow_all_chats=bool(args.allow_all_chats))
+        drv = WeChatSuperDriver(
+            backend=backend,
+            policy=policy,
+            store=WeChatEventStore(db_path=sdir / "wechat_gateway.db"),
+        )
+        srv = WeChatGatewayServer(drv, host=args.host, port=args.port, api_key=args.api_key)
+        _print_json({"status": "listening", "base_url": srv.base_url, "mock": bool(args.mock), "db_access": "disabled-by-policy"})
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            srv.stop()
+            drv.close()
+        return 0
+
     sdir = Path(args.state_dir)
     rag = HybridRAGStore(db_path=sdir / "rag.db")
     dist = SocialDistributionHub(db_path=sdir / "distribution.db")
