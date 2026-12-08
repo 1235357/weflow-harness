@@ -19,7 +19,8 @@ from weflow import (
 
 
 def test_v512_version_agentcontinue_cea641a_and_30_mcp_tools(tmp_path: Path):
-    assert weflow.__version__ == "5.12.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
+    assert ver_tuple >= (5, 12, 0)
     assert AGENT_CONTINUE_V46_RELAY_SPEC["latest_verified_commit"] == "cea641a"
     assert AGENT_CONTINUE_V46_RELAY_SPEC["pr17_merge_commit"] == "cea641a"
     assert AGENT_CONTINUE_V46_RELAY_SPEC["pr17_optin_verified_commit"] == "c83a25d"

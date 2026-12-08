@@ -1,12 +1,13 @@
-"""WeFlow-Harness v5.12.0 — External Agent Federation, Owner Intent Bridge & Autonomous RSI Bridge.
+"""WeFlow-Harness v5.13.0 — External Agent Federation, Thin-Edge Control & Autonomous RSI Bridge.
 
 Bridges standalone OSS WeFlow-Harness with:
-- Spartina Forge Phase J-S Super-Agent, Owner Intent Memory, 10-Field Org Intel, Universal GitHub Repo Proxy & 24/7 RSI Daemon
+- Spartina Forge Phase J-T Super-Agent, Thin-Edge 3-Server Offload Fabric, Owner Intent Memory, 10-Field Org Intel & Universal GitHub Repo Proxy
 - Colleague's AgentContinue v4.6.0 (cea641a) Smart Auto-Allow + Self-Hosted Cloudflare Workers Relay (`127.0.0.1:39140/mcp`, `/readyz`, 26 tools)
 - ChatGPT / Dot, Google Gemini, Anthropic Claude, and DeepSeek / Kimi / GLM / MiniMax
 """
 from __future__ import annotations
 
+import gc
 import hmac
 import json
 import secrets
@@ -20,6 +21,12 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+from ..edge_heartbeat import (
+    apply_windows_low_power_mode,
+    collect_windows_edge_telemetry,
+    trim_process_working_set,
+)
 
 
 @dataclass(frozen=True)
@@ -346,7 +353,14 @@ class AgentContinueFederationBridge:
         self.bearer_token = bearer_token.strip()
         self.timeout_s = float(timeout_s)
 
-    def probe_and_register(self, *, dry_run: bool = False) -> dict[str, Any]:
+    def probe_and_register(
+        self,
+        *,
+        dry_run: bool = False,
+        edge_mode: str = "",
+        heartbeat_ttl_s: int | None = None,
+        host_telemetry: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         """Probe AgentContinue public /readyz metadata and register/heartbeat against Forge Federation."""
         readyz = probe_agent_continue_readyz(url=self.readyz_url, timeout_s=min(4.0, self.timeout_s))
         if not readyz.get("reachable"):
@@ -354,6 +368,19 @@ class AgentContinueFederationBridge:
         pl = readyz.get("payload") or {}
         if not (pl.get("ok") and pl.get("ready")):
             return {"ok": False, "registered": False, "stage": "readyz_not_ready", "readyz": readyz}
+
+        meta: dict[str, Any] = {
+            "tools": int(pl.get("tools", 26)),
+            "tunnelMode": str(pl.get("tunnelMode") or "openai"),
+            "paused": bool(pl.get("paused", False)),
+            "relay_url": str(pl.get("mcpUrl") or ""),
+        }
+        if edge_mode.strip():
+            meta["edge_mode"] = edge_mode.strip()
+        if heartbeat_ttl_s is not None:
+            meta["heartbeat_ttl_s"] = int(heartbeat_ttl_s)
+        if isinstance(host_telemetry, dict):
+            meta["host_telemetry"] = dict(host_telemetry)
 
         body = {
             "agent_id": self.agent_id,
@@ -370,12 +397,7 @@ class AgentContinueFederationBridge:
             ],
             "transport": "cloudflare_worker_relay",
             "host_origin": str(pl.get("mcpUrl") or ""),
-            "metadata": {
-                "tools": int(pl.get("tools", 26)),
-                "tunnelMode": str(pl.get("tunnelMode") or "openai"),
-                "paused": bool(pl.get("paused", False)),
-                "relay_url": str(pl.get("mcpUrl") or ""),
-            },
+            "metadata": meta,
         }
         if dry_run:
             return {"ok": True, "registered": False, "dry_run": True, "readyz": pl, "payload": body}
@@ -406,6 +428,9 @@ class AgentContinueFederationBridge:
         status: str = "online",
         current_work_id: str | None = None,
         dry_run: bool = False,
+        host_telemetry: dict[str, Any] | None = None,
+        edge_mode: str = "",
+        heartbeat_ttl_s: int | None = None,
     ) -> dict[str, Any]:
         """Send keepalive heartbeat to Forge Federation Hub, re-registering transparently on 404."""
         readyz = probe_agent_continue_readyz(url=self.readyz_url, timeout_s=min(4.0, self.timeout_s))
@@ -419,6 +444,12 @@ class AgentContinueFederationBridge:
         hb_body: dict[str, Any] = {"status": effective_status}
         if current_work_id is not None:
             hb_body["current_work_id"] = current_work_id
+        if isinstance(host_telemetry, dict):
+            hb_body["host_telemetry"] = dict(host_telemetry)
+        if edge_mode.strip():
+            hb_body["edge_mode"] = edge_mode.strip()
+        if heartbeat_ttl_s is not None:
+            hb_body["heartbeat_ttl_s"] = int(heartbeat_ttl_s)
         hb_url = self._heartbeat_url()
         if dry_run:
             return {"ok": True, "heartbeat": False, "dry_run": True, "url": hb_url, "payload": hb_body, "readyz": pl}
@@ -439,7 +470,12 @@ class AgentContinueFederationBridge:
             return {"ok": True, "heartbeat": True, "url": hb_url, "readyz": pl, "forge_response": hb_res}
         except urllib.error.HTTPError as exc:
             if int(exc.code) == 404:
-                return self.probe_and_register(dry_run=False)
+                return self.probe_and_register(
+                    dry_run=False,
+                    edge_mode=edge_mode,
+                    heartbeat_ttl_s=heartbeat_ttl_s,
+                    host_telemetry=host_telemetry,
+                )
             raise
 
     def run_heartbeat_loop(
@@ -451,9 +487,26 @@ class AgentContinueFederationBridge:
         on_tick: Callable[[dict[str, Any]], None] | None = None,
         log_file: str | Path | None = None,
         sleep_fn: Callable[[float], Any] | None = None,
+        max_history: int | None = None,
+        max_log_bytes: int = 65536,
+        compact_log: bool = False,
+        adaptive_interval: bool = False,
+        edge_mode: str = "",
+        heartbeat_ttl_s: int | None = None,
+        include_host_telemetry: bool = False,
+        trim_working_set: bool = False,
+        lower_priority: bool = False,
     ) -> list[dict[str, Any]]:
-        """Continuously register/heartbeat without crashing on transient VPN or network blips."""
-        interval = max(1.0, float(interval_s))
+        """Continuously register/heartbeat without memory/log bloat or crashes on VPN blips."""
+        if lower_priority:
+            apply_windows_low_power_mode()
+        if trim_working_set:
+            gc.collect()
+            trim_process_working_set()
+
+        base_interval = max(1.0, float(interval_s))
+        next_interval = base_interval
+        hist_cap = max(1, int(max_history)) if max_history is not None else (32 if max_ticks is None else None)
         records: list[dict[str, Any]] = []
         registered_once = False
         log_path = Path(log_file) if log_file else None
@@ -466,36 +519,84 @@ class AgentContinueFederationBridge:
                 break
             tick += 1
             now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            telem = collect_windows_edge_telemetry() if include_host_telemetry else None
             try:
                 if not registered_once:
-                    res = self.probe_and_register(dry_run=False)
+                    res = self.probe_and_register(
+                        dry_run=False,
+                        edge_mode=edge_mode,
+                        heartbeat_ttl_s=heartbeat_ttl_s,
+                        host_telemetry=telem,
+                    )
                     if res.get("registered"):
                         registered_once = True
                 else:
-                    res = self.send_heartbeat()
+                    res = self.send_heartbeat(
+                        host_telemetry=telem,
+                        edge_mode=edge_mode,
+                        heartbeat_ttl_s=heartbeat_ttl_s,
+                    )
+                srv_next = (res.get("forge_response") or {}).get("recommended_interval_s") if isinstance(res.get("forge_response"), dict) else None
+                if adaptive_interval and isinstance(srv_next, (int, float)) and not isinstance(srv_next, bool):
+                    next_interval = max(15.0, min(600.0, float(srv_next)))
+                else:
+                    next_interval = base_interval
                 entry = {"tick": tick, "ts": now_iso, **res}
             except Exception as exc:
+                next_interval = base_interval
                 entry = {"tick": tick, "ts": now_iso, "ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
             records.append(entry)
+            if hist_cap is not None and len(records) > hist_cap:
+                del records[: len(records) - hist_cap]
+
             if log_path is not None:
+                if max_log_bytes > 0 and log_path.exists() and log_path.stat().st_size >= max_log_bytes:
+                    backup = log_path.with_name(f"{log_path.name}.1")
+                    if backup.exists():
+                        backup.unlink()
+                    log_path.replace(backup)
+                if compact_log:
+                    f_resp = entry.get("forge_response") if isinstance(entry.get("forge_response"), dict) else {}
+                    t_dict = telem if isinstance(telem, dict) else {}
+                    log_row: dict[str, Any] = {
+                        "tick": tick,
+                        "ts": now_iso,
+                        "ok": bool(entry.get("ok")),
+                        "status": f_resp.get("status", entry.get("stage", "err" if not entry.get("ok") else "online")),
+                        "age_s": f_resp.get("age_s", 0.0),
+                        "next_s": int(round(next_interval)),
+                    }
+                    if t_dict:
+                        log_row["ram_pct"] = t_dict.get("ram_used_pct")
+                        log_row["ws_mb"] = t_dict.get("process_ws_mb")
+                        log_row["priv_mb"] = t_dict.get("process_private_mb")
+                    if not entry.get("ok") and entry.get("error"):
+                        log_row["error"] = entry["error"]
+                else:
+                    log_row = entry
                 with log_path.open("a", encoding="utf-8") as fh:
-                    fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+                    fh.write(json.dumps(log_row, ensure_ascii=False) + "\n")
+
             if on_tick is not None:
                 try:
                     on_tick(entry)
                 except Exception:
                     pass
 
+            if trim_working_set:
+                gc.collect()
+                trim_process_working_set()
+
             if max_ticks is not None and tick >= int(max_ticks):
                 break
             if stop_event is not None:
-                if stop_event.wait(interval):
+                if stop_event.wait(next_interval):
                     break
             elif sleep_fn is not None:
-                sleep_fn(interval)
+                sleep_fn(next_interval)
             else:
-                time.sleep(interval)
+                time.sleep(next_interval)
         return records
 
 

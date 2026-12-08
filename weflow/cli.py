@@ -1,4 +1,4 @@
-"""WeFlow-Harness v5.0 — Unified Command-Line Interface (`weflow` / `python -m weflow.cli`)."""
+"""WeFlow-Harness v5.13.0 — Lazy-Loading Unified Command-Line Interface (`weflow` / `python -m weflow.cli`)."""
 from __future__ import annotations
 
 import argparse
@@ -7,25 +7,14 @@ from pathlib import Path
 import sys
 
 from weflow import __version__
-from weflow.agentops import EvalReport, GoldenEvalFlywheel, TrajectoryStore
-from weflow.c_end_studio import C_END_SKU_CATALOG, CEndSeriesVideoOrchestrator, plan_sku_drop
-from weflow.context_compiler import DynamicContextCompiler, ProgressiveSkillRegistry, ScratchpadOffloader
-from weflow.distribution.connectors import SocialDistributionHub
-from weflow.egm import run_egm_freeze, run_egm_packet, run_egm_verify
-from weflow.forge_bridge import AgentContinueFederationBridge
-from weflow.git_pool.coordinator import ConcurrentGitCoordinator
-from weflow.harness_proxy import HarnessedAgentProxy, serve_harness_http
-from weflow.mcp_server import WeFlowMCPServer
-from weflow.multimodal.studio import MultimodalStudio
-from weflow.rag.engine import HybridRAGStore, validate_hard_guardrails
-from weflow.wechat import (
-    MockWeChatBackend,
-    SafetyPolicy,
-    WeChatEventStore,
-    WeChatGatewayServer,
-    WeChatSuperDriver,
-    Win32WeChatBackend,
-    list_capabilities,
+
+_C_END_CATEGORIES: tuple[str, ...] = (
+    "4k_wallpaper_drop",
+    "live_animated_wallpaper",
+    "printable_wall_art_set",
+    "icon_widget_theme_pack",
+    "creator_notion_template_pack",
+    "phone_case_merch_art",
 )
 
 
@@ -42,7 +31,7 @@ def _print_json(data: object) -> None:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="weflow",
-        description=f"WeFlow-Harness v{__version__} — Super-Agent Harness CLI, OpenAI Proxy & MCP Server",
+        description=f"WeFlow-Harness v{__version__} — Super-Agent Harness CLI, Thin-Edge Offload & MCP Server",
     )
     p.add_argument("--state-dir", default=".weflow", help="Directory for SQLite state & outputs (default: .weflow)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -95,7 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gh.add_argument("lease_id")
     p_gh.add_argument("--verify-cmd", default=None)
 
-    sub.add_parser("mcp", help="Run JSON-RPC 2.0 Stdio MCP Server (24 tools)")
+    sub.add_parser("mcp", help="Run JSON-RPC 2.0 Stdio MCP Server (30 tools)")
 
     p_sv = sub.add_parser("serve", help="Run OpenAI-compatible Harness Proxy HTTP Server (/v1/chat/completions)")
     p_sv.add_argument("--host", default="127.0.0.1")
@@ -141,13 +130,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_csku = sub.add_parser("cend-sku-plan", help="Plan C-End digital product SKU drop for studio.spartina.tech")
     p_csku.add_argument("--ip", required=True)
     p_csku.add_argument("--brief", required=True)
-    p_csku.add_argument("--category", default="4k_wallpaper_drop", choices=list(C_END_SKU_CATALOG.keys()))
+    p_csku.add_argument("--category", default="4k_wallpaper_drop", choices=_C_END_CATEGORIES)
     p_csku.add_argument("--count", type=int, default=6)
 
     p_cvid = sub.add_parser("cend-video-series", help="Plan 9:16 episodic promo video campaign & Video MCP batch")
     p_cvid.add_argument("--ip", required=True)
     p_cvid.add_argument("--brief", required=True)
-    p_cvid.add_argument("--category", default="4k_wallpaper_drop", choices=list(C_END_SKU_CATALOG.keys()))
+    p_cvid.add_argument("--category", default="4k_wallpaper_drop", choices=_C_END_CATEGORIES)
     p_cvid.add_argument("--episodes", type=int, default=4)
 
     p_fh = sub.add_parser("federation-heartbeat", help="Probe local AgentContinue /readyz and register/watch heartbeat with Spartina Forge")
@@ -159,6 +148,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_fh.add_argument("--interval", type=float, default=90.0, help="Heartbeat interval in seconds when --watch is enabled")
     p_fh.add_argument("--max-ticks", type=int, default=0, help="Maximum watch ticks (0 = unlimited)")
     p_fh.add_argument("--log-file", default="", help="Optional JSONL path to append heartbeat tick receipts")
+    p_fh.add_argument("--low-power", action="store_true", help="Enable Windows thin-edge preset (adaptive 240-300s interval, WS trim, 64KB compact log, IDLE priority)")
+    p_fh.add_argument("--edge-mode", default="", help="Optional federation edge mode (e.g. thin)")
+    p_fh.add_argument("--heartbeat-ttl", type=int, default=0, help="Optional stale TTL in seconds (120..900)")
+    p_fh.add_argument("--adaptive", action="store_true", help="Adopt server recommended_interval_s dynamically")
+    p_fh.add_argument("--compact-log", action="store_true", help="Write compact ~180B summary entries to --log-file")
+    p_fh.add_argument("--max-log-bytes", type=int, default=65536, help="Log rotation threshold in bytes (default: 65536)")
+    p_fh.add_argument("--quiet", action="store_true", help="Suppress per-tick stdout output during --watch")
+
+    p_es = sub.add_parser("edge-status", help="Show zero-dependency Windows edge telemetry and optional server offload plan")
+    p_es.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge")
+    p_es.add_argument("--no-remote", action="store_true", help="Collect local Win32 telemetry only without hitting Forge")
+
+    p_eo = sub.add_parser("edge-offload", help="Dispatch heavy read-only queries to .18 Forge or .15 worker without local SQLite")
+    p_eo.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge")
+    p_eo.add_argument("--node15-url", default="http://192.168.51.15:8775")
+    p_eo.add_argument("--action", default="offload-plan", choices=["offload-plan", "github-repo", "owner-memory", "compile-brief", "org-snapshots", "node15-telemetry"])
+    p_eo.add_argument("--repo", default="Spartina-Technology/HongMeiRen")
+    p_eo.add_argument("--resource", default="summary")
+    p_eo.add_argument("--project", default="spartina-forge")
+    p_eo.add_argument("--goal", default="")
 
     return p
 
@@ -166,44 +175,111 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.cmd == "egm-freeze":
+        from weflow.egm import run_egm_freeze
+
         code, payload = run_egm_freeze(args.root, args.kind)
         _print_json(payload)
         return code
     if args.cmd == "egm-packet":
+        from weflow.egm import run_egm_packet
+
         code, payload = run_egm_packet(args.root, args.stage)
         _print_json(payload)
         return code
     if args.cmd == "egm-verify":
+        from weflow.egm import run_egm_verify
+
         code, payload = run_egm_verify(args.root, args.stage, issue_receipt=args.issue_receipt)
         _print_json(payload)
         return code
     if args.cmd == "wechat-probe":
+        from weflow.wechat import Win32WeChatBackend
+
         _print_json(Win32WeChatBackend().detect_client().to_dict())
         return 0
     if args.cmd == "wechat-capabilities":
+        from weflow.wechat import list_capabilities
+
         caps = list_capabilities(category=args.category)
         _print_json({"count": len(caps), "db_access": "disabled-by-policy", "capabilities": caps})
         return 0
+    if args.cmd == "edge-status":
+        from weflow.edge_heartbeat import collect_windows_edge_telemetry
+        from weflow.edge_offload import ThinEdgeOffloadRouter
+
+        out: dict[str, object] = {"version": __version__, "telemetry": collect_windows_edge_telemetry()}
+        if not args.no_remote:
+            try:
+                out["offload_plan"] = ThinEdgeOffloadRouter(forge_base_url=args.forge_url).fetch_offload_plan()
+            except Exception as exc:
+                out["offload_plan_error"] = f"{type(exc).__name__}: {exc}"
+        _print_json(out)
+        return 0
+    if args.cmd == "edge-offload":
+        from weflow.edge_offload import ThinEdgeOffloadRouter
+
+        router = ThinEdgeOffloadRouter(forge_base_url=args.forge_url, node15_base_url=args.node15_url)
+        if args.action == "offload-plan":
+            _print_json(router.fetch_offload_plan())
+        elif args.action == "github-repo":
+            _print_json(router.query_github_repo(args.repo, resource=args.resource))
+        elif args.action == "owner-memory":
+            _print_json(router.fetch_owner_memory())
+        elif args.action == "compile-brief":
+            _print_json(router.compile_brief(args.project, args.goal or "Synchronize cluster status"))
+        elif args.action == "org-snapshots":
+            _print_json(router.fetch_org_snapshots())
+        elif args.action == "node15-telemetry":
+            _print_json(router.probe_node15_telemetry())
+        return 0
     if args.cmd == "federation-heartbeat":
+        from weflow.forge_bridge import AgentContinueFederationBridge
+
         bridge = AgentContinueFederationBridge(
             readyz_url=args.readyz_url,
             forge_register_url=args.forge_url,
             agent_id=args.agent_id,
         )
+        low_power = bool(args.low_power)
+        edge_mode = args.edge_mode.strip() or ("thin" if low_power else "")
+        ttl = int(args.heartbeat_ttl) if int(args.heartbeat_ttl) > 0 else (600 if low_power else None)
         if args.watch and not args.dry_run:
             max_ticks = int(args.max_ticks) if int(args.max_ticks) > 0 else None
             log_file = args.log_file.strip() or None
+            interval_s = float(args.interval) if float(args.interval) != 90.0 or not low_power else 240.0
+            on_tick = None if (low_power or args.quiet) else _print_json
             ticks = bridge.run_heartbeat_loop(
-                interval_s=float(args.interval),
+                interval_s=interval_s,
                 max_ticks=max_ticks,
                 log_file=log_file,
-                on_tick=_print_json,
+                on_tick=on_tick,
+                max_log_bytes=int(args.max_log_bytes),
+                compact_log=bool(args.compact_log or low_power),
+                adaptive_interval=bool(args.adaptive or low_power),
+                edge_mode=edge_mode,
+                heartbeat_ttl_s=ttl,
+                include_host_telemetry=low_power,
+                trim_working_set=low_power,
+                lower_priority=low_power,
             )
             return 0 if any(t.get("ok") for t in ticks) else 1
-        out = bridge.probe_and_register(dry_run=bool(args.dry_run))
+        out = bridge.probe_and_register(
+            dry_run=bool(args.dry_run),
+            edge_mode=edge_mode,
+            heartbeat_ttl_s=ttl,
+        )
         _print_json(out)
         return 0 if out.get("ok") else 1
     if args.cmd == "wechat-gateway":
+        from weflow.wechat import (
+            MockWeChatBackend,
+            SafetyPolicy,
+            WeChatEventStore,
+            WeChatGatewayServer,
+            WeChatSuperDriver,
+            Win32WeChatBackend,
+        )
+
         sdir = Path(args.state_dir)
         backend = MockWeChatBackend() if args.mock else Win32WeChatBackend()
         policy = SafetyPolicy(allow_all_chats=bool(args.allow_all_chats))
@@ -220,6 +296,57 @@ def main(argv: list[str] | None = None) -> int:
             srv.stop()
             drv.close()
         return 0
+
+    if args.cmd == "context-compile":
+        from weflow.context_compiler import DynamicContextCompiler, ProgressiveSkillRegistry, ScratchpadOffloader
+
+        sdir = Path(args.state_dir)
+        compiler = DynamicContextCompiler(ScratchpadOffloader(sdir / "scratch"), ProgressiveSkillRegistry())
+        res = compiler.compile(
+            role=args.role,
+            stage=args.stage,
+            token_budget=args.budget,
+            system_rules="Follow fail-closed RBAC & EGM evidence requirements.",
+            workspace_facts=args.facts,
+            history=[],
+            intent=args.intent,
+        )
+        _print_json(res.to_dict())
+        return 0
+    if args.cmd == "agentops-eval":
+        from weflow.agentops import EvalReport, GoldenEvalFlywheel, TrajectoryStore
+
+        sdir = Path(args.state_dir)
+        store = TrajectoryStore(sdir / "agentops.db")
+        fly = GoldenEvalFlywheel(store)
+        harvested = fly.harvest_badcases_to_golden()
+        base = EvalReport(10, int(round(args.baseline_pass * 10)), args.baseline_pass, 0, 0, 100.0, 1000.0)
+        cand = EvalReport(10, int(round(args.candidate_pass * 10)), args.candidate_pass, 0, 0, 95.0, 980.0)
+        gate = fly.evaluate_evolution_candidate(base, cand, prescription=args.prescription)
+        _print_json({"harvested_golden": len(harvested), "stats": store.stats(), "gate": gate.to_dict()})
+        return 0
+    if args.cmd == "cend-sku-plan":
+        from weflow.c_end_studio import plan_sku_drop
+
+        _print_json(plan_sku_drop(args.ip, args.brief, category=args.category, sku_count=args.count))
+        return 0
+    if args.cmd == "cend-video-series":
+        from weflow.c_end_studio import CEndSeriesVideoOrchestrator, plan_sku_drop
+        from weflow.distribution.connectors import SocialDistributionHub
+
+        sdir = Path(args.state_dir)
+        dist = SocialDistributionHub(db_path=sdir / "distribution.db")
+        drop = plan_sku_drop(args.ip, args.brief, category=args.category, sku_count=args.episodes)
+        orch = CEndSeriesVideoOrchestrator(dist_hub=dist)
+        _print_json(orch.plan_series_promo_video(args.ip, drop, episodes=args.episodes))
+        return 0
+
+    from weflow.distribution.connectors import SocialDistributionHub
+    from weflow.git_pool.coordinator import ConcurrentGitCoordinator
+    from weflow.harness_proxy import HarnessedAgentProxy, serve_harness_http
+    from weflow.mcp_server import WeFlowMCPServer
+    from weflow.multimodal.studio import MultimodalStudio
+    from weflow.rag.engine import HybridRAGStore, validate_hard_guardrails
 
     sdir = Path(args.state_dir)
     rag = HybridRAGStore(db_path=sdir / "rag.db")
@@ -272,32 +399,6 @@ def main(argv: list[str] | None = None) -> int:
         WeFlowMCPServer(rag=rag, studio=studio, dist=dist, git_coord=git_c).serve_stdio()
     elif args.cmd == "serve":
         serve_harness_http(HarnessedAgentProxy(rag_store=rag, studio=studio, dist_hub=dist), host=args.host, port=args.port)
-    elif args.cmd == "context-compile":
-        compiler = DynamicContextCompiler(ScratchpadOffloader(sdir / "scratch"), ProgressiveSkillRegistry())
-        res = compiler.compile(
-            role=args.role,
-            stage=args.stage,
-            token_budget=args.budget,
-            system_rules="Follow fail-closed RBAC & EGM evidence requirements.",
-            workspace_facts=args.facts,
-            history=[],
-            intent=args.intent,
-        )
-        _print_json(res.to_dict())
-    elif args.cmd == "agentops-eval":
-        store = TrajectoryStore(sdir / "agentops.db")
-        fly = GoldenEvalFlywheel(store)
-        harvested = fly.harvest_badcases_to_golden()
-        base = EvalReport(10, int(round(args.baseline_pass * 10)), args.baseline_pass, 0, 0, 100.0, 1000.0)
-        cand = EvalReport(10, int(round(args.candidate_pass * 10)), args.candidate_pass, 0, 0, 95.0, 980.0)
-        gate = fly.evaluate_evolution_candidate(base, cand, prescription=args.prescription)
-        _print_json({"harvested_golden": len(harvested), "stats": store.stats(), "gate": gate.to_dict()})
-    elif args.cmd == "cend-sku-plan":
-        _print_json(plan_sku_drop(args.ip, args.brief, category=args.category, sku_count=args.count))
-    elif args.cmd == "cend-video-series":
-        drop = plan_sku_drop(args.ip, args.brief, category=args.category, sku_count=args.episodes)
-        orch = CEndSeriesVideoOrchestrator(dist_hub=dist)
-        _print_json(orch.plan_series_promo_video(args.ip, drop, episodes=args.episodes))
     return 0
 
 

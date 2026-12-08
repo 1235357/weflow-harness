@@ -1,4 +1,10 @@
 """Forge Bridge subpackage: 3-Tier 1M Failover LLM Router, A2A Bus, B2B Co-Driver Hub & LoopForge RSI."""
+from ..edge_heartbeat import (
+    apply_windows_low_power_mode,
+    collect_windows_edge_telemetry,
+    trim_process_working_set,
+)
+from ..edge_offload import ThinEdgeOffloadRouter
 from .a2a_hub import build_agent_card, sign_payload, translate_for_client, verify_signature
 from .b2b_codriver import (
     ActorLease,
@@ -41,10 +47,14 @@ __all__ = [
     "ReplyDedupeGuard",
     "RoutingMode",
     "TestTierRecord",
+    "ThinEdgeOffloadRouter",
+    "apply_windows_low_power_mode",
     "build_agent_card",
+    "collect_windows_edge_telemetry",
     "probe_agent_continue_readyz",
     "sanitize_for_client",
     "sign_payload",
     "translate_for_client",
+    "trim_process_working_set",
     "verify_signature",
 ]
