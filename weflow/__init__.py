@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.3.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.4.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.3.0"
+__version__ = "5.4.0"
 
 from .models import (
     AgentProfile,
@@ -67,6 +67,7 @@ from .wechat import (
     PopoutWindowManager,
     ProactiveEventBus,
     SafetyPolicy,
+    SenderIdentityResolver,
     WECHAT_CAPABILITY_MATRIX,
     WeChatBackend,
     WeChatCapabilityUnsupportedError,
@@ -120,7 +121,9 @@ from .forge_bridge import (
     BridgeCompatibilityProfile,
     LocalFederationHub,
     LocalRSIEngine,
+    probe_agent_continue_readyz,
 )
+from .rsi import GrassRSIDiagnostician
 
 __all__ = [
     "__version__",
@@ -150,6 +153,7 @@ __all__ = [
     "GatewayMode",
     "GoldenCase",
     "GoldenEvalFlywheel",
+    "GrassRSIDiagnostician",
     "HARNESS_PROFILES",
     "HarnessedAgentProxy",
     "HybridRAGStore",
@@ -176,6 +180,7 @@ __all__ = [
     "RealPhotoAnchorViolation",
     "SafetyPolicy",
     "ScratchpadOffloader",
+    "SenderIdentityResolver",
     "SkillCard",
     "SkillDiscoveryResult",
     "SkuCategorySpec",
@@ -217,6 +222,7 @@ __all__ = [
     "list_capabilities",
     "parse_member_count",
     "plan_sku_drop",
+    "probe_agent_continue_readyz",
     "redact_sensitive",
     "tail_anchor",
     "validate_completion",

@@ -13,6 +13,7 @@ from .federation_client import (
     BridgeCompatibilityProfile,
     LocalFederationHub,
     LocalRSIEngine,
+    probe_agent_continue_readyz,
 )
 from .llm_failover import FailoverRouter, ModelTier, RoutingMode
 from .loopforge_rsi import LoopForgeRSIHub, LoopSOP, RSIPrescription
@@ -33,6 +34,7 @@ __all__ = [
     "RoutingMode",
     "TestTierRecord",
     "build_agent_card",
+    "probe_agent_continue_readyz",
     "sanitize_for_client",
     "sign_payload",
     "translate_for_client",

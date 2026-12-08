@@ -446,3 +446,69 @@ class ProactiveEventBus:
                 (max(1, min(200, int(limit))),),
             ).fetchall()
         return [dict(r) for r in rows]
+
+
+class SenderIdentityResolver:
+    """Honest sender identity & 1:1 DM resolution protecting group chats from UIA quirks.
+
+    Guarantees:
+    - Registered group chats (`registered_groups`) are NEVER misclassified as 1:1 DMs
+      even if desktop UIA reports `is_group=False`.
+    - Known 1:1 DMs (`dm:` prefix, `is_dm=True`, or ContactDirectory hit outside groups)
+      are marked `trigger_exempt=True` and inherit contact/display identity.
+    - Group chats without explicit UIA sender metadata return `confidence="unknown"` instead
+      of guessing a speaker from the group name.
+    """
+
+    @staticmethod
+    def resolve(
+        event: dict[str, Any],
+        *,
+        registered_groups: set[str] | tuple[str, ...] | list[str] | None = None,
+        contact_dir: ContactDirectory | None = None,
+    ) -> dict[str, Any]:
+        chat = str(event.get("chat_name") or event.get("chat_id") or "").strip()
+        sid = str(event.get("sender_id") or "").strip()
+        sname = str(event.get("sender_name") or "").strip()
+        sdisp = str(event.get("sender_display") or "").strip()
+
+        group_set = {str(g).strip() for g in (registered_groups or ()) if str(g).strip()}
+        is_registered_group = chat in group_set
+
+        matched_contact: dict[str, Any] | None = None
+        if contact_dir is not None and not is_registered_group:
+            lookup_key = sid or chat
+            matched_contact = (
+                contact_dir.get_contact(lookup_key)
+                or contact_dir.find_by_alias(chat)
+                or (contact_dir.find_by_alias(sname) if sname else None)
+            )
+
+        explicit_dm = bool(
+            chat.startswith("dm:")
+            or (not is_registered_group and bool(event.get("is_dm")))
+            or (not is_registered_group and event.get("is_group") is False and matched_contact is not None)
+        )
+        is_dm = explicit_dm and not is_registered_group
+
+        if is_dm:
+            name = (matched_contact or {}).get("display_name") or sname or sdisp or (chat[3:] if chat.startswith("dm:") else chat)
+            cid = (matched_contact or {}).get("contact_id") or sid or (f"wx_dm:{name}" if name else "")
+            return {
+                "is_dm": True,
+                "sender_id": cid,
+                "sender_name": name or "unknown",
+                "confidence": "verified" if matched_contact else "display_name",
+                "trigger_exempt": True,
+                "contact": matched_contact,
+            }
+
+        resolved_name = sname or sdisp
+        return {
+            "is_dm": False,
+            "sender_id": sid,
+            "sender_name": resolved_name,
+            "confidence": "verified" if sid else ("display_name" if resolved_name else "unknown"),
+            "trigger_exempt": False,
+            "contact": matched_contact,
+        }

@@ -8,6 +8,7 @@ from .contact_context import (
     ContactDirectory,
     ProactiveEventBus,
     SEVERITY_RANK,
+    SenderIdentityResolver,
     VALID_TRUST_TIERS,
 )
 from .driver import PopoutWindowManager, WeChatSuperDriver
@@ -45,6 +46,7 @@ __all__ = [
     "ProactiveEventBus",
     "SEVERITY_RANK",
     "SafetyPolicy",
+    "SenderIdentityResolver",
     "VALID_TRUST_TIERS",
     "WECHAT_CAPABILITY_MATRIX",
     "WeChatBackend",

@@ -1,9 +1,9 @@
-"""WeFlow-Harness v5.3.0 — External Agent Federation & Autonomous RSI Bridge.
+"""WeFlow-Harness v5.4.0 — External Agent Federation & Autonomous RSI Bridge.
 
 Bridges standalone OSS WeFlow-Harness with:
-- Spartina Forge Phase J Federation & RSI endpoints (`/api/v1/federation/*`, `/api/v1/rsi/*`)
-- Colleague's AgentContinue v4.3.0 (`127.0.0.1:39140/mcp`, 26 tools, `tunnel-client v0.0.22`)
-- Dot (OpenAI cloud/browser Computer Use) & Gemini (Streamable-HTTP MCP / stdio)
+- Spartina Forge Phase J/K Super-Agent, Federation & 24/7 RSI Daemon (`/api/v1/super-agent/*`, `/api/v1/federation/*`, `/api/v1/rsi/*`)
+- Colleague's AgentContinue v4.4.0 Multi-Assistant Connector Hub (`127.0.0.1:39140/mcp`, `/readyz`, 26 tools)
+- ChatGPT / Dot, Google Gemini, Anthropic Claude, and DeepSeek / Kimi / GLM / MiniMax
 """
 from __future__ import annotations
 
@@ -35,27 +35,40 @@ class BridgeCompatibilityProfile:
 
 AGENT_CONTINUE_PROFILES: tuple[BridgeCompatibilityProfile, ...] = (
     BridgeCompatibilityProfile(
-        product="AgentContinue v4.3.0 (Windows Companion Bridge)",
-        protocol="MCP 2025-11-25 Streamable HTTP / stdio",
+        product="AgentContinue v4.4.0 Multi-Assistant Connector Hub (Windows Companion)",
+        protocol="MCP 2025-11-25 Streamable HTTP /readyz + OAuth 2.1 PKCE / Bearer",
         endpoint_hint="http://127.0.0.1:39140/mcp",
         capabilities=("windows_powershell", "research_ssh", "desktop_ui_tree", "desktop_screenshot", "computer_use"),
-        auth_mode="OAuth 2.1 PKCE (S256) or Bearer acb_...",
+        auth_mode="OAuth 2.1 PKCE (Dot/Gemini/Claude) or Bearer acb_... (DeepSeek/Kimi/GLM/MiniMax)",
     ),
     BridgeCompatibilityProfile(
-        product="ChatGPT / Dot Cloud Computer Use",
-        protocol="OpenAI Secure Tunnel + Forge SSH Bridge CLI",
+        product="ChatGPT / Dot & Google Gemini / Anthropic Claude Cloud Connectors",
+        protocol="OpenAI Tunnel + Gemini/Claude Web MCP + Opt-in Cloudflare/Tailscale HTTPS",
         endpoint_hint="research_ssh(zye-18) -> scripts/forge-agent-bridge.py",
         capabilities=("social_browser", "computer_use", "research_rsi"),
-        auth_mode="OpenAI Org Tunnel + Forge API Token",
+        auth_mode="OAuth 2.1 PKCE / OpenAI Tunnel + Forge API Token",
     ),
     BridgeCompatibilityProfile(
-        product="Gemini / Claude / Codex / OpenCode MCP",
-        protocol="Streamable-HTTP MCP :8030 + stdio `weflow mcp`",
+        product="DeepSeek / Kimi / GLM / MiniMax / Codex / OpenCode MCP",
+        protocol="Streamable-HTTP MCP :8030 (67 tools) + stdio `weflow mcp` (30 tools)",
         endpoint_hint="http://127.0.0.1:8030/mcp",
-        capabilities=("coding_pr", "research_rsi", "aigc_media_drop"),
+        capabilities=("coding_pr", "research_rsi", "aigc_media_drop", "super_agent_orchestration"),
         auth_mode="Bearer FORGE_MCP_TOKEN / stdio",
     ),
 )
+
+
+def probe_agent_continue_readyz(
+    url: str = "http://127.0.0.1:39140/readyz",
+    timeout_s: float = 2.0,
+) -> dict[str, Any]:
+    """Read-only probe for local AgentContinue v4.4.0 `/readyz` companion status."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout_s) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            return {"reachable": resp.status == 200, "url": url, "status": resp.status, "payload": payload}
+    except Exception as exc:
+        return {"reachable": False, "url": url, "error": type(exc).__name__}
 
 
 class LocalFederationHub:

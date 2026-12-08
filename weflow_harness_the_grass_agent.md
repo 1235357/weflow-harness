@@ -1,7 +1,7 @@
-# WeFlow-Harness v5.3.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
+# WeFlow-Harness v5.4.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
 
-> **版本**：`v5.3.0`（可运行开源生产级框架 · `30` 项本地 MCP 工具 · `.18` / `.141` / `.15` 集群 `63` 项生产 MCP 工具实装同步版）  
-> **参考工程体系**：`aliyun/ai-agent-handbook`（全生命周期 `Agent = Model + Harness`）、`Tencent/LoopForge`（分权 SOP + `0-Token` 确定性门禁 + 受控 RSI）、`DeepSeek dsh-superagent`（事件驱动极速路由）、`AgentContinue v4.3.0`（Windows MCP + OpenAI Tunnel + Computer Use 伴侣桥）与 `studio.spartina.tech`（C 端数字商品与系列短视频增长引擎）
+> **版本**：`v5.4.0`（可运行开源生产级框架 · `30` 项本地 MCP 工具 · `.18` / `.141` / `.15` 集群 `67` 项生产 MCP 工具实装同步版）  
+> **参考工程体系**：`aliyun/ai-agent-handbook`（全生命周期 `Agent = Model + Harness`）、`Tencent/LoopForge`（分权 SOP + `0-Token` 确定性门禁 + 受控 RSI）、`DeepSeek dsh-superagent`（事件驱动极速路由）、`AgentContinue v4.4.0`（Multi-Assistant Connector Hub: ChatGPT/Dot + Google Gemini + Anthropic Claude + DeepSeek/Kimi/GLM/MiniMax）与 `studio.spartina.tech`（C 端数字商品与系列短视频增长引擎）
 
 ---
 
@@ -67,3 +67,11 @@ python -m weflow.cli mcp
 python -m weflow.cli wechat-probe
 python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 ```
+
+---
+
+## 四、 `v5.4.0` 升级说明（同步 Spartina Forge Phase K 与 Grass 实机强化）
+
+- **微信身份解析与群隔离保护（`SenderIdentityResolver`）**：严格防止 UIA `is_group=False` 异常把已登记群聊误路由为免 `@` 私聊，仅对受信任 1:1 DM 开启免 `@` 触发并保留真实未知回退。
+- **Grass 运行态 RSI 诊断器（`GrassRSIDiagnostician`）**：基于真实消息与项目绑定指标计算 `sender_unknown_rate`、待审批积压与仓库缺失项，仅输出 `proposal_only` 审计处方，严禁自改生产代码。
+- **`AgentContinue v4.4.0` Multi-Assistant Hub 协同**：统一适配 ChatGPT/Dot、Google Gemini、Anthropic Claude、DeepSeek/Kimi/GLM/MiniMax，支持 `/readyz` 就绪探针并与 `.18` Forge Phase K Super-Agent Main Bot（11 只读工具 + 8 受控动作 + 67 MCP 工具 + 24/7 RSI 守护线程）对齐。

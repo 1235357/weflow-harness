@@ -49,7 +49,7 @@ def test_v53_contact_dm_isolation_and_proactive_events(tmp_path: Path):
 
 
 def test_v53_federation_hub_rsi_and_30_mcp_tools(tmp_path: Path):
-    assert weflow.__version__ == "5.3.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")) >= (5, 3, 0)
     clock_t = [1_700_000_000.0]
     hub = LocalFederationHub(tmp_path / "fed.db", clock=lambda: clock_t[0])
     hub.register_agent("dot-win", "dot", ["social_browser", "computer_use"])
