@@ -1,4 +1,4 @@
-"""WeFlow-Harness v5.6.0 — External Agent Federation & Autonomous RSI Bridge.
+"""WeFlow-Harness v5.9.0 — External Agent Federation & Autonomous RSI Bridge.
 
 Bridges standalone OSS WeFlow-Harness with:
 - Spartina Forge Phase J-M Super-Agent, Federation, Ecosystem Observatory & 24/7 RSI Daemon (`/api/v1/super-agent/*`, `/api/v1/federation/*`, `/api/v1/ecosystem/*`, `/api/v1/rsi/*`)
@@ -323,3 +323,70 @@ class AgentFederationClient:
             "/api/v1/rsi/cycle",
             {"trigger": trigger, "max_new_proposals": max_new_proposals},
         )
+
+
+class AgentContinueFederationBridge:
+    """Bridges local Windows AgentContinue /readyz companion status into Spartina Forge Federation Hub."""
+
+    def __init__(
+        self,
+        *,
+        readyz_url: str = "http://127.0.0.1:39140/readyz",
+        forge_register_url: str = "http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register",
+        agent_id: str = "agentcontinue-win-v45",
+        bearer_token: str = "",
+        timeout_s: float = 8.0,
+    ) -> None:
+        self.readyz_url = readyz_url.strip()
+        self.forge_register_url = forge_register_url.strip()
+        self.agent_id = agent_id.strip() or "agentcontinue-win-v45"
+        self.bearer_token = bearer_token.strip()
+        self.timeout_s = float(timeout_s)
+
+    def probe_and_register(self, *, dry_run: bool = False) -> dict[str, Any]:
+        """Probe AgentContinue public /readyz metadata and register/heartbeat against Forge Federation."""
+        readyz = probe_agent_continue_readyz(url=self.readyz_url, timeout_s=min(4.0, self.timeout_s))
+        if not readyz.get("reachable"):
+            return {"ok": False, "registered": False, "stage": "readyz_unreachable", "readyz": readyz}
+        pl = readyz.get("payload") or {}
+        if not (pl.get("ok") and pl.get("ready")):
+            return {"ok": False, "registered": False, "stage": "readyz_not_ready", "readyz": readyz}
+
+        body = {
+            "agent_id": self.agent_id,
+            "agent_type": "agentcontinue",
+            "display_name": "AgentContinue v4.5.0 Windows Companion (Cloudflare Workers Relay)",
+            "capabilities": [
+                "windows_powershell",
+                "research_ssh",
+                "desktop_ui_tree",
+                "desktop_screenshot",
+                "computer_use",
+                "cloudflare_worker_relay",
+                "social_browser",
+            ],
+            "transport": "cloudflare_worker_relay",
+            "host_origin": str(pl.get("mcpUrl") or ""),
+            "metadata": {
+                "tools": int(pl.get("tools", 26)),
+                "tunnelMode": str(pl.get("tunnelMode") or "openai"),
+                "paused": bool(pl.get("paused", False)),
+                "relay_url": str(pl.get("mcpUrl") or ""),
+            },
+        }
+        if dry_run:
+            return {"ok": True, "registered": False, "dry_run": True, "readyz": pl, "payload": body}
+
+        headers = {"Content-Type": "application/json", "Accept": "application/json"}
+        if self.bearer_token:
+            headers["Authorization"] = f"Bearer {self.bearer_token}"
+            headers["X-Forge-Token"] = self.bearer_token
+        req = urllib.request.Request(
+            self.forge_register_url,
+            data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            reg = json.loads(resp.read().decode("utf-8"))
+        return {"ok": True, "registered": True, "readyz": pl, "forge_response": reg}

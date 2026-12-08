@@ -20,7 +20,8 @@ from weflow import (
 
 
 def test_v58_version_relay_spec_and_30_local_mcp_tools(tmp_path: Path):
-    assert weflow.__version__ == "5.8.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
+    assert ver_tuple >= (5, 8, 0)
     assert NODE15_DEFAULT_SPEC["version"] == "1.1.0"
     assert NODE15_DEFAULT_SPEC["endpoints"]["batch_4k_manifest"] == "/v1/media/batch-4k-manifest"
     assert AGENT_CONTINUE_V45_RELAY_SPEC["node22_ws_hardening_commit"] == "13231d6"

@@ -9,6 +9,7 @@ from .b2b_codriver import (
 )
 from .federation_client import (
     AGENT_CONTINUE_PROFILES,
+    AgentContinueFederationBridge,
     AgentFederationClient,
     BridgeCompatibilityProfile,
     LocalFederationHub,
@@ -21,6 +22,7 @@ from .loopforge_rsi import LoopForgeRSIHub, LoopSOP, RSIPrescription
 __all__ = [
     "AGENT_CONTINUE_PROFILES",
     "ActorLease",
+    "AgentContinueFederationBridge",
     "AgentFederationClient",
     "B2BCoDriverHub",
     "BridgeCompatibilityProfile",

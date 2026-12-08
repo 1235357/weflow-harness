@@ -111,3 +111,10 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 - **闭环 `0-Token` RSI 核验器（`weflow/rsi/reconciler.py`）**：新增 `ClosedLoopRSIReconciler`，基于实时 `0-Token` 谓词自动核销已自愈的 RSI 提案（如 `.15` Worker 在线、LoopForge 无待处理处方、Grass 调度连续成功、Issue `#17` 分离清单已生成）并自动解除高水位制动；同时诚实保留未解决项（如 Windows 微信未弹出独立窗口）。
 - **`.15 v1.1.0` 批量 4K/Preview 分离与 `WallMockIssue17ManifestBuilder`**：`Node15WorkerClient.batch_4k_manifest` 与 `WallMockIssue17ManifestBuilder.validate_manifest_separation` 强制校验商城公开预览（`shopify_product_media`）与付费 4K 下载交付（`shopify_digital_product_delivery`）在角色、可见性与 `SHA-256` 上严格隔离。
 - **`AgentContinue v4.5.0` 加固与 `.18` Forge Phase O 同步**：`AGENT_CONTINUE_V45_RELAY_SPEC` 记录 `node22_ws_hardening_commit="13231d6"`，与 `.18` Forge Phase O（**95 项生产 MCP 工具** + `/loops` 闭环核验按钮 + `/infra` Issue `#17` 实测面板）同步。
+
+---
+
+## 九、 `v5.9.0` 升级说明（同步 Spartina Forge Phase P Windows 实时联邦注册、零密钥 8 仓 GitHub 协同中枢与 `96` MCP 工具）
+
+- **Windows `AgentContinue v4.5.0` 联邦心跳桥（`weflow/forge_bridge/federation_client.py` + `weflow federation-heartbeat` CLI）**：新增 `AgentContinueFederationBridge`，仅读取本机 `:39140/readyz` 公开元数据与永久 Cloudflare Workers 中继地址，将 `agentcontinue-win-v45` 实时注册至 Forge 联邦调度总线，并触发 `ClosedLoopRSIReconciler` `0-Token` 闭环核销 `rsi_agentcontinue_worker_relay_federation`。
+- **零密钥 8 仓 GitHub 协同与 SPA 渲染加固**：配合 Forge Phase P 新增 `/api/v1/ecosystem/github-activity`（`96` 项生产 MCP 工具），在保持 Grass 最小权限零 PAT 隔离的前提下彻底消除 `HTTP 403` 观测盲区，并对 `/infra` SPA 状态读写进行全链路空安全加固。

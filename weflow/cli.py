@@ -12,6 +12,7 @@ from weflow.c_end_studio import C_END_SKU_CATALOG, CEndSeriesVideoOrchestrator, 
 from weflow.context_compiler import DynamicContextCompiler, ProgressiveSkillRegistry, ScratchpadOffloader
 from weflow.distribution.connectors import SocialDistributionHub
 from weflow.egm import run_egm_freeze, run_egm_packet, run_egm_verify
+from weflow.forge_bridge import AgentContinueFederationBridge
 from weflow.git_pool.coordinator import ConcurrentGitCoordinator
 from weflow.harness_proxy import HarnessedAgentProxy, serve_harness_http
 from weflow.mcp_server import WeFlowMCPServer
@@ -143,6 +144,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_cvid.add_argument("--category", default="4k_wallpaper_drop", choices=list(C_END_SKU_CATALOG.keys()))
     p_cvid.add_argument("--episodes", type=int, default=4)
 
+    p_fh = sub.add_parser("federation-heartbeat", help="Probe local AgentContinue /readyz and register heartbeat with Spartina Forge")
+    p_fh.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register")
+    p_fh.add_argument("--readyz-url", default="http://127.0.0.1:39140/readyz")
+    p_fh.add_argument("--agent-id", default="agentcontinue-win-v45")
+    p_fh.add_argument("--dry-run", action="store_true")
+
     return p
 
 
@@ -167,6 +174,15 @@ def main(argv: list[str] | None = None) -> int:
         caps = list_capabilities(category=args.category)
         _print_json({"count": len(caps), "db_access": "disabled-by-policy", "capabilities": caps})
         return 0
+    if args.cmd == "federation-heartbeat":
+        bridge = AgentContinueFederationBridge(
+            readyz_url=args.readyz_url,
+            forge_register_url=args.forge_url,
+            agent_id=args.agent_id,
+        )
+        out = bridge.probe_and_register(dry_run=bool(args.dry_run))
+        _print_json(out)
+        return 0 if out.get("ok") else 1
     if args.cmd == "wechat-gateway":
         sdir = Path(args.state_dir)
         backend = MockWeChatBackend() if args.mock else Win32WeChatBackend()

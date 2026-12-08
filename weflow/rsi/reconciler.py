@@ -46,6 +46,11 @@ class ClosedLoopRSIReconciler:
             if "wallmock_manifests_count" in sig and int(sig["wallmock_manifests_count"]) >= 1
             else None
         ),
+        "rsi_agentcontinue_worker_relay_federation": lambda sig: (
+            f"0-Token verified: federated_agents_online == {int(sig['federated_agents_online'])} >= 1"
+            if "federated_agents_online" in sig and int(sig["federated_agents_online"]) >= 1
+            else None
+        ),
     }
 
     @classmethod

@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.8.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.9.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.8.0"
+__version__ = "5.9.0"
 
 from .models import (
     AgentProfile,
@@ -117,6 +117,7 @@ from .c_end_studio import (
 )
 from .forge_bridge import (
     AGENT_CONTINUE_PROFILES,
+    AgentContinueFederationBridge,
     AgentFederationClient,
     BridgeCompatibilityProfile,
     LocalFederationHub,
@@ -151,6 +152,7 @@ __all__ = [
     "AGENT_CONTINUE_PROFILES",
     "AGENT_CONTINUE_V45_RELAY_SPEC",
     "ActionRisk",
+    "AgentContinueFederationBridge",
     "AgentFederationClient",
     "ALLOWED_DOMAINS_BY_ROLE",
     "AgentProfile",
