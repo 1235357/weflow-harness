@@ -1,10 +1,10 @@
-"""WeFlow-Harness v5.13.1 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.14.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
 import importlib
 from typing import Any
 
-__version__ = "5.13.1"
+__version__ = "5.14.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # .models
@@ -144,7 +144,9 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "AGENT_CONTINUE_V45_RELAY_SPEC": (".ecosystem", "AGENT_CONTINUE_V45_RELAY_SPEC"),
     "AGENT_CONTINUE_V46_RELAY_SPEC": (".ecosystem", "AGENT_CONTINUE_V46_RELAY_SPEC"),
     "B2BCrmPulseBuilder": (".ecosystem", "B2BCrmPulseBuilder"),
+    "CredentialHygieneAuditor": (".ecosystem", "CredentialHygieneAuditor"),
     "DotAutoAllowSafetyPolicy": (".ecosystem", "DotAutoAllowSafetyPolicy"),
+    "OrgExecutiveBriefBuilder": (".ecosystem", "OrgExecutiveBriefBuilder"),
     "ResearchEnterpriseObservatory": (".ecosystem", "ResearchEnterpriseObservatory"),
     "ResearchWorktreeAuditor": (".ecosystem", "ResearchWorktreeAuditor"),
     "SystemdHealthSentinel": (".ecosystem", "SystemdHealthSentinel"),

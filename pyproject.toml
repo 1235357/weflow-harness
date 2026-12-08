@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weflow-harness"
-version = "5.13.1"
-description = "WeFlow-Harness v5.13.1 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with PEP 562 Lazy-Loading, Zero-Dependency Thin-Edge Daemon & 3-Server Offload Router, Live .141 Heterogeneous Qwen3.8-Flash-Next Strata Bridge, OwnerIntentBriefClient, Universal Zero-Secret Forge GitHub Repo Proxy & ReplyDedupeGuard, AgentContinue v4.6.0 (cea641a) Smart Auto-Allow Safety Policy, Persistent Watchdog Heartbeat CLI, 0-Mutation ResearchWorktreeAuditor & Approval-Gated B2BCrmPulseBuilder, Anti-Flapping Closed-Loop 0-Token RSI Reconciler, Node-15 v1.1.0 Dual-Tier WallMock Issue #17 4K/Preview Separation Bridge, Full Ecosystem Observatory, Spartina Commerce & Growth OS, SenderIdentityResolver, Grass RSI, 4-Tier RBAC RAG, Multimodal/Video Studio, Concurrent Git Worktree Healer, EGM Gates, Win32/UIA WeChat Driver & 30-Tool MCP Server"
+version = "5.14.0"
+description = "WeFlow-Harness v5.14.0 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with PEP 562 Lazy-Loading, Zero-Dependency Thin-Edge Daemon & 3-Server Offload Router, Live .141 Heterogeneous Qwen3.8-Flash-Next Strata Bridge, 10-Rule Self-Learning OwnerIntentBriefClient, TRAE-Replacement Mission Dispatcher, Zero-Secret CredentialHygieneAuditor, 4-Question OrgExecutiveBriefBuilder, Universal Zero-Secret Forge GitHub Repo Proxy & ReplyDedupeGuard, AgentContinue v4.6.0 (cea641a) Smart Auto-Allow Safety Policy, Persistent Watchdog Heartbeat CLI, 0-Mutation ResearchWorktreeAuditor & Approval-Gated B2BCrmPulseBuilder, Anti-Flapping Closed-Loop 0-Token RSI Reconciler, Node-15 v1.1.0 Dual-Tier WallMock Issue #17 4K/Preview Separation Bridge, Full Ecosystem Observatory, Spartina Commerce & Growth OS, SenderIdentityResolver, Grass RSI, 4-Tier RBAC RAG, Multimodal/Video Studio, Concurrent Git Worktree Healer, EGM Gates, Win32/UIA WeChat Driver & 30-Tool MCP Server"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

@@ -753,3 +753,75 @@ class OwnerIntentBriefClient:
         )
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
             return json.loads(resp.read().decode("utf-8"))
+
+    def fetch_credential_hygiene(self) -> dict[str, Any]:
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/security/credential-hygiene",
+            headers=self._headers(),
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def fetch_org_executive_brief(self, *, probe_github: bool = False, stale_days: float = 7.0) -> dict[str, Any]:
+        qs = f"?probe_github={'true' if probe_github else 'false'}&stale_days={float(stale_days):g}"
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/ecosystem/org-executive-brief{qs}",
+            headers=self._headers(),
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def dispatch_mission(
+        self,
+        project_id: str,
+        goal: str,
+        *,
+        mode: str = "standard",
+        auto_enqueue_federation: bool = True,
+    ) -> dict[str, Any]:
+        body = json.dumps(
+            {
+                "project_id": project_id,
+                "goal": goal,
+                "mode": mode,
+                "auto_enqueue_federation": bool(auto_enqueue_federation),
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/owner-memory/dispatch-mission",
+            data=body,
+            headers=self._headers(json_body=True),
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def record_outcome_feedback(
+        self,
+        brief_id: str,
+        verdict: str,
+        summary: str,
+        *,
+        project_id: str = "",
+        learned_rule: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "brief_id": brief_id,
+            "verdict": verdict,
+            "summary": summary,
+            "project_id": project_id,
+        }
+        if learned_rule is not None:
+            payload["learned_rule"] = learned_rule
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/owner-memory/feedback",
+            data=body,
+            headers=self._headers(json_body=True),
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))

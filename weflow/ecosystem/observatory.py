@@ -1,7 +1,9 @@
-"""WeFlow-Harness v5.12.0 — Ecosystem Observatory, Self-Healing Sentinels, 0-Mutation Auditors & AgentContinue v4.6.0/v4.5.0 Relay Spec."""
+"""WeFlow-Harness v5.14.0 — Ecosystem Observatory, Credential Hygiene Auditor, 4-Question Org Brief, Self-Healing Sentinels, 0-Mutation Auditors & AgentContinue v4.6.0/v4.5.0 Relay Spec."""
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import re
 import secrets
 import subprocess
@@ -370,3 +372,110 @@ class B2BCrmPulseBuilder:
             (out_dir / f"b2b_crm_pulse_{pulse_id}.json").write_text(text, encoding="utf-8")
             (out_dir / "b2b_crm_pulse_latest.json").write_text(text, encoding="utf-8")
         return payload
+
+
+class CredentialHygieneAuditor:
+    """Read-only zero-secret auditor checking git remotes for embedded PATs & Grass env isolation."""
+
+    _CRED_RE = re.compile(r"(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|://([^/@\s:]+):([^/@\s]+)@)")
+
+    @classmethod
+    def audit_workspace(
+        cls,
+        workspace_root: str | Path,
+        *,
+        env: dict[str, str] | None = None,
+    ) -> dict[str, Any]:
+        ws = Path(workspace_root)
+        scanned_repos = 0
+        flagged_repos: list[dict[str, Any]] = []
+        if ws.exists():
+            for child in sorted(ws.iterdir()):
+                if not child.is_dir() or not (child / ".git").exists():
+                    continue
+                scanned_repos += 1
+                try:
+                    proc = subprocess.run(
+                        ["git", "-C", str(child), "remote", "-v"],
+                        capture_output=True,
+                        text=True,
+                        timeout=3.0,
+                        check=False,
+                    )
+                    out = proc.stdout or ""
+                except Exception:
+                    out = ""
+                fps: list[str] = []
+                remotes_hit: list[str] = []
+                for line in out.splitlines():
+                    rname = (line.split() or ["unknown"])[0]
+                    for m in cls._CRED_RE.finditer(line):
+                        fp = hashlib.sha256(m.group(0).encode("utf-8")).hexdigest()[:12]
+                        if fp not in fps:
+                            fps.append(fp)
+                        if rname not in remotes_hit:
+                            remotes_hit.append(rname)
+                if fps:
+                    flagged_repos.append({
+                        "repo": child.name,
+                        "remotes": remotes_hit,
+                        "fingerprint_sha256_12": fps,
+                        "readonly_untouched": True,
+                    })
+
+        chk_env = dict(os.environ if env is None else env)
+        has_secret = bool((chk_env.get("GITHUB_TOKEN") or "").strip() or (chk_env.get("GH_TOKEN") or "").strip())
+        return {
+            "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "readonly": True,
+            "zero_secret_redacted": True,
+            "scanned_repos": scanned_repos,
+            "flagged_count": len(flagged_repos),
+            "flagged_repos": flagged_repos,
+            "grass_zero_secret_ok": not has_secret,
+            "remediation_doc": "Spartina-Technology/Grass/docs/CREDENTIAL_REMEDIATION.md",
+        }
+
+
+class OrgExecutiveBriefBuilder:
+    """Partitions org project snapshots into 7-day active vs stalled and answers 4 executive questions."""
+
+    @staticmethod
+    def build_brief(
+        projects: list[dict[str, Any]],
+        *,
+        stale_days: float = 7.0,
+        hygiene: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        max_h = float(stale_days) * 24.0
+        active_7d: list[dict[str, Any]] = []
+        stalled: list[dict[str, Any]] = []
+        for p in projects:
+            age_h = (p.get("staleness_flags") or {}).get("freshest_age_hours")
+            if age_h is None and "freshest_age_hours" in p:
+                age_h = p.get("freshest_age_hours")
+            if age_h is not None and float(age_h) <= max_h:
+                active_7d.append(p)
+            else:
+                stalled.append(p)
+
+        hyg = dict(hygiene or {"flagged_count": 0, "scanned_repos": 0, "grass_zero_secret_ok": True})
+        lines = [
+            f"# Organization Executive Brief (4-Question Digest · {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})",
+            f"1. **Active Projects Total**: `{len(projects)}`",
+            f"2. **Active Within {int(stale_days)} Days (`{len(active_7d)}`)**: "
+            + (", ".join(str(x.get("project_id")) for x in active_7d) or "none"),
+            f"3. **Stalled Over {int(stale_days)} Days (`{len(stalled)}`)**: "
+            + (", ".join(str(x.get("project_id")) for x in stalled) or "none"),
+            f"4. **Security & Zero-Secret Hygiene**: `grass_zero_secret_ok={hyg.get('grass_zero_secret_ok')}`, flagged=`{hyg.get('flagged_count')}` / `{hyg.get('scanned_repos')}`",
+        ]
+        return {
+            "stale_threshold_days": float(stale_days),
+            "total_projects": len(projects),
+            "active_7d_count": len(active_7d),
+            "active_7d_projects": active_7d,
+            "stalled_count": len(stalled),
+            "stalled_projects": stalled,
+            "credential_hygiene": hyg,
+            "markdown": "\n".join(lines),
+        }
