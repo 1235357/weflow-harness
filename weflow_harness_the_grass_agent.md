@@ -103,3 +103,11 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 - **`.18` 语音 / 音乐 / ASR / 视频引擎目录与 C 端 4K 前置门禁**：
   - `VoiceMusicVideoCatalog`：建模 `.18` `CosyVoice-300M-Instruct`（TTS）、`ACE-Step`（音乐生成）、`Whisper`（ASR）、`FFmpeg/FFprobe v7.0.2` 与 `Video Engine (:8021)` 组件就绪汇总。
   - `Storefront4KPreflightGate`：确定性 `0-Token` 门禁 `G_4K_RES_STRICT_V2`，强制校验 `>= 2160x3840` 与 `blurDataURL` 后再分发或上架 `wallmock-storefront`，并与 `.18` Forge Phase N（**90 项生产 MCP 工具** + 6 条 `/api/v1/aigc/*` 路由 + `/infra` 交互式 `.15` 4K 实测面板 + `@node15` / `@wallmock`）全面同步。
+
+---
+
+## 八、 `v5.8.0` 升级说明（同步 Spartina Forge Phase O 闭环自愈 RSI、Issue `#17` 双层分离与 `95` MCP 工具）
+
+- **闭环 `0-Token` RSI 核验器（`weflow/rsi/reconciler.py`）**：新增 `ClosedLoopRSIReconciler`，基于实时 `0-Token` 谓词自动核销已自愈的 RSI 提案（如 `.15` Worker 在线、LoopForge 无待处理处方、Grass 调度连续成功、Issue `#17` 分离清单已生成）并自动解除高水位制动；同时诚实保留未解决项（如 Windows 微信未弹出独立窗口）。
+- **`.15 v1.1.0` 批量 4K/Preview 分离与 `WallMockIssue17ManifestBuilder`**：`Node15WorkerClient.batch_4k_manifest` 与 `WallMockIssue17ManifestBuilder.validate_manifest_separation` 强制校验商城公开预览（`shopify_product_media`）与付费 4K 下载交付（`shopify_digital_product_delivery`）在角色、可见性与 `SHA-256` 上严格隔离。
+- **`AgentContinue v4.5.0` 加固与 `.18` Forge Phase O 同步**：`AGENT_CONTINUE_V45_RELAY_SPEC` 记录 `node22_ws_hardening_commit="13231d6"`，与 `.18` Forge Phase O（**95 项生产 MCP 工具** + `/loops` 闭环核验按钮 + `/infra` Issue `#17` 实测面板）同步。

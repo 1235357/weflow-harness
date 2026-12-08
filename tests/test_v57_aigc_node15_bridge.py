@@ -19,7 +19,8 @@ from weflow import (
 
 
 def test_v57_version_spec_and_local_30_mcp_tools_preserved(tmp_path: Path):
-    assert weflow.__version__ == "5.7.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
+    assert ver_tuple >= (5, 7, 0)
     assert NODE15_DEFAULT_SPEC["base_url"] == "http://192.168.51.15:8775"
     assert NODE15_DEFAULT_SPEC["gpu_count"] == 8
     assert NODE15_DEFAULT_SPEC["vram_total_gb"] == 208.0

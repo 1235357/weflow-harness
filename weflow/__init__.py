@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.7.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.8.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.7.0"
+__version__ = "5.8.0"
 
 from .models import (
     AgentProfile,
@@ -123,7 +123,7 @@ from .forge_bridge import (
     LocalRSIEngine,
     probe_agent_continue_readyz,
 )
-from .rsi import GrassRSIDiagnostician
+from .rsi import ClosedLoopRSIReconciler, GrassRSIDiagnostician
 from .commerce import (
     BUSINESS_UNITS,
     CreativeAttributionLedger,
@@ -143,6 +143,7 @@ from .aigc_bridge import (
     Node15WorkerClient,
     Storefront4KPreflightGate,
     VoiceMusicVideoCatalog,
+    WallMockIssue17ManifestBuilder,
 )
 
 __all__ = [
@@ -160,6 +161,7 @@ __all__ = [
     "CapabilitySpec",
     "ChatWindowInfo",
     "ClientProfile",
+    "ClosedLoopRSIReconciler",
     "ComfyUIPoolClient",
     "CompiledContext",
     "ConcurrentGitCoordinator",
@@ -225,6 +227,7 @@ __all__ = [
     "VisionVLMClient",
     "VoiceMusicVideoCatalog",
     "WECHAT_CAPABILITY_MATRIX",
+    "WallMockIssue17ManifestBuilder",
     "WeChatBackend",
     "WeChatCapabilityUnsupportedError",
     "WeChatContact",

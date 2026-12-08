@@ -1,4 +1,4 @@
-"""AIGC Production Bridge & Live Node-15 8-GPU 4K/Audio Worker Client (WeFlow-Harness v5.7.0)."""
+"""AIGC Production Bridge & Live Node-15 8-GPU 4K/Audio Worker Client (WeFlow-Harness v5.8.0)."""
 from __future__ import annotations
 
 import json
@@ -11,6 +11,7 @@ NODE15_DEFAULT_SPEC: dict[str, Any] = {
     "port": 8775,
     "base_url": "http://192.168.51.15:8775",
     "service": "spartina-node15-worker",
+    "version": "1.1.0",
     "gpu_count": 8,
     "gpu_inventory": "6x RTX 3090 + 2x Tesla V100S",
     "vram_total_gb": 208.0,
@@ -20,6 +21,7 @@ NODE15_DEFAULT_SPEC: dict[str, Any] = {
         "health": "/health",
         "telemetry": "/v1/telemetry",
         "upscale_4k": "/v1/media/upscale-4k",
+        "batch_4k_manifest": "/v1/media/batch-4k-manifest",
         "audio_inspect": "/v1/media/audio-inspect",
     },
 }
@@ -184,3 +186,63 @@ class Node15WorkerClient:
             {"wav_b64": wav_b64},
             timeout_s=timeout_s,
         )
+
+    def batch_4k_manifest(
+        self,
+        items: list[dict[str, Any]],
+        *,
+        manifest_name: str = "wallmock-issue17-4k",
+        target_width: int = 2160,
+        target_height: int = 3840,
+        preview_width: int = 720,
+        preview_height: int = 1280,
+        output_format: str = "webp",
+        timeout_s: float = 30.0,
+    ) -> dict[str, Any]:
+        """Generate dual-tier WallMock Issue #17 storefront preview + 4K delivery manifest on Node-15."""
+        return self._request_json(
+            "/v1/media/batch-4k-manifest",
+            {
+                "manifest_name": manifest_name,
+                "items": list(items),
+                "target_width": int(target_width),
+                "target_height": int(target_height),
+                "preview_width": int(preview_width),
+                "preview_height": int(preview_height),
+                "output_format": output_format,
+            },
+            timeout_s=timeout_s,
+        )
+
+
+class WallMockIssue17ManifestBuilder:
+    """0-Token validator enforcing WallMock Issue #17 Preview vs 4K Delivery media separation."""
+
+    SCHEMA = "wallmock.issue17.media_source_of_truth.v1"
+
+    @classmethod
+    def validate_manifest_separation(cls, manifest_dict: dict[str, Any]) -> dict[str, Any]:
+        """Verify shopify_product_media vs shopify_digital_product_delivery isolation and 4K gate."""
+        items = list(manifest_dict.get("items") or [])
+        violations: list[str] = []
+        if not items:
+            violations.append("manifest contains no items")
+        for it in items:
+            aid = it.get("asset_id", "unknown")
+            prev = it.get("storefront_preview") or {}
+            dl = it.get("downloadable_asset") or {}
+            if prev.get("role") != "shopify_product_media" or prev.get("public_visible") is not True:
+                violations.append(f"{aid}: invalid storefront_preview role or visibility")
+            if dl.get("role") != "shopify_digital_product_delivery" or dl.get("public_visible") is not False:
+                violations.append(f"{aid}: downloadable_asset must be non-public shopify_digital_product_delivery")
+            if not dl.get("meets_4k_gate"):
+                violations.append(f"{aid}: downloadable_asset failed G_4K_RES_STRICT_V2")
+            if not prev.get("sha256") or not dl.get("sha256") or prev.get("sha256") == dl.get("sha256"):
+                violations.append(f"{aid}: downloadable_asset sha256 must differ from storefront_preview")
+        return {
+            "schema": cls.SCHEMA,
+            "zero_token": True,
+            "passed": len(violations) == 0,
+            "item_count": len(items),
+            "violations": violations,
+        }

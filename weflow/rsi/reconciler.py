@@ -1,0 +1,93 @@
+"""Closed-Loop Self-Verifying RSI Reconciler (WeFlow-Harness v5.8.0)."""
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+
+class ClosedLoopRSIReconciler:
+    """Deterministic 0-Token verifier that auto-closes healed RSI proposals and releases watermark brakes."""
+
+    PREDICATES: dict[str, Callable[[dict[str, Any]], str | None]] = {
+        "rsi_loopforge_prescriptions_review": lambda sig: (
+            "0-Token verified: loopforge_pending_prescriptions == 0"
+            if "loopforge_pending_prescriptions" in sig and int(sig["loopforge_pending_prescriptions"]) == 0
+            else None
+        ),
+        "rsi_node15_aigc_worker_blueprint": lambda sig: (
+            f"0-Token verified: node15_worker_online == True ({sig.get('node15_vram_free_gb', 208.0)} GB free, v{sig.get('node15_worker_version', '1.1.0')})"
+            if sig.get("node15_worker_online") is True
+            else None
+        ),
+        "rsi_grass_schedule_self_heal": lambda sig: (
+            f"0-Token verified: grass_health_ok == True & latest {int(sig['grass_recent_schedule_runs'])} scheduler runs 100% success"
+            if (
+                sig.get("grass_health_ok") is True
+                and sig.get("grass_recent_schedule_fails") is not None
+                and int(sig["grass_recent_schedule_fails"]) == 0
+                and int(sig.get("grass_recent_schedule_runs", 0)) >= 1
+            )
+            else None
+        ),
+        "rsi_wechat_popout_window_needed": lambda sig: (
+            f"0-Token verified: Windows WeChat popout window active (count={int(sig['wechat_popout_count'])})"
+            if sig.get("wechat_window_found") is True and int(sig.get("wechat_popout_count", 0)) >= 1
+            else None
+        ),
+        "rsi_systemd_unit_recovery": lambda sig: (
+            "0-Token verified: 0 failed systemd units"
+            if "failed_systemd_units" in sig
+            and isinstance(sig["failed_systemd_units"], list)
+            and len(sig["failed_systemd_units"]) == 0
+            else None
+        ),
+        "rsi_wallmock_issue17_4k_separation": lambda sig: (
+            f"0-Token verified: {int(sig['wallmock_manifests_count'])} Issue #17 4K/Preview manifests generated"
+            if "wallmock_manifests_count" in sig and int(sig["wallmock_manifests_count"]) >= 1
+            else None
+        ),
+    }
+
+    @classmethod
+    def reconcile(
+        cls,
+        open_proposals: list[dict[str, Any]],
+        signals: dict[str, Any],
+        *,
+        max_open_proposals: int = 6,
+    ) -> dict[str, Any]:
+        """Evaluate open proposals against live signals and return resolved vs remaining open items."""
+        resolved_items: list[dict[str, Any]] = []
+        remaining_open: list[dict[str, Any]] = []
+
+        for prop in open_proposals:
+            status = str(prop.get("status", "proposed"))
+            if status not in ("proposed", "approved"):
+                continue
+            dkey = str(prop.get("dedupe_key", ""))
+            pred = cls.PREDICATES.get(dkey)
+            evidence = pred(signals) if pred is not None else None
+            if evidence:
+                resolved_items.append(
+                    {
+                        **prop,
+                        "status": "resolved_verified",
+                        "evidence": evidence,
+                    }
+                )
+            else:
+                remaining_open.append(dict(prop))
+
+        open_before = len(resolved_items) + len(remaining_open)
+        open_after = len(remaining_open)
+        brake_released = bool(open_before >= max_open_proposals and open_after < max_open_proposals)
+        return {
+            "ok": True,
+            "reconciled_count": len(resolved_items),
+            "reconciled_ids": [p.get("proposal_id", "") for p in resolved_items],
+            "resolved_items": resolved_items,
+            "remaining_open": remaining_open,
+            "open_before": open_before,
+            "open_after": open_after,
+            "brake_released": brake_released,
+        }

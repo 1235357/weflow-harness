@@ -8,6 +8,7 @@ AGENT_CONTINUE_V45_RELAY_SPEC: dict[str, Any] = {
     "local_mcp_url": "http://127.0.0.1:39140/mcp",
     "readyz_url": "http://127.0.0.1:39140/readyz",
     "tools_count": 26,
+    "node22_ws_hardening_commit": "13231d6",
     "relay_providers": (
         "cloudflare-worker",
         "openai",
