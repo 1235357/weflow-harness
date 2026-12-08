@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.4.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.5.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.4.0"
+__version__ = "5.5.0"
 
 from .models import (
     AgentProfile,
@@ -124,6 +124,14 @@ from .forge_bridge import (
     probe_agent_continue_readyz,
 )
 from .rsi import GrassRSIDiagnostician
+from .commerce import (
+    BUSINESS_UNITS,
+    CreativeAttributionLedger,
+    FORBIDDEN_DEMO_MARKERS,
+    NINE_AGENT_COMMERCE_MATRIX,
+    SEASONAL_FRESH_CALENDAR,
+    UnitEconomicsCalculator,
+)
 
 __all__ = [
     "__version__",
@@ -132,6 +140,7 @@ __all__ = [
     "AgentFederationClient",
     "ALLOWED_DOMAINS_BY_ROLE",
     "AgentProfile",
+    "BUSINESS_UNITS",
     "BridgeCompatibilityProfile",
     "C_END_SKU_CATALOG",
     "CEndSeriesVideoOrchestrator",
@@ -142,12 +151,14 @@ __all__ = [
     "CompiledContext",
     "ConcurrentGitCoordinator",
     "ContactDirectory",
+    "CreativeAttributionLedger",
     "DEFAULT_SKILL_CARDS",
     "DynamicContextCompiler",
     "EGMGateError",
     "EvalMode",
     "EvalReport",
     "EvolutionGateDecision",
+    "FORBIDDEN_DEMO_MARKERS",
     "FORBIDDEN_FINANCIAL_ACTIONS",
     "GateVerdict",
     "GatewayMode",
@@ -169,6 +180,7 @@ __all__ = [
     "MemoryDomain",
     "MockWeChatBackend",
     "MultimodalStudio",
+    "NINE_AGENT_COMMERCE_MATRIX",
     "OffloadedArtifact",
     "PinterestConnector",
     "PolicySnapshot",
@@ -178,6 +190,7 @@ __all__ = [
     "ProvenanceLockError",
     "PublicationGateError",
     "RealPhotoAnchorViolation",
+    "SEASONAL_FRESH_CALENDAR",
     "SafetyPolicy",
     "ScratchpadOffloader",
     "SenderIdentityResolver",
@@ -190,6 +203,7 @@ __all__ = [
     "TicketState",
     "TrajectoryStore",
     "Trigger",
+    "UnitEconomicsCalculator",
     "VisionVLMClient",
     "WECHAT_CAPABILITY_MATRIX",
     "WeChatBackend",

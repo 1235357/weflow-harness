@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weflow-harness"
-version = "5.4.0"
-description = "WeFlow-Harness v5.4.0 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with SenderIdentityResolver & Group Isolation, Grass RSI Diagnostician, AgentContinue v4.4.0 Multi-Assistant Connector Hub (ChatGPT/Dot, Gemini, Claude, DeepSeek), Dual-Scope 1:1 DM & Proactive Event Bus, 24/7 RSI Daemon Sync, 4-Tier Fail-Closed RBAC Hybrid RAG, Closed-Loop Multimodal & C-End SKU/Series Video Studio, Concurrent Git Worktree Auto-Healer, EGM Gates, Pure-Win32/UIA WeChat Super-Driver, OpenAI Proxy, CLI & 30-Tool MCP Server"
+version = "5.5.0"
+description = "WeFlow-Harness v5.5.0 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with Spartina Commerce & Growth OS (3 BUs x 9 Agents, Creative+Commerce RSI, Dual-Mode Unit Economics, Verified Ledger rejecting DEMO/MOCK), SenderIdentityResolver & Group Isolation, Grass RSI Diagnostician, AgentContinue v4.4.0 Multi-Assistant Hub, Dual-Scope 1:1 DM & Proactive Event Bus, 24/7 RSI Daemon Sync, 4-Tier Fail-Closed RBAC Hybrid RAG, Closed-Loop Multimodal & C-End SKU/Series Video Studio, Concurrent Git Worktree Auto-Healer, EGM Gates, Pure-Win32/UIA WeChat Super-Driver, OpenAI Proxy, CLI & 30-Tool MCP Server"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

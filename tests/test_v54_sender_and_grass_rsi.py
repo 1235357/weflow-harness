@@ -9,7 +9,7 @@ from weflow.forge_bridge import AGENT_CONTINUE_PROFILES, AgentFederationClient
 
 
 def test_v54_version_and_agentcontinue_v44_profiles():
-    assert weflow.__version__ == "5.4.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")) >= (5, 4, 0)
     products = " | ".join(p.product for p in AGENT_CONTINUE_PROFILES)
     assert "v4.4.0" in products
     assert "Gemini" in products
