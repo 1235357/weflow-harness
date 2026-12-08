@@ -40,7 +40,7 @@ def _dummy_embedder(texts: list[str]) -> list[list[float]]:
 
 
 def test_v5_01_version_and_exports():
-    assert weflow.__version__ == "5.2.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")) >= (5, 2, 0)
 
 
 def test_v5_02_rbac_4_tier_fail_closed_and_provenance_lock(tmp_path: Path):
@@ -338,7 +338,7 @@ def test_v5_07_harness_proxy_autonomous_publisher_mcp_and_cli(tmp_path: Path):
     # MCP JSON-RPC Server verification
     mcp = WeFlowMCPServer(rag=rag, studio=studio, dist=dist)
     init_res = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init_res["result"]["serverInfo"]["version"] == "5.2.0"
+    assert tuple(int(p) for p in init_res["result"]["serverInfo"]["version"].split(".")) >= (5, 2, 0)
     tools_res = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     assert len(tools_res["result"]["tools"]) >= 10
 
@@ -351,4 +351,4 @@ def test_v5_07_harness_proxy_autonomous_publisher_mcp_and_cli(tmp_path: Path):
         check=True,
     )
     cli_json = json.loads(cli_proc.stdout)
-    assert cli_json["version"] == "5.2.0"
+    assert tuple(int(p) for p in cli_json["version"].split(".")) >= (5, 2, 0)

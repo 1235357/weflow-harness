@@ -7,15 +7,26 @@ from .b2b_codriver import (
     TestTierRecord,
     sanitize_for_client,
 )
+from .federation_client import (
+    AGENT_CONTINUE_PROFILES,
+    AgentFederationClient,
+    BridgeCompatibilityProfile,
+    LocalFederationHub,
+    LocalRSIEngine,
+)
 from .llm_failover import FailoverRouter, ModelTier, RoutingMode
 from .loopforge_rsi import LoopForgeRSIHub, LoopSOP, RSIPrescription
 
 __all__ = [
+    "AGENT_CONTINUE_PROFILES",
     "ActorLease",
+    "AgentFederationClient",
     "B2BCoDriverHub",
+    "BridgeCompatibilityProfile",
     "DecisionBlocker",
     "FailoverRouter",
-    "LoopForgeRSIHub",
+    "LocalFederationHub",
+    "LocalRSIEngine",
     "LoopSOP",
     "ModelTier",
     "RSIPrescription",

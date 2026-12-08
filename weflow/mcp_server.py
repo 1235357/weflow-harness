@@ -19,7 +19,8 @@ from weflow.egm import run_egm_packet, run_egm_verify
 from weflow.git_pool.coordinator import ConcurrentGitCoordinator
 from weflow.multimodal.studio import MultimodalStudio
 from weflow.rag.engine import HybridRAGStore, validate_hard_guardrails
-from weflow.wechat import WeChatSuperDriver
+from weflow.forge_bridge import AgentFederationClient, LocalFederationHub, LocalRSIEngine
+from weflow.wechat import ContactDirectory, ProactiveEventBus, WeChatSuperDriver
 
 
 class WeFlowMCPServer:
@@ -35,6 +36,10 @@ class WeFlowMCPServer:
         wechat_driver: WeChatSuperDriver | None = None,
         compiler: DynamicContextCompiler | None = None,
         trace_store: TrajectoryStore | None = None,
+        contacts: ContactDirectory | None = None,
+        event_bus: ProactiveEventBus | None = None,
+        fed_hub: LocalFederationHub | None = None,
+        rsi_engine: LocalRSIEngine | None = None,
     ) -> None:
         self.rag = rag or HybridRAGStore()
         self.studio = studio or MultimodalStudio(rag_store=self.rag)
@@ -45,6 +50,10 @@ class WeFlowMCPServer:
         self.trace_store = trace_store or TrajectoryStore(".weflow/agentops.db")
         self.flywheel = GoldenEvalFlywheel(self.trace_store)
         self.cend_video = CEndSeriesVideoOrchestrator(dist_hub=self.dist)
+        self.contacts = contacts or ContactDirectory(".weflow/contacts.db")
+        self.event_bus = event_bus or ProactiveEventBus(".weflow/events.db")
+        self.fed_hub = fed_hub or LocalFederationHub(".weflow/federation.db")
+        self.rsi_engine = rsi_engine or LocalRSIEngine(".weflow/rsi.db")
         self._tools: dict[str, tuple[dict[str, Any], Callable[[dict[str, Any]], Any]]] = {}
         self._register_tools()
 
@@ -378,6 +387,139 @@ class WeFlowMCPServer:
                 platforms=tuple(a.get("platforms") or ("xiaohongshu", "douyin", "instagram_reels", "pinterest")),
             ),
         )
+        self._add(
+            "wechat_upsert_contact",
+            "Upsert WeChat contact identity with trust_tier (internal/client_verified/public_lead) and bound_projects.",
+            {
+                "contact_id": {"type": "string"},
+                "display_name": {"type": "string"},
+                "wechat_alias": {"type": "string"},
+                "role": {"type": "string"},
+                "trust_tier": {"type": "string"},
+                "bound_projects": {"type": "array", "items": {"type": "string"}},
+            },
+            ["contact_id", "display_name"],
+            lambda a: self.contacts.upsert_contact(
+                str(a["contact_id"]),
+                str(a["display_name"]),
+                wechat_alias=str(a.get("wechat_alias", "")),
+                role=str(a.get("role", "client")),
+                trust_tier=str(a.get("trust_tier", "client_verified")),
+                bound_projects=a.get("bound_projects"),
+            ),
+        )
+        self._add(
+            "wechat_resolve_dm_context",
+            "Resolve isolated 1:1 DM private namespaces and RBAC global namespaces for a conversation.",
+            {
+                "conversation_id": {"type": "string"},
+                "sender_id": {"type": "string"},
+                "is_dm": {"type": "boolean"},
+            },
+            ["conversation_id"],
+            lambda a: self.contacts.resolve_context_scopes(
+                str(a["conversation_id"]),
+                sender_id=str(a.get("sender_id", "")),
+                is_dm=bool(a.get("is_dm", False)),
+            ),
+        )
+        self._add(
+            "wechat_friend_accepted",
+            "Handle new WeChat friend acceptance: register isolated dm:<contact_id> route & welcome prompt.",
+            {
+                "contact_id": {"type": "string"},
+                "display_name": {"type": "string"},
+                "role": {"type": "string"},
+                "trust_tier": {"type": "string"},
+                "bound_projects": {"type": "array", "items": {"type": "string"}},
+            },
+            ["contact_id", "display_name"],
+            lambda a: self.contacts.on_friend_accepted(
+                str(a["contact_id"]),
+                str(a["display_name"]),
+                role=str(a.get("role", "lead")),
+                trust_tier=str(a.get("trust_tier", "client_verified")),
+                bound_projects=a.get("bound_projects"),
+            ),
+        )
+        self._add(
+            "wechat_emit_proactive_event",
+            "Register an optional proactive rule or emit an event through the debounced approval-gated trigger bus.",
+            {
+                "event_type": {"type": "string"},
+                "title": {"type": "string"},
+                "body": {"type": "string"},
+                "severity": {"type": "string"},
+                "event_key": {"type": "string"},
+                "rule_target_chat": {"type": "string"},
+                "require_approval": {"type": "boolean"},
+            },
+            ["event_type", "title"],
+            lambda a: self._mcp_emit_event(a),
+        )
+        self._add(
+            "forge_federation_claim_work",
+            "Register external agent (Dot/Gemini/AgentContinue) & atomically claim capability-matched work from Federation Hub.",
+            {
+                "agent_id": {"type": "string"},
+                "agent_type": {"type": "string"},
+                "capabilities": {"type": "array", "items": {"type": "string"}},
+                "enqueue_title": {"type": "string"},
+                "enqueue_kind": {"type": "string"},
+            },
+            ["agent_id"],
+            lambda a: self._mcp_fed_claim(a),
+        )
+        self._add(
+            "forge_rsi_trigger_cycle",
+            "Trigger a bounded autonomous RSI exploration cycle with duplicate & watermark-brake protection.",
+            {
+                "trigger": {"type": "string"},
+                "max_new_proposals": {"type": "integer"},
+                "include_compatibility_matrix": {"type": "boolean"},
+            },
+            [],
+            lambda a: self._mcp_rsi_cycle(a),
+        )
+
+    def _mcp_emit_event(self, a: dict[str, Any]) -> dict[str, Any]:
+        if a.get("rule_target_chat"):
+            self.event_bus.upsert_rule(
+                f"rule_{a['rule_target_chat']}",
+                str(a["event_type"]),
+                str(a["rule_target_chat"]),
+                min_severity=str(a.get("severity", "info")),
+                require_approval=bool(a.get("require_approval", True)),
+            )
+        return self.event_bus.emit_event(
+            str(a["event_type"]),
+            str(a["title"]),
+            body=str(a.get("body", "")),
+            severity=str(a.get("severity", "info")),
+            event_key=str(a.get("event_key", "")),
+        )
+
+    def _mcp_fed_claim(self, a: dict[str, Any]) -> dict[str, Any]:
+        aid = str(a["agent_id"])
+        caps = list(a.get("capabilities") or [])
+        self.fed_hub.register_agent(aid, str(a.get("agent_type", "external")), caps)
+        if a.get("enqueue_title"):
+            self.fed_hub.enqueue_work(
+                str(a["enqueue_title"]),
+                kind=str(a.get("enqueue_kind", "general")),
+                required_capabilities=caps,
+            )
+        work = self.fed_hub.claim_work(aid, capabilities=caps or None)
+        return {"claimed": work is not None, "work": work}
+
+    def _mcp_rsi_cycle(self, a: dict[str, Any]) -> dict[str, Any]:
+        res = self.rsi_engine.run_cycle(
+            trigger=str(a.get("trigger", "mcp_probe")),
+            max_new=int(a.get("max_new_proposals", 2)),
+        )
+        if bool(a.get("include_compatibility_matrix", True)):
+            res["compatibility_matrix"] = AgentFederationClient().compatibility_matrix()
+        return res
 
     def _mcp_trace_record(self, a: dict[str, Any]) -> dict[str, Any]:
         tid = self.trace_store.start_trace(

@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.2.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.3.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.2.0"
+__version__ = "5.3.0"
 
 from .models import (
     AgentProfile,
@@ -60,10 +60,12 @@ from .wechat import (
     CapabilitySpec,
     ChatWindowInfo,
     ClientProfile,
+    ContactDirectory,
     FORBIDDEN_FINANCIAL_ACTIONS,
     GatewayMode,
     MockWeChatBackend,
     PopoutWindowManager,
+    ProactiveEventBus,
     SafetyPolicy,
     WECHAT_CAPABILITY_MATRIX,
     WeChatBackend,
@@ -112,12 +114,22 @@ from .c_end_studio import (
     SkuCategorySpec,
     plan_sku_drop,
 )
+from .forge_bridge import (
+    AGENT_CONTINUE_PROFILES,
+    AgentFederationClient,
+    BridgeCompatibilityProfile,
+    LocalFederationHub,
+    LocalRSIEngine,
+)
 
 __all__ = [
     "__version__",
+    "AGENT_CONTINUE_PROFILES",
     "ActionRisk",
+    "AgentFederationClient",
     "ALLOWED_DOMAINS_BY_ROLE",
     "AgentProfile",
+    "BridgeCompatibilityProfile",
     "C_END_SKU_CATALOG",
     "CEndSeriesVideoOrchestrator",
     "CapabilitySpec",
@@ -126,6 +138,7 @@ __all__ = [
     "ComfyUIPoolClient",
     "CompiledContext",
     "ConcurrentGitCoordinator",
+    "ContactDirectory",
     "DEFAULT_SKILL_CARDS",
     "DynamicContextCompiler",
     "EGMGateError",
@@ -143,6 +156,8 @@ __all__ = [
     "InlineSpillCard",
     "InstagramGraphConnector",
     "LinkedInPostsConnector",
+    "LocalFederationHub",
+    "LocalRSIEngine",
     "Mandate",
     "MediaAsset",
     "MediaTask",
@@ -154,6 +169,7 @@ __all__ = [
     "PinterestConnector",
     "PolicySnapshot",
     "PopoutWindowManager",
+    "ProactiveEventBus",
     "ProgressiveSkillRegistry",
     "ProvenanceLockError",
     "PublicationGateError",

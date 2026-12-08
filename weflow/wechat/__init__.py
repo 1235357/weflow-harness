@@ -4,6 +4,12 @@ from __future__ import annotations
 from .anchor import WeChatEventStore, fingerprint_item, tail_anchor
 from .anti_ban import SafetyPolicy, WeChatSafetyShield
 from .backends import MockWeChatBackend, WeChatBackend, Win32WeChatBackend
+from .contact_context import (
+    ContactDirectory,
+    ProactiveEventBus,
+    SEVERITY_RANK,
+    VALID_TRUST_TIERS,
+)
 from .driver import PopoutWindowManager, WeChatSuperDriver
 from .gateway_server import WeChatGatewayServer
 from .models import (
@@ -31,11 +37,15 @@ __all__ = [
     "CapabilitySpec",
     "ChatWindowInfo",
     "ClientProfile",
+    "ContactDirectory",
     "FORBIDDEN_FINANCIAL_ACTIONS",
     "GatewayMode",
     "MockWeChatBackend",
     "PopoutWindowManager",
+    "ProactiveEventBus",
+    "SEVERITY_RANK",
     "SafetyPolicy",
+    "VALID_TRUST_TIERS",
     "WECHAT_CAPABILITY_MATRIX",
     "WeChatBackend",
     "WeChatCapabilityUnsupportedError",

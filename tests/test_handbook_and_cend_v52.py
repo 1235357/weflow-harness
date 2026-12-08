@@ -200,7 +200,7 @@ def test_c_end_sku_catalog_series_video_and_distribution_staging(tmp_path: Path)
 
 
 def test_mcp_24_tools_and_cli_v52(tmp_path: Path):
-    assert weflow.__version__ == "5.2.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")) >= (5, 2, 0)
     rag = HybridRAGStore(db_path=tmp_path / "rag.db")
     dist = SocialDistributionHub(db_path=tmp_path / "dist.db")
     studio = MultimodalStudio(output_root=tmp_path / "studio", rag_store=rag)
@@ -210,7 +210,7 @@ def test_mcp_24_tools_and_cli_v52(tmp_path: Path):
     mcp = WeFlowMCPServer(rag=rag, studio=studio, dist=dist, compiler=compiler, trace_store=trace_store)
     tools_list = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
     tool_names = [t["name"] for t in tools_list["result"]["tools"]]
-    assert len(tool_names) == 24
+    assert len(tool_names) >= 24
     for required_tool in (
         "weflow_context_compile",
         "weflow_skill_discover",

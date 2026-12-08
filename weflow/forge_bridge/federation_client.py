@@ -1,0 +1,312 @@
+"""WeFlow-Harness v5.3.0 — External Agent Federation & Autonomous RSI Bridge.
+
+Bridges standalone OSS WeFlow-Harness with:
+- Spartina Forge Phase J Federation & RSI endpoints (`/api/v1/federation/*`, `/api/v1/rsi/*`)
+- Colleague's AgentContinue v4.3.0 (`127.0.0.1:39140/mcp`, 26 tools, `tunnel-client v0.0.22`)
+- Dot (OpenAI cloud/browser Computer Use) & Gemini (Streamable-HTTP MCP / stdio)
+"""
+from __future__ import annotations
+
+import hmac
+import json
+import secrets
+import sqlite3
+import threading
+import time
+import urllib.request
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+
+@dataclass(frozen=True)
+class BridgeCompatibilityProfile:
+    """Protocol compatibility descriptor for AgentContinue / Dot / Gemini / Codex / Claude."""
+
+    product: str
+    protocol: str
+    endpoint_hint: str
+    capabilities: tuple[str, ...]
+    auth_mode: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+AGENT_CONTINUE_PROFILES: tuple[BridgeCompatibilityProfile, ...] = (
+    BridgeCompatibilityProfile(
+        product="AgentContinue v4.3.0 (Windows Companion Bridge)",
+        protocol="MCP 2025-11-25 Streamable HTTP / stdio",
+        endpoint_hint="http://127.0.0.1:39140/mcp",
+        capabilities=("windows_powershell", "research_ssh", "desktop_ui_tree", "desktop_screenshot", "computer_use"),
+        auth_mode="OAuth 2.1 PKCE (S256) or Bearer acb_...",
+    ),
+    BridgeCompatibilityProfile(
+        product="ChatGPT / Dot Cloud Computer Use",
+        protocol="OpenAI Secure Tunnel + Forge SSH Bridge CLI",
+        endpoint_hint="research_ssh(zye-18) -> scripts/forge-agent-bridge.py",
+        capabilities=("social_browser", "computer_use", "research_rsi"),
+        auth_mode="OpenAI Org Tunnel + Forge API Token",
+    ),
+    BridgeCompatibilityProfile(
+        product="Gemini / Claude / Codex / OpenCode MCP",
+        protocol="Streamable-HTTP MCP :8030 + stdio `weflow mcp`",
+        endpoint_hint="http://127.0.0.1:8030/mcp",
+        capabilities=("coding_pr", "research_rsi", "aigc_media_drop"),
+        auth_mode="Bearer FORGE_MCP_TOKEN / stdio",
+    ),
+)
+
+
+class LocalFederationHub:
+    """Self-contained SQLite capability-matched work claim & lease hub."""
+
+    def __init__(self, db_path: str | Path = ".weflow/federation.db", *, clock=None) -> None:
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self._clock = clock or time.time
+        self._lock = threading.Lock()
+        self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        self._conn.row_factory = sqlite3.Row
+        self._conn.execute("PRAGMA journal_mode=WAL")
+        self._init_schema()
+
+    def _init_schema(self) -> None:
+        with self._lock:
+            self._conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS fed_agents (
+                    agent_id TEXT PRIMARY KEY,
+                    agent_type TEXT NOT NULL,
+                    capabilities_json TEXT NOT NULL,
+                    last_seen_at REAL NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS fed_work (
+                    work_id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    kind TEXT NOT NULL,
+                    required_capabilities_json TEXT NOT NULL,
+                    priority INTEGER NOT NULL DEFAULT 50,
+                    status TEXT NOT NULL DEFAULT 'queued',
+                    claimed_by TEXT NOT NULL DEFAULT '',
+                    lease_token TEXT NOT NULL DEFAULT '',
+                    lease_ttl_s INTEGER NOT NULL DEFAULT 600,
+                    lease_expires_at REAL NOT NULL DEFAULT 0.0,
+                    summary TEXT NOT NULL DEFAULT '',
+                    proof_urls_json TEXT NOT NULL DEFAULT '[]',
+                    created_at REAL NOT NULL
+                );
+                """
+            )
+            self._conn.commit()
+
+    def close(self) -> None:
+        with self._lock:
+            self._conn.close()
+
+    def register_agent(self, agent_id: str, agent_type: str = "external", capabilities: list[str] | None = None) -> dict[str, Any]:
+        caps = sorted({str(c).strip() for c in (capabilities or []) if str(c).strip()})
+        now = float(self._clock())
+        with self._lock:
+            self._conn.execute(
+                "INSERT OR REPLACE INTO fed_agents VALUES (?,?,?,?)",
+                (agent_id, agent_type, json.dumps(caps, ensure_ascii=False), now),
+            )
+            self._conn.commit()
+        return {"agent_id": agent_id, "agent_type": agent_type, "capabilities": caps}
+
+    def enqueue_work(
+        self,
+        title: str,
+        *,
+        kind: str = "general",
+        required_capabilities: list[str] | None = None,
+        priority: int = 50,
+        lease_ttl_s: int = 600,
+    ) -> dict[str, Any]:
+        wid = f"fedw_{secrets.token_hex(6)}"
+        caps = sorted({str(c).strip() for c in (required_capabilities or []) if str(c).strip()})
+        now = float(self._clock())
+        with self._lock:
+            self._conn.execute(
+                "INSERT INTO fed_work (work_id, title, kind, required_capabilities_json, priority, status, lease_ttl_s, created_at) VALUES (?,?,?,?,?,?,?,?)",
+                (wid, title, kind, json.dumps(caps, ensure_ascii=False), int(priority), "queued", max(30, int(lease_ttl_s)), now),
+            )
+            self._conn.commit()
+        return {"work_id": wid, "title": title, "kind": kind, "required_capabilities": caps, "status": "queued"}
+
+    def reclaim_expired(self) -> int:
+        now = float(self._clock())
+        with self._lock:
+            cur = self._conn.execute(
+                "UPDATE fed_work SET status='queued', claimed_by='', lease_token='', lease_expires_at=0.0 WHERE status='claimed' AND lease_expires_at > 0 AND lease_expires_at <= ?",
+                (now,),
+            )
+            self._conn.commit()
+            return int(cur.rowcount)
+
+    def claim_work(self, agent_id: str, capabilities: list[str] | None = None) -> dict[str, Any] | None:
+        self.reclaim_expired()
+        now = float(self._clock())
+        with self._lock:
+            if capabilities is not None:
+                caps = {str(c).strip() for c in capabilities}
+            else:
+                arow = self._conn.execute("SELECT capabilities_json FROM fed_agents WHERE agent_id=?", (agent_id,)).fetchone()
+                caps = set(json.loads(arow["capabilities_json"] or "[]")) if arow else set()
+            rows = self._conn.execute(
+                "SELECT * FROM fed_work WHERE status='queued' ORDER BY priority DESC, rowid ASC"
+            ).fetchall()
+            for r in rows:
+                req = set(json.loads(r["required_capabilities_json"] or "[]"))
+                if req.issubset(caps):
+                    tok = f"lease_{secrets.token_urlsafe(16)}"
+                    exp = now + float(r["lease_ttl_s"])
+                    self._conn.execute(
+                        "UPDATE fed_work SET status='claimed', claimed_by=?, lease_token=?, lease_expires_at=? WHERE work_id=?",
+                        (agent_id, tok, exp, r["work_id"]),
+                    )
+                    self._conn.commit()
+                    return {
+                        "work_id": r["work_id"],
+                        "title": r["title"],
+                        "kind": r["kind"],
+                        "claimed_by": agent_id,
+                        "lease_token": tok,
+                        "lease_expires_at": exp,
+                    }
+        return None
+
+    def complete_work(
+        self,
+        work_id: str,
+        agent_id: str,
+        lease_token: str,
+        *,
+        summary: str = "",
+        proof_urls: list[str] | None = None,
+    ) -> dict[str, Any]:
+        with self._lock:
+            row = self._conn.execute("SELECT * FROM fed_work WHERE work_id=?", (work_id,)).fetchone()
+            if not row:
+                raise KeyError("work not found")
+            if row["claimed_by"] != agent_id or not hmac.compare_digest(row["lease_token"], lease_token):
+                raise PermissionError("invalid lease")
+            self._conn.execute(
+                "UPDATE fed_work SET status='completed', lease_token='', lease_expires_at=0.0, summary=?, proof_urls_json=? WHERE work_id=?",
+                (summary, json.dumps(proof_urls or [], ensure_ascii=False), work_id),
+            )
+            self._conn.commit()
+        return {"ok": True, "work_id": work_id, "status": "completed", "summary": summary, "proof_urls": proof_urls or []}
+
+
+class LocalRSIEngine:
+    """Bounded 24/7 idle-exploration & proposal-brake engine."""
+
+    def __init__(self, db_path: str | Path = ".weflow/rsi.db", *, max_open: int = 6) -> None:
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.max_open = max(1, int(max_open))
+        self._lock = threading.Lock()
+        self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        self._conn.row_factory = sqlite3.Row
+        self._conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS rsi_proposals (
+                proposal_id TEXT PRIMARY KEY,
+                dedupe_key TEXT NOT NULL,
+                title TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                target_executor TEXT NOT NULL,
+                priority INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'proposed'
+            )
+            """
+        )
+        self._conn.commit()
+
+    def close(self) -> None:
+        with self._lock:
+            self._conn.close()
+
+    def run_cycle(self, trigger: str = "idle_probe", max_new: int = 2) -> dict[str, Any]:
+        candidates = [
+            ("rsi_dot_cend_drop", "生成 C 端 6-SKU 推广包并派发 Dot 浏览器社媒发布", "social_computer_use", "dot_computer_use", 85),
+            ("rsi_agentops_golden", "从 AgentOps 异常轨迹提取 Golden Regression Cases", "research_rsi", "forge_worker", 80),
+            ("rsi_node_offload", "评估多节点算力池与 499 超时稳定性审计", "coding_pr", "gemini_mcp", 75),
+        ]
+        with self._lock:
+            open_cnt = int(
+                self._conn.execute("SELECT COUNT(*) FROM rsi_proposals WHERE status IN ('proposed', 'approved')").fetchone()[0]
+            )
+            if open_cnt >= self.max_open:
+                return {"ok": True, "trigger": trigger, "brake_engaged": True, "open_proposals": open_cnt, "proposals_created": 0, "created": []}
+            seen = {r[0] for r in self._conn.execute("SELECT dedupe_key FROM rsi_proposals WHERE status IN ('proposed','approved','dispatched')").fetchall()}
+            budget = min(max(1, int(max_new)), self.max_open - open_cnt)
+            created: list[dict[str, Any]] = []
+            for key, title, kind, executor, prio in candidates:
+                if len(created) >= budget:
+                    break
+                if key in seen:
+                    continue
+                pid = f"rsip_{secrets.token_hex(5)}"
+                self._conn.execute(
+                    "INSERT INTO rsi_proposals VALUES (?,?,?,?,?,?,?)",
+                    (pid, key, title, kind, executor, prio, "proposed"),
+                )
+                seen.add(key)
+                created.append({"proposal_id": pid, "title": title, "kind": kind, "target_executor": executor, "priority": prio})
+            self._conn.commit()
+            return {
+                "ok": True,
+                "trigger": trigger,
+                "brake_engaged": False,
+                "open_proposals": open_cnt + len(created),
+                "proposals_created": len(created),
+                "created": created,
+            }
+
+
+class AgentFederationClient:
+    """Thin HTTP client connecting WeFlow agents to live Spartina Forge `/api/v1/federation/*` & `/api/v1/rsi/*`."""
+
+    def __init__(self, base_url: str = "http://127.0.0.1:8767", token: str = "") -> None:
+        self.base_url = base_url.rstrip("/")
+        self.token = token.strip()
+
+    def compatibility_matrix(self) -> list[dict[str, Any]]:
+        return [p.to_dict() for p in AGENT_CONTINUE_PROFILES]
+
+    def _request(self, method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+        headers = {"Accept": "application/json"}
+        if self.token:
+            headers["X-Forge-Token"] = self.token
+            headers["Authorization"] = f"Bearer {self.token}"
+        data = None
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+            data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(f"{self.base_url}{path}", data=data, headers=headers, method=method)
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def register_agent(self, agent_id: str, agent_type: str, capabilities: list[str]) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/v1/federation/agents/register",
+            {"agent_id": agent_id, "agent_type": agent_type, "capabilities": capabilities},
+        )
+
+    def claim_work(self, agent_id: str, capabilities: list[str] | None = None) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/v1/federation/work/claim",
+            {"agent_id": agent_id, "capabilities": capabilities},
+        )
+
+    def run_rsi_cycle(self, trigger: str = "weflow_client", max_new_proposals: int = 3) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/v1/rsi/cycle",
+            {"trigger": trigger, "max_new_proposals": max_new_proposals},
+        )

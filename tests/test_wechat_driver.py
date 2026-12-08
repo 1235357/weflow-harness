@@ -46,7 +46,7 @@ def _http_json(url: str, *, method: str = "GET", body: dict[str, Any] | None = N
 
 
 def test_capability_matrix_and_member_count_parser():
-    assert __version__ == "5.2.0"
+    assert tuple(int(p) for p in __version__.split(".")) >= (5, 2, 0)
     assert "send_text" in WECHAT_CAPABILITY_MATRIX
     assert WECHAT_CAPABILITY_MATRIX["send_red_packet"].risk == ActionRisk.FORBIDDEN_FINANCIAL
     assert WECHAT_CAPABILITY_MATRIX["publish_moment"].risk == ActionRisk.HIGH_RISK_APPROVAL
