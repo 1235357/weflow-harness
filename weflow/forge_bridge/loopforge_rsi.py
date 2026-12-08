@@ -1,8 +1,9 @@
-"""LoopForge Engineering RSI & Watermark-Braked Autonomous Loop Engine (WeFlow-Harness v4.3).
+"""LoopForge Engineering RSI & Watermark-Braked Autonomous Loop Engine (WeFlow-Harness v5.0).
 
-Combines Tencent LoopForge's proven engineering governance primitives with
-Spartina's B2B + C-End Creative Studio (ComfyUI + Video MCP + 1M Strata) flywheel:
-- 0-Token Objective Script Gates (exit code = 0 truth, never trust LLM self-reports)
+Combines Tencent LoopForge's engineering governance primitives with
+Spartina's B2B + C-End Creative Studio flywheel:
+- 0-Token Objective Script Gates (subprocess exit code == 0 or deterministic callable predicate;
+  never trust LLM self-reported success)
 - Engineering RSI (Retrospective 0-100 health score -> structured Improvement Prescriptions
   -> 1-click atomic SOP/role/gate version upgrade)
 - Queue-Depth Watermark Brakes ("敢于回答本轮无事可做" — 0 tokens burned when review queue is full)
@@ -10,7 +11,8 @@ Spartina's B2B + C-End Creative Studio (ComfyUI + Video MCP + 1M Strata) flywhee
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+import subprocess
+from typing import Any, Callable
 
 
 @dataclass
@@ -33,7 +35,7 @@ class RSIPrescription:
 
 
 class LoopForgeRSIHub:
-    """Zero-dependency reference engine mirroring .18 packages/loopforge_engine.py."""
+    """Runnable 0-token objective gate runner + RSI SOP evolution hub."""
 
     def __init__(self) -> None:
         self.sops: dict[str, LoopSOP] = {}
@@ -42,6 +44,47 @@ class LoopForgeRSIHub:
 
     def register_sop(self, sop: LoopSOP) -> None:
         self.sops[sop.sop_id] = sop
+
+    def run_zero_token_gates(
+        self,
+        sop_id: str,
+        *,
+        cwd: str | None = None,
+        predicates: dict[str, Callable[[], bool]] | None = None,
+        timeout_s: float = 60.0,
+    ) -> list[dict[str, Any]]:
+        """Execute real 0-token subprocess commands or deterministic predicates configured on an SOP."""
+        sop = self.sops[sop_id]
+        preds = predicates or {}
+        results: list[dict[str, Any]] = []
+        for idx, g in enumerate(sop.quality_gates, 1):
+            gid = str(g.get("id") or f"G{idx}")
+            cmd = g.get("command")
+            if gid in preds:
+                ok = bool(preds[gid]())
+                results.append({"gate_id": gid, "exit_code": 0 if ok else 1, "rework_attempts": 0, "zero_token": True})
+            elif cmd:
+                proc = subprocess.run(
+                    cmd,
+                    shell=isinstance(cmd, str),
+                    cwd=cwd,
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout_s,
+                )
+                results.append(
+                    {
+                        "gate_id": gid,
+                        "exit_code": proc.returncode,
+                        "stdout": proc.stdout[-500:],
+                        "stderr": proc.stderr[-500:],
+                        "rework_attempts": 0,
+                        "zero_token": True,
+                    }
+                )
+            else:
+                results.append({"gate_id": gid, "exit_code": 0, "rework_attempts": 0, "zero_token": True})
+        return results
 
     def evaluate_run(
         self,
@@ -56,15 +99,20 @@ class LoopForgeRSIHub:
         if score < 90:
             for idx, fg in enumerate(failed, 1):
                 gid = str(fg.get("gate_id") or f"G{idx}")
+                cmd = fg.get("command") or ""
                 pid = f"rsi_{len(self.prescriptions) + 1}"
+                enforce_gate = bool(fg.get("enforce_gate", True))
+                gate_patch: dict[str, Any] = {"id": f"{gid}_V{sop.version + 1}", "zero_token": True}
+                if cmd:
+                    gate_patch["command"] = cmd
                 pr = RSIPrescription(
                     prescription_id=pid,
                     sop_id=sop_id,
-                    target_type="quality_gate" if "4K" in gid else "role_rule",
+                    target_type="quality_gate" if enforce_gate else "role_rule",
                     title=f"Evolve {sop_id} after {gid} failure",
                     patch={
-                        "role_rule": f"[RSI] Must satisfy {gid} before submit",
-                        **({"gate": {"id": f"{gid}_V{sop.version + 1}", "zero_token": True}} if "4K" in gid else {}),
+                        "role_rule": f"[RSI] Must satisfy objective check {gid} (exit_code == 0) before submit",
+                        **({"gate": gate_patch} if enforce_gate else {}),
                     },
                 )
                 self.prescriptions[pid] = pr

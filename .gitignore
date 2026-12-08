@@ -1,14 +1,30 @@
+# Python packaging & bytecode
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
-.pytest_cache/
+.eggs/
+build/
+dist/
 .venv/
 venv/
-dist/
-build/
-*.sqlite3
-*.sqlite3-wal
-*.sqlite3-shm
+
+# Test & runtime state
+.pytest_cache/
+.coverage
+.weflow/
+*.db
+*.db-wal
+*.db-shm
+
+# Secrets & environment
 .env
-data/tool_spills/
-logs/
+.env.*
+*.pem
+*.key
+
+# Private local research / raw chat notes (kept locally on disk, never committed to public Git)
+yingda*.md
+*聊天*.md
+LLM 本地部署博客.md
+可参考的技术博客.md

@@ -1,13 +1,20 @@
-from weflow.distribution.social_adapters import (
-    validate_wechat_oa_draft,
-    validate_xiaohongshu_note,
-    validate_instagram_post,
-    check_watermark_brake,
+"""WeFlow-Harness v5.0 — Governed Multi-Platform Social Publishing Hub."""
+from .connectors import (
+    InstagramGraphConnector,
+    LinkedInPostsConnector,
+    PinterestConnector,
+    PublicationGateError,
+    SocialDistributionHub,
+    WeChatOAConnector,
+    XiaohongshuConnector,
 )
 
 __all__ = [
-    "validate_wechat_oa_draft",
-    "validate_xiaohongshu_note",
-    "validate_instagram_post",
-    "check_watermark_brake",
+    "InstagramGraphConnector",
+    "LinkedInPostsConnector",
+    "PinterestConnector",
+    "PublicationGateError",
+    "SocialDistributionHub",
+    "WeChatOAConnector",
+    "XiaohongshuConnector",
 ]

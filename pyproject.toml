@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weflow-harness"
-version = "4.0.0"
-description = "WeFlow-Harness v4.0 (The Grass Agent) — Super-Agent Harness fusing DeepSeek dsh-superagent, Toonflow Media DAG, 3-Domain RBAC, and Spartina Forge A2A/Failover LLM Bus"
+version = "5.0.0"
+description = "WeFlow-Harness v5.0.0 (The Grass Agent <-> Spartina Forge) — Production Super-Agent Harness with 4-Tier Fail-Closed RBAC Hybrid RAG, Closed-Loop Multimodal Vision/Poster Studio, Governed Social Publishing Ledger, Concurrent Multi-Agent Git Worktree Auto-Healer, OpenAI Harness Gateway, CLI & MCP Server"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
@@ -13,9 +13,26 @@ authors = [
     { name = "Zhentong Ye" },
     { name = "Yingda Yu" },
 ]
-keywords = ["agent-harness", "super-agent", "wechat", "a2a", "mcp", "deepseek-harness", "toonflow", "spartina-forge"]
+keywords = [
+    "agent-harness",
+    "super-agent",
+    "rag",
+    "rbac",
+    "multimodal",
+    "comfyui",
+    "mcp",
+    "git-worktree",
+    "deepseek-harness",
+    "toonflow",
+    "spartina-forge",
+]
+
+[project.scripts]
+weflow = "weflow.cli:main"
 
 [project.optional-dependencies]
+multimodal = ["pillow>=10.0", "playwright>=1.45"]
+docs = ["pymupdf>=1.24", "python-docx>=1.1"]
 dev = ["pytest>=8.0"]
 
 [tool.setuptools.packages.find]
