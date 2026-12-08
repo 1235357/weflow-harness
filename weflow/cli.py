@@ -30,7 +30,13 @@ from weflow.wechat import (
 
 
 def _print_json(data: object) -> None:
-    sys.stdout.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    if sys.stdout is None:
+        return
+    try:
+        sys.stdout.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        sys.stdout.flush()
+    except OSError:
+        pass
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -144,11 +150,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_cvid.add_argument("--category", default="4k_wallpaper_drop", choices=list(C_END_SKU_CATALOG.keys()))
     p_cvid.add_argument("--episodes", type=int, default=4)
 
-    p_fh = sub.add_parser("federation-heartbeat", help="Probe local AgentContinue /readyz and register heartbeat with Spartina Forge")
+    p_fh = sub.add_parser("federation-heartbeat", help="Probe local AgentContinue /readyz and register/watch heartbeat with Spartina Forge")
     p_fh.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register")
     p_fh.add_argument("--readyz-url", default="http://127.0.0.1:39140/readyz")
     p_fh.add_argument("--agent-id", default="agentcontinue-win-v45")
     p_fh.add_argument("--dry-run", action="store_true")
+    p_fh.add_argument("--watch", action="store_true", help="Continuously keep heartbeat alive on --interval seconds")
+    p_fh.add_argument("--interval", type=float, default=90.0, help="Heartbeat interval in seconds when --watch is enabled")
+    p_fh.add_argument("--max-ticks", type=int, default=0, help="Maximum watch ticks (0 = unlimited)")
+    p_fh.add_argument("--log-file", default="", help="Optional JSONL path to append heartbeat tick receipts")
 
     return p
 
@@ -180,6 +190,16 @@ def main(argv: list[str] | None = None) -> int:
             forge_register_url=args.forge_url,
             agent_id=args.agent_id,
         )
+        if args.watch and not args.dry_run:
+            max_ticks = int(args.max_ticks) if int(args.max_ticks) > 0 else None
+            log_file = args.log_file.strip() or None
+            ticks = bridge.run_heartbeat_loop(
+                interval_s=float(args.interval),
+                max_ticks=max_ticks,
+                log_file=log_file,
+                on_tick=_print_json,
+            )
+            return 0 if any(t.get("ok") for t in ticks) else 1
         out = bridge.probe_and_register(dry_run=bool(args.dry_run))
         _print_json(out)
         return 0 if out.get("ok") else 1

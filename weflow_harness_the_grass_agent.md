@@ -118,3 +118,11 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 
 - **Windows `AgentContinue v4.5.0` 联邦心跳桥（`weflow/forge_bridge/federation_client.py` + `weflow federation-heartbeat` CLI）**：新增 `AgentContinueFederationBridge`，仅读取本机 `:39140/readyz` 公开元数据与永久 Cloudflare Workers 中继地址，将 `agentcontinue-win-v45` 实时注册至 Forge 联邦调度总线，并触发 `ClosedLoopRSIReconciler` `0-Token` 闭环核销 `rsi_agentcontinue_worker_relay_federation`。
 - **零密钥 8 仓 GitHub 协同与 SPA 渲染加固**：配合 Forge Phase P 新增 `/api/v1/ecosystem/github-activity`（`96` 项生产 MCP 工具），在保持 Grass 最小权限零 PAT 隔离的前提下彻底消除 `HTTP 403` 观测盲区，并对 `/infra` SPA 状态读写进行全链路空安全加固。
+
+---
+
+## 十、 `v5.10.0` 升级说明（同步 Spartina Forge Phase Q 持久化联邦心跳看门狗、0 变更科研仓巡检、审批制 B2B CRM 脉冲、防抖闭环 RSI 与 `98` MCP 工具）
+
+- **Windows 持续联邦心跳看门狗（`AgentContinueFederationBridge.send_heartbeat` / `run_heartbeat_loop` + `weflow federation-heartbeat --watch`）**：支持定时续约与 `404` 自动重注册，并写入 JSONL 运行日志；配合 Forge 侧只读中继存活探测（不伪造 `last_seen_at`）消除 `300s stale` 衰减与重复提案抖动。
+- **0 变更只读科研仓巡检 & 审批隔离 B2B CRM 脉冲（`ResearchWorktreeAuditor` / `B2BCrmPulseBuilder`）**：只读比对 `git status --porcelain`（`zero_dirty_mutation=True`）产出各仓 checkpoint 建议，并以 `approval_gate_respected=True, rbac_isolated=True, external_messages_sent=0` 聚合红美人/艾岚岛、锦宏与桃源书院 B2B 脉冲队列。
+- **防抖闭环 `0-Token` RSI 核销 & Console SPA RSC 加固**：`ClosedLoopRSIReconciler` 新增上述两项 `0-Token` 核验谓词与重复提案 `superseded` 折叠机制；与 `.18` Forge Phase Q（**98 项生产 MCP 工具** + `/loops` ↔ `/infra` 单跳无中止路由）全面同步。

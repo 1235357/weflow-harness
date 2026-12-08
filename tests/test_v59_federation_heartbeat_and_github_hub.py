@@ -19,7 +19,8 @@ from weflow.cli import main as cli_main
 
 
 def test_v59_version_and_30_local_mcp_tools_preserved(tmp_path: Path):
-    assert weflow.__version__ == "5.9.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
+    assert ver_tuple >= (5, 9, 0)
     rag = HybridRAGStore(db_path=tmp_path / "rag.db")
     studio = MultimodalStudio(output_root=tmp_path / "studio", rag_store=rag)
     dist = SocialDistributionHub(db_path=tmp_path / "dist.db")

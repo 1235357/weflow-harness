@@ -1,4 +1,4 @@
-"""Closed-Loop Self-Verifying RSI Reconciler (WeFlow-Harness v5.8.0)."""
+"""Closed-Loop Self-Verifying RSI Reconciler (WeFlow-Harness v5.10.0)."""
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -51,6 +51,20 @@ class ClosedLoopRSIReconciler:
             if "federated_agents_online" in sig and int(sig["federated_agents_online"]) >= 1
             else None
         ),
+        "rsi_research_worktree_checkpoint_audit": lambda sig: (
+            f"0-Token verified: readonly research worktree audit {sig.get('research_audit_id', 'latest')} fresh (<24h), zero_dirty_mutation=True"
+            if sig.get("research_audit_fresh") is True and sig.get("research_audit_zero_mutation") is True
+            else None
+        ),
+        "rsi_b2b_hongmeiren_crm_pulse": lambda sig: (
+            f"0-Token verified: B2B CRM pulse {sig.get('b2b_crm_pulse_id', 'latest')} fresh (<24h), approval_gate_respected=True, rbac_isolated=True, external_messages_sent=0"
+            if (
+                sig.get("b2b_crm_pulse_fresh") is True
+                and sig.get("b2b_crm_pulse_approval_gated") is True
+                and sig.get("b2b_crm_pulse_rbac_isolated") is True
+            )
+            else None
+        ),
     }
 
     @classmethod
@@ -60,9 +74,19 @@ class ClosedLoopRSIReconciler:
         signals: dict[str, Any],
         *,
         max_open_proposals: int = 6,
+        prior_verified_keys: set[str] | None = None,
     ) -> dict[str, Any]:
-        """Evaluate open proposals against live signals and return resolved vs remaining open items."""
+        """Evaluate open proposals against live signals and collapse duplicate flapping items."""
+        verified_keys = {
+            str(p.get("dedupe_key", ""))
+            for p in open_proposals
+            if str(p.get("status", "")) == "resolved_verified" and p.get("dedupe_key")
+        }
+        if prior_verified_keys:
+            verified_keys.update(str(k) for k in prior_verified_keys if k)
+
         resolved_items: list[dict[str, Any]] = []
+        superseded_items: list[dict[str, Any]] = []
         remaining_open: list[dict[str, Any]] = []
 
         for prop in open_proposals:
@@ -73,13 +97,19 @@ class ClosedLoopRSIReconciler:
             pred = cls.PREDICATES.get(dkey)
             evidence = pred(signals) if pred is not None else None
             if evidence:
-                resolved_items.append(
-                    {
-                        **prop,
-                        "status": "resolved_verified",
-                        "evidence": evidence,
-                    }
-                )
+                if dkey in verified_keys:
+                    item = {**prop, "status": "superseded", "evidence": f"collapsed_duplicate: {evidence}"}
+                    superseded_items.append(item)
+                    resolved_items.append(item)
+                else:
+                    verified_keys.add(dkey)
+                    resolved_items.append(
+                        {
+                            **prop,
+                            "status": "resolved_verified",
+                            "evidence": evidence,
+                        }
+                    )
             else:
                 remaining_open.append(dict(prop))
 
@@ -91,6 +121,7 @@ class ClosedLoopRSIReconciler:
             "reconciled_count": len(resolved_items),
             "reconciled_ids": [p.get("proposal_id", "") for p in resolved_items],
             "resolved_items": resolved_items,
+            "superseded_items": superseded_items,
             "remaining_open": remaining_open,
             "open_before": open_before,
             "open_after": open_after,

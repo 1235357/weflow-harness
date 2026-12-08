@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.9.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.10.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.9.0"
+__version__ = "5.10.0"
 
 from .models import (
     AgentProfile,
@@ -135,7 +135,9 @@ from .commerce import (
 )
 from .ecosystem import (
     AGENT_CONTINUE_V45_RELAY_SPEC,
+    B2BCrmPulseBuilder,
     ResearchEnterpriseObservatory,
+    ResearchWorktreeAuditor,
     SystemdHealthSentinel,
     WeChatGatewayHealthDiagnostic,
 )
@@ -156,6 +158,7 @@ __all__ = [
     "AgentFederationClient",
     "ALLOWED_DOMAINS_BY_ROLE",
     "AgentProfile",
+    "B2BCrmPulseBuilder",
     "BUSINESS_UNITS",
     "BridgeCompatibilityProfile",
     "C_END_SKU_CATALOG",
@@ -210,6 +213,7 @@ __all__ = [
     "PublicationGateError",
     "RealPhotoAnchorViolation",
     "ResearchEnterpriseObservatory",
+    "ResearchWorktreeAuditor",
     "SEASONAL_FRESH_CALENDAR",
     "SafetyPolicy",
     "ScratchpadOffloader",

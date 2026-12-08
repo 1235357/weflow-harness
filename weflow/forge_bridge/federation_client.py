@@ -1,4 +1,4 @@
-"""WeFlow-Harness v5.9.0 — External Agent Federation & Autonomous RSI Bridge.
+"""WeFlow-Harness v5.10.0 — External Agent Federation & Autonomous RSI Bridge.
 
 Bridges standalone OSS WeFlow-Harness with:
 - Spartina Forge Phase J-M Super-Agent, Federation, Ecosystem Observatory & 24/7 RSI Daemon (`/api/v1/super-agent/*`, `/api/v1/federation/*`, `/api/v1/ecosystem/*`, `/api/v1/rsi/*`)
@@ -13,7 +13,9 @@ import secrets
 import sqlite3
 import threading
 import time
+import urllib.error
 import urllib.request
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -390,3 +392,107 @@ class AgentContinueFederationBridge:
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
             reg = json.loads(resp.read().decode("utf-8"))
         return {"ok": True, "registered": True, "readyz": pl, "forge_response": reg}
+
+    def _heartbeat_url(self) -> str:
+        base = self.forge_register_url.rstrip("/")
+        if base.endswith("/agents/register"):
+            return f"{base[:-len('/agents/register')]}/agents/{self.agent_id}/heartbeat"
+        return f"{base}/{self.agent_id}/heartbeat"
+
+    def send_heartbeat(
+        self,
+        *,
+        status: str = "online",
+        current_work_id: str | None = None,
+        dry_run: bool = False,
+    ) -> dict[str, Any]:
+        """Send keepalive heartbeat to Forge Federation Hub, re-registering transparently on 404."""
+        readyz = probe_agent_continue_readyz(url=self.readyz_url, timeout_s=min(4.0, self.timeout_s))
+        if not readyz.get("reachable"):
+            return {"ok": False, "heartbeat": False, "stage": "readyz_unreachable", "readyz": readyz}
+        pl = readyz.get("payload") or {}
+        if not (pl.get("ok") and pl.get("ready")):
+            return {"ok": False, "heartbeat": False, "stage": "readyz_not_ready", "readyz": readyz}
+
+        effective_status = "paused" if pl.get("paused") else (status or "online")
+        hb_body: dict[str, Any] = {"status": effective_status}
+        if current_work_id is not None:
+            hb_body["current_work_id"] = current_work_id
+        hb_url = self._heartbeat_url()
+        if dry_run:
+            return {"ok": True, "heartbeat": False, "dry_run": True, "url": hb_url, "payload": hb_body, "readyz": pl}
+
+        headers = {"Content-Type": "application/json", "Accept": "application/json"}
+        if self.bearer_token:
+            headers["Authorization"] = f"Bearer {self.bearer_token}"
+            headers["X-Forge-Token"] = self.bearer_token
+        req = urllib.request.Request(
+            hb_url,
+            data=json.dumps(hb_body, ensure_ascii=False).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                hb_res = json.loads(resp.read().decode("utf-8"))
+            return {"ok": True, "heartbeat": True, "url": hb_url, "readyz": pl, "forge_response": hb_res}
+        except urllib.error.HTTPError as exc:
+            if int(exc.code) == 404:
+                return self.probe_and_register(dry_run=False)
+            raise
+
+    def run_heartbeat_loop(
+        self,
+        *,
+        interval_s: float = 90.0,
+        max_ticks: int | None = None,
+        stop_event: threading.Event | None = None,
+        on_tick: Callable[[dict[str, Any]], None] | None = None,
+        log_file: str | Path | None = None,
+        sleep_fn: Callable[[float], Any] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Continuously register/heartbeat without crashing on transient VPN or network blips."""
+        interval = max(1.0, float(interval_s))
+        records: list[dict[str, Any]] = []
+        registered_once = False
+        log_path = Path(log_file) if log_file else None
+        if log_path is not None:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+
+        tick = 0
+        while max_ticks is None or tick < int(max_ticks):
+            if stop_event is not None and stop_event.is_set():
+                break
+            tick += 1
+            now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            try:
+                if not registered_once:
+                    res = self.probe_and_register(dry_run=False)
+                    if res.get("registered"):
+                        registered_once = True
+                else:
+                    res = self.send_heartbeat()
+                entry = {"tick": tick, "ts": now_iso, **res}
+            except Exception as exc:
+                entry = {"tick": tick, "ts": now_iso, "ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+            records.append(entry)
+            if log_path is not None:
+                with log_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            if on_tick is not None:
+                try:
+                    on_tick(entry)
+                except Exception:
+                    pass
+
+            if max_ticks is not None and tick >= int(max_ticks):
+                break
+            if stop_event is not None:
+                if stop_event.wait(interval):
+                    break
+            elif sleep_fn is not None:
+                sleep_fn(interval)
+            else:
+                time.sleep(interval)
+        return records
