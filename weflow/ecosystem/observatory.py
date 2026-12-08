@@ -1,4 +1,4 @@
-"""WeFlow-Harness v5.11.0 — Ecosystem Observatory, Self-Healing Sentinels, 0-Mutation Auditors & AgentContinue v4.6.0/v4.5.0 Relay Spec."""
+"""WeFlow-Harness v5.12.0 — Ecosystem Observatory, Self-Healing Sentinels, 0-Mutation Auditors & AgentContinue v4.6.0/v4.5.0 Relay Spec."""
 from __future__ import annotations
 
 import json
@@ -37,8 +37,12 @@ AGENT_CONTINUE_V46_RELAY_SPEC: dict[str, Any] = {
     **AGENT_CONTINUE_V45_RELAY_SPEC,
     "product": "AgentContinue v4.6.0",
     "compat_version": "4.5.0",
-    "latest_verified_commit": "dfb18a7",
+    "latest_verified_commit": "cea641a",
+    "pr17_merge_commit": "cea641a",
+    "pr17_optin_verified_commit": "c83a25d",
+    "v46_release_commit": "dfb18a7",
     "dot_smart_auto_allow_commit": "0723d09",
+    "optin_tests_passed": "11/11",
     "smart_auto_allow": {
         "enabled_by_default": False,
         "issue": 16,

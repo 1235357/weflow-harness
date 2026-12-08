@@ -1,8 +1,8 @@
-"""WeFlow-Harness v5.10.0 — External Agent Federation & Autonomous RSI Bridge.
+"""WeFlow-Harness v5.12.0 — External Agent Federation, Owner Intent Bridge & Autonomous RSI Bridge.
 
 Bridges standalone OSS WeFlow-Harness with:
-- Spartina Forge Phase J-M Super-Agent, Federation, Ecosystem Observatory & 24/7 RSI Daemon (`/api/v1/super-agent/*`, `/api/v1/federation/*`, `/api/v1/ecosystem/*`, `/api/v1/rsi/*`)
-- Colleague's AgentContinue v4.5.0 Multi-Assistant Connector Hub + Self-Hosted Cloudflare Workers Relay (`127.0.0.1:39140/mcp`, `/readyz`, 26 tools)
+- Spartina Forge Phase J-S Super-Agent, Owner Intent Memory, 10-Field Org Intel, Universal GitHub Repo Proxy & 24/7 RSI Daemon
+- Colleague's AgentContinue v4.6.0 (cea641a) Smart Auto-Allow + Self-Hosted Cloudflare Workers Relay (`127.0.0.1:39140/mcp`, `/readyz`, 26 tools)
 - ChatGPT / Dot, Google Gemini, Anthropic Claude, and DeepSeek / Kimi / GLM / MiniMax
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ import sqlite3
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
@@ -515,6 +516,138 @@ class ForgeZeroSecretGitHubProxy:
         req = urllib.request.Request(
             f"{self.forge_base_url}/api/v1/ecosystem/github-activity{suffix}",
             headers=headers,
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def query_repo(
+        self,
+        repo: str,
+        resource: str = "summary",
+        *,
+        state: str = "all",
+        since: str = "",
+        until: str = "",
+        per_page: int = 30,
+        refresh: bool = False,
+    ) -> dict[str, Any]:
+        """Query an allowlisted public or private GitHub repository via Forge zero-secret proxy."""
+        params: dict[str, Any] = {
+            "repo": repo,
+            "resource": resource,
+            "state": state,
+            "per_page": max(1, min(100, int(per_page))),
+        }
+        if since:
+            params["since"] = since
+        if until:
+            params["until"] = until
+        if refresh:
+            params["refresh"] = "true"
+        headers = {"Accept": "application/json"}
+        if self.token:
+            headers["X-Forge-Token"] = self.token
+            headers["Authorization"] = f"Bearer {self.token}"
+        qs = urllib.parse.urlencode(params)
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/ecosystem/github-repo?{qs}",
+            headers=headers,
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+
+class ReplyDedupeGuard:
+    """Bounded per-event_id LLM reply cache and 409 window_unavailable non-retryable classifier."""
+
+    def __init__(self, max_entries: int = 128) -> None:
+        self.max_entries = max(1, int(max_entries))
+        self._cache: dict[str, dict[str, Any]] = {}
+
+    @staticmethod
+    def is_window_unavailable_409(error_text: str) -> bool:
+        low = (error_text or "").lower()
+        return "409" in low and ("window_unavailable" in low or "popout_window_required" in low)
+
+    def get(self, event_id: str) -> dict[str, Any] | None:
+        return self._cache.get(event_id)
+
+    def put(self, event_id: str, result: dict[str, Any]) -> None:
+        if len(self._cache) >= self.max_entries:
+            self._cache.pop(next(iter(self._cache)))
+        self._cache[event_id] = result
+
+    def pop(self, event_id: str) -> dict[str, Any] | None:
+        return self._cache.pop(event_id, None)
+
+
+class OwnerIntentBriefClient:
+    """Client for Forge Owner Intent Memory, TRAE-Replacement Brief Compiler & 10-Field Org Snapshots."""
+
+    def __init__(self, forge_base_url: str = "http://127.0.0.1:8767", token: str = "", *, timeout_s: float = 10.0) -> None:
+        self.forge_base_url = forge_base_url.rstrip("/")
+        self.token = token.strip()
+        self.timeout_s = float(timeout_s)
+
+    def _headers(self, *, json_body: bool = False) -> dict[str, str]:
+        h = {"Accept": "application/json"}
+        if json_body:
+            h["Content-Type"] = "application/json"
+        if self.token:
+            h["X-Forge-Token"] = self.token
+            h["Authorization"] = f"Bearer {self.token}"
+        return h
+
+    def fetch_overview(self) -> dict[str, Any]:
+        req = urllib.request.Request(f"{self.forge_base_url}/api/v1/owner-memory/overview", headers=self._headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def record_preference(
+        self,
+        key: str,
+        category: str,
+        title: str,
+        rule_text: str,
+        *,
+        rationale: str = "",
+        confidence: float = 0.95,
+    ) -> dict[str, Any]:
+        body = json.dumps({
+            "key": key,
+            "category": category,
+            "title": title,
+            "rule_text": rule_text,
+            "rationale": rationale,
+            "confidence": confidence,
+        }, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/owner-memory/record",
+            data=body,
+            headers=self._headers(json_body=True),
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def compile_brief(self, project_id: str, goal: str, *, mode: str = "standard") -> dict[str, Any]:
+        body = json.dumps({"project_id": project_id, "goal": goal, "mode": mode}, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/owner-memory/compile-brief",
+            data=body,
+            headers=self._headers(json_body=True),
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def fetch_project_snapshots(self, *, probe_github: bool = False) -> dict[str, Any]:
+        suffix = "?probe_github=true" if probe_github else ""
+        req = urllib.request.Request(
+            f"{self.forge_base_url}/api/v1/ecosystem/project-snapshots{suffix}",
+            headers=self._headers(),
             method="GET",
         )
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:

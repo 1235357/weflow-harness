@@ -19,10 +19,12 @@ from weflow import (
 
 
 def test_v511_version_exports_and_30_local_mcp_tools_preserved(tmp_path: Path):
-    assert weflow.__version__ == "5.11.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
+    assert ver_tuple >= (5, 11, 0)
     assert AGENT_CONTINUE_V45_RELAY_SPEC["product"] == "AgentContinue v4.5.0"
     assert AGENT_CONTINUE_V46_RELAY_SPEC["product"] == "AgentContinue v4.6.0"
-    assert AGENT_CONTINUE_V46_RELAY_SPEC["latest_verified_commit"] == "dfb18a7"
+    assert AGENT_CONTINUE_V46_RELAY_SPEC["v46_release_commit"] == "dfb18a7"
+    assert AGENT_CONTINUE_V46_RELAY_SPEC["latest_verified_commit"] == "cea641a"
     assert AGENT_CONTINUE_V46_RELAY_SPEC["dot_smart_auto_allow_commit"] == "0723d09"
 
     rag = HybridRAGStore(db_path=tmp_path / "rag.db")

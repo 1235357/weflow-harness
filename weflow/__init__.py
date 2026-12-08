@@ -1,7 +1,7 @@
-"""WeFlow-Harness v5.11.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.12.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
-__version__ = "5.11.0"
+__version__ = "5.12.0"
 
 from .models import (
     AgentProfile,
@@ -123,6 +123,8 @@ from .forge_bridge import (
     ForgeZeroSecretGitHubProxy,
     LocalFederationHub,
     LocalRSIEngine,
+    OwnerIntentBriefClient,
+    ReplyDedupeGuard,
     probe_agent_continue_readyz,
 )
 from .rsi import ClosedLoopRSIReconciler, GrassRSIDiagnostician
@@ -210,6 +212,7 @@ __all__ = [
     "NODE15_DEFAULT_SPEC",
     "Node15WorkerClient",
     "OffloadedArtifact",
+    "OwnerIntentBriefClient",
     "PinterestConnector",
     "PolicySnapshot",
     "PopoutWindowManager",
@@ -218,6 +221,7 @@ __all__ = [
     "ProvenanceLockError",
     "PublicationGateError",
     "RealPhotoAnchorViolation",
+    "ReplyDedupeGuard",
     "ResearchEnterpriseObservatory",
     "ResearchWorktreeAuditor",
     "SEASONAL_FRESH_CALENDAR",

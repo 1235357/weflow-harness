@@ -15,6 +15,8 @@ from .federation_client import (
     ForgeZeroSecretGitHubProxy,
     LocalFederationHub,
     LocalRSIEngine,
+    OwnerIntentBriefClient,
+    ReplyDedupeGuard,
     probe_agent_continue_readyz,
 )
 from .llm_failover import FailoverRouter, ModelTier, RoutingMode
@@ -34,7 +36,9 @@ __all__ = [
     "LocalRSIEngine",
     "LoopSOP",
     "ModelTier",
+    "OwnerIntentBriefClient",
     "RSIPrescription",
+    "ReplyDedupeGuard",
     "RoutingMode",
     "TestTierRecord",
     "build_agent_card",

@@ -1,6 +1,6 @@
-# WeFlow-Harness v5.6.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
+# WeFlow-Harness v5.12.0 (The Grass Agent <-> Spartina Forge) 深度架构与工程落地白皮书
 
-> **版本**：`v5.6.0`（可运行开源生产级框架 · `30` 项本地 MCP 工具 · `.18` / `.141` / `.15` 集群 `82` 项生产 MCP 工具实装同步版）  
+> **版本**：`v5.12.0`（可运行开源生产级框架 · `30` 项本地 MCP 工具 · `.18` / `.141` / `.15` 集群 `102` 项生产 MCP 工具实装同步版）  
 > **参考工程体系**：`aliyun/ai-agent-handbook`（全生命周期 `Agent = Model + Harness`）、`Tencent/LoopForge`（分权 SOP + `0-Token` 确定性门禁 + 受控 RSI）、`DeepSeek dsh-superagent`（事件驱动极速路由）、`AgentContinue v4.4.0`（Multi-Assistant Connector Hub: ChatGPT/Dot + Google Gemini + Anthropic Claude + DeepSeek/Kimi/GLM/MiniMax）与 `studio.spartina.tech`（C 端数字商品与系列短视频增长引擎）
 
 ---
@@ -134,3 +134,10 @@ python -m weflow.cli wechat-gateway --host 127.0.0.1 --port 8765 --mock
 - **Grass 零密钥 Forge GitHub 代理自愈（`ForgeZeroSecretGitHubProxy`）**：配合 `Spartina-Technology/Grass` PR `#1` 在保持 `grass` 最小权限、零 GitHub PAT 的前提下，通过 `GET /api/v1/ecosystem/github-activity` 消除每 30 分钟 `HTTP 403` 采集报错并产出真实 `ActivityRecord`（Forge `grass_github_connector_error` 自动归 `False`）。
 - **`AgentContinue v4.6.0` 安全边界与智能授权策略对齐（`AGENT_CONTINUE_V46_RELAY_SPEC` + `DotAutoAllowSafetyPolicy`）**：同步同事 `dfb18a7` / `0723d09`（Issue `#16` 中英双语推荐卡片识别与 `approvalAction` IPC 契约），在 `auto_allow=True` 下仍严格 fail-closed 拦截 OAuth/仓库绑定、CAPTCHA/2FA/密码、TOS 签字与支付/破坏性操作。
 - **Console 窄屏抽屉路由修复 & 持续同步**：同步 `.18` Forge Phase R（`app-shell.tsx` `[pathname]` 卸载关闭抽屉、`/infra` v4.6.0 看板与 **98 项生产 MCP 工具**）。
+
+---
+
+## 十二、 `v5.12.0` 升级说明（同步 Spartina Forge Phase S Owner 意图记忆、TRAE 替代任务书编译器、102 MCP 工具 & Grass 通用私有仓零密钥代理）
+
+- **Owner 意图与品味记忆库 + TRAE 替代任务书编译器（`OwnerIntentBriefClient` ↔ Forge `packages/owner_intent_memory.py`）**：从历史 B/C 端交付实战中沉淀 6 条不可妥协核心准则（4 级诚实测试、精品先审关键帧门禁、真实商品参考圣经、最小权限与科研只读红线、10 字段无喂词活体项目档案、`P0..P4` 自驱任务书编译），同步输出 `HMR-P08` 只读进度探针与 8 大项目 10 字段快照。
+- **通用 12 仓零密钥私有仓代理 & `409` 防重入护栏（`ForgeZeroSecretGitHubProxy.query_repo` + `ReplyDedupeGuard`）**：配合 Forge `/api/v1/ecosystem/github-repo` 与 Grass `reporting/connectors.py` / `processor/event_processor.py` 彻底打通私有仓 `Spartina-Technology/HongMeiRen`（零 PAT 泄露）、消除 `409 window_unavailable` 重复调 LLM 风暴并修复 `/data/yingda/grass/reports` setgid 权限，全面同步 `AgentContinue v4.6.0` PR `#17` 合并提交 `cea641a` 与 **102 项生产 MCP 工具**。

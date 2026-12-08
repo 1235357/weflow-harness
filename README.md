@@ -1,19 +1,19 @@
-# WeFlow-Harness v5.11.0
+# WeFlow-Harness v5.12.0
 
-**Production Super-Agent Harness Framework fusing `aliyun/ai-agent-handbook` (Context Engineering & AgentOps Eval/Evolution Flywheel), DeepSeek `dsh-superagent`, `Tencent/LoopForge`, Toonflow Multimodal Asset Governance, 4-Tier Fail-Closed RBAC Hybrid RAG, `AgentContinue v4.6.0` Smart Auto-Allow Safety Policy (`DotAutoAllowSafetyPolicy`) & Persistent Watchdog Heartbeat CLI (`--watch`), Zero-Secret `ForgeZeroSecretGitHubProxy`, Anti-Flapping 0-Token `ClosedLoopRSIReconciler`, 0-Mutation `ResearchWorktreeAuditor` & Approval-Gated `B2BCrmPulseBuilder`, Live Node-15 `v1.1.0` Dual-Tier 4K/Preview Separation (`wallmock-storefront#17`) & Audio Worker Bridge (`208GB` Pool, `0 MiB` Idle VRAM), `CosyVoice`/`ACE-Step`/`Whisper`/Video Engine Catalog, `G_4K_RES_STRICT_V2` Preflight Gate, Full Research/AIGC/WeChat Ecosystem Observatory, Spartina Commerce & Growth OS (`3 BUs x 9 Agents`), C-End Digital Product SKU & Series Promo Video Factory, Governed Multi-Platform Social Publishing, Concurrent Git Worktree Auto-Healing, `EGM` Gates, Pure-Win32/UIA Personal WeChat Super-Driver with `SenderIdentityResolver`, Dual-Scope 1:1 DM Isolation & Proactive Event Bus, `GrassRSIDiagnostician`, and External Agent Federation + 24/7 RSI.**
+**Production Super-Agent Harness Framework fusing `aliyun/ai-agent-handbook` (Context Engineering & AgentOps Eval/Evolution Flywheel), DeepSeek `dsh-superagent`, `Tencent/LoopForge`, Toonflow Multimodal Asset Governance, 4-Tier Fail-Closed RBAC Hybrid RAG, `OwnerIntentBriefClient` (Distilled Owner Craft Memory + TRAE-Replacement Brief Compiler + 10-Field Org Intel), Universal Zero-Secret `ForgeZeroSecretGitHubProxy` (`/api/v1/ecosystem/github-repo`) & `ReplyDedupeGuard`, `AgentContinue v4.6.0` (`cea641a`) Smart Auto-Allow Safety Policy (`DotAutoAllowSafetyPolicy`) & Persistent Watchdog Heartbeat CLI (`--watch`), Anti-Flapping 0-Token `ClosedLoopRSIReconciler`, 0-Mutation `ResearchWorktreeAuditor` & Approval-Gated `B2BCrmPulseBuilder`, Live Node-15 `v1.1.0` Dual-Tier 4K/Preview Separation (`wallmock-storefront#17`) & Audio Worker Bridge (`208GB` Pool, `0 MiB` Idle VRAM), `CosyVoice`/`ACE-Step`/`Whisper`/Video Engine Catalog, `G_4K_RES_STRICT_V2` Preflight Gate, Full Research/AIGC/WeChat Ecosystem Observatory, Spartina Commerce & Growth OS (`3 BUs x 9 Agents`), C-End Digital Product SKU & Series Promo Video Factory, Governed Multi-Platform Social Publishing, Concurrent Git Worktree Auto-Healing, `EGM` Gates, Pure-Win32/UIA Personal WeChat Super-Driver with `SenderIdentityResolver`, Dual-Scope 1:1 DM Isolation & Proactive Event Bus, `GrassRSIDiagnostician`, and External Agent Federation + 24/7 RSI.**
 
-[![Version](https://img.shields.io/badge/version-5.11.0-1E6F5C)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-5.12.0-1E6F5C)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-79%2B%20passed-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-82%2B%20passed-brightgreen)](tests/)
 
 ---
 
-## Why WeFlow-Harness v5.11?
+## Why WeFlow-Harness v5.12?
 
 Deploying powerful local or cloud LLMs (`Qwen3.8`, `Qwen4-35B-A3B 1M Strata`, `DeepSeek`, `vLLM`, `llama.cpp`) solves **token generation**, not **production trustworthiness or cross-platform execution**. Raw models still hallucinate unverified commercial facts, leak internal context across customer channels, generate cheap/unverified marketing graphics without platform compliance, and collide when multiple coding agents edit the same Git repository concurrently.
 
-**WeFlow-Harness v5.11.0** (`Agent = Model + Harness`) wraps any OpenAI-compatible LLM, CLI agent, or IM assistant (*The Grass Agent* <-> *Spartina Forge*) with deterministic, runnable runtime pillars plus an **OpenAI-Compatible Harness Proxy (`weflow serve`)**, **JSON-RPC 2.0 MCP Server (`weflow mcp`, 30 tools; syncing Forge Phase R 98 production MCP tools + Grass zero-secret proxy)**, **Personal WeChat HTTP Gateway (`weflow wechat-gateway`)**, and **Unified CLI (`weflow`)**:
+**WeFlow-Harness v5.12.0** (`Agent = Model + Harness`) wraps any OpenAI-compatible LLM, CLI agent, or IM assistant (*The Grass Agent* <-> *Spartina Forge*) with deterministic, runnable runtime pillars plus an **OpenAI-Compatible Harness Proxy (`weflow serve`)**, **JSON-RPC 2.0 MCP Server (`weflow mcp`, 30 tools; syncing Forge Phase S 102 production MCP tools + Owner Intent Memory + Universal Grass zero-secret proxy)**, **Personal WeChat HTTP Gateway (`weflow wechat-gateway`)**, and **Unified CLI (`weflow`)**:
 
 | Pillar | Module | Core Engineering Guarantees |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ Deploying powerful local or cloud LLMs (`Qwen3.8`, `Qwen4-35B-A3B 1M Strata`, `D
 ### Live Private Production Reference: **Spartina Forge**
 **Spartina Forge** serves as the live private cluster deployment of **WeFlow-Harness** across `.18` (`10x RTX 3090`, Forge Control Plane + OpenCode 262K + Grass Agent PAM Linux Auth), `.141` (`RTX A5000 + 250GB RAM`, 1M Native Strata Qwen4 inference), and `.15` (`6x RTX 3090 + 2x Tesla V100S`, `208GB` live `:8775` `v1.1.0` worker pool):
 - **3-Tier Anti-499 Failover LLM Bus** (`flash_primary` / `a5000_primary` aligned to 300s Caddy timeout + 5s health probe)
-- **98 Production MCP Tools** on `:8030/mcp` (including Forge Phase Q persistent federation relay probes, 0-mutation research worktree auditor, approval-gated B2B CRM pulse, zero-secret 8-repo GitHub Activity Hub, anti-flapping closed-loop RSI reconciler & Issue `#17` 4K/Preview pipeline) + **30 Open-Source MCP Tools** in `weflow mcp`
+- **102 Production MCP Tools** on `:8030/mcp` (including Forge Phase S Owner Intent Memory, TRAE-Replacement Brief Compiler, 10-Field Organization Project Snapshots & Universal 12-Repo Zero-Secret GitHub Proxy, alongside Phase Q persistent federation relay probes, 0-mutation research worktree auditor, approval-gated B2B CRM pulse, anti-flapping closed-loop RSI reconciler & Issue `#17` 4K/Preview pipeline) + **30 Open-Source MCP Tools** in `weflow mcp`
 - **Unified Studio Console UI** (`/`, `/progress`, `/tasks`, `/infra`, `/opencode`, `/harness`, `/loops`, `/projects`, `/distribution`, `/autopilot`, `/prospecting`, `/chat`) + **Grass Agent Console** (`:8900/ui`, Linux PAM auth)
 
 ---
