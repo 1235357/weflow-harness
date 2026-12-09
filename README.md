@@ -1,27 +1,29 @@
-# WeFlow-Harness v6.0.0
+# WeFlow-Harness v6.1.0
 
-**Open-Source Decoupled Super-Agent Harness (`Grass Agent <-> PowerContext Data Hub <-> Spartina Forge`)** combining `oceanbase/powercontext` federated organization memory (`Scope`, SHA-256 `Source` dedupe, `Artifact@Revision`, atomic `handoff/<artifact>@<rev>`, FTS5 + CJK bigrams + `bge-m3` hybrid recall, `group:家` ACL isolation), dual-node `262,144`-context `Qwen3.8-Flash-Next` hot-failover routing, passwordless campus-LAN Swiss/Forest-Ink UX (`dsh-guizang-design`), `Tencent/LoopForge` 5-stage 0-token verification gates, `aliyun/ai-agent-handbook` Context Compiler & AgentOps Flywheel, Concurrent Git Worktree AST healing, and pure Win32/UIA personal WeChat driving.
+**Open-Source Decoupled Super-Agent Harness (`Grass Agent <-> PowerContext Data Hub <-> Spartina Forge`)** combining `oceanbase/powercontext` federated organization memory (`Scope`, SHA-256 `Source` dedupe, `Artifact@Revision`, atomic `handoff/<artifact>@<rev>`, FTS5 + CJK bigrams + `bge-m3` hybrid recall, `group:家` ACL isolation), **protocol-agnostic `TransportAdapter` decoupling** (`Win32UIATransportAdapter` zero-hook + `WeComExternalGroupAdapter` official API foundation), **native Dual-262K Qwen3.8 Multimodal Sticker Vision**, **3-mode group memory (`20..100` turns) with MiniMax-Code segment compaction**, **Staged Deliverable Review Gates (`HMR-P08`)**, and `Tencent/LoopForge` 5-stage 0-token verification gates.
 
-[![Version](https://img.shields.io/badge/version-6.0.0-002FA7)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-6.1.0-002FA7)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.10-2E6B4F)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](pyproject.toml)
 
 ---
 
-## What Changed in v6.0.0 (V0.2 Peer Decoupling + PowerContext)
+## What Changed in v6.1.0 (Phase Z — Multimodal Sticker Vision, 3-Mode Memory & Transport Decoupling)
 
-1. **Decoupled Peer Architecture (`Grass <-> PowerContext <-> Forge`)**:
-   - **Grass Peer (`Read / Query / Summarize / Report / Notify / Deliver`)**: Connects WeChat groups (`@雨影`), 1:1 DMs, CRM pulse cards, and `org_context_recall`, without ever mutating B2B/C2C repositories.
-   - **Forge Peer (`Plan / Edit / Build / Verify / Merge / Deploy`)**: Executes 24/7 development, LoopForge objective script gates, 5-tab Studio asset production, and atomic handoff execution.
-   - **PowerContext Data Hub (`weflow/power_context/engine.py`)**: Shared federated memory backed by SQLite WAL, FTS5 + CJK bigram lexical indexing, optional CPU `bge-m3` semantic reranking, SHA-256 deduplicated `Sources`, monotonic `Artifact@Revision` snapshots, atomic single-winner `Handoffs`, and strict `group:家` enterprise ACL isolation.
-2. **Dual-Node `262K` Qwen3.8 Hot-Failover Fabric**:
-   - Converged `.18:19443` (`Qwen3.8-Flash-Next FP4`, `262,144` ctx) and `.141:18085` (`Qwen3.8-Flash-Next-UD-Q5_K_XL` heterogeneous RTX A5000 + 250 GiB DDR5, `262,144` ctx + Vision) with cache-invalidated hot switching (`flash_primary` <-> `a5000_primary`).
-3. **Swiss Daylight / Forest-Ink / Midnight-Ink Console UX & SSR First-Paint**:
-   - Applied `op7418/dsh-guizang-design` Swiss tokens (`#fafaf8` / `#f0f0ee` / `#002fa7` default, `#f5f1e8` / `#2e6b4f`, warm `#171513` / `#d4a04a`), campus-LAN passwordless access (`GRASS_AUTH_REQUIRED=0`), eager video covers, and 110s `AbortController` Q&A resilience.
+1. **Zero-Hook Protocol-Agnostic `TransportAdapter` (`weflow/wechat/transport_adapter.py`)**:
+   - Explicitly rejects high-risk `native_dll_hook`, `unofficial_ipad_protocol`, and `sqlcipher_db_decrypt` via `FORBIDDEN_PROTOCOLS`.
+   - Standardizes on `Win32UIATransportAdapter` for physical desktop UIA + `WeComExternalGroupAdapter` (`ExternalUserID` + native media callbacks) for zero-ban enterprise customer-group scaling.
+2. **Multimodal Sticker-to-Image Vision (`weflow/multimodal/sticker_vision.py`)**:
+   - `STANDARD_WECHAT_EMOJI_MAP` decodes 100+ standard `[捂脸]`/`[旺柴]` bracket tokens at **0 LLM tokens**.
+   - `StickerToImagePipeline` flattens RGBA transparency and packs animated `.gif`/`.webp` stickers into multi-frame horizontal PNG contact sheets (`<= 512px`).
+   - `DualQwenVisionClient` routes natively across `.18:19443` and `.141:18085` 262K Qwen3.8 Vision with `max_tokens >= 640` and reasoning-token awareness.
+3. **3-Mode Group Memory (`20..100` Turns) & Segment Compaction (`weflow/context_compiler/segment_compactor.py`)**:
+   - Supports `shared_group`, `per_member`, and `hybrid_dual_track` with configurable `20..100` turn retention and MiniMax-Code cache-friendly `compact_history_segments` (prefix summary + verbatim recent `tail_keep`).
 4. **Editable Architecture Diagrams (`docs/diagrams/*.drawio`)**:
    - [`01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio)
    - [`02-grass-forge-powercontext-dataflow.drawio`](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio)
    - [`03-weflow-harness-decoupling-patterns.drawio`](docs/diagrams/03-weflow-harness-decoupling-patterns.drawio)
+   - [`04-multimodal-sticker-memory-transport.drawio`](docs/diagrams/04-multimodal-sticker-memory-transport.drawio) *(New in v6.1.0)*
 
 ---
 
@@ -86,6 +88,6 @@ recall = pc.recall(["project:hongmeiren", "org:spartina"], "红美人 视觉", t
 
 ## Documentation Index
 
-- Full technical design reference (v6.0.0): [`weflow_harness_the_grass_agent.md`](weflow_harness_the_grass_agent.md)
+- Full technical design reference (v6.1.0): [`weflow_harness_the_grass_agent.md`](weflow_harness_the_grass_agent.md)
 - Editable diagrams: [`docs/diagrams/`](docs/diagrams/)
 - License: Apache-2.0 (Zhentong Ye & Yingda Yu)

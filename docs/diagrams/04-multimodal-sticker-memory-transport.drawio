@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T07:45:00.000Z" agent="WeFlow-Harness v6.1.0 Generator" version="24.7.17" type="device">
+  <diagram id="weflow-v610-phasez" name="WeFlow-Harness v6.1.0 Phase Z Architecture">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" value="WeFlow-Harness v6.1.0 — TransportAdapter Decoupling, Multimodal Sticker Vision, 3-Mode Memory &amp; Staged Review" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=15;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_hdr" value="1. Protocol-Agnostic Transport Layer (Zero Hook / Zero Ban)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2e6b4f;strokeColor=#2e6b4f;fontSize=13;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="450" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_a" value="Win32UIATransportAdapter (Active LAN Primary)&#10;Zero DLL hook · Zero SQLCipher DB decrypt&#10;Physical Windows UIA tree + Window/Popout messaging" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="174" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_b" value="WeComExternalGroupAdapter (Enterprise Upgrade Target)&#10;Official ExternalUserID + Media Callback API&#10;Zero account-ban risk for B2B external customer groups" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="324" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_c" value="Explicitly Blocked High-Risk Protocols&#10;FORBIDDEN_PROTOCOLS rejects native_dll_hook,&#10;unofficial_ipad_protocol &amp; sqlcipher_db_decrypt fail-closed" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="474" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_d" value="Windows Thin Edge (&lt; 1 MB RAM)&#10;edge_heartbeat.py + InboundEnvelope normalization&#10;Zero local LLM/GPU residency · All compute on .18/.141/.15" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="614" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_hdr" value="2. Multimodal Sticker Vision &amp; 3-Mode Group Memory" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=13;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="535" y="108" width="450" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_a" value="Zero-Token Emoji &amp; StickerToImagePipeline&#10;100+ WeChat [bracket] emoji lookup at 0 tokens&#10;Pillow RGBA flatten + &lt;=512px PNG + animated GIF/WebP strip" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="174" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_b" value="Dual-Node 262K Qwen3.8 Native Vision Failover&#10;.18:19443 (FP4 Vision) -&gt; .141:18085 (A5000 Q5_K_XL Vision)&#10;max_tokens &gt;= 640 · Handles reasoning &amp; reasoning_content" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="324" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_c" value="Three-Mode Group Memory (20..100 Turn Window)&#10;shared_group | per_member (sender scoped) | hybrid_dual_track&#10;Configurable per group via :3001/grass &amp; :8900/ui" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0a0a0a;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="474" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_d" value="MiniMax-Code Cache-Friendly Segment Compaction&#10;compact_history_segments compresses older turns into recap&#10;while keeping recent tail_keep turns verbatim for KV-cache" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="614" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_hdr" value="3. Forge Staged Deliverable Review &amp; PowerContext Hub" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ff6b35;strokeColor=#ff6b35;fontSize=13;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="108" width="450" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_a" value="HMR-P08 Staged Acceptance Workflow&#10;Stage 1 Keyframe (approved_for_video) -&gt; Video Render&#10;Stage 2 Final Video (approved_for_publish) / revision_requested" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff4ee;strokeColor=#ff6b35;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="174" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_b" value="DeliverableReviewStore + REST &amp; MCP Endpoints&#10;GET/POST /api/v1/deliverables/{id}/review on :8767&#10;MCP tool: forge_deliverable_review_verdict for external Agents" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="324" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_c" value="Automatic PowerContext owner_decision Sync&#10;Every accept/reject commits Artifact@Revision ledger&#10;Recallable by Forge, Grass @雨影, OpenCode &amp; Dot" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="474" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_d" value="Swiss Editorial UI (:3001/studio &amp; :3001/grass)&#10;1-click Accept / Revise badges + inline memory controls +&#10;Built-in 262K sticker Vision test bench + group:家 ACL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="614" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="InboundEnvelope (Text/Image/Sticker)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c1_a" target="c2_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Contact Sheet PNG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c2_a" target="c2_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Vision Context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c2_b" target="c2_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Compact Tail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c2_c" target="c2_d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Memory &amp; Verdict Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c2_c" target="c3_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Owner Verdict" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c3_a" target="c3_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Artifact@Rev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c3_b" target="c3_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

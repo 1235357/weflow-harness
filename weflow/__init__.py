@@ -1,10 +1,10 @@
-"""WeFlow-Harness v6.0.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v6.1.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
 import importlib
 from typing import Any
 
-__version__ = "6.0.0"
+__version__ = "6.1.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # .models
@@ -30,11 +30,15 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "verify_numeric_faithfulness": (".rag", "verify_numeric_faithfulness"),
     # .multimodal
     "ComfyUIPoolClient": (".multimodal", "ComfyUIPoolClient"),
+    "DualQwenVisionClient": (".multimodal", "DualQwenVisionClient"),
     "MultimodalStudio": (".multimodal", "MultimodalStudio"),
     "RealPhotoAnchorViolation": (".multimodal", "RealPhotoAnchorViolation"),
+    "STANDARD_WECHAT_EMOJI_MAP": (".multimodal", "STANDARD_WECHAT_EMOJI_MAP"),
+    "StickerToImagePipeline": (".multimodal", "StickerToImagePipeline"),
     "VisionVLMClient": (".multimodal", "VisionVLMClient"),
     "build_editorial_card_html": (".multimodal", "build_editorial_card_html"),
     "build_wenyan_wechat_html": (".multimodal", "build_wenyan_wechat_html"),
+    "translate_text_emojis": (".multimodal", "translate_text_emojis"),
     # .distribution
     "InstagramGraphConnector": (".distribution", "InstagramGraphConnector"),
     "LinkedInPostsConnector": (".distribution", "LinkedInPostsConnector"),
@@ -83,7 +87,13 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "WeChatSafetyShield": (".wechat", "WeChatSafetyShield"),
     "WeChatSuperDriver": (".wechat", "WeChatSuperDriver"),
     "WeChatWindowUnavailableError": (".wechat", "WeChatWindowUnavailableError"),
+    "WeComExternalGroupAdapter": (".wechat", "WeComExternalGroupAdapter"),
+    "Win32UIATransportAdapter": (".wechat", "Win32UIATransportAdapter"),
     "Win32WeChatBackend": (".wechat", "Win32WeChatBackend"),
+    "FORBIDDEN_PROTOCOLS": (".wechat", "FORBIDDEN_PROTOCOLS"),
+    "InboundEnvelope": (".wechat", "InboundEnvelope"),
+    "TransportAdapter": (".wechat", "TransportAdapter"),
+    "validate_transport_policy": (".wechat", "validate_transport_policy"),
     "fingerprint_item": (".wechat", "fingerprint_item"),
     "list_capabilities": (".wechat", "list_capabilities"),
     "parse_member_count": (".wechat", "parse_member_count"),
@@ -101,6 +111,10 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "ScratchpadOffloader": (".context_compiler", "ScratchpadOffloader"),
     "SkillCard": (".context_compiler", "SkillCard"),
     "SkillDiscoveryResult": (".context_compiler", "SkillDiscoveryResult"),
+    "GroupMemoryPolicy": (".context_compiler", "GroupMemoryPolicy"),
+    "VALID_MEMORY_MODES": (".context_compiler", "VALID_MEMORY_MODES"),
+    "compact_history_segments": (".context_compiler", "compact_history_segments"),
+    "resolve_group_session_key": (".context_compiler", "resolve_group_session_key"),
     "estimate_tokens": (".context_compiler", "estimate_tokens"),
     # .agentops
     "EvalReport": (".agentops", "EvalReport"),

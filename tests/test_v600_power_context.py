@@ -13,7 +13,8 @@ from weflow import (
 
 
 def test_version_and_source_dedupe(tmp_path: Path):
-    assert __version__ == "6.0.0"
+    import weflow as _wf
+    assert __version__ == _wf.__version__
     engine = PowerContextEngine(tmp_path / "pc.sqlite3", embedding_url="")
     try:
         r1 = engine.ingest_source("project:hongmeiren", "note", "冷链方案", "红美人采用预冷保鲜与礼盒分级。")

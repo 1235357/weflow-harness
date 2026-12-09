@@ -22,7 +22,7 @@ from weflow.edge_heartbeat import run_thin_edge_heartbeat
 
 
 def test_v513_version_lazy_loading_and_exports(tmp_path: Path):
-    assert weflow.__version__ == "6.0.0"
+    assert weflow.__version__ == "6.1.0"
     for name in (
         "ThinEdgeOffloadRouter",
         "collect_windows_edge_telemetry",
@@ -41,7 +41,7 @@ def test_v513_version_lazy_loading_and_exports(tmp_path: Path):
     )
     out = subprocess.check_output([sys.executable, "-c", code], text=True).strip()
     mod_count_str, sub_count_str, ver = out.split()
-    assert ver == "6.0.0"
+    assert ver == weflow.__version__
     assert int(sub_count_str) == 0
     assert int(mod_count_str) < 85
 
@@ -180,5 +180,5 @@ def test_v513_edge_offload_router_and_cli(capsys):
     rc = cli_main(["edge-status", "--no-remote"])
     assert rc == 0
     captured = json.loads(capsys.readouterr().out)
-    assert captured["version"] == "6.0.0"
+    assert captured["version"] == weflow.__version__
     assert "telemetry" in captured
