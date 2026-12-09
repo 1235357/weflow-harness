@@ -20,7 +20,7 @@ def test_v514_lazy_exports_and_zero_secret_credential_auditor(tmp_path: Path):
     out = subprocess.check_output([sys.executable, "-c", code], text=True).strip()
     sub_count, ver = out.split()
     assert int(sub_count) == 0
-    assert ver == "5.14.0"
+    assert ver == "5.15.0"
 
     fake_token = "ghu_FAKE1234567890_NEVER_SERIALIZE"
     bad_repo = tmp_path / "glaucoma-sample"

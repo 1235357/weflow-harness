@@ -1,10 +1,10 @@
-"""WeFlow-Harness v5.14.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v5.15.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
 import importlib
 from typing import Any
 
-__version__ = "5.14.0"
+__version__ = "5.15.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # .models
@@ -157,6 +157,15 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "Storefront4KPreflightGate": (".aigc_bridge", "Storefront4KPreflightGate"),
     "VoiceMusicVideoCatalog": (".aigc_bridge", "VoiceMusicVideoCatalog"),
     "WallMockIssue17ManifestBuilder": (".aigc_bridge", "WallMockIssue17ManifestBuilder"),
+    # .super_harness
+    "AlibabaThreeGateEvaluator": (".super_harness", "AlibabaThreeGateEvaluator"),
+    "DeliverableItem": (".super_harness", "DeliverableItem"),
+    "LoopForgeWatermarkBrake": (".super_harness", "LoopForgeWatermarkBrake"),
+    "OpportunityCandidate": (".super_harness", "OpportunityCandidate"),
+    "ToonflowDeliverableLedger": (".super_harness", "ToonflowDeliverableLedger"),
+    "UnifiedSuperHarness": (".super_harness", "UnifiedSuperHarness"),
+    "format_mention_prefix": (".super_harness", "format_mention_prefix"),
+    "parse_forwarded_chat_history": (".super_harness", "parse_forwarded_chat_history"),
 }
 
 __all__ = ["__version__", *sorted(_LAZY_EXPORTS)]
