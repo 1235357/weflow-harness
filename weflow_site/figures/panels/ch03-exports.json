@@ -1,0 +1,28 @@
+[
+  {
+    "file": "ch03-panel-1-a1b1644e5c-3a801f6f6e.svg",
+    "slug": "ch03",
+    "panel_index": 1,
+    "source_digest": "48b635b54b954d87be4187e5482e3e65d34104cc18661d40b312aaad6306f929",
+    "layout_digest": "a1b1644e5cb148b4268a53c0159c540c8aaf630c393272e7f9e4faf2c9c39501",
+    "svg_sha256": "3a801f6f6e716031a9c60b4f9d011436828418de3f5e23201ec9987a2f5802e5",
+    "width": 360,
+    "height": 642,
+    "panel_height": 524,
+    "export_context": "Solid path: raw turns appended losslessly to WAL + JSONL; compiler locks immutable 16-hex prefix_hash while keeping verbatim tail_keep turns.",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  },
+  {
+    "file": "ch03-panel-2-cacfeb2363-b4f80bd49b.svg",
+    "slug": "ch03",
+    "panel_index": 2,
+    "source_digest": "48b635b54b954d87be4187e5482e3e65d34104cc18661d40b312aaad6306f929",
+    "layout_digest": "cacfeb23636048349b2b98f368172ec3ad2d6061a36642555d2d1b683e3b1ab3",
+    "svg_sha256": "b4f80bd49b252983224cb3382d6f182f7ffe56e1c6e03474e1f840609ecedad2",
+    "width": 360,
+    "height": 594,
+    "panel_height": 476,
+    "export_context": "Solid path: raw turns appended losslessly to WAL + JSONL; compiler locks immutable 16-hex prefix_hash while keeping verbatim tail_keep turns.",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  }
+]

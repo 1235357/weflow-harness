@@ -1,0 +1,940 @@
+{
+  "weflow_version": "6.3.0",
+  "package_counts": {
+    "subpackages": 20,
+    "top_modules": 6,
+    "top_py_files": 7,
+    "total_py_files": 78,
+    "pillars": 16
+  },
+  "mcp_tools": {
+    "total_count": 34,
+    "read_only_count": 11,
+    "write_count": 23,
+    "read_only": [
+      "wechat_resolve_dm_context",
+      "weflow_context_ledger_cold_read",
+      "weflow_context_ledger_search",
+      "weflow_growth_daily_report",
+      "weflow_growth_list_platforms",
+      "weflow_guardrail_validate",
+      "weflow_rag_query",
+      "weflow_skill_discover",
+      "weflow_status",
+      "weflow_wechat_chats",
+      "weflow_wechat_probe"
+    ],
+    "all": [
+      {
+        "name": "weflow_status",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Return WeFlow-Harness v5.0 runtime statistics (RAG chunks, RBAC domains, pending publications)."
+      },
+      {
+        "name": "weflow_rag_ingest",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Ingest verified text or file into the 4-tier Fail-Closed RBAC Hybrid RAG store with Provenance Lock."
+      },
+      {
+        "name": "weflow_rag_query",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Query 4-tier Fail-Closed RBAC Hybrid RAG with calibrated 0-token Hard Abstention."
+      },
+      {
+        "name": "weflow_guardrail_validate",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Run 5 deterministic privacy, pricing & CN Ad-Law guardrails on candidate model output."
+      },
+      {
+        "name": "weflow_studio_campaign",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Run closed-loop Multimodal Studio (Real-Photo Lock / Vision / RAG Copy / Editorial Cards / Vision QC) and stage drafts."
+      },
+      {
+        "name": "weflow_dist_approve",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Human-approve a staged `REVIEW_REQUIRED` social publication in the ledger."
+      },
+      {
+        "name": "weflow_git_pin_contract",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Pin shared interface/schema contract files on a repo before spawning concurrent worker agents."
+      },
+      {
+        "name": "weflow_git_allocate",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Allocate an isolated Git worktree (`agent/<id>/<task>`) with path/symbol overlap & pinned-contract checks."
+      },
+      {
+        "name": "weflow_git_integrate",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Run Bors-style sequential rebase + Cross-File Python AST Semantic Gate + 0-token verify_cmd gate."
+      },
+      {
+        "name": "weflow_git_auto_heal",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Autonomously heal a 3-way Git rebase conflict via LLM synthesis + Cross-File AST + 0-token verify_cmd."
+      },
+      {
+        "name": "weflow_wechat_probe",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Detect running WeChat generation, version, HWNDs, status, and safety capability matrix."
+      },
+      {
+        "name": "weflow_wechat_chats",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Inspect visible WeChat chats, active main chat, or single chat member metadata."
+      },
+      {
+        "name": "weflow_wechat_read_messages",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Read visible messages, bootstrap tail anchor, poll new inbound events, or transcribe voice."
+      },
+      {
+        "name": "weflow_wechat_send",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Governed WeChat outbound messaging (text/@mention/image/file/quote/forward/recall, dry_run supported; financial blocked)."
+      },
+      {
+        "name": "weflow_wechat_manage_social",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Manage WeChat contacts, friend requests, group chats, Moments feed, and owner approval tokens."
+      },
+      {
+        "name": "weflow_wechat_popout",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Manage independent background WeChat popout chat windows, gateway mode, and session pin/mute/read."
+      },
+      {
+        "name": "weflow_egm_packet",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Build sanitized EGM cold-review input packet excluding concepts.md."
+      },
+      {
+        "name": "weflow_egm_verify",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Validate EGM readiness or completion gate and optionally issue cryptographic receipt."
+      },
+      {
+        "name": "weflow_context_compile",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Compile KV-cache-stable dynamic context with role skill disclosure and scratchpad offloading."
+      },
+      {
+        "name": "weflow_skill_discover",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Progressively discover eligible Skill cards for caller role, stage, and intent."
+      },
+      {
+        "name": "weflow_trace_record",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Record redacted AgentOps execution trace and span into SQLite WAL TrajectoryStore."
+      },
+      {
+        "name": "weflow_eval_evolution_gate",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Evaluate baseline vs candidate metrics under Handbook Ch. 23 Controlled Self-Evolution Gate."
+      },
+      {
+        "name": "weflow_cend_plan_sku_drop",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Plan C-End digital product SKU drop across 6 AIGC categories for studio.spartina.tech."
+      },
+      {
+        "name": "weflow_cend_plan_series_video",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Generate episodic 9:16 series promo video campaign & Spartina Video MCP batch payload."
+      },
+      {
+        "name": "wechat_upsert_contact",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Upsert WeChat contact identity with trust_tier (internal/client_verified/public_lead) and bound_projects."
+      },
+      {
+        "name": "wechat_resolve_dm_context",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Resolve isolated 1:1 DM private namespaces and RBAC global namespaces for a conversation."
+      },
+      {
+        "name": "wechat_friend_accepted",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Handle new WeChat friend acceptance: register isolated dm:<contact_id> route & welcome prompt."
+      },
+      {
+        "name": "wechat_emit_proactive_event",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Register an optional proactive rule or emit an event through the debounced approval-gated trigger bus."
+      },
+      {
+        "name": "forge_federation_claim_work",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Register external agent (Dot/Gemini/AgentContinue) & atomically claim capability-matched work from Federation Hub."
+      },
+      {
+        "name": "forge_rsi_trigger_cycle",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "destructiveHint": false,
+        "description": "Trigger a bounded autonomous RSI exploration cycle with duplicate & watermark-brake protection."
+      },
+      {
+        "name": "weflow_context_ledger_search",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Search lossless enterprise conversation ledger turns (strictly excludes private/family scopes)."
+      },
+      {
+        "name": "weflow_context_ledger_cold_read",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Synthesize RSI cold-read friction & brainstorm topics from lossless enterprise turns (read-only)."
+      },
+      {
+        "name": "weflow_growth_list_platforms",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "List Growth Distribution Engine platform readiness states and compliance rules (read-only)."
+      },
+      {
+        "name": "weflow_growth_daily_report",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "description": "Build Daily 20:00 CST Growth operational report with honest N/A metrics without external sends (read-only)."
+      }
+    ]
+  },
+  "small_pruner_pool": [
+    "weflow_status",
+    "weflow_rag_ingest",
+    "weflow_rag_query",
+    "weflow_guardrail_validate",
+    "weflow_studio_campaign",
+    "weflow_dist_approve",
+    "weflow_git_pin_contract",
+    "weflow_git_allocate",
+    "weflow_git_integrate",
+    "weflow_git_auto_heal",
+    "weflow_wechat_probe",
+    "weflow_wechat_chats",
+    "weflow_wechat_read_messages",
+    "weflow_wechat_send",
+    "weflow_wechat_manage_social",
+    "weflow_wechat_popout"
+  ],
+  "role_allowed_domains": {
+    "client": [
+      "public_client"
+    ],
+    "welcoming": [
+      "public_client",
+      "welcoming_showcase"
+    ],
+    "sales": [
+      "public_client",
+      "welcoming_showcase",
+      "private_company"
+    ],
+    "dev": [
+      "public_client",
+      "welcoming_showcase",
+      "private_company",
+      "internal_dev"
+    ]
+  },
+  "provenance_rank": {
+    "ai_candidate": 1,
+    "verified_system": 2,
+    "user_fact": 3
+  },
+  "valid_channels": [
+    "forge_chat",
+    "grass_enterprise",
+    "mission_rsi",
+    "super_agent"
+  ],
+  "private_exact_tokens_ascii": [
+    "daily_life",
+    "family",
+    "family_group"
+  ],
+  "private_prefixes_ascii": [
+    "family:",
+    "personal:",
+    "private:"
+  ],
+  "private_exact_token_sha256s": [
+    "2735dbebec7051d9aed1aa7903724d2c035467ea5dbbdb547e50924b412a564c",
+    "2c25e40bf405563807f590d3bcbdcc0e3d311efc5780ec8d20e228f20ef01052",
+    "33d6e0dfd79bc6eedc525ae2310017b9a3081885d4d75d9c9650f080078a45d0",
+    "3490392e1ec0f69480757227a9a32965173a76fc489fadd300e75b9e0b93c26b",
+    "c8ae97be80f3867c089e1c9ffa2d7cd62a6f26055fe67be3ad7ab9a6e7131da7",
+    "d34a569ab7aaa54dacd715ae64953455d86b768846cd0085ef4e9e7471489b7b",
+    "e1f95db1d6813baf8313143c047a3b16196421a5c43161a58827eaa15cf064ae"
+  ],
+  "private_prefix_sha256s": [
+    "35bab6aba4ef77f29c765978ac940833441e0bd700fa4b4508b50599e183797f",
+    "5847ed47085cc706d52412fc99d83fb4a56f358bfea11b89bc1b754e0cc0c0cb",
+    "5ef6175b1ae5b428a34b92eaf630b4b38dc55439c05cba05cae4bf07563be139",
+    "9fff26309c2d579877fdc5b59c4d0b2b0b0f088527595728bb6cedf76ef940cb",
+    "b4af3860bb39d6d0240b7a68ac8d1bf38d1db7325348cb4b9f407c288812e4d6",
+    "ee046f9cac7871d80725ada80095666b41faa4268bfd2c268a461440e21fa1a4"
+  ],
+  "readiness_states": [
+    "DOCUMENTED",
+    "AUTHORIZED",
+    "TESTED",
+    "PUBLIC_VERIFIED",
+    "PRODUCTION_READY"
+  ],
+  "growth_platforms": [
+    {
+      "platform_id": "33",
+      "name": "YouTube",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": true,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "1-3 Shorts/day (100 uploads/day API default)",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "01",
+      "name": "LinkedIn",
+      "stage": "stage_1",
+      "tier": "B",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "1-2 posts/day",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "34",
+      "name": "Telegram",
+      "stage": "stage_1",
+      "tier": "B",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "Channel broadcasts + ops reports",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "06",
+      "name": "Bluesky",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "2 posts/day",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "07",
+      "name": "Mastodon",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": true,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "Native Idempotency-Key + scheduled_at",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "18",
+      "name": "WordPress Self-hosted",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": true,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "1 SEO hub post/day",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "19",
+      "name": "Ghost",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": true,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "1-3 posts/week",
+      "commercial_restrictions": "",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "25",
+      "name": "WeChat Official Account",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": true,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "draft/add strictly separated from freepublish/submit",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "38",
+      "name": "Buffer (GraphQL + Remote MCP)",
+      "stage": "stage_1",
+      "tier": "A",
+      "supports_public_publish": true,
+      "supports_native_schedule": true,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "Dual-track overseas validation",
+      "commercial_restrictions": "",
+      "api_endpoint": "https://mcp.buffer.com/mcp",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "02",
+      "name": "Facebook Pages",
+      "stage": "stage_2",
+      "tier": "B",
+      "supports_public_publish": true,
+      "supports_native_schedule": true,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "App Review required",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "03",
+      "name": "Instagram Business",
+      "stage": "stage_2",
+      "tier": "B",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "Public hosted media URLs required",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "08",
+      "name": "Pinterest",
+      "stage": "stage_2",
+      "tier": "B",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": false,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "Trial creates private Pins; Standard Access needed for public visibility",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "39",
+      "name": "Kuaishou",
+      "stage": "stage_2",
+      "tier": "B",
+      "supports_public_publish": true,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": true,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "Requires USER_VIDEO_PUBLISH open-platform approval",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "35",
+      "name": "TikTok",
+      "stage": "stage_3",
+      "tier": "C",
+      "supports_public_publish": false,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": true,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "2026-11-30 rules disallow internal-tool Direct Post; HITL flow",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "10",
+      "name": "Reddit",
+      "stage": "stage_3",
+      "tier": "D",
+      "supports_public_publish": false,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": true,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "2026-05 commercial agreement + new public apps frozen 2026-10-31",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    },
+    {
+      "platform_id": "29",
+      "name": "Xiaohongshu",
+      "stage": "stage_3",
+      "tier": "D",
+      "supports_public_publish": false,
+      "supports_native_schedule": false,
+      "requires_human_confirmation": true,
+      "readiness_state": "DOCUMENTED",
+      "daily_quota_guidance": "",
+      "commercial_restrictions": "HITL creator content packages only",
+      "api_endpoint": "",
+      "oauth_scopes": []
+    }
+  ],
+  "scenarios": {
+    "scope_matrix": {
+      "corpus_documents": [
+        {
+          "id": "doc_org_arch",
+          "scope_id": "org:spartina",
+          "title": "Decoupled Harness Control Plane",
+          "summary": "Control plane owns context ledger, RBAC SQL filtering, and git worktree arbitration."
+        },
+        {
+          "id": "doc_proj_showcase",
+          "scope_id": "project:open-showcase",
+          "title": "Showcase Delivery Spec",
+          "summary": "Public technical documentation uses self-contained Light figures and zero-network parity fixtures."
+        },
+        {
+          "id": "doc_priv_household",
+          "scope_id": "group:private-isolated",
+          "title": "Private Household Schedule",
+          "summary": "Personal errands strictly isolated from enterprise queries."
+        }
+      ],
+      "enterprise_default_recall": {
+        "effective_scopes": [
+          "org:spartina",
+          "project:open-showcase"
+        ],
+        "isolated_private_excluded": true,
+        "items_returned": 2,
+        "tokens_used": 46
+      },
+      "private_caller_isolation": {
+        "isolated_scope_sha256_prefix": "e1f95db1d681",
+        "effective_scope_count": 1,
+        "enterprise_leak_count": 0,
+        "items_returned": 1
+      },
+      "cross_private_denied": {
+        "effective_scopes": [],
+        "items_returned": 0
+      },
+      "is_private_scope_check": {
+        "private_token_flagged": true,
+        "enterprise_token_flagged": false
+      }
+    },
+    "rbac_retrieval": {
+      "corpus_documents": [
+        {
+          "chunk_id": "c_1",
+          "project_id": "open-showcase",
+          "domain": "public_client",
+          "section": "Harness Decoupling",
+          "content": "WeFlow-Harness decouples deterministic safety gates and RBAC SQL filtering from model weight swaps across 34 MCP tools.",
+          "provenance": "user_fact"
+        },
+        {
+          "chunk_id": "c_2",
+          "project_id": "open-showcase",
+          "domain": "welcoming_showcase",
+          "section": "Showcase Benchmarks",
+          "content": "Zero-dependency browser lab mirrors Python behavior across scope isolation, RBAC retrieval, prefix compilation, MCP pruning, and social readiness.",
+          "provenance": "verified_system"
+        },
+        {
+          "chunk_id": "c_3",
+          "project_id": "open-showcase",
+          "domain": "private_company",
+          "section": "Unit Cost & Margin Schedule",
+          "content": "Internal gross margin band 38 percent and supplier wholesale tier USD 42/unit are restricted to sales and dev callers.",
+          "provenance": "verified_system"
+        },
+        {
+          "chunk_id": "c_4",
+          "project_id": "open-showcase",
+          "domain": "internal_dev",
+          "section": "Internal Staging Operations",
+          "content": "Staging tunnel rotation and operator diagnostics require internal_dev clearance and never surface to client callers.",
+          "provenance": "verified_system"
+        }
+      ],
+      "provenance_lock_blocked": true,
+      "roles": {
+        "client": {
+          "allowed_domains": [
+            "public_client"
+          ],
+          "abstained": false,
+          "abstain_reason": "",
+          "vector_active": false,
+          "top_vec_score": 0.0,
+          "top_bm25_score": 3.5421,
+          "hit_domains": [
+            "public_client"
+          ],
+          "hit_sections": [
+            "Harness Decoupling"
+          ]
+        },
+        "welcoming": {
+          "allowed_domains": [
+            "public_client",
+            "welcoming_showcase"
+          ],
+          "abstained": false,
+          "abstain_reason": "",
+          "vector_active": false,
+          "top_vec_score": 0.0,
+          "top_bm25_score": 3.5421,
+          "hit_domains": [
+            "public_client",
+            "welcoming_showcase"
+          ],
+          "hit_sections": [
+            "Harness Decoupling",
+            "Showcase Benchmarks"
+          ]
+        },
+        "sales": {
+          "allowed_domains": [
+            "public_client",
+            "welcoming_showcase",
+            "private_company"
+          ],
+          "abstained": false,
+          "abstain_reason": "",
+          "vector_active": false,
+          "top_vec_score": 0.0,
+          "top_bm25_score": 3.5421,
+          "hit_domains": [
+            "public_client",
+            "private_company",
+            "welcoming_showcase"
+          ],
+          "hit_sections": [
+            "Harness Decoupling",
+            "Unit Cost & Margin Schedule",
+            "Showcase Benchmarks"
+          ]
+        },
+        "dev": {
+          "allowed_domains": [
+            "public_client",
+            "welcoming_showcase",
+            "private_company",
+            "internal_dev"
+          ],
+          "abstained": false,
+          "abstain_reason": "",
+          "vector_active": false,
+          "top_vec_score": 0.0,
+          "top_bm25_score": 3.5421,
+          "hit_domains": [
+            "public_client",
+            "private_company",
+            "internal_dev",
+            "welcoming_showcase"
+          ],
+          "hit_sections": [
+            "Harness Decoupling",
+            "Unit Cost & Margin Schedule",
+            "Internal Staging Operations",
+            "Showcase Benchmarks"
+          ]
+        }
+      },
+      "abstain_probe": {
+        "abstained": true,
+        "abstain_reason": "no_authorized_chunks_matched",
+        "llm_tokens_burned": 0,
+        "hit_count": 0
+      },
+      "guardrail_sample": {
+        "passed": false,
+        "violations": [
+          "secret_credential_redacted",
+          "private_ip_redacted",
+          "internal_path_redacted"
+        ],
+        "sanitized_text": "Connect [云端托管节点] using [REDACTED_CREDENTIAL] at [内部路径已脱敏]/token"
+      }
+    },
+    "ledger_and_compiler": {
+      "ledger_stats": {
+        "total_turns": 4,
+        "channels_recorded": [
+          "forge_chat",
+          "grass_enterprise",
+          "super_agent"
+        ],
+        "channel_counts": {
+          "forge_chat": 2,
+          "grass_enterprise": 1,
+          "super_agent": 1
+        },
+        "grass_enterprise_private_rejected": true,
+        "forge_chat_private_rsi_eligible": 0,
+        "private_excluded": true
+      },
+      "search_prefix_hits": 2,
+      "trace_redaction_sample": "Check 127.0.0.1 with [REDACTED_API_KEY] safely.",
+      "compile_execute_short": {
+        "prefix_hash": "29319f1f4a1197f9",
+        "prefix_hash_len": 16,
+        "est_tokens": 347,
+        "offloaded_count": 0
+      },
+      "compile_execute_long": {
+        "prefix_hash": "29319f1f4a1197f9",
+        "prefix_hash_identical_across_turns": true,
+        "est_tokens": 557,
+        "offloaded_count": 1,
+        "offloaded_scratch_ids": [
+          "scr_b80a0c30ca39"
+        ]
+      },
+      "compile_plan_stage_change": {
+        "prefix_hash": "66b9483808ecedd7",
+        "differs_from_execute": true
+      }
+    },
+    "mcp_pruning": {
+      "ro_empty_query": {
+        "input_count": 34,
+        "threshold": 20,
+        "output_count": 11,
+        "tools": [
+          "weflow_status",
+          "weflow_rag_query",
+          "weflow_guardrail_validate",
+          "weflow_wechat_probe",
+          "weflow_wechat_chats",
+          "weflow_skill_discover",
+          "wechat_resolve_dm_context",
+          "weflow_context_ledger_search",
+          "weflow_context_ledger_cold_read",
+          "weflow_growth_list_platforms",
+          "weflow_growth_daily_report"
+        ]
+      },
+      "rw_coding_query": {
+        "query": "forge bug diff",
+        "input_count": 34,
+        "threshold": 20,
+        "output_count": 2,
+        "tools": [
+          "forge_federation_claim_work",
+          "forge_rsi_trigger_cycle"
+        ]
+      },
+      "rw_inventory_query": {
+        "query": "list tools",
+        "input_count": 34,
+        "threshold": 20,
+        "output_count": 34,
+        "tools": [
+          "weflow_status",
+          "weflow_rag_ingest",
+          "weflow_rag_query",
+          "weflow_guardrail_validate",
+          "weflow_studio_campaign",
+          "weflow_dist_approve",
+          "weflow_git_pin_contract",
+          "weflow_git_allocate",
+          "weflow_git_integrate",
+          "weflow_git_auto_heal",
+          "weflow_wechat_probe",
+          "weflow_wechat_chats",
+          "weflow_wechat_read_messages",
+          "weflow_wechat_send",
+          "weflow_wechat_manage_social",
+          "weflow_wechat_popout",
+          "weflow_egm_packet",
+          "weflow_egm_verify",
+          "weflow_context_compile",
+          "weflow_skill_discover",
+          "weflow_trace_record",
+          "weflow_eval_evolution_gate",
+          "weflow_cend_plan_sku_drop",
+          "weflow_cend_plan_series_video",
+          "wechat_upsert_contact",
+          "wechat_resolve_dm_context",
+          "wechat_friend_accepted",
+          "wechat_emit_proactive_event",
+          "forge_federation_claim_work",
+          "forge_rsi_trigger_cycle",
+          "weflow_context_ledger_search",
+          "weflow_context_ledger_cold_read",
+          "weflow_growth_list_platforms",
+          "weflow_growth_daily_report"
+        ]
+      },
+      "fail_closed_none_ro": {
+        "output_count": 0,
+        "tools": []
+      },
+      "small_pool_untouched": {
+        "input_count": 16,
+        "threshold": 20,
+        "output_count": 16,
+        "tools": [
+          "weflow_status",
+          "weflow_rag_ingest",
+          "weflow_rag_query",
+          "weflow_guardrail_validate",
+          "weflow_studio_campaign",
+          "weflow_dist_approve",
+          "weflow_git_pin_contract",
+          "weflow_git_allocate",
+          "weflow_git_integrate",
+          "weflow_git_auto_heal",
+          "weflow_wechat_probe",
+          "weflow_wechat_chats",
+          "weflow_wechat_read_messages",
+          "weflow_wechat_send",
+          "weflow_wechat_manage_social",
+          "weflow_wechat_popout"
+        ]
+      }
+    },
+    "growth_dispatch": {
+      "mastodon_production_approved": {
+        "allowed": true,
+        "status": "SCHEDULED"
+      },
+      "tiktok_tier_c_blocked": {
+        "allowed": false,
+        "error": "platform 35 readiness=DOCUMENTED; PRODUCTION_READY required"
+      },
+      "bluesky_unapproved_blocked": {
+        "allowed": false,
+        "error": "platform 06 readiness=PUBLIC_VERIFIED; PRODUCTION_READY required"
+      },
+      "quota_reservations": [
+        true,
+        true,
+        false
+      ],
+      "reconcile_verified": {
+        "status": "PUBLISHED"
+      },
+      "reconcile_uncertain": {
+        "status": "AMBIGUOUS_MANUAL_CHECK"
+      },
+      "blocked_during_emergency_stop": {
+        "allowed": false,
+        "error": "EMERGENCY_STOP active"
+      },
+      "daily_report": {
+        "report_time_cst": "2026-12-09 20:00 CST",
+        "project_id": "open-showcase",
+        "emergency_stop": false,
+        "planned_count": 2,
+        "published_count": 1,
+        "ambiguous_or_failed_count": 1,
+        "metrics": {
+          "impressions": "N/A",
+          "views": "N/A",
+          "leads": "N/A"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'">
+  <title>WeFlow-Harness Interactive Lab</title>
+  <script src="lab-presentation.js"></script>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-header-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>WeFlow-Harness Lab</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a class="nav-link" href="../guide/index.html">Field guide</a>
+        <a class="nav-link" href="#lab-workspace">Workspace</a>
+        <a class="nav-link" href="#computation-notebook">Notebook</a>
+        <a class="nav-link" href="../index.html">Overview -&gt;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="lab-shell" id="lab-workspace">
+    <h1 class="lab-title">WeFlow-Harness Interactive Lab</h1>
+    <p class="hero-lead">Zero-dependency ES modules running Python-verified scope isolation, RBAC retrieval, prefix compilation, MCP pruning, and social dispatch controls locally in your browser.</p>
+
+    <div class="progress-strip" aria-live="polite">
+      <div class="progress-meta">
+        <progress id="lab-progress" max="5" value="1" aria-label="Lab stage progress"></progress>
+        <strong id="progress-label">Stage 1 of 5 · Scope Matrix</strong>
+      </div>
+      <span class="status-text" id="fixture-status">Loading verified Python 6.3.0 fixtures...</span>
+    </div>
+
+    <div class="stage-pills" role="tablist" aria-label="Interactive harness stages">
+      <button type="button" class="stage-pill" role="tab" data-stage="0" aria-selected="true" aria-controls="stage-viewport">01 Scope</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="1" aria-selected="false" aria-controls="stage-viewport">02 RBAC RAG</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="2" aria-selected="false" aria-controls="stage-viewport">03 Context Ledger</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="3" aria-selected="false" aria-controls="stage-viewport">04 MCP Pruner</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="4" aria-selected="false" aria-controls="stage-viewport">05 Growth Dispatch</button>
+    </div>
+
+    <section id="stage-viewport" class="stage-card" aria-live="polite">
+      <div class="stage-card-head">
+        <h2>01 · Scope Isolation Matrix</h2>
+        <span class="stage-badge">Interactive Gate</span>
+      </div>
+      <p class="hint">Loading verified stage controls...</p>
+    </section>
+
+    <section id="computation-notebook" aria-label="Computation Notebook">
+      <div class="notebook-section">
+        <h2>Computation Notebook &amp; Python Parity Receipts</h2>
+        <p class="hint">Each notebook section inspects worked invariants pinned against the real Python test suite in <code>verified-weflow-fixtures.json</code>.</p>
+        <div class="notebook-grid">
+          <article class="stage-card" id="notebook-scope">
+            <h3>1. Scope Isolation (#notebook-scope)</h3>
+            <p class="hint" id="nb-scope-summary">Checking ASCII + SHA-256 private token boundaries...</p>
+          </article>
+          <article class="stage-card" id="notebook-retrieval">
+            <h3>2. 4-Tier RBAC RAG (#notebook-retrieval)</h3>
+            <p class="hint" id="nb-retrieval-summary">Checking SQL domain filters, RRF, and 0-token abstention...</p>
+          </article>
+          <article class="stage-card" id="notebook-ledger">
+            <h3>3. Prefix Hash &amp; Ledger (#notebook-ledger)</h3>
+            <p class="hint" id="nb-ledger-summary">Checking 16-hex prefix hashes and scratchpad offloading...</p>
+          </article>
+          <article class="stage-card" id="notebook-mcp">
+            <h3>4. MCP Pre-Prune Filter (#notebook-mcp)</h3>
+            <p class="hint" id="nb-mcp-summary">Checking readOnlyHint intersection before threshold=20...</p>
+          </article>
+          <article class="stage-card" id="notebook-growth">
+            <h3>5. Growth Fail-Closed Dispatch (#notebook-growth)</h3>
+            <p class="hint" id="nb-growth-summary">Checking 5-state readiness, quotas, and kill-switch...</p>
+          </article>
+          <article class="stage-card" id="notebook-receipts">
+            <h3>6. Python Parity Receipts (#notebook-receipts)</h3>
+            <div id="nb-receipts-body"><p class="hint">Waiting for fixture bundle...</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

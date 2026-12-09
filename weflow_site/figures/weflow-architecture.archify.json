@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "WeFlow-Harness Decoupled Agent Architecture",
+    "subtitle": "Edge drivers, PowerContext federated memory, MCP readOnlyHint control plane, and isolated context ledger",
+    "output": ".archify/weflow-arch/weflow-architecture.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Spartina-Technology/weflow-harness.git",
+      "revision": "780a0b3bac0a24e02d742e5c33dae7940e1d0b4f",
+      "link_mode": "web"
+    }
+  },
+  "components": [
+    {
+      "id": "edge_heartbeat",
+      "type": "external",
+      "label": "Thin Edge Heartbeat",
+      "sublabel": "stdlib python -S (<1MB)",
+      "pos": [40, 120],
+      "size": [190, 74],
+      "sources": [{ "path": "weflow/edge_heartbeat.py", "line": 1, "end_line": 120 }]
+    },
+    {
+      "id": "transport_adapter",
+      "type": "security",
+      "label": "TransportAdapter",
+      "sublabel": "Win32 UIA zero-hook gate",
+      "pos": [40, 290],
+      "size": [190, 74],
+      "tag": "blocks DLL hook/iPad",
+      "sources": [{ "path": "weflow/wechat/transport_adapter.py", "line": 1, "end_line": 126 }]
+    },
+    {
+      "id": "power_context",
+      "type": "database",
+      "label": "PowerContext Hub",
+      "sublabel": "Scoped Artifact@Revision",
+      "pos": [340, 120],
+      "size": [200, 78],
+      "tag": "two-way ACL",
+      "sources": [{ "path": "weflow/power_context/engine.py", "line": 416, "end_line": 455 }]
+    },
+    {
+      "id": "rbac_rag",
+      "type": "database",
+      "label": "RBAC Hybrid RAG",
+      "sublabel": "FTS5 BM25 + 0.64 floor",
+      "pos": [340, 290],
+      "size": [200, 78],
+      "sources": [{ "path": "weflow/rag/rbac_hybrid_rag.py", "line": 21, "end_line": 161 }]
+    },
+    {
+      "id": "context_ledger",
+      "type": "database",
+      "label": "Lossless Context Ledger",
+      "sublabel": "WAL + daily JSONL archive",
+      "pos": [340, 460],
+      "size": [200, 78],
+      "tag": "rsi_eligible=0/1",
+      "sources": [{ "path": "weflow/memory/context_ledger.py", "line": 55, "end_line": 195 }]
+    },
+    {
+      "id": "mcp_server",
+      "type": "backend",
+      "label": "WeFlowMCPServer",
+      "sublabel": "34 tools (11 RO / 23 RW)",
+      "pos": [650, 120],
+      "size": [200, 78],
+      "tag": "readOnlyHint",
+      "sources": [{ "path": "weflow/mcp_server.py", "line": 46, "end_line": 85 }]
+    },
+    {
+      "id": "tool_pruner",
+      "type": "security",
+      "label": "RoleToolPruner",
+      "sublabel": "Filters RO before <=20",
+      "pos": [650, 290],
+      "size": [200, 78],
+      "sources": [{ "path": "weflow/orchestration/context_cache.py", "line": 85, "end_line": 140 }]
+    },
+    {
+      "id": "growth_registry",
+      "type": "backend",
+      "label": "Growth Registry",
+      "sublabel": "Atomic quotas + kill-switch",
+      "pos": [650, 460],
+      "size": [200, 78],
+      "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 211, "end_line": 308 }]
+    },
+    {
+      "id": "egm_gate",
+      "type": "security",
+      "label": "EGM Manifest Gate",
+      "sublabel": "Frozen SHA-256 + 0-token CI",
+      "pos": [940, 290],
+      "size": [200, 78],
+      "sources": [{ "path": "weflow/egm/gate.py", "line": 1, "end_line": 120 }]
+    }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Edge Zero-Hook Perimeter", "wraps": ["edge_heartbeat", "transport_adapter"] },
+    { "kind": "region", "label": "PowerContext & Isolated Storage", "wraps": ["power_context", "rbac_rag", "context_ledger"] },
+    { "kind": "security-group", "label": "Fail-Closed Control & Verification Plane", "wraps": ["mcp_server", "tool_pruner", "growth_registry", "egm_gate"] }
+  ],
+  "connections": [
+    { "id": "hb-to-tr", "from": "edge_heartbeat", "to": "transport_adapter", "label": "health telemetry" },
+    { "id": "tr-to-pc", "from": "transport_adapter", "to": "power_context", "label": "sanitized scope ingest", "variant": "emphasis" },
+    { "id": "pc-to-rag", "from": "power_context", "to": "rbac_rag", "label": "allowed domains" },
+    { "id": "rag-to-ledger", "from": "rbac_rag", "to": "context_ledger", "label": "rsi_eligible gate", "variant": "security" },
+    { "id": "pc-to-mcp", "from": "power_context", "to": "mcp_server", "label": "recall budget" },
+    { "id": "mcp-to-pruner", "from": "mcp_server", "to": "tool_pruner", "label": "readOnlyHint set", "variant": "security" },
+    { "id": "pruner-to-growth", "from": "tool_pruner", "to": "growth_registry", "label": "safe read/report", "variant": "emphasis" },
+    { "id": "ledger-to-growth", "from": "context_ledger", "to": "growth_registry", "label": "eligible cold-read", "variant": "dashed" },
+    { "id": "growth-to-egm", "from": "growth_registry", "to": "egm_gate", "label": "exit-code receipt" },
+    { "id": "pruner-to-egm", "from": "tool_pruner", "to": "egm_gate", "label": "tool audit trail" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Decoupled Data Hub", "items": ["PowerContext isolates personal scopes fail-closed before ranking", "LosslessContextLedger keeps SQLite WAL plus daily JSONL without silent deletions"] },
+    { "dot": "cyan", "title": "Fail-Closed Tool Governance", "items": ["WeFlowMCPServer exposes 34 tools (11 pure read-only, 23 fail-closed write)", "RoleToolPruner filters read-only tools before small-pool threshold checks"] },
+    { "dot": "rose", "title": "Atomic Dispatch & EGM Verification", "items": ["GrowthDistributionRegistry uses BEGIN IMMEDIATE SQLite locks and EMERGENCY_STOP", "Unavailable telemetry returns literal N/A instead of fabricated zeros"] }
+  ]
+}

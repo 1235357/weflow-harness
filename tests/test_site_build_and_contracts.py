@@ -1,0 +1,115 @@
+"""Tests verifying static build manifest, links, light-theme policy, PEP 562 lazy import, and public docs (AC-01, AC-04)."""
+from __future__ import annotations
+
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from weflow_site.build_site import build_site, validate_built_site
+from weflow_site.sanitization import scan_tier_b
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path: Path) -> None:
+    """Build --public into isolated tmp_path and assert strict static/link/light/sanitization contracts."""
+    out_dir = tmp_path / "dist_public"
+    manifest = build_site(out_dir, public_mode=True)
+
+    assert not (out_dir / "lab" / "tests").exists()
+    manifest_path = out_dir / "release-manifest.json"
+    assert manifest_path.exists()
+    loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert "release-manifest.json" not in loaded["files"]
+    assert loaded["file_count"] == len(loaded["files"]) == manifest["file_count"]
+
+    for rel, info in loaded["files"].items():
+        fp = out_dir / rel
+        assert fp.exists(), f"Missing manifest file {rel}"
+        data = fp.read_bytes()
+        assert len(data) == info["bytes"]
+        assert sha256(data).hexdigest() == info["sha256"]
+
+    copied_drawios = sorted((out_dir / "figures" / "drawio").glob("*.drawio"))
+    assert len(copied_drawios) == 6
+
+    html_files = sorted(out_dir.rglob("*.html"))
+    assert len(html_files) >= 11
+    for html_path in html_files:
+        raw = html_path.read_text(encoding="utf-8")
+        assert '<meta name="color-scheme" content="light">' in raw, f"{html_path.name}: missing light meta"
+
+    lab_html = (out_dir / "lab" / "index.html").read_text(encoding="utf-8")
+    assert re.search(r"<head>[\s\S]*?<script src=\"lab-presentation\.js\"></script>[\s\S]*?</head>", lab_html)
+
+    home_html = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert '<iframe id="lab-iframe" src="lab/index.html?embed=1"' in home_html
+    assert "<select" not in home_html
+
+    exercise_count = 0
+    for ch in range(1, 7):
+        ch_files = list(out_dir.glob(f"0{ch}-*.html"))
+        assert len(ch_files) == 1
+        ch_html = ch_files[0].read_text(encoding="utf-8")
+        exercise_count += ch_html.count('<details class="exercise-check">')
+        assert "`" not in re.search(r'<aside class="article-toc"[\s\S]*?</aside>', ch_html).group(0)
+    assert exercise_count == 6
+
+    # Assert CSS mobile inset (<= 38px), >=16px floor, >=44px touch targets, and Emil press/motion craft
+    style_css = (out_dir / "style.css").read_text(encoding="utf-8")
+    lab_css = (out_dir / "lab" / "lab.css").read_text(encoding="utf-8")
+    for css_text in (style_css, lab_css):
+        assert "font-size: 16px" in css_text
+        assert "min-height: 44px" in css_text
+        assert "scale(0.97)" in css_text
+        assert "prefers-reduced-motion: reduce" in css_text
+    assert "padding: 14px 0" in style_css
+    assert "padding: 10px" in style_css
+    assert "border: 0;" in style_css
+
+    assert validate_built_site(out_dir, public_mode=True) == []
+
+
+def test_readme_and_architecture_docs_sanitized_and_accurate() -> None:
+    """Verify public docs pass Tier-B + zero-CJK-private scans and match v6.3.0 baseline metrics."""
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    arch_doc = (REPO_ROOT / "weflow_harness_the_grass_agent.md").read_text(encoding="utf-8")
+
+    for label, content in (("README.md", readme), ("weflow_harness_the_grass_agent.md", arch_doc)):
+        assert scan_tier_b(content, label=label, forbid_cjk_home=True) == []
+        assert "6.3.0" in content
+        assert "34" in content
+        assert "16" in content
+        assert "Yingda Yu" in content
+
+
+def test_fixture_exporter_check_and_pep562_lazy_import() -> None:
+    """Verify verified-weflow-fixtures.json --check and fresh-process PEP 562 lazy import guarantees."""
+    res_check = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "weflow_site" / "export_lab_fixtures.py"), "--check"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res_check.returncode == 0, res_check.stderr + "\n" + res_check.stdout
+
+    probe_code = (
+        "import json, sys, weflow; "
+        "subs = [m for m in sys.modules if m.startswith('weflow.')]; "
+        "print(json.dumps({'version': weflow.__version__, 'mod_count': len(sys.modules), 'subs': subs}))"
+    )
+    res_lazy = subprocess.run(
+        [sys.executable, "-c", probe_code],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    info = json.loads(res_lazy.stdout.strip())
+    assert info["version"] == "6.3.0"
+    assert info["subs"] == []
+    assert info["mod_count"] < 85

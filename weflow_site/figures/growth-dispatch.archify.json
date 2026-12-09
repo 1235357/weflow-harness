@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Growth Engine Readiness, Dispatch Gates & Job Lifecycle",
+    "subtitle": "Three distinct state machines in growth_registry.py preventing race oversubscription and duplicate public posts",
+    "output": ".archify/growth-dispatch/growth-dispatch.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Spartina-Technology/weflow-harness.git",
+      "revision": "780a0b3bac0a24e02d742e5c33dae7940e1d0b4f",
+      "link_mode": "web"
+    }
+  },
+  "lanes": [
+    { "id": "main", "label": "1. Platform Readiness FSM" },
+    { "id": "guards", "label": "2. Pre-Dispatch Guards" },
+    { "id": "terminal", "label": "3. Job Outcome Lifecycle" }
+  ],
+  "states": [
+    { "id": "documented", "type": "start", "label": "DOCUMENTED", "sublabel": "catalog entry", "lane": "main", "col": 0, "step": "01", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 20, "end_line": 26 }] },
+    { "id": "authorized", "type": "active", "label": "AUTHORIZED", "sublabel": "OAuth / credentials", "lane": "main", "col": 1, "step": "02", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 20, "end_line": 26 }] },
+    { "id": "tested", "type": "decision", "label": "TESTED", "sublabel": "draft verified", "lane": "main", "col": 2, "step": "03", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 20, "end_line": 26 }] },
+    { "id": "public_verified", "type": "waiting", "label": "PUBLIC_VERIFIED", "sublabel": "policy cleared", "lane": "main", "col": 3, "step": "04", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 20, "end_line": 26 }] },
+    { "id": "production_ready", "type": "success", "label": "PRODUCTION_READY", "sublabel": "dispatch eligible", "lane": "main", "col": 4, "step": "05", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 254, "end_line": 256 }] },
+
+    { "id": "kill_switch", "type": "decision", "label": "EMERGENCY_STOP Check", "sublabel": "global halt flag", "lane": "guards", "col": 1, "tag": "PermissionError", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 147, "end_line": 172 }] },
+    { "id": "owner_approval", "type": "waiting", "label": "Owner Approval Gate", "sublabel": "approved=True check", "lane": "guards", "col": 2, "tag": "HITL", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 257, "end_line": 258 }] },
+    { "id": "quota_lock", "type": "active", "label": "BEGIN IMMEDIATE Quota", "sublabel": "atomic SQLite slot", "lane": "guards", "col": 3, "tag": "zero race", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 211, "end_line": 247 }] },
+
+    { "id": "ambiguous", "type": "failure", "label": "AMBIGUOUS_MANUAL_CHECK", "sublabel": "timeout w/o post_id", "lane": "terminal", "col": 0, "tag": "no blind retry", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 274, "end_line": 288 }] },
+    { "id": "scheduled", "type": "active", "label": "SCHEDULED", "sublabel": "single remote try", "lane": "terminal", "col": 1, "step": "06", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 261, "end_line": 272 }] },
+    { "id": "published", "type": "success", "label": "PUBLISHED", "sublabel": "remote post_id saved", "lane": "terminal", "col": 2, "step": "07", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 274, "end_line": 288 }] },
+    { "id": "daily_report", "type": "neutral", "label": "Daily 20:00 CST Report", "sublabel": "NULL metrics -> N/A", "lane": "terminal", "col": 3, "tag": "read-only", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 290, "end_line": 308 }] }
+  ],
+  "transitions": [
+    { "from": "documented", "to": "authorized" },
+    { "from": "authorized", "to": "tested" },
+    { "from": "tested", "to": "public_verified" },
+    { "from": "public_verified", "to": "production_ready", "variant": "emphasis" },
+    { "from": "production_ready", "to": "kill_switch", "label": "schedule request" },
+    { "from": "kill_switch", "to": "owner_approval", "label": "switch OFF", "variant": "security" },
+    { "from": "owner_approval", "to": "quota_lock", "label": "approved=True" },
+    { "from": "quota_lock", "to": "scheduled", "label": "slot acquired", "variant": "emphasis" },
+    { "from": "scheduled", "to": "published", "label": "post_id returned", "variant": "emphasis" },
+    { "from": "scheduled", "to": "ambiguous", "label": "timeout without ID", "variant": "dashed" },
+    { "from": "published", "to": "daily_report" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Separated Domain Layers", "items": ["Readiness FSM governs per-(project, platform) capability readiness", "EMERGENCY_STOP is a global control flag checked prior to scheduling"] },
+    { "dot": "emerald", "title": "Zero Quota Oversubscription", "items": ["BEGIN IMMEDIATE serializes concurrent workers inside SQLite WAL", "Verified against 5 concurrent threads with limit=2 (2 win, 3 rejected)"] },
+    { "dot": "rose", "title": "Safe Ambiguity & Honest Metrics", "items": ["Timeouts without remote post_id halt as AMBIGUOUS_MANUAL_CHECK", "Missing impressions/views/leads serialize strictly to 'N/A'"] }
+  ]
+}

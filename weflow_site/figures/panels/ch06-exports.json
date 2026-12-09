@@ -1,0 +1,28 @@
+[
+  {
+    "file": "ch06-panel-1-9356ccb9cb-7e36caae5c.svg",
+    "slug": "ch06",
+    "panel_index": 1,
+    "source_digest": "5981cd810cdd2494043ba17f4c3765a9e3c30b067d22526dc949964bf1978caf",
+    "layout_digest": "9356ccb9cb6093b44c10479d62521038e4f46dbac725d74618bba0f5028e880c",
+    "svg_sha256": "7e36caae5cb2323927828357dc6927aa1f7d430debdb789277d1e07b7ee87c96",
+    "width": 360,
+    "height": 664,
+    "panel_height": 524,
+    "export_context": "Solid path: frozen bytes feed cold reviewers and objective exit_code=0 checks across Windows & Linux. Unanimous agreement without current evidence does not certify.",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  },
+  {
+    "file": "ch06-panel-2-e53bb34b91-27ac71f36a.svg",
+    "slug": "ch06",
+    "panel_index": 2,
+    "source_digest": "5981cd810cdd2494043ba17f4c3765a9e3c30b067d22526dc949964bf1978caf",
+    "layout_digest": "e53bb34b911a26d3b803f67564cf051018b5e65bc0657e653458e3d941b821f8",
+    "svg_sha256": "27ac71f36abbec7e028413945e9f66d223f7ee957225e4ebea0fbd71c4225353",
+    "width": 360,
+    "height": 616,
+    "panel_height": 476,
+    "export_context": "Solid path: frozen bytes feed cold reviewers and objective exit_code=0 checks across Windows & Linux. Unanimous agreement without current evidence does not certify.",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  }
+]

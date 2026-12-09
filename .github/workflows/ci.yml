@@ -1,0 +1,57 @@
+name: WeFlow Harness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+
+    env:
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" pillow psutil
+
+      - name: Verify fixture parity with Python runtime
+        run: python weflow_site/export_lab_fixtures.py --check
+
+      - name: Run Python test suite
+        run: python -m pytest -q tests
+
+      - name: Run Browser Lab JS engine and design-system tests
+        run: node --test "weflow_site/lab/tests/*.test.mjs"
+
+      - name: Build and audit public static showcase
+        run: python weflow_site/build_site.py --out dist --public
+
+      - name: Upload release manifest
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-manifest
+          path: dist/release-manifest.json

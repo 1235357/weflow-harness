@@ -28,3 +28,6 @@ yingda*.md
 *聊天*.md
 LLM 本地部署博客.md
 可参考的技术博客.md
+AgentContinue*.md
+release-manifest.json
+.archify/

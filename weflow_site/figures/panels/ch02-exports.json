@@ -1,0 +1,28 @@
+[
+  {
+    "file": "ch02-panel-1-3b1a2c8c9f-d25b2e74b5.svg",
+    "slug": "ch02",
+    "panel_index": 1,
+    "source_digest": "5128820adf60a157176f423daf1f7cd0a05397d1a76e0df01c99cf1ba32b417c",
+    "layout_digest": "3b1a2c8c9f0091417abf6639059b9ffcfa7b377b5df1b1064c7c49f7d756bd4b",
+    "svg_sha256": "d25b2e74b5ccf6874f05dc7dee93d4da74485ea9fa85f32d230bf1f01e0d1f26",
+    "width": 360,
+    "height": 642,
+    "panel_height": 524,
+    "export_context": "Solid arrows: RBAC pre-filtering before scoring. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  },
+  {
+    "file": "ch02-panel-2-4c425ffeca-716699182e.svg",
+    "slug": "ch02",
+    "panel_index": 2,
+    "source_digest": "5128820adf60a157176f423daf1f7cd0a05397d1a76e0df01c99cf1ba32b417c",
+    "layout_digest": "4c425ffeca0bdbb5a85237f5513893dcd99df7237ca0cedc31f512332fe983c3",
+    "svg_sha256": "716699182e33611e590a3dc6e537911ffad00748409af4cd39d031476b03c249",
+    "width": 360,
+    "height": 594,
+    "panel_height": 476,
+    "export_context": "Solid arrows: RBAC pre-filtering before scoring. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  }
+]

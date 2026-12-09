@@ -1,0 +1,28 @@
+[
+  {
+    "file": "ch04-panel-1-0c354ce0dd-9bca53f8f6.svg",
+    "slug": "ch04",
+    "panel_index": 1,
+    "source_digest": "b63078ccd96c2ce8f2df8423e93911a8b227aa1c0e0da95c3fd8d77eecce79c6",
+    "layout_digest": "0c354ce0dd389644f0adca80fe8d71e06bb56a1609a55ad37785ca1fd39d82f2",
+    "svg_sha256": "9bca53f8f6bb36ebd7079b8645e0b04f642fbee120aafdb6767f9af3c5de84fd",
+    "width": 360,
+    "height": 642,
+    "panel_height": 524,
+    "export_context": "Solid arrows: filter read-only tools BEFORE checking threshold<=20 and BEFORE Agent synthesis. Dashed arrows: echo rejection without retry storms.",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  },
+  {
+    "file": "ch04-panel-2-e64a513856-46a8c71e6c.svg",
+    "slug": "ch04",
+    "panel_index": 2,
+    "source_digest": "b63078ccd96c2ce8f2df8423e93911a8b227aa1c0e0da95c3fd8d77eecce79c6",
+    "layout_digest": "e64a513856fd3c00bcd6fe447f99f4ed2cb61e6253e3bb903cb36acc27ae7640",
+    "svg_sha256": "46a8c71e6c958c752f8957568b672495323a49fce4540fbfb83f34eeafe87e6c",
+    "width": 360,
+    "height": 594,
+    "panel_height": 476,
+    "export_context": "Solid arrows: filter read-only tools BEFORE checking threshold<=20 and BEFORE Agent synthesis. Dashed arrows: echo rejection without retry storms.",
+    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+  }
+]
