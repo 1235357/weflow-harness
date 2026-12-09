@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T06:50:00.000Z" agent="WeFlow-Harness v6.0.0 Generator" version="24.7.17" type="device">
+  <diagram id="powercontext-dataflow" name="Grass &lt;-&gt; Forge PowerContext Dataflow">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="PowerContext Hybrid Dataflow — Scope, Source, Artifact@Revision, Atomic Handoff &amp; ACL Recall" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=15;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1440" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="1. Context Producers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafaf8;strokeColor=#0a0a0a;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0a0a0a;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="280" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Forge claim_opportunity()&#10;Auto-commits task artifacts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="175" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="B2B resolve_blocker()&#10;Records owner decisions" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="305" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="MCP / REST Writers&#10;forge_context_ingest_source" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="435" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Grass Group Digests&#10;Isolated by group namespace" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcebe3;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#1a2e1f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="565" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Owner Hub (:3001/owner)&#10;Manual Handoff Creation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="695" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="2. Versioning &amp; Dedupe" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#002fa7;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="310" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="Scope Registry Validation&#10;enterprise_access: True | False&#10;project / org / repo / group" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="385" y="175" width="260" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="Source Ingestion Gate&#10;SHA-256 Content Dedupe&#10;Prevents duplicate embeddings" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="385" y="335" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="Artifact@Revision Commit&#10;Monotonic rev=1,2,3...&#10;Immutable snapshot per URI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="385" y="500" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="Atomic Handoff Protocol&#10;handoff/&lt;artifact&gt;@&lt;rev&gt;&#10;OPEN -&gt; CLAIMED (single winner)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="385" y="665" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="3. SQLite WAL + Hybrid Index" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafaf8;strokeColor=#0a0a0a;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0a0a0a;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="710" y="120" width="310" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="SQLite WAL Store&#10;scopes / sources / artifacts&#10;handoffs (ACID transactions)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="735" y="185" width="260" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="FTS5 + CJK Bigram Index&#10;Tokenized Chinese + English&#10;Zero external vector DB lock-in" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="735" y="370" width="260" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="Optional CPU bge-m3 (:8764)&#10;Cosine Semantic Reranking&#10;Graceful BM25 fallback offline" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="735" y="555" width="260" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" value="4. ACL &amp; Token Gate" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff5f0;strokeColor=#ff6b35;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#9a3412;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="120" width="210" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="group:家 Isolation&#10;Blocked unless caller&#10;explicitly holds group:家" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="210" width="170" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" value="Token Budget Gate&#10;Caps recall snippet&#10;to max_tokens budget&#10;+ URI citations" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="440" width="170" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" value="5. Recall Consumers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#1a2e1f;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="120" width="175" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n22" value="Grass (:8900)&#10;org_context_recall" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcebe3;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#1a2e1f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="200" width="140" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" value="Forge :3001/owner&#10;Search &amp; Claim" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="365" width="140" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="n24" value="External Agents&#10;Codex / Dot / GPT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="530" width="140" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n4" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n5" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n6" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n7" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n8" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n10" target="n15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n11" target="n16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n12" target="n15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n13" target="n15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="candidate top-k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n16" target="n17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n17" target="n19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" value="allowed scopes only" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n19" target="n20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n20" target="n22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n20" target="n23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n20" target="n24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

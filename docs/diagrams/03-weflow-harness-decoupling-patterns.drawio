@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T06:50:00.000Z" agent="WeFlow-Harness v6.0.0 Generator" version="24.7.17" type="device">
+  <diagram id="weflow-decoupling" name="WeFlow-Harness v6.0.0 Decoupling Patterns">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="WeFlow-Harness v6.0.0 — Decoupling Boundaries, Security Policies &amp; LoopForge Execution Contract" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=15;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1440" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Grass Domain (External Interaction Perimeter)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#1a2e1f;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="440" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Allowed Capabilities&#10;Read · Query · Summarize · Report · Notify · Deliver" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcebe3;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#1a2e1f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="175" width="390" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Forbidden inside Grass&#10;Zero B2B/C2C repo writes, zero git merges, zero GPU tuning" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="305" width="390" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="Group Mentions (@雨影) &amp; CRM Pulse&#10;Reads CRM summary + 262K Qwen3.8 + org_context_recall" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="435" width="390" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Campus LAN Zero-Friction Auth Policy&#10;GRASS_AUTH_REQUIRED=0 on :8900/ui and :3001/grass BFF" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="575" width="390" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Async Q&amp;A Resilience&#10;maxDuration=120s + AbortController(110s) + UI timer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="710" width="390" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Shared Federation Contract" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#002fa7;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="525" y="120" width="470" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="REST Contract (:8767 -&gt; :3001 BFF)&#10;/api/v1/context/* · /api/infra/overview?refresh=true" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="175" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="MCP Adapter Contract (30+ Tools)&#10;forge_context_ingest_source · commit · handoff · recall" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="550" y="315" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="CSRF Origin Guard on Same-Origin BFF&#10;Passwordless LAN reads + same-origin write checks" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="550" y="455" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="Privacy &amp; Secret Hygiene Gate&#10;Pre-commit secret scan + group:家 zero-leak filter" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="550" y="595" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="dsh-guizang-design Swiss UI Tokens&#10;Light Paper #f0f0ee / #fafaf8 · Forest-Ink · Midnight-Ink" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="550" y="725" width="420" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="Forge Domain (24/7 Continuous Production)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff5f0;strokeColor=#ff6b35;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#9a3412;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="120" width="440" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="Allowed Capabilities&#10;Plan · Edit · Build · Verify · Merge · Deploy · Studio 5-Tab" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="175" width="390" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="LoopForge 5-Stage SOP + 0-Token Gates&#10;No claim accepted unless objective exit_code==0 scripts pass" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="305" width="390" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" value="Concurrent Git Worktree AST Pool&#10;Prevents cross-agent signature breaks on parallel PRs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="435" width="390" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="Dual 262K Qwen3.8 Router &amp; Cache Fix&#10;.18:19443 &lt;-&gt; .141:18085 hot failover with cache invalidation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="575" width="390" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" value="SSR-Hydrated Console (:3001)&#10;Instant numeric/deliverable first-paint (zero '...' skeleton)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="710" width="390" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="read-only query" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n4" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="org_context_recall" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n6" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n7" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="atomic handoff claim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n10" target="n16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n11" target="n17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n13" target="n18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="n14" target="n20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

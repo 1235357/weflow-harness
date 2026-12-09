@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T06:50:00.000Z" agent="WeFlow-Harness v6.0.0 Generator" version="24.7.17" type="device">
+  <diagram id="spartina-org-v02" name="Spartina V0.2 Org Architecture">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="Spartina Organization V0.2 — Decoupled Peer Architecture (Grass &lt;-&gt; PowerContext Hub &lt;-&gt; Forge)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=15;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1480" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Peer 1: Grass Agent (:8900)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#1a2e1f;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="112" width="450" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Read / Query / Summarize / Report / Notify / Deliver" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcebe3;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#1a2e1f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="156" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Passwordless LAN Console (:8900/ui) · GRASS_AUTH_REQUIRED=0&#10;Swiss Paper / Forest-Ink / Midnight-Ink" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="228" width="400" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="WeChat Groups (@雨影) + 锦宏 CRM Card&#10;Private group:家 isolated from Enterprise Access" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="308" width="400" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Center: PowerContext Data Hub (:8767)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#002fa7;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="535" y="112" width="490" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Scope Registry &amp; Group ACL Gate&#10;(group:家 enterprise_access=False)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="156" width="440" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Source Ledger (SHA-256 Dedupe) + Artifact@Revision&#10;(Monotonic Versioning + Checksums)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="560" y="228" width="440" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="Atomic Handoffs + Hybrid Recall Engine&#10;SQLite WAL + FTS5 + CJK Bigrams + CPU bge-m3 (:8764)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="560" y="308" width="440" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="Peer 2: Spartina Forge (:3001 / :8767)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff5f0;strokeColor=#ff6b35;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#9a3412;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="112" width="450" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="24/7 Continuous Execution + LoopForge RSI Gates&#10;Auto-Claim -&gt; Build -&gt; Verify -&gt; Merge -&gt; Deploy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="156" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="Swiss Gallery Console (:3001 · SSR First-Paint)&#10;Studio (5 Tabs), Loops, Owner Hub, Infra, Grass BFF" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="228" width="400" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="OpenCode (:8999), MCP Adapter (30+ Tools)&#10;Worktree AST Guard + Owner Approval Gates" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="308" width="400" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="Node .18 (192.168.51.18) Primary Compute" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafaf8;strokeColor=#0a0a0a;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0a0a0a;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="448" width="450" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="Primary Gateway :19443&#10;Qwen3.8-Flash-Next FP4 (262,144 ctx, xhigh)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="492" width="400" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="Resident Media &amp; Embedding Services&#10;CPU bge-m3 (:8764) · ComfyUI (:8400) · Video MCP (:8010)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="576" width="400" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" value="Node .141 (10.33.112.141) Hot-Standby Compute" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#002fa7;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="535" y="448" width="490" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="Strata Server :18085&#10;Qwen3.8-Flash-Next-UD-Q5_K_XL (262K ctx + Vision)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5deef;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="492" width="440" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" value="Heterogeneous Offload Topology&#10;RTX A5000 (24 GB VRAM) + 250 GiB DDR5 RAM" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="560" y="576" width="440" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" value="Node .15 &amp; 3-Tier Hot Failover" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafaf8;strokeColor=#0a0a0a;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0a0a0a;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="448" width="450" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="n22" value="Zero-Downtime ModelRouter Switch&#10;flash_primary (.18 -&gt; .141) &lt;-&gt; a5000_primary (.141 -&gt; .18)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="492" width="400" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" value="Node .15 v1.1.0 WallMock &amp; 4K Storefront Worker&#10;8x GPUs Clean (208.0 GB idle VRAM ready on demand)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="576" width="400" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="n24" value="Windows Thin-Edge &amp; Open-Source Harness" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#1a2e1f;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="704" width="710" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="n25" value="edge_heartbeat.py (&lt;1 MB RAM, 0 GPU Polling) + Win32/UIA WeChat Driver" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="748" width="660" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n26" value="WeFlow-Harness v6.0.0 (github.com/1235357/weflow-harness)&#10;Apache-2.0 Open-Source Reference Implementation + weflow/power_context" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcebe3;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#1a2e1f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="832" width="660" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n27" value="Delivery Projects &amp; External Tunnel Agents" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafaf8;strokeColor=#0a0a0a;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0a0a0a;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="704" width="730" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" value="B2B Projects (Hongmeiren, Taoyuan) &amp; C2C Spartina Studio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="815" y="748" width="680" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" value="External Agent Ecosystem&#10;ChatGPT · Codex CLI · AgentContinue · Dot Tunnel Collaborators" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="815" y="832" width="680" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="org_context_recall" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#2e6b4f;" edge="1" parent="1" source="n4" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="commit &amp; claim handoffs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#002fa7;" edge="1" parent="1" source="n10" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="same-origin BFF (:3001/api/grass)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#ff6b35;" edge="1" parent="1" source="n13" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="ModelRouter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#0a0a0a;" edge="1" parent="1" source="n14" target="n22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="Primary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#002fa7;" edge="1" parent="1" source="n22" target="n16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="Standby" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#002fa7;" edge="1" parent="1" source="n22" target="n19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" value="WeChat Uplink" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#2e6b4f;" edge="1" parent="1" source="n25" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" value="MCP forge_context_*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;fontSize=11;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;strokeColor=#002fa7;" edge="1" parent="1" source="n29" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

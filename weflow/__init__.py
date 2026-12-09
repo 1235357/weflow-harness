@@ -1,10 +1,10 @@
-"""WeFlow-Harness v5.15.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v6.0.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
 from __future__ import annotations
 
 import importlib
 from typing import Any
 
-__version__ = "5.15.0"
+__version__ = "6.0.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # .models
@@ -166,6 +166,15 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "UnifiedSuperHarness": (".super_harness", "UnifiedSuperHarness"),
     "format_mention_prefix": (".super_harness", "format_mention_prefix"),
     "parse_forwarded_chat_history": (".super_harness", "parse_forwarded_chat_history"),
+    # .power_context (v6.0.0 federated memory & atomic handoffs)
+    "DEFAULT_SCOPES": (".power_context", "DEFAULT_SCOPES"),
+    "HandoffClaimConflictError": (".power_context", "HandoffClaimConflictError"),
+    "PowerContextEngine": (".power_context", "PowerContextEngine"),
+    "PowerContextError": (".power_context", "PowerContextError"),
+    "RecallResult": (".power_context", "RecallResult"),
+    "ScopeIsolationError": (".power_context", "ScopeIsolationError"),
+    "estimate_context_tokens": (".power_context", "estimate_context_tokens"),
+    "tokenize_hybrid_terms": (".power_context", "tokenize_hybrid_terms"),
 }
 
 __all__ = ["__version__", *sorted(_LAZY_EXPORTS)]
