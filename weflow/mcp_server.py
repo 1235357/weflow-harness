@@ -14,7 +14,8 @@ from weflow import __version__
 from weflow.agentops import EvalReport, GoldenEvalFlywheel, TrajectoryStore
 from weflow.c_end_studio import C_END_SKU_CATALOG, CEndSeriesVideoOrchestrator, plan_sku_drop
 from weflow.context_compiler import DynamicContextCompiler, ProgressiveSkillRegistry, ScratchpadOffloader
-from weflow.distribution.connectors import SocialDistributionHub
+from weflow.distribution import GrowthDistributionRegistry, SocialDistributionHub
+from weflow.memory import LosslessContextLedger
 from weflow.egm import run_egm_packet, run_egm_verify
 from weflow.git_pool.coordinator import ConcurrentGitCoordinator
 from weflow.multimodal.studio import MultimodalStudio
@@ -32,6 +33,10 @@ WEFLOW_PURE_READ_TOOLS: frozenset[str] = frozenset({
     "weflow_wechat_chats",
     "weflow_skill_discover",
     "wechat_resolve_dm_context",
+    "weflow_context_ledger_search",
+    "weflow_context_ledger_cold_read",
+    "weflow_growth_list_platforms",
+    "weflow_growth_daily_report",
 })
 
 
@@ -52,6 +57,8 @@ class WeFlowMCPServer:
         event_bus: ProactiveEventBus | None = None,
         fed_hub: LocalFederationHub | None = None,
         rsi_engine: LocalRSIEngine | None = None,
+        context_ledger: LosslessContextLedger | None = None,
+        growth_registry: GrowthDistributionRegistry | None = None,
     ) -> None:
         self.rag = rag or HybridRAGStore()
         self.studio = studio or MultimodalStudio(rag_store=self.rag)
@@ -66,6 +73,8 @@ class WeFlowMCPServer:
         self.event_bus = event_bus or ProactiveEventBus(".weflow/events.db")
         self.fed_hub = fed_hub or LocalFederationHub(".weflow/federation.db")
         self.rsi_engine = rsi_engine or LocalRSIEngine(".weflow/rsi.db")
+        self.context_ledger = context_ledger or LosslessContextLedger(".weflow/context_ledger.sqlite3")
+        self.growth_registry = growth_registry or GrowthDistributionRegistry(".weflow/growth_registry.sqlite3")
         self.readonly_registry = MCPReadOnlyAnnotationRegistry(WEFLOW_PURE_READ_TOOLS)
         self._tools: dict[str, tuple[dict[str, Any], Callable[[dict[str, Any]], Any]]] = {}
         self._register_tools()
@@ -493,6 +502,61 @@ class WeFlowMCPServer:
             },
             [],
             lambda a: self._mcp_rsi_cycle(a),
+        )
+        self._add(
+            "weflow_context_ledger_search",
+            "Search lossless enterprise conversation ledger turns (strictly excludes private/family scopes).",
+            {
+                "query": {"type": "string"},
+                "channel": {"type": "string"},
+                "session_id": {"type": "string"},
+                "days": {"type": "integer"},
+                "limit": {"type": "integer"},
+            },
+            [],
+            lambda a: {
+                "turns": self.context_ledger.search_turns(
+                    query=str(a.get("query", "")),
+                    channel=str(a.get("channel") or "").strip() or None,
+                    session_id=str(a.get("session_id") or "").strip() or None,
+                    days=int(a.get("days", 30)),
+                    limit=int(a.get("limit", 20)),
+                )
+            },
+        )
+        self._add(
+            "weflow_context_ledger_cold_read",
+            "Synthesize RSI cold-read friction & brainstorm topics from lossless enterprise turns (read-only).",
+            {"days": {"type": "integer"}, "limit": {"type": "integer"}},
+            [],
+            lambda a: {
+                "stats": self.context_ledger.get_stats(),
+                "cold_read": self.context_ledger.synthesize_rsi_cold_read(
+                    days=int(a.get("days", 7)), limit=int(a.get("limit", 200))
+                ),
+            },
+        )
+        self._add(
+            "weflow_growth_list_platforms",
+            "List Growth Distribution Engine platform readiness states and compliance rules (read-only).",
+            {"project_id": {"type": "string"}, "stage": {"type": "string"}},
+            [],
+            lambda a: {
+                "platforms": self.growth_registry.list_platforms(
+                    project_id=str(a.get("project_id") or "default"),
+                    stage=str(a.get("stage") or "").strip() or None,
+                )
+            },
+        )
+        self._add(
+            "weflow_growth_daily_report",
+            "Build Daily 20:00 CST Growth operational report with honest N/A metrics without external sends (read-only).",
+            {"project_id": {"type": "string"}, "date_cst": {"type": "string"}},
+            [],
+            lambda a: self.growth_registry.generate_daily_report(
+                project_id=str(a.get("project_id") or "default"),
+                date_cst=str(a.get("date_cst") or "").strip() or None,
+            ),
         )
 
     def _mcp_emit_event(self, a: dict[str, Any]) -> dict[str, Any]:

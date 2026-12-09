@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weflow-harness"
-version = "6.2.0"
-description = "WeFlow-Harness v6.2.0 (Phase AA) — Open-Source Super-Agent Harness featuring MCP readOnlyHint Annotations, Fail-Closed Agent Report Scheduling, Pre-Early-Return Domain Tool Pruning, Two-Way Family Scope Isolation, Honest CRM Telemetry Classification, Multimodal Vision, and 0-Dependency Thin-Edge Telemetry"
+version = "6.3.0"
+description = "WeFlow-Harness v6.3.0 (Phase AB) — Open-Source Agent-First Super Harness featuring MiniMax-Code Lossless SQLite+JSONL Context Ledger & Segment Compaction, Scoped RSI Cold-Read, Growth Distribution Engine V1.0 (44-Channel Matrix Architecture, Atomic Quotas, Kill-Switch & Honest N/A Reporting), MCP readOnlyHint Annotations, and Draw.io Architecture Diagrams"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

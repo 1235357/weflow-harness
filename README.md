@@ -1,10 +1,23 @@
-# WeFlow-Harness v6.2.0
+# WeFlow-Harness v6.3.0
 
-**Open-Source Decoupled Super-Agent Harness (`Client Agent <-> PowerContext Data Hub <-> Control Plane`)** combining `oceanbase/powercontext` federated organization memory (`Scope`, SHA-256 `Source` dedupe, `Artifact@Revision`, atomic `handoff/<artifact>@<rev>`, FTS5 + CJK bigrams + `bge-m3` hybrid recall, two-way isolated personal scope ACL), **standard MCP `readOnlyHint` annotations across stdio + HTTP**, **pre-early-return read-only `RoleToolPruner`**, **fail-closed `AgentReportDispatcher` with deterministic `compute_relative_run_at` & anti-echo guards**, **honest `classify_crm_telemetry` badges**, **protocol-agnostic `TransportAdapter` decoupling** (`Win32UIATransportAdapter` zero-hook + `WeComExternalGroupAdapter`), **Multimodal Sticker Vision**, and **3-mode group memory (`20..100` turns)**.
+**Open-Source Decoupled Super-Agent Harness (`Client Agent <-> PowerContext Data Hub <-> Control Plane`)** combining `MiniMax-AI/minimax-code` lossless SQLite+JSONL context ledger & segment auto-compaction, **Universal Growth Distribution Engine V1.0 (44-Channel Capability Matrix, Atomic Quotas, Global Kill-Switch & Honest N/A Reporting)**, `oceanbase/powercontext` federated organization memory, **standard MCP `readOnlyHint` annotations (`34` tools)**, **Agent-First Forge (`Zero OpenCode IDE`)**, and **3-mode group memory (`20..100` turns)**.
 
-[![Version](https://img.shields.io/badge/version-6.2.0-002FA7)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-6.3.0-002FA7)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.10-2E6B4F)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](pyproject.toml)
+
+---
+
+## What Changed in v6.3.0 (Phase AB — MiniMax-Code Lossless Context Ledger, Growth Engine V1.0 & Ecosystem Draw.io)
+
+1. **MiniMax-Code Lossless Context Ledger & Scoped RSI Cold-Read ([`weflow/memory/context_ledger.py`](weflow/memory/context_ledger.py))**:
+   - Durable SQLite WAL (`context_turns`) + append-only daily JSONL archive composing `compact_history_segments`, paired with exact-token/prefix fail-closed `is_private_scope` isolation (`rsi_eligible=0` never leaves private buckets or surfaces in search/RSI cold-read).
+2. **Growth Distribution Engine V1.0 ([`weflow/distribution/growth_registry.py`](weflow/distribution/growth_registry.py))**:
+   - Five-stage readiness FSM (`DOCUMENTED -> AUTHORIZED -> TESTED -> PUBLIC_VERIFIED -> PRODUCTION_READY`), `BEGIN IMMEDIATE` atomic daily quota reservation, Global `EMERGENCY_STOP` kill-switch, safe `AMBIGUOUS_MANUAL_CHECK` timeout reconciliation, and pure read-only Daily 20:00 CST Growth Report (`None` -> `"N/A"`).
+3. **34 Annotated MCP Tools (`weflow/mcp_server.py`)**:
+   - Adds 4 read-only MCP tools (`weflow_context_ledger_search`, `weflow_context_ledger_cold_read`, `weflow_growth_list_platforms`, `weflow_growth_daily_report`) to `WEFLOW_PURE_READ_TOOLS` with DI support.
+4. **Updated Ecosystem Draw.io Diagram**:
+   - [`06-spartina-ecosystem-and-growth-engine-v630.drawio`](docs/diagrams/06-spartina-ecosystem-and-growth-engine-v630.drawio) *(New in v6.3.0)*
 
 ---
 

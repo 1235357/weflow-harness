@@ -4,7 +4,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "6.2.0"
+__version__ = "6.3.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # .models
@@ -198,6 +198,13 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "compute_relative_run_at": (".orchestration", "compute_relative_run_at"),
     "is_verbatim_echo": (".orchestration", "is_verbatim_echo"),
     "classify_crm_telemetry": (".orchestration", "classify_crm_telemetry"),
+    # .memory & .distribution (v6.3.0 MiniMax-Code lossless ledger + Growth Engine)
+    "DEFAULT_GROWTH_PLATFORMS": (".distribution", "DEFAULT_GROWTH_PLATFORMS"),
+    "GrowthDistributionRegistry": (".distribution", "GrowthDistributionRegistry"),
+    "LosslessContextLedger": (".memory", "LosslessContextLedger"),
+    "PlatformCapabilityRecord": (".distribution", "PlatformCapabilityRecord"),
+    "READINESS_STATES": (".distribution", "READINESS_STATES"),
+    "is_private_scope": (".memory", "is_private_scope"),
 }
 
 __all__ = ["__version__", *sorted(_LAZY_EXPORTS)]

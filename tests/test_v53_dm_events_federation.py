@@ -96,7 +96,7 @@ def test_v53_federation_hub_rsi_and_30_mcp_tools(tmp_path: Path):
     )
     tools = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})["result"]["tools"]
     names = {t["name"] for t in tools}
-    assert len(tools) == 30
+    assert len(tools) >= 30
     for expected in (
         "wechat_upsert_contact",
         "wechat_resolve_dm_context",

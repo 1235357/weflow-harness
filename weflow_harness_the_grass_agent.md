@@ -1,7 +1,7 @@
-# WeFlow-Harness v6.2.0 Architecture Specification (Decoupled Client Agent <-> PowerContext <-> Control Plane)
+# WeFlow-Harness v6.3.0 Architecture Specification (Agent-First Super Harness · MiniMax-Code Ledger · Growth Engine V1.0)
 
-**Document Version:** `6.2.0`  
-**Repositories:** `1235357/weflow-harness` (Open Source · Apache-2.0) · `Spartina-Technology/Grass` (`:8900`) · `Spartina-Technology/spartina-agent` (`:3001` / `:8767` / `:8030` MCP) · `Spartina-Technology/universal-email-mcp` · `Spartina-Technology/spartina-video-engine` (`:8020`) · `Spartina-Technology/HongMeiRen` · `Spartina-Technology/taoyuan` · `Spartina-Technology/Research-Hub`
+**Document Version:** `6.3.0`  
+**Repositories:** `Spartina-Technology/weflow-harness` (Open Source · Apache-2.0) · `Spartina-Technology/Grass` (`:8900`) · `Spartina-Technology/spartina-agent` (`:3001` / `:8767` / `:8030` MCP) · `Spartina-Technology/universal-email-mcp` · `Spartina-Technology/spartina-video-engine` (`:8020`) · `Spartina-Technology/HongMeiRen` · `Spartina-Technology/taoyuan` · `Spartina-Technology/Research-Hub`
 
 ---
 
@@ -19,7 +19,21 @@ Earlier harness iterations separated consoles visually (`:8900/ui` vs `:3001`), 
    - [`docs/diagrams/02-grass-forge-powercontext-dataflow.drawio`](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio) — Ingestion, SHA-256 deduplication, `Artifact@Revision`, FTS5/CJK/`bge-m3` hybrid ranking, and scope ACL filtering.
    - [`docs/diagrams/03-weflow-harness-decoupling-patterns.drawio`](docs/diagrams/03-weflow-harness-decoupling-patterns.drawio) — Capability and security perimeter matrix across Grass, Federation Contracts, and Forge.
    - [`docs/diagrams/04-multimodal-sticker-memory-transport.drawio`](docs/diagrams/04-multimodal-sticker-memory-transport.drawio) — Protocol-agnostic `TransportAdapter`, Sticker-to-Image Vision pipeline, 3-mode group memory compaction (`20..100` turns), and `HMR-P08` Staged Deliverable Review Gate.
-   - [`docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio`](docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio) — *(New in v6.2.0)* Audited `readOnlyHint` MCP registry, pre-prune filtering, `AgentReportDispatcher`, two-way scope isolation, CRM honesty classification, and unified sidebar workspace.
+   - [`docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio`](docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio) — Audited `readOnlyHint` MCP registry, pre-prune filtering, `AgentReportDispatcher`, two-way scope isolation, CRM honesty classification, and unified sidebar workspace.
+   - [`docs/diagrams/06-spartina-ecosystem-and-growth-engine-v630.drawio`](docs/diagrams/06-spartina-ecosystem-and-growth-engine-v630.drawio) — *(New in v6.3.0)* Full Spartina-Technology 7-repo ecosystem, MiniMax-Code lossless context ledger + segment auto-compaction + RSI cold-read, and Growth Distribution Engine V1.0.
+
+---
+
+## 1.7 Phase AB Capabilities (v6.3.0): Agent-First Forge, MiniMax-Code Lossless Context Ledger & Growth Engine V1.0
+
+1. **MiniMax-Code Lossless Context Ledger & RSI Cold-Read (`weflow/memory/context_ledger.py`)**:
+   - Pairs durable SQLite WAL (`context_turns`) with append-only daily JSONL archives and cache-friendly segment auto-compaction (`compact_history_segments`) keeping verbatim recent tail turns while indexing older prefix turns without deletion.
+   - Enforces exact-token/prefix fail-closed `is_private_scope` classification (`rsi_eligible=0` never enters enterprise archives, search APIs, or RSI cold-read brainstorming).
+2. **Universal Content Distribution & Growth Engine V1.0 (`weflow/distribution/growth_registry.py`)**:
+   - Enforces a 5-stage readiness FSM (`DOCUMENTED -> AUTHORIZED -> TESTED -> PUBLIC_VERIFIED -> PRODUCTION_READY`), concurrent `BEGIN IMMEDIATE` atomic daily quota reservation, Global `EMERGENCY_STOP` kill-switch, and safe `AMBIGUOUS_MANUAL_CHECK` reconciliation for timeouts without remote IDs.
+   - Exposes pure read-only reporting with honest `"N/A"` metrics (never fabricated zeros) across 4 new `WEFLOW_PURE_READ_TOOLS` entries in `weflow/mcp_server.py` (`34` total MCP tools).
+3. **Agent-First Console & Ecosystem Consolidation**:
+   - Removes traditional IDE dependency (`/opencode`) from primary Forge Console navigation in favor of direct Growth/Studio/Loops workflows while preserving backward-compatible routes.
 
 ---
 

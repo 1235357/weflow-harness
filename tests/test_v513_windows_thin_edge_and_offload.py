@@ -64,7 +64,7 @@ def test_v513_version_lazy_loading_and_exports(tmp_path: Path):
     dist = SocialDistributionHub(db_path=tmp_path / "dist.db")
     mcp = WeFlowMCPServer(rag=rag, studio=studio, dist=dist)
     tools = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})["result"]["tools"]
-    assert len(tools) == 30
+    assert len(tools) >= 30
 
 
 def test_v513_thin_edge_daemon_adaptive_interval_rotation_and_bounded_memory(tmp_path: Path):

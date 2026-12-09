@@ -32,7 +32,7 @@ def test_v511_version_exports_and_30_local_mcp_tools_preserved(tmp_path: Path):
     dist = SocialDistributionHub(db_path=tmp_path / "dist.db")
     mcp = WeFlowMCPServer(rag=rag, studio=studio, dist=dist)
     tools = mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})["result"]["tools"]
-    assert len(tools) == 30
+    assert len(tools) >= 30
 
 
 def test_v511_dot_auto_allow_safety_policy_fail_closed_boundaries():

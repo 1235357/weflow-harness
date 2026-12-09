@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T14:00:00Z" agent="WeFlow-Harness v6.3.0" version="24.7.17">
+  <diagram id="spartina-ecosystem-growth-v630" name="Spartina Ecosystem &amp; Growth Engine v6.3.0">
+    <mxGraphModel dx="1420" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" background="#F8FAFC">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Row 0: Header Banner (y: 20..80) -->
+        <mxCell id="hdr_title" value="Spartina-Technology Decoupled Ecosystem · Agent-First Forge + Grass + Growth Engine V1.0 (WeFlow v6.3.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2942;strokeColor=#1677FF;fontColor=#FFFFFF;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1320" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 1: Client Edge & Decoupled Interaction Channels (y: 110..210) -->
+        <mxCell id="col_grass" value="Grass Customer Edge&#10;Decoupled Daemon · Unified /grass Tab&#10;3-Mode Memory + Lossless chat_archive&#10;Fail-Closed Private Scope Isolation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="310" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="col_console" value="Forge Swiss Craft Console&#10;Agent-First Nav (Zero OpenCode Dependency)&#10;Main Bot Drawer + Growth Console + Loops&#10;3 WCAG-AA Palettes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#002FA7;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="110" width="310" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="col_ext" value="External Agent Federation&#10;AgentContinue Relay / Dot Computer Use&#10;ChatGPT Connectors / Gemini MCP&#10;HTTP :8030 + readOnlyHint Annotations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;fontColor=#4C1D95;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="110" width="310" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="col_email" value="Universal Email MCP&#10;IMAP / SMTP + OAuth Workflows&#10;Outreach &amp; Reporting Bridge&#10;Decoupled Component Repo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="110" width="300" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 2: 5-Architecture Harness & MiniMax-Code Ledger (y: 250..360) -->
+        <mxCell id="core_ledger" value="MiniMax-Code Lossless Context Ledger&#10;SQLite WAL + Daily Append-Only JSONL&#10;Segment Auto-Compaction ([turn_id] Index)&#10;Strict rsi_eligible=0/1 Firewall" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_rsi" value="LoopForge &amp; Aliyun Handbook RSI&#10;5-Ring SOP + 0-Token Script Gates&#10;EGM Fresh Cold Reviewers&#10;24/7 Cold-Read Friction Synthesis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFEFF;strokeColor=#0891B2;fontColor=#164E63;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="250" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_pc" value="PowerContext &amp; RBAC Hybrid RAG&#10;Atomic Revision Handoffs&#10;Two-Way Private Scope Isolation&#10;bge-m3 + FTS5 + 0.64 Abstention" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F8;strokeColor=#DB2777;fontColor=#831843;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="250" width="420" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 3: Growth Distribution Engine V1.0 (y: 400..520) -->
+        <mxCell id="grw_registry" value="44-Platform Capability Registry&#10;37 Core + 7 Extensions (Buffer / Kuaishou / CN)&#10;DOCUMENTED -> PRODUCTION_READY FSM&#10;Stage 1 / 2 / 3 HITL Compliance Rules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="grw_gate" value="Single Dispatch Choke-Point&#10;GLOBAL EMERGENCY_STOP Kill-Switch&#10;BEGIN IMMEDIATE Atomic Daily Quotas&#10;Account Pause + Policy &amp; HITL Gate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;fontColor=#7F1D1D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="400" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="grw_adapters" value="Dual-Track Adapters &amp; Recon&#10;Buffer Remote MCP + YouTube + LinkedIn + Meta&#10;Kuaishou + WeChat OA Draft + XHS HITL&#10;Timeout -> AMBIGUOUS_MANUAL_CHECK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;fontColor=#14532D;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="400" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="grw_report" value="18 social_* MCP &amp; Daily 20:00 CST&#10;11 Read-Only (0-Mutation) + 7 Mutating&#10;Honest N/A Metrics (Never Fake 0)&#10;Grass / Email / Telegram Payloads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="400" width="300" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 4: Production Domains & Dual-Engine Compute (y: 560..670) -->
+        <mxCell id="dom_video" value="Spartina Video Engine (:8020 MCP)&#10;12 Video Pipeline Tools&#10;9:16 Series &amp; Product Promos&#10;4K Preview Separation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;fontColor=#581C87;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="560" width="310" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="dom_b2b" value="B2B Deliveries &amp; Research Hub&#10;Taoyuan Mini-Program (Zero Face Retention)&#10;HongMeiRen Commerce + Jinhong B2B&#10;Research-Hub T01-T08" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;fontColor=#78350F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="560" width="310" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="dom_llm" value="Dual-Engine 262K Compute Fabric&#10;Primary 262K Qwen3.8-Flash-Next&#10;Standby Heterogeneous 262K Failover&#10;Zero Idle Waste + 4-Layer Multimodal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#0F172A;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="560" width="640" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 5: Footer Invariant Bar (y: 710..770) -->
+        <mxCell id="ftr_bar" value="Decoupled Services · Unified Governance · Fail-Closed Privacy (rsi_eligible=1) · Honest Telemetry (N/A on Unavailable) · WeFlow-Harness v6.3.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="710" width="1320" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#059669;strokeWidth=1.5;" edge="1" parent="1" source="col_grass" target="core_ledger">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#002FA7;strokeWidth=1.5;" edge="1" parent="1" source="col_console" target="core_rsi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6D28D9;strokeWidth=1.5;" edge="1" parent="1" source="col_ext" target="core_pc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=1.5;" edge="1" parent="1" source="col_email" target="grw_report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#D97706;strokeWidth=1.5;" edge="1" parent="1" source="core_ledger" target="core_rsi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#0891B2;strokeWidth=1.5;" edge="1" parent="1" source="core_rsi" target="grw_gate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2563EB;strokeWidth=1.5;" edge="1" parent="1" source="grw_registry" target="grw_gate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#DC2626;strokeWidth=1.5;" edge="1" parent="1" source="grw_gate" target="grw_adapters">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#16A34A;strokeWidth=1.5;" edge="1" parent="1" source="grw_adapters" target="grw_report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9333EA;strokeWidth=1.5;" edge="1" parent="1" source="dom_video" target="grw_adapters">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=1.5;" edge="1" parent="1" source="dom_b2b" target="core_rsi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#0F172A;strokeWidth=1.5;" edge="1" parent="1" source="core_pc" target="dom_llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
