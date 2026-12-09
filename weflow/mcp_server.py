@@ -20,7 +20,19 @@ from weflow.git_pool.coordinator import ConcurrentGitCoordinator
 from weflow.multimodal.studio import MultimodalStudio
 from weflow.rag.engine import HybridRAGStore, validate_hard_guardrails
 from weflow.forge_bridge import AgentFederationClient, LocalFederationHub, LocalRSIEngine
+from weflow.forge_bridge.mcp_readonly_registry import MCPReadOnlyAnnotationRegistry
 from weflow.wechat import ContactDirectory, ProactiveEventBus, WeChatSuperDriver
+
+
+WEFLOW_PURE_READ_TOOLS: frozenset[str] = frozenset({
+    "weflow_status",
+    "weflow_rag_query",
+    "weflow_guardrail_validate",
+    "weflow_wechat_probe",
+    "weflow_wechat_chats",
+    "weflow_skill_discover",
+    "wechat_resolve_dm_context",
+})
 
 
 class WeFlowMCPServer:
@@ -54,6 +66,7 @@ class WeFlowMCPServer:
         self.event_bus = event_bus or ProactiveEventBus(".weflow/events.db")
         self.fed_hub = fed_hub or LocalFederationHub(".weflow/federation.db")
         self.rsi_engine = rsi_engine or LocalRSIEngine(".weflow/rsi.db")
+        self.readonly_registry = MCPReadOnlyAnnotationRegistry(WEFLOW_PURE_READ_TOOLS)
         self._tools: dict[str, tuple[dict[str, Any], Callable[[dict[str, Any]], Any]]] = {}
         self._register_tools()
 
@@ -719,7 +732,16 @@ class WeFlowMCPServer:
                 },
             }
         if method == "tools/list":
-            return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": [s for s, _ in self._tools.values()]}}
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {
+                    "tools": [
+                        self.readonly_registry.annotate_schema(name, schema)
+                        for name, (schema, _) in self._tools.items()
+                    ]
+                },
+            }
         if method == "tools/call":
             params = req.get("params") or {}
             tname = str(params.get("name") or "")

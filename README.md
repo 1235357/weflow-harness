@@ -1,29 +1,30 @@
-# WeFlow-Harness v6.1.0
+# WeFlow-Harness v6.2.0
 
-**Open-Source Decoupled Super-Agent Harness (`Grass Agent <-> PowerContext Data Hub <-> Spartina Forge`)** combining `oceanbase/powercontext` federated organization memory (`Scope`, SHA-256 `Source` dedupe, `Artifact@Revision`, atomic `handoff/<artifact>@<rev>`, FTS5 + CJK bigrams + `bge-m3` hybrid recall, `group:家` ACL isolation), **protocol-agnostic `TransportAdapter` decoupling** (`Win32UIATransportAdapter` zero-hook + `WeComExternalGroupAdapter` official API foundation), **native Dual-262K Qwen3.8 Multimodal Sticker Vision**, **3-mode group memory (`20..100` turns) with MiniMax-Code segment compaction**, **Staged Deliverable Review Gates (`HMR-P08`)**, and `Tencent/LoopForge` 5-stage 0-token verification gates.
+**Open-Source Decoupled Super-Agent Harness (`Client Agent <-> PowerContext Data Hub <-> Control Plane`)** combining `oceanbase/powercontext` federated organization memory (`Scope`, SHA-256 `Source` dedupe, `Artifact@Revision`, atomic `handoff/<artifact>@<rev>`, FTS5 + CJK bigrams + `bge-m3` hybrid recall, two-way isolated personal scope ACL), **standard MCP `readOnlyHint` annotations across stdio + HTTP**, **pre-early-return read-only `RoleToolPruner`**, **fail-closed `AgentReportDispatcher` with deterministic `compute_relative_run_at` & anti-echo guards**, **honest `classify_crm_telemetry` badges**, **protocol-agnostic `TransportAdapter` decoupling** (`Win32UIATransportAdapter` zero-hook + `WeComExternalGroupAdapter`), **Multimodal Sticker Vision**, and **3-mode group memory (`20..100` turns)**.
 
-[![Version](https://img.shields.io/badge/version-6.1.0-002FA7)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-6.2.0-002FA7)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.10-2E6B4F)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](pyproject.toml)
 
 ---
 
-## What Changed in v6.1.0 (Phase Z — Multimodal Sticker Vision, 3-Mode Memory & Transport Decoupling)
+## What Changed in v6.2.0 (Phase AA — Read-Only MCP Annotations, Scheduled Agent Synthesis, Unified Sidebar UX & Honesty Telemetry)
 
-1. **Zero-Hook Protocol-Agnostic `TransportAdapter` (`weflow/wechat/transport_adapter.py`)**:
-   - Explicitly rejects high-risk `native_dll_hook`, `unofficial_ipad_protocol`, and `sqlcipher_db_decrypt` via `FORBIDDEN_PROTOCOLS`.
-   - Standardizes on `Win32UIATransportAdapter` for physical desktop UIA + `WeComExternalGroupAdapter` (`ExternalUserID` + native media callbacks) for zero-ban enterprise customer-group scaling.
-2. **Multimodal Sticker-to-Image Vision (`weflow/multimodal/sticker_vision.py`)**:
-   - `STANDARD_WECHAT_EMOJI_MAP` decodes 100+ standard `[捂脸]`/`[旺柴]` bracket tokens at **0 LLM tokens**.
-   - `StickerToImagePipeline` flattens RGBA transparency and packs animated `.gif`/`.webp` stickers into multi-frame horizontal PNG contact sheets (`<= 512px`).
-   - `DualQwenVisionClient` routes natively across `.18:19443` and `.141:18085` 262K Qwen3.8 Vision with `max_tokens >= 640` and reasoning-token awareness.
-3. **3-Mode Group Memory (`20..100` Turns) & Segment Compaction (`weflow/context_compiler/segment_compactor.py`)**:
-   - Supports `shared_group`, `per_member`, and `hybrid_dual_track` with configurable `20..100` turn retention and MiniMax-Code cache-friendly `compact_history_segments` (prefix summary + verbatim recent `tail_keep`).
+1. **Audited MCP `readOnlyHint` Registry (`weflow/forge_bridge/mcp_readonly_registry.py` & `weflow/mcp_server.py`)**:
+   - `MCPReadOnlyAnnotationRegistry` attaches `annotations: {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True}` to explicitly audited read-only tools and fails closed to `{"readOnlyHint": False}` for all mutating/unlisted tools without mutating raw schema dicts (`WeFlowMCPServer` retains 30 annotated tools).
+2. **Pre-Early-Return Tool Pruning & Two-Way Scope Isolation (`weflow/orchestration/context_cache.py`, `weflow/power_context/engine.py`)**:
+   - `RoleToolPruner.prune(..., read_only_tools_only=True, read_only_tools=...)` filters out write tools *before* small-pool threshold or inventory early returns, extends relative-time and org R&D reporting rules, and excludes bare `"功能"` from dumping the entire inventory.
+   - `PowerContextEngine._resolve_scopes` enforces strict two-way isolation (`group:家` cannot escape into enterprise scopes, and enterprise or omitted `caller_scope` strips isolated personal scopes fail-closed).
+3. **Agent-Driven Scheduled Report Dispatcher & CRM Telemetry Honesty (`weflow/orchestration/agent_report_dispatcher.py`)**:
+   - `compute_relative_run_at` converts finite `delay_minutes` / `delay_seconds` deterministically into timezone-aware ISO timestamps (rejecting booleans, NaN, inf, and out-of-range delays).
+   - `AgentReportDispatcher` enforces `acl_checker` *before* Agent synthesis, rejects empty or thinly wrapped echoes via `is_verbatim_echo`, and marks permanent failures fail-closed without retrying or sending.
+   - `classify_crm_telemetry` prevents mock `demo-*` accounts and `blocked` (`401 UNAUTHORIZED`) endpoints from displaying false `0 / 100` production metrics.
 4. **Editable Architecture Diagrams (`docs/diagrams/*.drawio`)**:
    - [`01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio)
    - [`02-grass-forge-powercontext-dataflow.drawio`](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio)
    - [`03-weflow-harness-decoupling-patterns.drawio`](docs/diagrams/03-weflow-harness-decoupling-patterns.drawio)
-   - [`04-multimodal-sticker-memory-transport.drawio`](docs/diagrams/04-multimodal-sticker-memory-transport.drawio) *(New in v6.1.0)*
+   - [`04-multimodal-sticker-memory-transport.drawio`](docs/diagrams/04-multimodal-sticker-memory-transport.drawio)
+   - [`05-agent-first-mcp-readonly-and-scheduler.drawio`](docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio) *(New in v6.2.0)*
 
 ---
 

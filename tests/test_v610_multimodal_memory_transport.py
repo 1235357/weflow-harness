@@ -50,7 +50,7 @@ def _make_gif_bytes() -> bytes:
 
 
 def test_v610_version_and_lazy_import_footprint():
-    assert weflow.__version__ == "6.1.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")[:3]) >= (6, 1, 0)
     code = (
         "import sys, weflow; "
         "subs = [m for m in sys.modules if m.startswith('weflow.')]; "
@@ -59,7 +59,7 @@ def test_v610_version_and_lazy_import_footprint():
     out = subprocess.check_output([sys.executable, "-c", code], text=True).strip()
     sub_count, ver = out.split()
     assert int(sub_count) == 0
-    assert ver == "6.1.0"
+    assert ver == weflow.__version__
 
 
 def test_wechat_emoji_translation_and_sticker_pipeline():

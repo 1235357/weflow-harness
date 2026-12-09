@@ -1,10 +1,10 @@
-"""WeFlow-Harness v6.1.0 — Production Open-Source Super-Agent Harness for The Grass Agent <-> Spartina Forge."""
+"""WeFlow-Harness v6.2.0 — Open-Source Super-Agent Harness for Client Coordination <-> Control Plane MCP."""
 from __future__ import annotations
 
 import importlib
 from typing import Any
 
-__version__ = "6.1.0"
+__version__ = "6.2.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     # .models
@@ -189,6 +189,15 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "ScopeIsolationError": (".power_context", "ScopeIsolationError"),
     "estimate_context_tokens": (".power_context", "estimate_context_tokens"),
     "tokenize_hybrid_terms": (".power_context", "tokenize_hybrid_terms"),
+    # .forge_bridge & .orchestration (v6.2.0 readOnlyHint MCP, pruner & agent report dispatcher)
+    "MCPToolAnnotations": (".forge_bridge", "MCPToolAnnotations"),
+    "MCPReadOnlyAnnotationRegistry": (".forge_bridge", "MCPReadOnlyAnnotationRegistry"),
+    "RoleToolPruner": (".orchestration", "RoleToolPruner"),
+    "DomainToolPruner": (".orchestration", "DomainToolPruner"),
+    "AgentReportDispatcher": (".orchestration", "AgentReportDispatcher"),
+    "compute_relative_run_at": (".orchestration", "compute_relative_run_at"),
+    "is_verbatim_echo": (".orchestration", "is_verbatim_echo"),
+    "classify_crm_telemetry": (".orchestration", "classify_crm_telemetry"),
 }
 
 __all__ = ["__version__", *sorted(_LAZY_EXPORTS)]

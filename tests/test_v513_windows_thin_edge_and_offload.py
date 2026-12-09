@@ -22,7 +22,8 @@ from weflow.edge_heartbeat import run_thin_edge_heartbeat
 
 
 def test_v513_version_lazy_loading_and_exports(tmp_path: Path):
-    assert weflow.__version__ == "6.1.0"
+    ver_tuple = tuple(int(p) for p in weflow.__version__.split(".")[:3])
+    assert ver_tuple >= (6, 1, 0)
     for name in (
         "ThinEdgeOffloadRouter",
         "collect_windows_edge_telemetry",

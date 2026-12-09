@@ -1,24 +1,39 @@
-# WeFlow-Harness v6.1.0 Architecture Specification (Grass <-> PowerContext <-> Spartina Forge)
+# WeFlow-Harness v6.2.0 Architecture Specification (Decoupled Client Agent <-> PowerContext <-> Control Plane)
 
-**Document Version:** `6.1.0`  
-**Repositories:** `1235357/weflow-harness` (Open Source · Apache-2.0) · `Spartina-Technology/Grass` (`:8900`) · `Yingda-Yu/spartina-agent` (`:3001` / `:8767`)
+**Document Version:** `6.2.0`  
+**Repositories:** `1235357/weflow-harness` (Open Source · Apache-2.0) · `Spartina-Technology/Grass` (`:8900`) · `Spartina-Technology/spartina-agent` (`:3001` / `:8767` / `:8030` MCP) · `Spartina-Technology/universal-email-mcp` · `Spartina-Technology/spartina-video-engine` (`:8020`) · `Spartina-Technology/HongMeiRen` · `Spartina-Technology/taoyuan` · `Spartina-Technology/Research-Hub`
 
 ---
 
-## 1. Executive Summary & Architectural Evolution (V0.1 -> V0.2)
+## 1. Executive Summary & Architectural Evolution (V0.1 -> V0.2 -> Phase AA Unified Tab + MCP Fabric)
 
-Earlier harness iterations coupled Grass (WeChat gateway & external communication) and Forge (coding, rendering, CI/CD) through ad-hoc JSON polling and per-repo state files. **WeFlow-Harness v6.0.0** formalizes the **V0.2 Peer-Decoupled Organization Architecture**:
+Earlier harness iterations separated consoles visually (`:8900/ui` vs `:3001`), pushing operators across disconnected browser tabs. **WeFlow-Harness v6.2.0** formalizes the **Decoupled Backend, Unified Sidebar Tab Architecture**:
 
-1. **Symmetric Peers Around One Organization Data Hub**:
-   - **Grass (`Spartina-Technology/Grass`, `:8900`)** owns external interaction (`Read / Query / Summarize / Report / Notify / Deliver`). It aggregates WeChat groups, forwarded chat histories, 1:1 DMs, `@雨影` proactive reporting, and 锦宏 CRM summaries. It **never** mutates B2B/C2C codebases directly.
-   - **Spartina Forge (`Yingda-Yu/spartina-agent`, `:3001` BFF / `:8767` API)** owns 24/7 production execution (`Plan / Edit / Build / Verify / Merge / Deploy`). It runs LoopForge 5-stage SOPs, 0-Token objective script gates, Concurrent Git Worktree AST healing, ComfyUI (`:8400`) & Video Engine (`:8010` / `:8890` Range proxy) pipelines, and Studio 5-category deliverables.
-   - **PowerContext Data Hub (`weflow/power_context/engine.py` & Forge `packages/power_context.py`)** bridges both peers with versioned knowledge, provenance, and atomic agent handoffs.
+1. **Decoupled Daemon Runtime, Unified Sidebar Workspace**:
+   - **Grass (`Spartina-Technology/Grass`, `:8900`)** remains backend-decoupled for external client/group interaction (`Read / Query / Summarize / Report / Deliver`). In the UI layer, Grass no longer sends users out to a disconnected console — it integrates directly as a full 3-subview sidebar tab (`群聊与上下文` | `定时汇报与事件` | `投递与角色记忆`) inside Spartina Forge (`/grass`) via Next.js same-origin BFF `/api/grass/...`.
+   - **Spartina Forge (`Spartina-Technology/spartina-agent`, `:3001` BFF / `:8767` API / `:8030` Streamable HTTP MCP)** orchestrates the multi-repo agent ecosystem (`universal-email-mcp`, `spartina-video-engine`, `HongMeiRen`, `taoyuan`, `Research-Hub`), exposing 115 MCP tools (`60` strictly audited `readOnlyHint: true`, `55` fail-closed `readOnlyHint: false`) uniformly across stdio and FastMCP HTTP.
+   - **PowerContext Data Hub (`weflow/power_context/engine.py` & Forge `packages/power_context.py`)** enforces strict **two-way scope isolation** (`caller_scope` omitted or enterprise cannot touch private family scope; private caller cannot escape into enterprise scopes).
 
 2. **Visual Architecture Maps (Editable `.drawio` XML)**:
-   - [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) — Cluster node topology (`.18`, `.141`, `.15`, Windows Thin Edge) and Grass/PowerContext/Forge decoupling.
-   - [`docs/diagrams/02-grass-forge-powercontext-dataflow.drawio`](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio) — End-to-end ingestion, SHA-256 deduplication, monotonic `Artifact@Revision`, FTS5/CJK/`bge-m3` hybrid ranking, and `group:家` ACL filtering.
+   - [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) — Cluster node topology and Grass/PowerContext/Forge decoupling.
+   - [`docs/diagrams/02-grass-forge-powercontext-dataflow.drawio`](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio) — Ingestion, SHA-256 deduplication, `Artifact@Revision`, FTS5/CJK/`bge-m3` hybrid ranking, and scope ACL filtering.
    - [`docs/diagrams/03-weflow-harness-decoupling-patterns.drawio`](docs/diagrams/03-weflow-harness-decoupling-patterns.drawio) — Capability and security perimeter matrix across Grass, Federation Contracts, and Forge.
    - [`docs/diagrams/04-multimodal-sticker-memory-transport.drawio`](docs/diagrams/04-multimodal-sticker-memory-transport.drawio) — Protocol-agnostic `TransportAdapter`, Sticker-to-Image Vision pipeline, 3-mode group memory compaction (`20..100` turns), and `HMR-P08` Staged Deliverable Review Gate.
+   - [`docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio`](docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio) — *(New in v6.2.0)* Audited `readOnlyHint` MCP registry, pre-prune filtering, `AgentReportDispatcher`, two-way scope isolation, CRM honesty classification, and unified sidebar workspace.
+
+---
+
+## 1.6 Phase AA Capabilities (v6.2.0): MCP `readOnlyHint`, Scheduled Agent Synthesis & Multi-Accent Swiss Craft
+
+1. **Audited MCP `readOnlyHint` Classification (`weflow/forge_bridge/mcp_readonly_registry.py`, `weflow/mcp_server.py`)**:
+   - `MCPReadOnlyAnnotationRegistry` ensures both stdio and streamable HTTP MCP endpoints emit standard `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`) on `tools/list` while failing closed on mutating, GPU-invoking, write-lease, or unscoped-ACL tools.
+2. **Pre-Early-Return Read-Only Tool Pruning (`weflow/orchestration/context_cache.py`)**:
+   - `RoleToolPruner.prune(..., read_only_tools_only=True, read_only_tools=...)` applies read-only allowlist filtering *before* small-pool threshold or tool-inventory early returns, preventing write tools from leaking into read-only synthesis turns.
+3. **`AgentReportDispatcher` & Deterministic Relative Scheduling (`weflow/orchestration/agent_report_dispatcher.py`)**:
+   - `compute_relative_run_at` converts finite `delay_minutes`/`delay_seconds` to timezone-aware ISO timestamps for `kind="once"`.
+   - `AgentReportDispatcher` checks conversation ACLs *before* Agent synthesis, rejects exact or polite-wrapped echo replies via `is_verbatim_echo`, renders body text before prepending `@mention\u2005` prefixes, and records permanent ACL/echo failures without retry storms.
+4. **Honest CRM Telemetry & Multi-Accent WCAG-AA Swiss Craft (`classify_crm_telemetry`)**:
+   - Explicitly separates `demo-*` mock accounts and `401 UNAUTHORIZED` blocked CRM endpoints from verified live quotas, alongside 3 cohesive multi-accent Swiss themes (`swiss-ikb`, `forest-ink`, `midnight-ink`) and 4-color top stat stripes.
 
 ---
 
@@ -94,7 +109,13 @@ Both **Forge Console (`:3001`)** and **Grass Web Console (`:8900/ui`)** share on
 
 ```text
 weflow/
-├── __init__.py                 # PEP 562 lazy-loading v6.1.0 public surface
+├── __init__.py                 # PEP 562 lazy-loading v6.2.0 public surface
+├── orchestration/
+│   ├── context_cache.py        # RoleToolPruner / DomainToolPruner (pre-early-return readOnly filter)
+│   └── agent_report_dispatcher.py # Relative delay parser, anti-echo guard, CRM telemetry classifier
+├── forge_bridge/
+│   ├── mcp_readonly_registry.py # Audited MCP readOnlyHint annotation registry
+│   └── ...                     # Dual-262K router, A2A bus, LoopForge RSI, GitHub zero-secret proxy
 ├── multimodal/
 │   ├── studio.py               # ComfyUI + Real-Photo SHA-256 lock + Vision QC auto-repair
 │   └── sticker_vision.py       # Dual 262K Qwen3.8 Vision + WeChat sticker contact-sheet PNG pipeline
@@ -103,12 +124,10 @@ weflow/
 │   └── segment_compactor.py    # 3-Mode group memory (20..100 turns) & MiniMax-Code tail-preserving compaction
 ├── wechat/
 │   └── transport_adapter.py    # Win32UIATransportAdapter + WeComExternalGroupAdapter (blocks DLL hook/iPad)
-├── power_context/engine.py     # Federated Scopes, SHA-256 Sources, Artifact@Rev, Atomic Handoffs, FTS5+CJK+bge-m3
+├── power_context/engine.py     # Two-way Scope Isolation, SHA-256 Sources, Artifact@Rev, Atomic Handoffs
 ├── rag/engine.py               # 4-Tier Fail-Closed RBAC Hybrid RAG & guardrails
 ├── distribution/connectors.py  # Multi-platform social drafts + REVIEW_REQUIRED gates
 ├── git_pool/coordinator.py     # Concurrent worktree leases + Python AST cross-file verification
-├── forge_bridge/               # Dual-262K router, A2A bus, LoopForge RSI, GitHub zero-secret proxy
-├── wechat/                     # Pure Win32/UIA Weixin 4.x driver + gateway + SenderIdentityResolver + TransportAdapter
 ├── agentops/                   # SQLite WAL TrajectoryStore + GoldenEvalFlywheel
 ├── super_harness/              # Unified deliverable ledger & WatermarkBrake
 └── edge_heartbeat.py           # Stdlib-only <1MB Windows thin-edge daemon
@@ -116,7 +135,8 @@ docs/diagrams/
 ├── 01-spartina-org-architecture.drawio
 ├── 02-grass-forge-powercontext-dataflow.drawio
 ├── 03-weflow-harness-decoupling-patterns.drawio
-└── 04-multimodal-sticker-memory-transport.drawio
+├── 04-multimodal-sticker-memory-transport.drawio
+└── 05-agent-first-mcp-readonly-and-scheduler.drawio
 ```
 
 All releases require exit code `0` across:

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weflow-harness"
-version = "6.1.0"
-description = "WeFlow-Harness v6.1.0 (Grass <-> PowerContext <-> Spartina Forge Phase Z) — Open-Source Super-Agent Harness featuring Protocol-Agnostic TransportAdapter (Win32 UIA + WeCom External Group), Multimodal Sticker-to-Image Vision across Dual 262K Qwen3.8, 3-Mode Group Memory Compaction (20-100 Turns), PowerContext Federated Organization Memory, Staged Deliverable Review Gates, Swiss Daylight UI Architecture, and 0-Dependency Windows Thin-Edge Daemon"
+version = "6.2.0"
+description = "WeFlow-Harness v6.2.0 (Phase AA) — Open-Source Super-Agent Harness featuring MCP readOnlyHint Annotations, Fail-Closed Agent Report Scheduling, Pre-Early-Return Domain Tool Pruning, Two-Way Family Scope Isolation, Honest CRM Telemetry Classification, Multimodal Vision, and 0-Dependency Thin-Edge Telemetry"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

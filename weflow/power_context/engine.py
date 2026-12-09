@@ -416,11 +416,20 @@ class PowerContextEngine:
     def _resolve_scopes(self, scope_ids: list[str], caller_scope: str) -> list[str]:
         rows = self._conn.execute("SELECT scope_id, disclosure_policy_json FROM scopes").fetchall()
         policy_map = {r["scope_id"]: json.loads(r["disclosure_policy_json"] or "{}") for r in rows}
-        cands = list(scope_ids) if scope_ids else list(policy_map.keys())
+        cs = (caller_scope or "").strip()
+        if cs in ("group:家", "家"):
+            return ["group:家"]
+        if cs:
+            cpol = policy_map.get(cs, {"enterprise_access": True})
+            if cpol.get("enterprise_access") is False:
+                return [cs]
+        cands = [s.strip() for s in (scope_ids or []) if s and s.strip()] if scope_ids else list(policy_map.keys())
         allowed: list[str] = []
         for sid in cands:
-            pol = policy_map.get(sid, {"enterprise_access": sid not in ("group:家", "家")})
-            if pol.get("enterprise_access") is False and caller_scope != sid:
+            if sid in ("group:家", "家"):
+                continue
+            pol = policy_map.get(sid, {"enterprise_access": True})
+            if pol.get("enterprise_access") is False and cs != sid:
                 continue
             allowed.append(sid)
         return allowed

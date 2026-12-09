@@ -27,6 +27,7 @@ from .federation_client import (
 )
 from .llm_failover import FailoverRouter, ModelTier, RoutingMode
 from .loopforge_rsi import LoopForgeRSIHub, LoopSOP, RSIPrescription
+from .mcp_readonly_registry import MCPReadOnlyAnnotationRegistry, MCPToolAnnotations
 
 __all__ = [
     "AGENT_CONTINUE_PROFILES",
@@ -41,6 +42,8 @@ __all__ = [
     "LocalFederationHub",
     "LocalRSIEngine",
     "LoopSOP",
+    "MCPReadOnlyAnnotationRegistry",
+    "MCPToolAnnotations",
     "ModelTier",
     "OwnerIntentBriefClient",
     "RSIPrescription",

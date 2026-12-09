@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T13:05:00.000Z" agent="WeFlow-Harness v6.2.0 Generator" version="24.7.17" type="device">
+  <diagram id="weflow-v620-phase-aa" name="WeFlow-Harness v6.2.0 Decoupled Sidebar Tab, ReadOnly MCP &amp; Agent Scheduler">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" value="WeFlow-Harness v6.2.0 — Decoupled Sidebar Tab UX, Audited readOnlyHint MCP &amp; Scheduled Agent Reports" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=15;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_hdr" value="1. Audited MCP ReadOnlyHint &amp; Pre-Prune Filtering" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2e6b4f;strokeColor=#2e6b4f;fontSize=13;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="450" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_a" value="MCPReadOnlyAnnotationRegistry (Stdio + Streamable HTTP)&#10;Explicit allowlist emits readOnlyHint: true, idempotentHint: true&#10;Every unlisted or mutating tool fails closed to readOnlyHint: false" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="174" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_b" value="Two-Way PowerContext Scope Isolation&#10;Omitted or enterprise caller_scope strips private scopes&#10;Fail-closed argument extraction across Context / dict / None" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef6f0;strokeColor=#2e6b4f;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="324" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_c" value="RoleToolPruner / DomainToolPruner&#10;Applies read_only_tools_only BEFORE threshold &amp; inventory exits&#10;Retains relative-delay &amp; org R&amp;D read tools without schema bloat" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#9a6700;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="474" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_d" value="Profile ACL Guard (Client vs Internal Profiles)&#10;Client/daily profiles never expose internal forge_* or audit tools&#10;Dispatch-loop verification blocks hallucinated write calls" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="614" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_hdr" value="2. AgentReportDispatcher &amp; Relative Scheduler" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#002fa7;strokeColor=#002fa7;fontSize=13;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="535" y="108" width="450" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_a" value="compute_relative_run_at &amp; Schedule Validation&#10;Finite delay_minutes / delay_seconds for kind=once only&#10;Rejects NaN, bool, negative &amp; conflicting run_at deterministically" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="174" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_b" value="Creation &amp; Fire-Time Cross-Chat ACL Gate&#10;Stamps creator_conversation_id &amp; rejects cross-chat targets&#10;Re-verifies active status + internal profile BEFORE synthesis" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="324" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_c" value="Read-Only Agent Synthesis &amp; Anti-Echo Guard&#10;Runs AgentRuntime with read_only_tools_only=True &amp; bounded rounds&#10;is_verbatim_echo blocks exact or polite-wrapped echo replies" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0a0a0a;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="474" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_d" value="Permanent Failure Ledger &amp; Mention Preservation&#10;Applies renderer before prepending mention prefixes&#10;Permanent ACL/echo failures mark schedule_runs failed (0 retries)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="535" y="614" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_hdr" value="3. Unified Sidebar Tab &amp; Multi-Repo MCP Fabric" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ff6b35;strokeColor=#ff6b35;fontSize=13;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="108" width="450" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_a" value="Decoupled Client-Agent Runtime &lt;-&gt; Console BFF Tab&#10;Separate daemon backend preserved; Console merges UI views&#10;3 sub-views: Workspace/QA | Schedules/Events | Deliveries/Memory" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff4ee;strokeColor=#ff6b35;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="174" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_b" value="classify_crm_telemetry (Zero Fake Zeros)&#10;Flags demo-* mock accounts &amp; blocked UNAUTHORIZED endpoints&#10;Displays honest Pending Auth badges instead of false 0/100 quotas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="324" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_c" value="3-Theme Multi-Accent Swiss Craft (WCAG-AA)&#10;IKB Blue, Forest Ink &amp; Midnight Gold tokens + 4-color stat stripes&#10;1-minute group glance pills (projects, active schedules, sources)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eef2fb;strokeColor=#002fa7;strokeWidth=1.5;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="474" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_d" value="7-Repo Autonomous Agent MCP Ecosystem&#10;Control Plane + Client Agent + Email MCP + Video Engine +&#10;B2B Mini-Program Commerce &amp; Research Hub Coordinated via PRs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d4d4d2;strokeWidth=1.2;fontSize=12;fontColor=#0a0a0a;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="614" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="readOnlyHint=True" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c1_a" target="c1_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Run At ISO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c2_a" target="c2_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Read-Only Synthesis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c1_c" target="c2_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Active-First + CRM Honesty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a4a48;strokeWidth=1.4;fontSize=10;fontColor=#0a0a0a;labelBackgroundColor=#fafaf8;" edge="1" parent="1" source="c2_d" target="c3_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -15,7 +15,7 @@ from weflow import (
 
 
 def test_v515_version_and_exports():
-    assert weflow.__version__ == "6.1.0"
+    assert tuple(int(p) for p in weflow.__version__.split(".")[:3]) >= (6, 1, 0)
     for name in (
         "UnifiedSuperHarness",
         "ToonflowDeliverableLedger",
