@@ -9,6 +9,10 @@
 
 Original `WeFlow-Harness` and `Spartina Forge` architectural foundation by **Yingda Yu** & contributors (`Apache-2.0`).
 
+![WeFlow-Harness Architecture](docs/diagrams/01-spartina-org-architecture.svg)
+
+> Editable diagram source: [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) · Interactive six-chapter guide: see the table below.
+
 ---
 
 ## Key Architectural Guarantees
