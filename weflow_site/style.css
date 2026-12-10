@@ -329,13 +329,15 @@ button:active,
 
 .article-toc li,
 .mobile-outline li {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   font-size: 16px;
   line-height: 1.45;
 }
 
 .article-toc a,
 .mobile-outline a {
+  display: block;
+  padding: 4px 0;
   color: var(--accent);
   text-decoration: none;
 }

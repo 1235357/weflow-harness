@@ -35,7 +35,7 @@ jobs:
           pip install -e .
 
       - name: Build static showcase
-        run: python weflow_site/build_site.py --out dist --public
+        run: python weflow_site/build_site.py --out dist --public --repo-url "https://github.com/${{ github.repository }}"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -5,7 +5,15 @@ from html import escape
 from typing import Any
 
 
-def render_guide_html(chapters: list[dict[str, Any]], fixtures: dict[str, Any]) -> str:
+DEFAULT_REPO_URL = "https://github.com/Spartina-Technology/weflow-harness"
+
+
+def render_guide_html(
+    chapters: list[dict[str, Any]],
+    fixtures: dict[str, Any],
+    *,
+    repo_url: str = DEFAULT_REPO_URL,
+) -> str:
     """Build `<out>/guide/index.html` using unified light chrome and single-identity nav."""
     counts = fixtures["package_counts"]
     mcp = fixtures["mcp_tools"]
@@ -59,7 +67,7 @@ def render_guide_html(chapters: list[dict[str, Any]], fixtures: dict[str, Any]) 
       <nav class="site-nav" aria-label="Primary navigation">
         <a class="nav-link" href="../index.html">Overview</a>
         <a class="nav-link" href="../lab/index.html">Interactive lab</a>
-        <a class="nav-link" href="https://github.com/Spartina-Technology/weflow-harness">GitHub</a>
+        <a class="nav-link" href="{escape(repo_url, quote=True)}">GitHub</a>
       </nav>
     </div>
   </header>

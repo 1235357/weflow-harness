@@ -31,6 +31,91 @@ def _color_id(hex_color: str) -> str:
     return re.sub(r"[^0-9a-zA-Z]", "", hex_color or "334155")
 
 
+def _rects_overlap(
+    a: tuple[float, float, float, float],
+    b: tuple[float, float, float, float],
+    pad: float = 0.0,
+) -> bool:
+    return (
+        a[0] < b[2] + pad
+        and a[2] > b[0] - pad
+        and a[1] < b[3] + pad
+        and a[3] > b[1] - pad
+    )
+
+
+def _clamp_pill_center(
+    cx: float,
+    cy: float,
+    lbl_w: float,
+    lbl_h: float,
+    width: int,
+    height: int,
+) -> tuple[float, float]:
+    min_x = 72.0 + lbl_w / 2.0
+    max_x = float(width) - 24.0 - lbl_w / 2.0
+    min_y = 76.0 + lbl_h / 2.0
+    max_y = float(height) - 40.0 - lbl_h / 2.0
+    clamped_x = min(max(cx, min_x), max_x) if min_x <= max_x else cx
+    clamped_y = min(max(cy, min_y), max_y) if min_y <= max_y else cy
+    return clamped_x, clamped_y
+
+
+def _choose_edge_pill(
+    mx: float,
+    my: float,
+    lbl_w: float,
+    lbl_h: float,
+    width: int,
+    height: int,
+    vertex_rects: list[tuple[float, float, float, float]],
+    placed_pills: list[tuple[float, float, float, float]],
+) -> tuple[float, float]:
+    def _pill_for(cx: float, cy: float) -> tuple[float, float, float, float]:
+        return (cx - lbl_w / 2.0, cy - lbl_h / 2.0, cx + lbl_w / 2.0, cy + lbl_h / 2.0)
+
+    candidates: list[tuple[float, float]] = [(mx, my)]
+    mid_pill = _pill_for(mx, my)
+    hit_boxes = [r for r in vertex_rects if _rects_overlap(mid_pill, r, pad=1.0)]
+    if hit_boxes:
+        top_y = min(r[1] for r in hit_boxes)
+        bot_y = max(r[3] for r in hit_boxes)
+        top_cy = top_y - lbl_h / 2.0 - 2.0
+        bot_cy = bot_y + lbl_h / 2.0 + 2.0
+        candidates.extend(
+            [
+                (mx, top_cy),
+                (mx, bot_cy),
+                (mx - 120.0, top_cy),
+                (mx + 120.0, top_cy),
+                (mx - 120.0, bot_cy),
+                (mx + 120.0, bot_cy),
+            ]
+        )
+
+    candidates.extend(
+        [
+            (mx, my - 21.0),
+            (mx, my + 21.0),
+            (mx - lbl_w * 0.85, my),
+            (mx + lbl_w * 0.85, my),
+            (mx - lbl_w * 1.15, my),
+            (mx + lbl_w * 1.15, my),
+        ]
+    )
+
+    for raw_cx, raw_cy in candidates:
+        cx, cy = _clamp_pill_center(raw_cx, raw_cy, lbl_w, lbl_h, width, height)
+        pill = _pill_for(cx, cy)
+        if any(_rects_overlap(pill, vr, pad=0.5) for vr in vertex_rects):
+            continue
+        if any(_rects_overlap(pill, pr, pad=1.0) for pr in placed_pills):
+            continue
+        return cx, cy
+
+    return _clamp_pill_center(mx, my, lbl_w, lbl_h, width, height)
+
+
 def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -> str:
     root = ET.fromstring(drawio_path.read_text(encoding="utf-8"))
     model = root.find(".//mxGraphModel")
@@ -137,13 +222,18 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
             + "</g>"
         )
 
+    vertex_rects: list[tuple[float, float, float, float]] = [
+        (vx, vy, vx + vw, vy + vh) for _, _, _, vx, vy, vw, vh in vertices
+    ]
+    placed_pills: list[tuple[float, float, float, float]] = []
+
     for cid, val, style, pts in edges:
         if len(pts) < 2:
             continue
         col = style.get("strokeColor", "#334155")
         dash = ' stroke-dasharray="8 4"' if style.get("dashed") == "1" else ""
         pts_str = " ".join(f"{px:.0f},{py:.0f}" for px, py in pts)
-        # Position label near longest segment midpoint with crisp white pill behind it
+        # Position label near longest segment midpoint with collision-free white pill behind it
         best_mid = ((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2)
         best_len = -1.0
         for p1, p2 in zip(pts, pts[1:]):
@@ -152,16 +242,31 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
                 best_len = seg
                 best_mid = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2)
         mx, my = best_mid
-        lbl_w = max(56, len(val) * 6.8 + 12)
+        lbl_w = max(56.0, len(val) * 6.8 + 12.0)
+        lbl_h = 18.0
+        pill_fragment = ""
+        if val:
+            cx, cy = _choose_edge_pill(
+                mx, my, lbl_w, lbl_h, width, height, vertex_rects, placed_pills
+            )
+            placed_pills.append(
+                (cx - lbl_w / 2.0, cy - lbl_h / 2.0, cx + lbl_w / 2.0, cy + lbl_h / 2.0)
+            )
+            leader = (
+                f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{mx:.1f}" y2="{my:.1f}" '
+                f'stroke="{escape(col)}" stroke-width="1" stroke-dasharray="2 2" opacity="0.65" />'
+                if abs(cx - mx) > 2.0 or abs(cy - my) > 2.0
+                else ""
+            )
+            pill_fragment = (
+                leader
+                + f'<rect x="{cx - lbl_w / 2:.1f}" y="{cy - lbl_h / 2:.1f}" width="{lbl_w:.1f}" height="{lbl_h:.0f}" rx="4" fill="#ffffff" stroke="#d8dfeb" stroke-width="1" />'
+                + f'<text x="{cx:.1f}" y="{cy + 3:.1f}" class="wf-edge-lbl" fill="#172033">{escape(val)}</text>'
+            )
         svg_parts.append(
             f'  <g data-edge="{escape(cid)}">'
             f'<polyline points="{pts_str}" fill="none" stroke="{escape(col)}" stroke-width="2.5"{dash} marker-end="url(#arrow-{_color_id(col)})" />'
-            + (
-                f'<rect x="{mx - lbl_w / 2:.1f}" y="{my - 10:.1f}" width="{lbl_w:.1f}" height="18" rx="4" fill="#ffffff" stroke="#d8dfeb" stroke-width="1" />'
-                f'<text x="{mx:.1f}" y="{my + 3:.1f}" class="wf-edge-lbl" fill="#172033">{escape(val)}</text>'
-                if val
-                else ""
-            )
+            + pill_fragment
             + "</g>"
         )
 

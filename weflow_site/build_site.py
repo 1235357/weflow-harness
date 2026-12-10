@@ -273,7 +273,18 @@ def _plain_toc_label(text: str) -> str:
     return clean
 
 
-def _render_article_page(meta: dict[str, str], raw_body: str, prev_ch: dict[str, str] | None, next_ch: dict[str, str] | None, version: str) -> str:
+DEFAULT_REPO_URL = "https://github.com/Spartina-Technology/weflow-harness"
+
+
+def _render_article_page(
+    meta: dict[str, str],
+    raw_body: str,
+    prev_ch: dict[str, str] | None,
+    next_ch: dict[str, str] | None,
+    version: str,
+    *,
+    repo_url: str = DEFAULT_REPO_URL,
+) -> str:
     content_html, toc, _ = _compile_markdown(raw_body, meta)
     toc_links = "\n".join(
         f'<li><a href="#{escape(hid)}">{escape(_plain_toc_label(txt))}</a></li>'
@@ -312,7 +323,7 @@ def _render_article_page(meta: dict[str, str], raw_body: str, prev_ch: dict[str,
         <a class="nav-link" href="index.html">Overview</a>
         <a class="nav-link" href="guide/index.html">Field guide</a>
         <a class="nav-link" href="lab/index.html">Interactive lab</a>
-        <a class="nav-link" href="https://github.com/Spartina-Technology/weflow-harness">GitHub</a>
+        <a class="nav-link" href="{escape(repo_url, quote=True)}">GitHub</a>
       </nav>
     </div>
   </header>
@@ -422,7 +433,12 @@ def validate_built_site(out_dir: Path, *, public_mode: bool) -> list[str]:
     return errors
 
 
-def build_site(out_dir: Path, *, public_mode: bool = False) -> dict[str, Any]:
+def build_site(
+    out_dir: Path,
+    *,
+    public_mode: bool = False,
+    repo_url: str = DEFAULT_REPO_URL,
+) -> dict[str, Any]:
     """Clean-build static site into `out_dir`, validate integrity, and write release-manifest.json."""
     fixtures = json.loads((LAB_SRC / "fixtures" / "verified-weflow-fixtures.json").read_text(encoding="utf-8"))
     if out_dir.exists():
@@ -454,18 +470,18 @@ def build_site(out_dir: Path, *, public_mode: bool = False) -> dict[str, Any]:
     for idx, (meta, body) in enumerate(parsed_chapters):
         prev_ch = chapter_metas[idx - 1] if idx > 0 else None
         next_ch = chapter_metas[idx + 1] if idx + 1 < len(parsed_chapters) else None
-        html = _render_article_page(meta, body, prev_ch, next_ch, fixtures["weflow_version"])
+        html = _render_article_page(meta, body, prev_ch, next_ch, fixtures["weflow_version"], repo_url=repo_url)
         (out_dir / f"{meta['slug']}.html").write_text(html, encoding="utf-8", newline="\n")
 
     # Render Field Guide and Homepage
     (out_dir / "guide").mkdir(parents=True, exist_ok=True)
     (out_dir / "guide" / "index.html").write_text(
-        render_guide_html(chapter_metas, fixtures),
+        render_guide_html(chapter_metas, fixtures, repo_url=repo_url),
         encoding="utf-8",
         newline="\n",
     )
     (out_dir / "index.html").write_text(
-        render_home_html(chapter_metas, fixtures),
+        render_home_html(chapter_metas, fixtures, repo_url=repo_url),
         encoding="utf-8",
         newline="\n",
     )
@@ -504,12 +520,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build the WeFlow-Harness static site.")
     parser.add_argument("--out", default="dist", help="Output directory (relative to repo root or absolute)")
     parser.add_argument("--public", action="store_true", help="Exclude test suites and enforce strict public sanitization")
+    parser.add_argument("--repo-url", default=DEFAULT_REPO_URL, help="GitHub repository URL for header navigation links")
     args = parser.parse_args()
 
     out_path = Path(args.out)
     if not out_path.is_absolute():
         out_path = REPO_ROOT / out_path
-    manifest = build_site(out_path, public_mode=args.public)
+    manifest = build_site(out_path, public_mode=args.public, repo_url=args.repo_url)
     print(f"Built WeFlow-Harness static site at {out_path} ({manifest['file_count']} files, public={manifest['public_mode']})")
     return 0
 

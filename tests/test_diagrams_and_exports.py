@@ -105,6 +105,40 @@ def test_full_drawio_svgs_embed_pinned_manrope_and_ofl() -> None:
             y_val = float(tnode.get("y", "0"))
             assert 0 <= y_val <= vb_h, f"{svg_path.name}: text node y={y_val} outside viewBox height {vb_h}"
 
+        svg_ns = "{http://www.w3.org/2000/svg}"
+        v_boxes: list[tuple[str, tuple[float, float, float, float]]] = []
+        p_boxes: list[tuple[str, tuple[float, float, float, float]]] = []
+        for g_node in svg_root.findall(f".//{svg_ns}g"):
+            rect_el = g_node.find(f"{svg_ns}rect")
+            if rect_el is None:
+                continue
+            rx = float(rect_el.get("x", "0"))
+            ry = float(rect_el.get("y", "0"))
+            rw = float(rect_el.get("width", "0"))
+            rh = float(rect_el.get("height", "0"))
+            box = (rx, ry, rx + rw, ry + rh)
+            if g_node.get("data-vertex"):
+                v_boxes.append((str(g_node.get("data-vertex")), box))
+            elif g_node.get("data-edge"):
+                eid = str(g_node.get("data-edge"))
+                assert 0 <= box[0] and box[2] <= vb_w and 0 <= box[1] and box[3] <= vb_h, (
+                    f"{svg_path.name}: edge pill {eid} {box} outside viewBox (0, 0, {vb_w}, {vb_h})"
+                )
+                p_boxes.append((eid, box))
+
+        for eid, pbox in p_boxes:
+            for vid, vbox in v_boxes:
+                assert not _boxes_overlap(pbox, vbox), (
+                    f"{svg_path.name}: edge pill {eid} {pbox} overlaps vertex {vid} {vbox}"
+                )
+        for i in range(len(p_boxes)):
+            eid_a, pbox_a = p_boxes[i]
+            for j in range(i + 1, len(p_boxes)):
+                eid_b, pbox_b = p_boxes[j]
+                assert not _boxes_overlap(pbox_a, pbox_b), (
+                    f"{svg_path.name}: edge pills {eid_a} {pbox_a} and {eid_b} {pbox_b} overlap"
+                )
+
 
 def test_panel_svgs_match_exports_manifest_and_typography() -> None:
     """Verify responsive panel SVGs, hmtx glyph advance limits (<= 228px / <= 22 chars), portable CSS, and SHA-256 manifests."""

@@ -1,6 +1,9 @@
 # WeFlow-Harness
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-234ccf)](https://1235357.github.io/weflow-harness/)
+
+> **Live Interactive Showcase & 5-Stage Browser Lab:** [https://1235357.github.io/weflow-harness/](https://1235357.github.io/weflow-harness/) (6-chapter Field Guide, collision-free Draw.io architecture figures, Archify viewers, and Python-parity Interactive Lab).
 
 **WeFlow-Harness (`v6.3.0`)** is a decoupled multi-agent runtime and verification harness separating desktop messaging adapters, local storage hubs, and fail-closed orchestration gates. It organizes **20 subpackages** and **6 top-level modules** (**26** top-level Python units, **7** top-level `.py` files including `__init__.py`, **78** Python source files total) across **16 architectural pillars**, exposing **34 MCP tools** (**11** `WEFLOW_PURE_READ_TOOLS` read-only + **23** write/mutation) and **16 Growth distribution platforms**.
 

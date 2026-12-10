@@ -5,7 +5,15 @@ from html import escape
 from typing import Any
 
 
-def render_home_html(chapters: list[dict[str, Any]], fixtures: dict[str, Any]) -> str:
+DEFAULT_REPO_URL = "https://github.com/Spartina-Technology/weflow-harness"
+
+
+def render_home_html(
+    chapters: list[dict[str, Any]],
+    fixtures: dict[str, Any],
+    *,
+    repo_url: str = DEFAULT_REPO_URL,
+) -> str:
     """Build `<out>/index.html` with crisp above-the-fold identity and zero duplicate chrome."""
     counts = fixtures["package_counts"]
     mcp = fixtures["mcp_tools"]
@@ -55,7 +63,7 @@ def render_home_html(chapters: list[dict[str, Any]], fixtures: dict[str, Any]) -
         <a class="nav-link" href="#demo">Interactive lab</a>
         <a class="nav-link" href="guide/index.html">Field guide</a>
         <a class="nav-link" href="#figures">Architecture figures</a>
-        <a class="nav-link" href="https://github.com/Spartina-Technology/weflow-harness">GitHub</a>
+        <a class="nav-link" href="{escape(repo_url, quote=True)}">GitHub</a>
       </nav>
     </div>
   </header>
