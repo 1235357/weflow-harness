@@ -21,9 +21,14 @@ OUT_SVG_DIR = Path(__file__).resolve().parent / "figures" / "drawio"
 def _parse_style(style_str: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for item in (style_str or "").split(";"):
+        item = item.strip()
+        if not item:
+            continue
         if "=" in item:
             k, v = item.split("=", 1)
             out[k.strip()] = v.strip()
+        else:
+            out[item] = "1"
     return out
 
 
@@ -205,22 +210,77 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
             )
             continue
 
-        card_lines = val.split("\n")
+        card_lines = [ln for ln in val.split("\n") if ln.strip()]
         title_line = card_lines[0] if card_lines else ""
         body_lines = card_lines[1:]
-        text_nodes = [
-            f'<text x="{x + 12:.0f}" y="{y + 24:.0f}" class="wf-card-title" fill="{escape(ink)}">{escape(title_line)}</text>'
-        ]
-        for idx, bl in enumerate(body_lines):
-            text_nodes.append(
-                f'<text x="{x + 12:.0f}" y="{y + 44 + idx * 17:.0f}" class="wf-card-line" fill="{escape(ink)}">{escape(bl)}</text>'
+        shape_attr = style.get("shape", "")
+        is_rhombus = "rhombus" in style or shape_attr == "rhombus"
+        is_block_arrow = "blockArrow" in style or shape_attr == "flexArrow"
+        is_cyl = shape_attr == "cylinder3"
+        is_hex = shape_attr == "hexagon"
+        is_doc = shape_attr == "document"
+        is_proc = shape_attr == "process"
+
+        if is_block_arrow:
+            sx1, sx2, hy = x + 0.28 * w, x + 0.72 * w, y + 0.54 * h
+            pts = f"{sx1:.1f},{y:.1f} {sx2:.1f},{y:.1f} {sx2:.1f},{hy:.1f} {x + w:.1f},{hy:.1f} {x + w / 2:.1f},{y + h:.1f} {x:.1f},{hy:.1f} {sx1:.1f},{hy:.1f}"
+            shape_el = f'<polygon points="{pts}" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" stroke-linejoin="round" />'
+            text_nodes = []
+        elif is_rhombus:
+            cx, cy = x + w / 2, y + h / 2
+            pts = f"{cx:.1f},{y:.1f} {x + w:.1f},{cy:.1f} {cx:.1f},{y + h:.1f} {x:.1f},{cy:.1f}"
+            shape_el = f'<polygon points="{pts}" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" stroke-linejoin="round" />'
+            all_lines = [title_line, *body_lines] if title_line else body_lines
+            start_y = cy - (len(all_lines) - 1) * 8.5 + 3.0
+            text_nodes = [
+                f'<text x="{cx:.1f}" y="{start_y + i * 17:.1f}" text-anchor="middle" class="{"wf-card-title" if i == 0 else "wf-card-line"}" fill="{escape(ink)}">{escape(ln)}</text>'
+                for i, ln in enumerate(all_lines)
+            ]
+        elif is_cyl:
+            cap_h = 16.0
+            ry, rx = cap_h / 2.0, w / 2.0
+            cy_top, cy_bot = y + ry, y + h - ry
+            outer = f"M {x:.1f},{cy_top:.1f} A {rx:.1f},{ry:.1f} 0 0,1 {x + w:.1f},{cy_top:.1f} L {x + w:.1f},{cy_bot:.1f} A {rx:.1f},{ry:.1f} 0 0,1 {x:.1f},{cy_bot:.1f} Z"
+            lip = f"M {x:.1f},{cy_top:.1f} A {rx:.1f},{ry:.1f} 0 0,0 {x + w:.1f},{cy_top:.1f}"
+            shape_el = f'<path d="{outer}" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" /><path d="{lip}" fill="none" stroke="{escape(stroke)}" stroke-width="2" />'
+            text_nodes = [f'<text x="{x + 14:.0f}" y="{y + 38:.0f}" class="wf-card-title" fill="{escape(ink)}">{escape(title_line)}</text>']
+            for idx, bl in enumerate(body_lines):
+                text_nodes.append(f'<text x="{x + 14:.0f}" y="{y + 58 + idx * 17:.0f}" class="wf-card-line" fill="{escape(ink)}">{escape(bl)}</text>')
+        elif is_hex:
+            ind = min(20.0, w * 0.14)
+            cy = y + h / 2.0
+            pts = f"{x + ind:.1f},{y:.1f} {x + w - ind:.1f},{y:.1f} {x + w:.1f},{cy:.1f} {x + w - ind:.1f},{y + h:.1f} {x + ind:.1f},{y + h:.1f} {x:.1f},{cy:.1f}"
+            shape_el = f'<polygon points="{pts}" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" stroke-linejoin="round" />'
+            px = x + ind + 8.0
+            text_nodes = [f'<text x="{px:.0f}" y="{y + 26:.0f}" class="wf-card-title" fill="{escape(ink)}">{escape(title_line)}</text>']
+            for idx, bl in enumerate(body_lines):
+                text_nodes.append(f'<text x="{px:.0f}" y="{y + 46 + idx * 17:.0f}" class="wf-card-line" fill="{escape(ink)}">{escape(bl)}</text>')
+        elif is_doc:
+            wh = min(14.0, h * 0.2)
+            by = y + h - wh * 0.55
+            d = f"M {x:.1f},{y:.1f} L {x + w:.1f},{y:.1f} L {x + w:.1f},{by:.1f} Q {x + w * 0.75:.1f},{by - wh:.1f} {x + w * 0.5:.1f},{by:.1f} Q {x + w * 0.25:.1f},{by + wh:.1f} {x:.1f},{by:.1f} Z"
+            shape_el = f'<path d="{d}" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" stroke-linejoin="round" />'
+            text_nodes = [f'<text x="{x + 12:.0f}" y="{y + 24:.0f}" class="wf-card-title" fill="{escape(ink)}">{escape(title_line)}</text>']
+            for idx, bl in enumerate(body_lines):
+                text_nodes.append(f'<text x="{x + 12:.0f}" y="{y + 44 + idx * 17:.0f}" class="wf-card-line" fill="{escape(ink)}">{escape(bl)}</text>')
+        elif is_proc:
+            bar = 10.0
+            shape_el = (
+                f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="4" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" />'
+                f'<line x1="{x + bar:.1f}" y1="{y:.1f}" x2="{x + bar:.1f}" y2="{y + h:.1f}" stroke="{escape(stroke)}" stroke-width="1.6" />'
+                f'<line x1="{x + w - bar:.1f}" y1="{y:.1f}" x2="{x + w - bar:.1f}" y2="{y + h:.1f}" stroke="{escape(stroke)}" stroke-width="1.6" />'
             )
-        svg_parts.append(
-            f'  <g data-vertex="{escape(cid)}">'
-            f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="8" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" />'
-            + "".join(text_nodes)
-            + "</g>"
-        )
+            text_nodes = [f'<text x="{x + bar + 10:.0f}" y="{y + 24:.0f}" class="wf-card-title" fill="{escape(ink)}">{escape(title_line)}</text>']
+            for idx, bl in enumerate(body_lines):
+                text_nodes.append(f'<text x="{x + bar + 10:.0f}" y="{y + 44 + idx * 17:.0f}" class="wf-card-line" fill="{escape(ink)}">{escape(bl)}</text>')
+        else:
+            shape_el = f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="8" fill="{escape(fill)}" stroke="{escape(stroke)}" stroke-width="2" />'
+            text_nodes = [f'<text x="{x + 12:.0f}" y="{y + 24:.0f}" class="wf-card-title" fill="{escape(ink)}">{escape(title_line)}</text>']
+            for idx, bl in enumerate(body_lines):
+                text_nodes.append(f'<text x="{x + 12:.0f}" y="{y + 44 + idx * 17:.0f}" class="wf-card-line" fill="{escape(ink)}">{escape(bl)}</text>')
+
+        hitbox = "" if (is_proc or shape_el.startswith("<rect")) else f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" fill="none" stroke="none" />'
+        svg_parts.append(f'  <g data-vertex="{escape(cid)}">{hitbox}{shape_el}' + "".join(text_nodes) + "</g>")
 
     vertex_rects: list[tuple[float, float, float, float]] = [
         (vx, vy, vx + vw, vy + vh) for _, _, _, vx, vy, vw, vh in vertices

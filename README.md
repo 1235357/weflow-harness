@@ -11,7 +11,7 @@ Original `WeFlow-Harness` and `Spartina Forge` architectural foundation by **Yin
 
 ![WeFlow-Harness Architecture](docs/diagrams/01-spartina-org-architecture.svg)
 
-> Editable diagram source: [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) · Interactive six-chapter guide: see the table below.
+> Editable diagram source: [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) · Subsystem blog & decomposition: [`docs/ARCHITECTURE-BLOG.md`](docs/ARCHITECTURE-BLOG.md) · Architecture baseline: [`weflow_harness_the_grass_agent.md`](weflow_harness_the_grass_agent.md) · Interactive six-chapter guide: see the table below.
 
 ---
 

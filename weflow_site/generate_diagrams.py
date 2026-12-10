@@ -67,6 +67,7 @@ class Box:
     w: int
     h: int
     tone: str = "cobalt"  # cobalt | emerald | warm | danger | slate
+    shape: str = "rect"   # rect | cylinder | rhombus | process | hexagon | document | blockarrow
 
 
 @dataclass(frozen=True)
@@ -97,7 +98,7 @@ class DiagramSpec:
     legend: str
 
 
-def _tone_style(tone: str) -> str:
+def _tone_style(tone: str, shape: str = "rect") -> str:
     if tone == "emerald":
         fill, stroke, ink = COLORS["emerald_fill"], COLORS["emerald_stroke"], COLORS["emerald_ink"]
     elif tone == "warm":
@@ -108,8 +109,16 @@ def _tone_style(tone: str) -> str:
         fill, stroke, ink = COLORS["slate_fill"], COLORS["slate_stroke"], COLORS["slate_ink"]
     else:
         fill, stroke, ink = COLORS["cobalt_fill"], COLORS["cobalt_stroke"], COLORS["cobalt_ink"]
+    shape_prefix = {
+        "cylinder": "shape=cylinder3;size=14;",
+        "rhombus": "rhombus;",
+        "process": "shape=process;size=10;",
+        "hexagon": "shape=hexagon;size=16;",
+        "document": "shape=document;size=0.14;",
+        "blockarrow": "blockArrow=down;",
+    }.get(shape, "rounded=1;arcSize=8;")
     return (
-        f"rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;"
+        f"{shape_prefix}whiteSpace=wrap;html=1;align=left;verticalAlign=top;"
         f"spacingLeft=12;spacingRight=12;spacingTop=10;fillColor={fill};strokeColor={stroke};"
         f"strokeWidth=2;fontColor={ink};fontFamily=Manrope,Arial,sans-serif;fontSize=12;"
     )
@@ -126,47 +135,48 @@ def _edge_color(tone: str) -> str:
 
 def build_diagram_specs() -> list[DiagramSpec]:
     return [
-        # 01: Decoupled 3-Tier Harness Topology
+        # 01: Decoupled 3-Tier Harness Topology (v2 semantic shapes)
         DiagramSpec(
             filename="01-spartina-org-architecture.drawio",
             diagram_id="weflow-decoupled-topology",
             name="WeFlow Decoupled 3-Tier Harness Topology",
             title="WeFlow-Harness: Decoupled 3-Tier Agent Architecture",
-            subtitle="Edge Runtime (thin client / messaging) | PowerContext Data Hub | Control Plane + Dual-262K Failover",
-            width=1160,
-            height=740,
+            subtitle="Edge Runtime (thin client / messaging) | PowerContext SQLite Data Hub | SQL RBAC + Control Plane + 5-Stage Lab Pool",
+            width=1280,
+            height=780,
             lanes=(
-                SwimLane("lane_edge", "1. Edge Layer", 90, 146),
-                SwimLane("lane_hub", "2. Data Hub", 254, 150),
-                SwimLane("lane_ctrl", "3. Control Plane", 422, 148),
-                SwimLane("lane_llm", "4. Compute Pool", 588, 92),
+                SwimLane("lane_edge", "1. Edge Layer", 92, 138),
+                SwimLane("lane_hub", "2. Data Hub", 258, 144),
+                SwimLane("lane_ctrl", "3. Control", 430, 140),
+                SwimLane("lane_llm", "4. Compute", 626, 100),
             ),
             boxes=(
-                Box("b_edge_hb", "Thin Edge Heartbeat", ("weflow/edge_heartbeat.py", "stdlib python -S daemon", "RAM footprint < 1 MB"), 90, 108, 290, 110, "emerald"),
-                Box("b_transport", "Protocol-Agnostic Driver", ("weflow/wechat/transport_adapter.py", "Win32 UIA + External Adapter", "Zero-hook policy gate"), 430, 108, 310, 110, "emerald"),
-                Box("b_ingest", "Source Ingest & Dedupe", ("SHA-256 content_hash", "(scope_id, hash) unique", "Zero silent duplicates"), 790, 108, 320, 110, "slate"),
-                Box("b_pc", "PowerContext Federated Hub", ("weflow/power_context/engine.py", "org:* | project:* | personal:*", "Strict two-way scope ACL"), 90, 274, 320, 110, "cobalt"),
-                Box("b_rev", "Artifact@Revision Store", ("Monotonic rev = 1, 2, ...", "SQLite WAL + FTS5 index", "Atomic single-winner handoff"), 460, 274, 300, 110, "cobalt"),
-                Box("b_ledger", "Lossless Context Ledger", ("weflow/memory/context_ledger.py", "SQLite WAL + daily JSONL", "rsi_eligible=0/1 isolation"), 810, 274, 300, 110, "warm"),
-                Box("b_mcp", "WeFlow MCP Server (34 Tools)", ("weflow/mcp_server.py", "11 Read-Only | 23 Write", "readOnlyHint fail-closed"), 90, 442, 310, 110, "cobalt"),
-                Box("b_prune", "Pre-Early-Return Tool Pruner", ("weflow/orchestration/context_cache.py", "Filter before threshold<=20", "AgentReportDispatcher + ACL"), 450, 442, 310, 110, "cobalt"),
-                Box("b_growth", "Growth Engine & EGM Gates", ("growth_registry.py + egm/gate.py", "BEGIN IMMEDIATE quota lock", "0-token exit code gates"), 810, 442, 300, 110, "warm"),
-                Box("b_pri", "Primary 262K Gateway", ("High-context reasoning tier", "Zero idle GPU lockup"), 90, 598, 460, 74, "slate"),
-                Box("b_bk", "Hot-Standby 262K + Vision Node", ("Automatic circuit-breaker failover", "Teacher + Multimodal QC"), 610, 598, 500, 74, "danger"),
+                Box("b_edge_hb", "Thin Edge Heartbeat", ("weflow/edge_heartbeat.py", "stdlib python -S (< 1 MB)", "Zero-hook UIA observer"), 90, 104, 300, 110, "emerald", "process"),
+                Box("b_transport", "Protocol Driver", ("transport_adapter.py", "Win32 UIA + External", "Delta anchor event ingest"), 470, 104, 340, 110, "emerald", "hexagon"),
+                Box("b_ingest", "Scope & Dedupe", ("(scope_id, sha256)", "Unique content hash"), 890, 98, 350, 122, "slate", "rhombus"),
+                Box("b_pc", "Scope Matrix ACL", ("org:* | project:* | priv:*", "Two-way fail-closed"), 90, 270, 320, 120, "cobalt", "rhombus"),
+                Box("b_rev", ".weflow/*.db Hub", ("SQLite WAL + FTS5 index", "Atomic rev = 1, 2, ..."), 484, 268, 330, 124, "cobalt", "cylinder"),
+                Box("b_ledger", "Context Ledger DB", ("context_ledger.py + JSONL", "rsi_eligible=0/1 isolation"), 890, 268, 350, 124, "warm", "cylinder"),
+                Box("b_mcp", "SQL RBAC + MCP (34)", ("WHERE domain BEFORE MATCH", "11 RO | 23 Write JSON-RPC"), 90, 444, 320, 112, "cobalt", "process"),
+                Box("b_prune", "RRF + Tool Pruner", ("rbac_hybrid_rag + cache", "Filter before threshold<=20"), 484, 444, 330, 112, "cobalt", "hexagon"),
+                Box("b_growth", "Growth + EGM Gates", ("BEGIN IMMEDIATE quota lock", "0-token exit code gates"), 890, 444, 350, 112, "warm", "document"),
+                Box("b_down", "", (), 830, 574, 40, 42, "emerald", "blockarrow"),
+                Box("b_pri", "Dual-262K Inference Pool", ("Circuit-breaker failover + Vision QC", "Zero idle GPU lockup"), 90, 634, 350, 84, "slate", "process"),
+                Box("b_lab", "5-Stage Browser Lab Pool (weflow_site/lab/)", ("Stage 1 Ingest | Stage 2 SQL RBAC | Stage 3 RRF+Prune | Stage 4 Offload | Stage 5 EGM", "Interactive browser parity benchmark harness"), 520, 634, 720, 84, "emerald", "rect"),
             ),
             edges=(
-                Edge("e01_1", "b_edge_hb", "b_transport", "1. Health ping", ((380, 163), (430, 163)), (1.0, 0.5), (0.0, 0.5), False, "emerald"),
-                Edge("e01_2", "b_transport", "b_ingest", "2. Sanitized event", ((740, 163), (790, 163)), (1.0, 0.5), (0.0, 0.5), False, "ink"),
-                Edge("e01_3", "b_transport", "b_pc", "3. Scoped recall", ((585, 218), (585, 245), (250, 245), (250, 274)), (0.5, 1.0), (0.5, 0.0), False, "accent"),
-                Edge("e01_4", "b_pc", "b_rev", "4. Claim ticket", ((410, 329), (460, 329)), (1.0, 0.5), (0.0, 0.5), False, "accent"),
-                Edge("e01_5", "b_rev", "b_ledger", "5. Append turn", ((760, 329), (810, 329)), (1.0, 0.5), (0.0, 0.5), False, "warm"),
-                Edge("e01_6", "b_pc", "b_mcp", "6. Grounded context", ((250, 384), (250, 442)), (0.5, 1.0), (0.5, 0.0), False, "accent"),
-                Edge("e01_7", "b_mcp", "b_prune", "7. RO allowlist", ((400, 497), (450, 497)), (1.0, 0.5), (0.0, 0.5), False, "accent"),
-                Edge("e01_8", "b_prune", "b_growth", "8. Verified dispatch", ((760, 497), (810, 497)), (1.0, 0.5), (0.0, 0.5), False, "warm"),
-                Edge("e01_9", "b_prune", "b_pri", "9. Normal inference", ((550, 552), (550, 576), (320, 576), (320, 598)), (0.32, 1.0), (0.5, 0.0), False, "ink"),
-                Edge("e01_10", "b_pri", "b_bk", "10. Timeout -> hot failover", ((550, 635), (610, 635)), (1.0, 0.5), (0.0, 0.5), True, "danger"),
+                Edge("e01_1", "b_edge_hb", "b_transport", "1. Ping", ((390, 159), (470, 159)), (1.0, 0.5), (0.0, 0.5), False, "emerald"),
+                Edge("e01_2", "b_transport", "b_ingest", "2. Hash", ((810, 159), (890, 159)), (1.0, 0.5), (0.0, 0.5), False, "ink"),
+                Edge("e01_3", "b_ingest", "b_pc", "3. Matrix", ((1065, 220), (1065, 244), (250, 244), (250, 270)), (0.5, 1.0), (0.5, 0.0), False, "accent"),
+                Edge("e01_4", "b_pc", "b_rev", "4. Store", ((410, 330), (484, 330)), (1.0, 0.5), (0.0, 0.5), False, "accent"),
+                Edge("e01_5", "b_rev", "b_ledger", "5. Append", ((814, 330), (890, 330)), (1.0, 0.5), (0.0, 0.5), False, "warm"),
+                Edge("e01_6", "b_pc", "b_mcp", "6. SQL ACL", ((250, 390), (250, 444)), (0.5, 1.0), (0.5, 0.0), False, "accent"),
+                Edge("e01_7", "b_mcp", "b_prune", "7. RRF", ((410, 500), (484, 500)), (1.0, 0.5), (0.0, 0.5), False, "accent"),
+                Edge("e01_8", "b_prune", "b_growth", "8. EGM", ((814, 500), (890, 500)), (1.0, 0.5), (0.0, 0.5), False, "warm"),
+                Edge("e01_9", "b_prune", "b_pri", "9. Failover", ((600, 556), (600, 594), (265, 594), (265, 634)), (0.35, 1.0), (0.5, 0.0), False, "ink"),
+                Edge("e01_10", "b_pri", "b_lab", "10. Lab QA", ((440, 676), (520, 676)), (1.0, 0.5), (0.0, 0.5), True, "danger"),
             ),
-            legend="Solid arrows: normal deterministic control & data flow | Dashed red arrow: circuit-breaker failover on timeout.",
+            legend="Semantic shapes: Cylinder (.weflow/*.db) | Rhombus (scope matrix) | Process (SQL RBAC) | Hexagon (RRF/pruner) | Down arrow (5-stage lab pool).",
         ),
 
         # 02: Two-Way Scope Isolation & RBAC Hybrid RAG
@@ -380,6 +390,9 @@ def validate_spec(spec: DiagramSpec) -> list[tuple[str, float, float, float, flo
     for lane in spec.lanes:
         vertices.append((lane.id, 24, lane.y, 36, lane.h))
     for box in spec.boxes:
+        if box.shape == "blockarrow":
+            vertices.append((box.id, box.x, box.y, box.w, box.h))
+            continue
         if not isinstance(box.lines, tuple):
             raise TypeError(f"{spec.filename}: box {box.id}.lines must be a tuple, got {type(box.lines).__name__}")
         needed_h = 44 + max(0, len(box.lines) - 1) * 17
@@ -429,11 +442,11 @@ def render_drawio_xml(spec: DiagramSpec) -> str:
         )
 
     for box in spec.boxes:
-        val = "\n".join([box.title, *box.lines])
+        val = "\n".join([x for x in (box.title, *box.lines) if x])
         escaped_val = escape(val, quote=True).replace("\n", "&#10;")
         lines.extend(
             [
-                f'        <mxCell id="{escape(box.id)}" value="{escaped_val}" style="{_tone_style(box.tone)}" vertex="1" parent="1">',
+                f'        <mxCell id="{escape(box.id)}" value="{escaped_val}" style="{_tone_style(box.tone, box.shape)}" vertex="1" parent="1">',
                 f'          <mxGeometry x="{box.x}" y="{box.y}" width="{box.w}" height="{box.h}" as="geometry" />',
                 "        </mxCell>",
             ]
