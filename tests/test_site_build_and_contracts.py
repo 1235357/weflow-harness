@@ -109,10 +109,31 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     assert "EGM Manifest Gate" not in arch_html
     assert "0-token CI" not in arch_html
     assert "rsi_eligible gate" not in arch_html
+
+    growth_html = (out_dir / "figures" / "growth-dispatch.archify.html").read_text(encoding="utf-8")
+    assert "1. Platform Readiness Stages" in growth_html
+    assert "Readiness state machine" in growth_html
+    assert "human signoff" in growth_html
+    assert "Manual Check Required" in growth_html
+    assert "halt for manual verification" in growth_html
+    assert "timeout without post ID" in growth_html
+    assert "missing metrics shown as N/A" in growth_html
+    assert "Platform Readiness FSM" not in growth_html
+    assert "AMBIGUOUS_MANUAL_CHECK" not in growth_html
+    assert "timeout w/o post_id" not in growth_html
+    assert "NULL metrics -&gt; N/A" not in growth_html
+    assert ">HITL<" not in growth_html
+
     for fig_name in ("weflow-architecture.archify.html", "growth-dispatch.archify.html"):
         fig_html = (out_dir / "figures" / fig_name).read_text(encoding="utf-8")
         assert ".source-evidence-beacon" in fig_html
         assert "svg [data-source-evidence-beacon]" in fig_html
+        assert "Spartina-Technology/weflow-harness" not in fig_html
+        assert "https://github.com/1235357/weflow-harness" in fig_html
+    for json_name in ("weflow-architecture.archify.json", "growth-dispatch.archify.json"):
+        fig_json = (out_dir / "figures" / json_name).read_text(encoding="utf-8")
+        assert "Spartina-Technology/weflow-harness" not in fig_json
+        assert "https://github.com/1235357/weflow-harness" in fig_json
 
     assert validate_built_site(out_dir, public_mode=True) == []
 
