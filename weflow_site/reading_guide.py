@@ -1,11 +1,15 @@
-"""Render the 6-chapter Field Guide index page (`guide/index.html`)."""
+"""Render the Local Architecture Reference Appendices index page (`guide/index.html`)."""
 from __future__ import annotations
 
 from html import escape
 from typing import Any
 
 
-DEFAULT_REPO_URL = "https://github.com/Spartina-Technology/weflow-harness"
+DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
+PORTFOLIO_HOME_URL = "https://1235357.github.io/"
+CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
+ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html"
+UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 
 def render_guide_html(
@@ -14,10 +18,8 @@ def render_guide_html(
     *,
     repo_url: str = DEFAULT_REPO_URL,
 ) -> str:
-    """Build `<out>/guide/index.html` using unified light chrome and single-identity nav."""
-    counts = fixtures["package_counts"]
-    mcp = fixtures["mcp_tools"]
-    plat_count = len(fixtures["growth_platforms"])
+    """Build `<out>/guide/index.html` framing the 6 local pages as appendices to the canonical Engineering Notes."""
+    version = escape(fixtures["weflow_version"])
 
     rows = []
     for ch in chapters:
@@ -34,12 +36,12 @@ def render_guide_html(
             f"""
             <article class="card-tile">
               <div>
-                <div class="card-kicker">Chapter {num}</div>
+                <div class="card-kicker">Appendix {num}</div>
                 <h3>{title}</h3>
-                <p>Diagram: <code>{diagram}.svg</code> · Responsive panel view &amp; held-out unseen diagnostic included.</p>
+                <p>Diagram: <code>{diagram}.svg</code> &middot; Responsive mobile panels &amp; worked failure diagnostic included.</p>
               </div>
               <div class="cta-row">
-                <a class="primary-link" href="../{slug}.html">Read chapter {num}</a>
+                <a class="primary-link" href="../{slug}.html">Open Appendix {num}</a>
                 {arch_link}
               </div>
             </article>
@@ -53,54 +55,72 @@ def render_guide_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
-  <title>Field Guide — WeFlow-Harness v{escape(fixtures["weflow_version"])}</title>
+  <meta name="theme-color" content="#fafaf8">
+  <title>Architecture Reference Appendices — WeFlow-Harness v{version}</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="reading-page">
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="../index.html">
-        <span class="site-brand-dot" aria-hidden="true"></span>
-        <span>WeFlow-Harness</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="../index.html">Overview</a>
-        <a class="nav-link" href="../lab/index.html">Interactive lab</a>
-        <a class="nav-link" href="{escape(repo_url, quote=True)}">GitHub</a>
+      <div class="site-signature">
+        <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
+        <span class="sig-sep" aria-hidden="true">/</span>
+        <a class="sig-lab" href="../index.html">WeFlow-Harness Lab</a>
+      </div>
+      <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
+        <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
+        <a href="../lab/index.html">5-Stage Lab</a>
+        <a href="../index.html#figures">Architecture</a>
+        <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
+        <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
+        <a class="nav-accent" href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
       </nav>
     </div>
   </header>
 
   <main class="site-main reading-main">
     <section class="hero-card">
-      <h1>Architecture Field Guide</h1>
-      <p class="hero-lead">Six figure-first technical chapters tracing how WeFlow-Harness v{escape(fixtures["weflow_version"])} separates Edge capture, Hub state, and Control-Plane verification across {counts["subpackages"]} subpackages, {counts["top_modules"]} top-level modules, {mcp["total_count"]} MCP tools ({mcp["read_only_count"]} read-only), and {plat_count} distribution platforms.</p>
+      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Offline Reference Appendices</p>
+      <h1>Local Architecture Reference Appendices</h1>
+      <p class="hero-lead">For the full narrative walkthrough and cross-linked systems lessons, start with the canonical Obsidian-style <a href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24)</a>. These six self-contained pages keep the Draw.io architecture figures, mobile panel stacks, and contrastive failure checks available directly alongside the browser sandbox.</p>
+      <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
-        <a class="primary-link" href="../01-decoupled-harness-topology.html">Start at Chapter 01</a>
-        <a class="nav-link" href="../lab/index.html">Open 5-stage Interactive Lab</a>
+        <a class="primary-link" href="{ENGINEERING_NOTES_URL}">Read Canonical Engineering Notes &nearr;</a>
+        <a class="nav-link" href="../lab/index.html">Open 5-Stage Sandbox</a>
+        <a class="nav-link" href="../01-decoupled-harness-topology.html">Start at Appendix 01</a>
       </div>
     </section>
 
-    <section aria-label="Chapters">
+    <section aria-label="Architecture reference appendices">
       <div class="section-head">
-        <h2>Progressive Reading Path</h2>
+        <h2>Six Figure-First Reference Pages</h2>
       </div>
       <div class="cards-grid">
         {cards_html}
       </div>
     </section>
 
-    <section class="surface-card" style="margin-top: 24px;">
-      <h2>Pedagogical &amp; Verification Design</h2>
-      <p>Every chapter opens directly with its system figure, pairs discrimination vs connection mental models with worked calculations and contrastive failure cases, and links formal foundations to Northwestern MSCS coursework (CS 310, CS 381, CS 461, and CS 496-9).</p>
+    <section class="surface-card" style="margin-top: 28px;">
+      <h2>How These Appendices Complement the Lab</h2>
+      <p>Each appendix opens directly with its verified Draw.io figure, pairs concrete worked calculations with contrastive failure cases, and ties the underlying invariants back to the live controls in the 5-stage browser sandbox.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>WeFlow-Harness · Apache-2.0 · Attribution to Yingda Yu &amp; contributors</span>
-      <a class="nav-link" href="../SITE-LICENSE.txt">Licenses &amp; Notices</a>
+      <div class="footer-return-row">
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <div class="footer-links">
+          <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
+          <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>WeFlow-Harness v{version} &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span><a href="../SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="../index.html">WeFlow-Harness Lab Home</a></span>
+      </div>
     </div>
   </footer>
 </body>

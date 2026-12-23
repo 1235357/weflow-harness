@@ -1,11 +1,15 @@
-"""Render the showcase homepage (`index.html`) with single-identity embedded Lab and explorable figures."""
+"""Render the showcase homepage (`index.html`) with Sunlit Paper 2.0 styling and Portfolio Ecosystem Spine."""
 from __future__ import annotations
 
 from html import escape
 from typing import Any
 
 
-DEFAULT_REPO_URL = "https://github.com/Spartina-Technology/weflow-harness"
+DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
+PORTFOLIO_HOME_URL = "https://1235357.github.io/"
+CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
+ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html"
+UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 
 def render_home_html(
@@ -14,10 +18,8 @@ def render_home_html(
     *,
     repo_url: str = DEFAULT_REPO_URL,
 ) -> str:
-    """Build `<out>/index.html` with crisp above-the-fold identity and zero duplicate chrome."""
-    counts = fixtures["package_counts"]
-    mcp = fixtures["mcp_tools"]
-    plat_count = len(fixtures["growth_platforms"])
+    """Build `<out>/index.html` on Sunlit Paper 2.0 with problem-first copy and Portfolio Ecosystem Spine."""
+    version = escape(fixtures["weflow_version"])
 
     chapter_cards = []
     for ch in chapters:
@@ -28,12 +30,12 @@ def render_home_html(
             f"""
             <article class="card-tile">
               <div>
-                <div class="card-kicker">Chapter {num}</div>
+                <div class="card-kicker">Appendix {num}</div>
                 <h3>{title}</h3>
-                <p>Diagram: <code>{escape(ch["diagram"])}.svg</code></p>
+                <p>Offline reference with <code>{escape(ch["diagram"])}.svg</code>, responsive panel stack, and diagnostic check.</p>
               </div>
               <div class="cta-row">
-                <a class="primary-link" href="{slug}.html">Read chapter {num}</a>
+                <a class="primary-link" href="{slug}.html">Open Appendix {num}</a>
                 <a class="nav-link" href="figures/drawio/{escape(ch["diagram"])}.svg">View SVG</a>
               </div>
             </article>
@@ -48,48 +50,48 @@ def render_home_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
-  <title>WeFlow-Harness — Fail-Closed Agent Engineering Showcase</title>
+  <meta name="theme-color" content="#fafaf8">
+  <title>WeFlow-Harness Lab — How WeFlow Keeps Private Chats Out of Team AI Answers</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="index.html">
-        <span class="site-brand-dot" aria-hidden="true"></span>
-        <span>WeFlow-Harness</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="#demo">Interactive lab</a>
-        <a class="nav-link" href="guide/index.html">Field guide</a>
-        <a class="nav-link" href="#figures">Architecture figures</a>
-        <a class="nav-link" href="{escape(repo_url, quote=True)}">GitHub</a>
+      <div class="site-signature">
+        <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
+        <span class="sig-sep" aria-hidden="true">/</span>
+        <a class="sig-lab" href="index.html">WeFlow-Harness Lab</a>
+      </div>
+      <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
+        <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
+        <a href="#demo">5-Stage Lab</a>
+        <a href="#figures">Architecture</a>
+        <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
+        <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
+        <a class="nav-accent" href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
       </nav>
     </div>
   </header>
 
   <main class="site-main">
     <section class="hero-card">
-      <h1>WeFlow-Harness v{escape(fixtures["weflow_version"])}</h1>
-      <p class="hero-lead">Decoupled multi-agent runtime isolating client capture, SQL-first RBAC hybrid RAG, lossless context compaction, read-only MCP pre-pruning, and fail-closed distribution controls across Edge, Hub, and Control Plane boundaries.</p>
-      <div class="stat-strip">
-        <span class="stat-pill">{counts["subpackages"]} Subpackages · {counts["top_modules"]} Top Modules · {counts["total_py_files"]} Python Files</span>
-        <span class="stat-pill">{mcp["total_count"]} MCP Tools ({mcp["read_only_count"]} Read-Only)</span>
-        <span class="stat-pill">{plat_count} Growth Platforms</span>
-        <span class="stat-pill">{counts["pillars"]} Pillars</span>
-      </div>
+      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Browser-Runnable Safety Sandbox</p>
+      <h1>How WeFlow keeps private chats out of team AI answers</h1>
+      <p class="hero-lead">When an assistant searches workplace chats and calls external tools, one leaked scope or unpruned write tool can expose private messages or trigger unintended actions. Test all five live safety checks below&mdash;switch caller identities, run SQL pre-filtered retrieval, inspect prefix-stable memory compaction, verify read-only MCP tool pruning, and trip the fail-closed approval gate against the exact Python test fixtures.</p>
+      <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
-        <a class="primary-link" href="lab/index.html">Open standalone lab</a>
-        <a class="nav-link" href="guide/index.html">Read 6-chapter field guide</a>
+        <a class="primary-link" href="#demo">Try 5-Stage Sandbox</a>
+        <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Read Engineering Notes &nearr;</a>
+        <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
       </div>
     </section>
 
-    <section class="surface-card" id="demo">
+    <section class="workbench-card" id="demo">
       <div class="section-head">
-        <h2>Interactive Harness Workbench</h2>
+        <h2>Interactive 5-Stage Harness Sandbox</h2>
         <div class="demo-controls">
           <button type="button" id="expand-lab-btn" aria-expanded="false">Expand lab</button>
-          <a class="nav-link" href="lab/index.html">Open standalone lab -&gt;</a>
+          <a class="nav-link" href="lab/index.html">Open standalone lab &nearr;</a>
         </div>
       </div>
       <div class="demo-stage" id="demo-stage">
@@ -102,14 +104,15 @@ def render_home_html(
 
     <section class="surface-card" id="figures">
       <div class="section-head">
-        <h2>Explorable Architecture Figures &amp; Source Diagrams</h2>
+        <h2>Interactive Architecture Figures &amp; Source Diagrams</h2>
       </div>
+      <p class="section-lead">Explore how capture boundaries, SQLite storage, read-only MCP enforcement, and fail-closed approval locks connect end to end.</p>
       <div class="cards-grid">
         <article class="card-tile">
           <div>
             <div class="card-kicker">Interactive System Graph</div>
             <h3>Decoupled Harness Architecture</h3>
-            <p>Inspect live module boundaries across WeChat Edge, PowerContext Hub, Hybrid RAG, Context Ledger, and Git Coordinator.</p>
+            <p>Trace live module boundaries across thin client capture, PowerContext Hub, SQL RBAC hybrid RAG, lossless ledger, and tool pruner.</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/weflow-architecture.archify.html">Open Archify viewer</a>
@@ -120,7 +123,7 @@ def render_home_html(
           <div>
             <div class="card-kicker">Interactive Control Flow</div>
             <h3>Growth Fail-Closed Dispatch Pipeline</h3>
-            <p>Trace 5-stage readiness verification, owner approval, daily quota reservation, kill-switch halting, and N/A reporting.</p>
+            <p>Follow 5-stage readiness promotion, explicit owner approval, atomic SQLite quota locks, kill-switch halts, and honest N/A reporting.</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/growth-dispatch.archify.html">Open Archify viewer</a>
@@ -132,8 +135,12 @@ def render_home_html(
 
     <section id="chapters">
       <div class="section-head">
-        <h2>6-Chapter Engineering Field Guide</h2>
-        <a class="nav-link" href="guide/index.html">View guide index -&gt;</a>
+        <h2>Local Architecture Reference Appendices</h2>
+        <a class="nav-link" href="guide/index.html">Appendix index &rarr;</a>
+      </div>
+      <div class="appendix-callout">
+        <p><strong>Canonical reading path:</strong> For the full narrative walkthrough and cross-linked design lessons (Ch. 15&ndash;24), read the Obsidian-style <a href="{ENGINEERING_NOTES_URL}">Engineering Notes</a>. The six local reference appendices below mirror the diagrams, responsive mobile panels, and worked diagnostic checks offline.</p>
+        <a class="primary-link" href="{ENGINEERING_NOTES_URL}">Open Engineering Notes &nearr;</a>
       </div>
       <div class="cards-grid">
         {chapter_grid}
@@ -143,10 +150,18 @@ def render_home_html(
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>WeFlow-Harness v{escape(fixtures["weflow_version"])} · Apache-2.0 Open Source · Attribution to Yingda Yu &amp; contributors</span>
-      <div class="cta-row">
-        <a class="nav-link" href="SITE-LICENSE.txt">Licenses</a>
-        <a class="nav-link" href="guide/index.html">Field guide</a>
+      <div class="footer-return-row">
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <div class="footer-links">
+          <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
+          <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>WeFlow-Harness v{version} &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span><a href="SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="guide/index.html">Local Appendices</a></span>
       </div>
     </div>
   </footer>

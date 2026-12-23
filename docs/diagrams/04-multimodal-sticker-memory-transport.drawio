@@ -1,52 +1,52 @@
 <mxfile host="app.diagrams.net" modified="2026-12-09T23:00:00Z" agent="WeFlow-Harness v6.3.0" version="24.7.17">
   <diagram id="weflow-multimodal-egm-gate" name="WeFlow Transport, Multimodal Vision, Group Memory and EGM Gate">
-    <mxGraphModel dx="1160" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="740" math="0" shadow="0" background="#f7f8fa">
+    <mxGraphModel dx="1160" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="740" math="0" shadow="0" background="#fafaf8">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="hdr_title" value="Zero-Token Gates &amp; Multimodal Transport: From Raw Input to Verified Release" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#172033;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_title" value="Zero-Token Gates &amp; Multimodal Transport: From Raw Input to Verified Release" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#121417;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="14" width="1112" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="weflow/wechat/transport_adapter.py | weflow/multimodal/sticker_vision.py | weflow/egm/gate.py" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#46536b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="weflow/wechat/transport_adapter.py | weflow/multimodal/sticker_vision.py | weflow/egm/gate.py" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="48" width="1112" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="lane_tr" value="1. Compliance" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_tr" value="1. Compliance" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="90" width="36" height="146" as="geometry" />
         </mxCell>
-        <mxCell id="lane_vis" value="2. Vision + Memory" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_vis" value="2. Vision + Memory" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="254" width="36" height="150" as="geometry" />
         </mxCell>
-        <mxCell id="lane_egm" value="3. EGM Review" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_egm" value="3. EGM Review" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="422" width="36" height="148" as="geometry" />
         </mxCell>
-        <mxCell id="lane_ci" value="4. Cross-OS Gate" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_ci" value="4. Cross-OS Gate" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="588" width="36" height="92" as="geometry" />
         </mxCell>
-        <mxCell id="b_forb" value="Forbidden Protocol Guard&#10;Blocks native DLL hook &amp; iPad&#10;Blocks raw SQLCipher decryption&#10;validate_transport_policy()" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fef2f2;strokeColor=#b85450;strokeWidth=2;fontColor=#7f1d1d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_forb" value="Forbidden Protocol Guard&#10;Blocks native DLL hook &amp; iPad&#10;Blocks raw SQLCipher decryption&#10;validate_transport_policy()" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#faf1ef;strokeColor=#9e3b28;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="108" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_win" value="Win32 UIA Transport Adapter&#10;OS accessibility tree events&#10;Authorized External Group API&#10;InboundEnvelope normalized" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_win" value="Win32 UIA Transport Adapter&#10;OS accessibility tree events&#10;Authorized External Group API&#10;InboundEnvelope normalized" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="440" y="108" width="320" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_emoji" value="0-Token Emoji Dictionary&#10;Resolves standard [tokens]&#10;Static/GIF stickers routed out&#10;Zero LLM tokens on known tags" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_emoji" value="0-Token Emoji Dictionary&#10;Resolves standard [tokens]&#10;Static/GIF stickers routed out&#10;Zero LLM tokens on known tags" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="810" y="108" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_sheet" value="Sticker PNG Contact Sheet&#10;StickerToImagePipeline&#10;Animated GIF -&gt; &lt;=512px strip&#10;Data URI PNG -&gt; Vision Model" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_sheet" value="Sticker PNG Contact Sheet&#10;StickerToImagePipeline&#10;Animated GIF -&gt; &lt;=512px strip&#10;Data URI PNG -&gt; Vision Model" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="274" width="460" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_mem3" value="3-Mode Group Memory (20..100)&#10;shared_group | per_member&#10;hybrid_dual_track session keys&#10;Tail-preserving compaction" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_mem3" value="3-Mode Group Memory (20..100)&#10;shared_group | per_member&#10;hybrid_dual_track session keys&#10;Tail-preserving compaction" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="600" y="274" width="510" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_freeze" value="EGM Frozen Manifests&#10;design-manifest.json (SHA-256)&#10;implementation-manifest.json&#10;Rejects symlinks &amp; Windows names" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=2;fontColor=#6a481d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_freeze" value="EGM Frozen Manifests&#10;design-manifest.json (SHA-256)&#10;implementation-manifest.json&#10;Rejects symlinks &amp; Windows names" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="442" width="460" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_coldr" value="Cold Independent Reviewers&#10;Comprehension + Critic + Readiness&#10;No concepts.md / chat history&#10;Unanimous vote is NOT proof" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=2;fontColor=#6a481d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_coldr" value="Cold Independent Reviewers&#10;Comprehension + Critic + Readiness&#10;No concepts.md / chat history&#10;Unanimous vote is NOT proof" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="600" y="442" width="510" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_zero" value="Deterministic 0-Token Receipt Gate&#10;Runs exit-code unit, static-build, and SVG checks (UTF-8 LF on Windows &amp; Linux)&#10;Emits PASS receipt strictly on exit_code=0 across full matrix" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_zero" value="Deterministic 0-Token Receipt Gate&#10;Runs exit-code unit, static-build, and SVG checks (UTF-8 LF on Windows &amp; Linux)&#10;Emits PASS receipt strictly on exit_code=0 across full matrix" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="598" width="1020" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="e04_1" value="1. Policy check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 4;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_forb" target="b_win">
+        <mxCell id="e04_1" value="1. Policy check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#9e3b28;strokeWidth=2.5;dashed=1;dashPattern=8 4;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_forb" target="b_win">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="390" y="163" />
@@ -54,7 +54,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e04_2" value="2. Media payload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_win" target="b_emoji">
+        <mxCell id="e04_2" value="2. Media payload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#155e4a;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_win" target="b_emoji">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="760" y="163" />
@@ -62,7 +62,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e04_3" value="3. Unknown sticker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_emoji" target="b_sheet">
+        <mxCell id="e04_3" value="3. Unknown sticker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_emoji" target="b_sheet">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="960" y="218" />
@@ -72,7 +72,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e04_4" value="4. Store turn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_sheet" target="b_mem3">
+        <mxCell id="e04_4" value="4. Store turn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_sheet" target="b_mem3">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="550" y="329" />
@@ -80,7 +80,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e04_5" value="5. Freeze bytes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#6a481d;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_mem3" target="b_freeze">
+        <mxCell id="e04_5" value="5. Freeze bytes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#7d5612;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_mem3" target="b_freeze">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="855" y="384" />
@@ -90,7 +90,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e04_6" value="6. Cold packet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#6a481d;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_freeze" target="b_coldr">
+        <mxCell id="e04_6" value="6. Cold packet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#7d5612;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_freeze" target="b_coldr">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="550" y="497" />
@@ -98,7 +98,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e04_7" value="7. Reconcile &amp; run" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_coldr" target="b_zero">
+        <mxCell id="e04_7" value="7. Reconcile &amp; run" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#155e4a;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_coldr" target="b_zero">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="855" y="552" />
@@ -108,7 +108,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="ftr_legend" value="Solid arrows: verified data/review stages | Dashed red arrow: fail-closed transport protocol block." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#46536b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="ftr_legend" value="Solid arrows: verified data/review stages | Dashed red arrow: fail-closed transport protocol block." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="702" width="1112" height="24" as="geometry" />
         </mxCell>
       </root>

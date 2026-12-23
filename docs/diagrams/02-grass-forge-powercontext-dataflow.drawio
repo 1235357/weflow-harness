@@ -1,55 +1,55 @@
 <mxfile host="app.diagrams.net" modified="2026-12-09T23:00:00Z" agent="WeFlow-Harness v6.3.0" version="24.7.17">
   <diagram id="weflow-scope-rbac-rag" name="WeFlow Two-Way Scope Isolation and RBAC Hybrid Recall">
-    <mxGraphModel dx="1160" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="740" math="0" shadow="0" background="#f7f8fa">
+    <mxGraphModel dx="1160" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="740" math="0" shadow="0" background="#fafaf8">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="hdr_title" value="Scope Before Score: Two-Way Isolation &amp; Fail-Closed Hybrid Recall" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#172033;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_title" value="Scope Before Score: Two-Way Isolation &amp; Fail-Closed Hybrid Recall" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#121417;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="14" width="1112" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="Hard ACL filtering and provenance locking execute before BM25/Vector RRF ranking and 0.64 abstention" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#46536b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="Hard ACL filtering and provenance locking execute before BM25/Vector RRF ranking and 0.64 abstention" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="48" width="1112" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="lane_caller" value="1. Caller ACL" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_caller" value="1. Caller ACL" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="90" width="36" height="146" as="geometry" />
         </mxCell>
-        <mxCell id="lane_index" value="2. Storage + Index" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_index" value="2. Storage + Index" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="254" width="36" height="150" as="geometry" />
         </mxCell>
-        <mxCell id="lane_rank" value="3. Hybrid Fusion" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_rank" value="3. Hybrid Fusion" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="422" width="36" height="148" as="geometry" />
         </mxCell>
-        <mxCell id="lane_gate" value="4. Abstention" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_gate" value="4. Abstention" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="588" width="36" height="92" as="geometry" />
         </mxCell>
-        <mxCell id="b_role" value="Caller Role Resolver&#10;client | welcoming | sales | dev&#10;Unrecognized roles fail closed&#10;weflow/rag/engine.py" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_role" value="Caller Role Resolver&#10;client | welcoming | sales | dev&#10;Unrecognized roles fail closed&#10;weflow/rag/engine.py" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="108" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_scope" value="PowerContext Scope Check&#10;enterprise_access: true/false&#10;Isolated scopes require match&#10;Prevents cross-boundary leak" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=2;fontColor=#6a481d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_scope" value="PowerContext Scope Check&#10;enterprise_access: true/false&#10;Isolated scopes require match&#10;Prevents cross-boundary leak" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="440" y="108" width="320" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_prov" value="Toonflow Provenance Lock&#10;user_fact (3) &gt; system (2) &gt; ai (1)&#10;Rejects lower-rank overwrites&#10;fact_key monotonically guarded" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_prov" value="Toonflow Provenance Lock&#10;user_fact (3) &gt; system (2) &gt; ai (1)&#10;Rejects lower-rank overwrites&#10;fact_key monotonically guarded" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="810" y="108" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_tok" value="CJK Bigram + ASCII Tokenizer&#10;weflow/rag/rbac_hybrid_rag.py&#10;Splits ASCII + 2-char CJK runs&#10;Exact-token boundaries intact" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_tok" value="CJK Bigram + ASCII Tokenizer&#10;weflow/rag/rbac_hybrid_rag.py&#10;Splits ASCII + 2-char CJK runs&#10;Exact-token boundaries intact" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="274" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_fts" value="SQLite FTS5 BM25 Table&#10;domain IN (allowed_domains)&#10;Pre-filtered BEFORE MATCH&#10;Computes lexical score bm25_i" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_fts" value="SQLite FTS5 BM25 Table&#10;domain IN (allowed_domains)&#10;Pre-filtered BEFORE MATCH&#10;Computes lexical score bm25_i" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="440" y="274" width="320" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_vec" value="Normalized Dense Vectors&#10;L2-normalized embedding matrix&#10;Computes cosine cos(q, d)&#10;Optional CPU embedding tier" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8fafc;strokeColor=#46536b;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_vec" value="Normalized Dense Vectors&#10;L2-normalized embedding matrix&#10;Computes cosine cos(q, d)&#10;Optional CPU embedding tier" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f3f3ef;strokeColor=#495163;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="810" y="274" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_rrf" value="Reciprocal Rank Fusion (RRF)&#10;1/(60+rank_bm25) + 1/(60+rank_vec)&#10;Multiplied by (1 + 0.04*prov)&#10;Ranks eligible candidates only" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_rrf" value="Reciprocal Rank Fusion (RRF)&#10;1/(60+rank_bm25) + 1/(60+rank_vec)&#10;Multiplied by (1 + 0.04*prov)&#10;Ranks eligible candidates only" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="442" width="470" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_guard" value="Hard Guardrails &amp; Number Check&#10;Redacts 127.0.0.1 / /etc / sk-*&#10;Checks currencies vs chunks&#10;Audit-logged in SQLite" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=2;fontColor=#6a481d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_guard" value="Hard Guardrails &amp; Number Check&#10;Redacts 127.0.0.1 / /etc / sk-*&#10;Checks currencies vs chunks&#10;Audit-logged in SQLite" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="610" y="442" width="500" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_abs" value="Dual-Floor Abstention Gate&#10;Vectors ON: topVec &lt; 0.64 AND topBm25 &lt; 4.5 -&gt; Abstain | Vectors OFF: topBm25 &lt; 0.35 -&gt; Abstain&#10;High cosine without factual verification stays an inspectable candidate, never automatic truth" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fef2f2;strokeColor=#b85450;strokeWidth=2;fontColor=#7f1d1d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_abs" value="Dual-Floor Abstention Gate&#10;Vectors ON: topVec &lt; 0.64 AND topBm25 &lt; 4.5 -&gt; Abstain | Vectors OFF: topBm25 &lt; 0.35 -&gt; Abstain&#10;High cosine without factual verification stays an inspectable candidate, never automatic truth" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#faf1ef;strokeColor=#9e3b28;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="598" width="1020" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="e02_1" value="1. Allowed domains" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_role" target="b_scope">
+        <mxCell id="e02_1" value="1. Allowed domains" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_role" target="b_scope">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="390" y="163" />
@@ -57,7 +57,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_2" value="2. Eligible facts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_scope" target="b_prov">
+        <mxCell id="e02_2" value="2. Eligible facts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#155e4a;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_scope" target="b_prov">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="760" y="163" />
@@ -65,7 +65,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_3" value="3. Query terms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_role" target="b_tok">
+        <mxCell id="e02_3" value="3. Query terms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#495163;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_role" target="b_tok">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="240" y="218" />
@@ -73,7 +73,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_4" value="4. FTS5 query" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_tok" target="b_fts">
+        <mxCell id="e02_4" value="4. FTS5 query" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_tok" target="b_fts">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="390" y="329" />
@@ -81,7 +81,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_5" value="5. Candidate IDs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_fts" target="b_vec">
+        <mxCell id="e02_5" value="5. Candidate IDs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#495163;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_fts" target="b_vec">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="760" y="329" />
@@ -89,7 +89,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_6" value="6. BM25 ranks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_fts" target="b_rrf">
+        <mxCell id="e02_6" value="6. BM25 ranks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#155e4a;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_fts" target="b_rrf">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="600" y="384" />
@@ -99,7 +99,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_7" value="7. Top-K chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#6a481d;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_rrf" target="b_guard">
+        <mxCell id="e02_7" value="7. Top-K chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#7d5612;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_rrf" target="b_guard">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="560" y="497" />
@@ -107,7 +107,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e02_8" value="8. Check floors" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 4;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_guard" target="b_abs">
+        <mxCell id="e02_8" value="8. Check floors" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#9e3b28;strokeWidth=2.5;dashed=1;dashPattern=8 4;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_guard" target="b_abs">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="860" y="552" />
@@ -117,7 +117,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="ftr_legend" value="Solid arrows: fail-closed RBAC &amp; hybrid ranking stages | Dashed red arrow: 0-token dual-floor abstention refusal." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#46536b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="ftr_legend" value="Solid arrows: fail-closed RBAC &amp; hybrid ranking stages | Dashed red arrow: 0-token dual-floor abstention refusal." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="702" width="1112" height="24" as="geometry" />
         </mxCell>
       </root>

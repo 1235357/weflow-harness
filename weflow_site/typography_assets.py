@@ -1,4 +1,4 @@
-"""Pinned self-hosted Manrope typography assets and binary verification helpers."""
+"""Pinned self-hosted Sunlit Paper 2.0 typography assets and binary verification helpers."""
 from __future__ import annotations
 
 import base64
@@ -16,32 +16,51 @@ TYPOGRAPHY_FILES: dict[str, dict[str, object]] = {
         "bytes": 4387,
         "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
     },
+    "newsreader-normal.woff2": {
+        "bytes": 132000,
+        "sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101",
+    },
+    "newsreader-italic.woff2": {
+        "bytes": 146872,
+        "sha256": "5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506",
+    },
+    "Newsreader-OFL.txt": {
+        "bytes": 4520,
+        "sha256": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+    },
+    "AtkinsonHyperlegibleNext-Variable.woff2": {
+        "bytes": 48188,
+        "sha256": "f46cf9d7703fba89c62c184926ade3c950af6e35ccfeba5f01b8f4fd81f95b88",
+    },
+    "AtkinsonHyperlegibleNext-OFL.txt": {
+        "bytes": 4431,
+        "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+    },
+    "AtkinsonHyperlegibleMono-Variable.woff2": {
+        "bytes": 25752,
+        "sha256": "9f4131382bb1d8af2f5fc31b2baed6200b314ad838371dcf3e1f85b6156de698",
+    },
+    "AtkinsonHyperlegibleMono-OFL.txt": {
+        "bytes": 4436,
+        "sha256": "1ebb31cf7393164f20d10c1d48406cddb5314feff8465531cf1e4ba37e9dd740",
+    },
 }
 
 
 def verify_typography_assets() -> tuple[bytes, str]:
-    """Read and hash-verify the vendored Manrope font and OFL notice."""
-    ttf_path = ASSETS_DIR / "Manrope-Variable.ttf"
-    ofl_path = ASSETS_DIR / "Manrope-OFL.txt"
-    ttf_bytes = ttf_path.read_bytes()
-    ofl_text = ofl_path.read_text(encoding="utf-8")
+    """Hash-verify all vendored fonts and OFL notices; return (Manrope bytes, Manrope OFL text)."""
+    verified: dict[str, bytes] = {}
+    for filename, expected in TYPOGRAPHY_FILES.items():
+        asset_path = ASSETS_DIR / filename
+        raw = asset_path.read_bytes()
+        if len(raw) != expected["bytes"]:
+            raise ValueError(f"{filename} byte mismatch: {len(raw)}")
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != expected["sha256"]:
+            raise ValueError(f"{filename} sha256 mismatch: {digest}")
+        verified[filename] = raw
 
-    expected_ttf = TYPOGRAPHY_FILES["Manrope-Variable.ttf"]
-    if len(ttf_bytes) != expected_ttf["bytes"]:
-        raise ValueError(f"Manrope-Variable.ttf byte mismatch: {len(ttf_bytes)}")
-    ttf_sha = hashlib.sha256(ttf_bytes).hexdigest()
-    if ttf_sha != expected_ttf["sha256"]:
-        raise ValueError(f"Manrope-Variable.ttf sha256 mismatch: {ttf_sha}")
-
-    ofl_bytes = ofl_path.read_bytes()
-    expected_ofl = TYPOGRAPHY_FILES["Manrope-OFL.txt"]
-    if len(ofl_bytes) != expected_ofl["bytes"]:
-        raise ValueError(f"Manrope-OFL.txt byte mismatch: {len(ofl_bytes)}")
-    ofl_sha = hashlib.sha256(ofl_bytes).hexdigest()
-    if ofl_sha != expected_ofl["sha256"]:
-        raise ValueError(f"Manrope-OFL.txt sha256 mismatch: {ofl_sha}")
-
-    return ttf_bytes, ofl_text
+    return verified["Manrope-Variable.ttf"], verified["Manrope-OFL.txt"].decode("utf-8")
 
 
 def manrope_data_uri() -> tuple[str, str]:

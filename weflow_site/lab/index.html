@@ -4,51 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#fafaf8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'">
-  <title>WeFlow-Harness Interactive Lab</title>
+  <title>WeFlow-Harness Lab — 5-Stage Interactive Safety Sandbox</title>
   <script src="lab-presentation.js"></script>
   <link rel="stylesheet" href="lab.css">
 </head>
 <body>
   <header class="lab-header">
     <div class="lab-header-inner">
-      <a class="brand-mark" href="../index.html">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>WeFlow-Harness Lab</span>
-      </a>
-      <nav class="lab-nav" aria-label="Lab navigation">
-        <a class="nav-link" href="../guide/index.html">Field guide</a>
-        <a class="nav-link" href="#lab-workspace">Workspace</a>
-        <a class="nav-link" href="#computation-notebook">Notebook</a>
-        <a class="nav-link" href="../index.html">Overview -&gt;</a>
+      <div class="site-signature">
+        <a href="https://1235357.github.io/" target="_top">Zhentong (Tony) Ye</a>
+        <span class="sig-sep" aria-hidden="true">/</span>
+        <a class="sig-lab" href="../index.html">WeFlow-Harness Lab</a>
+      </div>
+      <nav class="lab-nav" aria-label="Portfolio ecosystem navigation">
+        <a href="https://1235357.github.io/projects/weflow-harness.html">&larr; Case Study</a>
+        <a href="#lab-workspace">5-Stage Lab</a>
+        <a href="../index.html#figures">Architecture</a>
+        <a href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes &nearr;</a>
+        <a href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
+        <a class="nav-accent" href="https://github.com/1235357/weflow-harness">GitHub &nearr;</a>
       </nav>
     </div>
   </header>
 
   <main class="lab-shell" id="lab-workspace">
-    <h1 class="lab-title">WeFlow-Harness Interactive Lab</h1>
-    <p class="hero-lead">Zero-dependency ES modules running Python-verified scope isolation, RBAC retrieval, prefix compilation, MCP pruning, and social dispatch controls locally in your browser.</p>
+    <h1 class="lab-title">How WeFlow keeps private chats out of team AI answers</h1>
+    <p class="hero-lead">Switch caller identities, query SQL pre-filtered RAG, inspect prefix-stable memory compaction, verify read-only MCP tool pruning, and test fail-closed approval gates right in your browser against the exact Python test fixtures.</p>
+    <p class="lab-attribution">Apache-2.0 open source &middot; Attribution to Yingda Yu &amp; Spartina contributors.</p>
 
     <div class="progress-strip" aria-live="polite">
       <div class="progress-meta">
         <progress id="lab-progress" max="5" value="1" aria-label="Lab stage progress"></progress>
-        <strong id="progress-label">Stage 1 of 5 · Scope Matrix</strong>
+        <strong id="progress-label">Stage 1 of 5 &middot; Caller Scope</strong>
       </div>
       <span class="status-text" id="fixture-status">Loading verified Python 6.3.0 fixtures...</span>
     </div>
 
     <div class="stage-pills" role="tablist" aria-label="Interactive harness stages">
-      <button type="button" class="stage-pill" role="tab" data-stage="0" aria-selected="true" aria-controls="stage-viewport">01 Scope</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="1" aria-selected="false" aria-controls="stage-viewport">02 RBAC RAG</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="0" aria-selected="true" aria-controls="stage-viewport">01 Caller Scope</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="1" aria-selected="false" aria-controls="stage-viewport">02 SQL Pre-Filter RAG</button>
       <button type="button" class="stage-pill" role="tab" data-stage="2" aria-selected="false" aria-controls="stage-viewport">03 Context Ledger</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="3" aria-selected="false" aria-controls="stage-viewport">04 MCP Pruner</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="4" aria-selected="false" aria-controls="stage-viewport">05 Growth Dispatch</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="3" aria-selected="false" aria-controls="stage-viewport">04 MCP Tool Pruner</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="4" aria-selected="false" aria-controls="stage-viewport">05 Approval Gate</button>
     </div>
 
     <section id="stage-viewport" class="stage-card" aria-live="polite">
       <div class="stage-card-head">
-        <h2>01 · Scope Isolation Matrix</h2>
+        <h2>01 &middot; Scope Isolation Matrix</h2>
         <span class="stage-badge">Interactive Gate</span>
       </div>
       <p class="hint">Loading verified stage controls...</p>
@@ -60,23 +64,23 @@
         <p class="hint">Each notebook section inspects worked invariants pinned against the real Python test suite in <code>verified-weflow-fixtures.json</code>.</p>
         <div class="notebook-grid">
           <article class="stage-card" id="notebook-scope">
-            <h3>1. Scope Isolation (#notebook-scope)</h3>
+            <h3>1. Caller Scope Isolation (#notebook-scope)</h3>
             <p class="hint" id="nb-scope-summary">Checking ASCII + SHA-256 private token boundaries...</p>
           </article>
           <article class="stage-card" id="notebook-retrieval">
-            <h3>2. 4-Tier RBAC RAG (#notebook-retrieval)</h3>
+            <h3>2. SQL Pre-Filter RAG (#notebook-retrieval)</h3>
             <p class="hint" id="nb-retrieval-summary">Checking SQL domain filters, RRF, and 0-token abstention...</p>
           </article>
           <article class="stage-card" id="notebook-ledger">
-            <h3>3. Prefix Hash &amp; Ledger (#notebook-ledger)</h3>
+            <h3>3. Prefix Hash &amp; Context Ledger (#notebook-ledger)</h3>
             <p class="hint" id="nb-ledger-summary">Checking 16-hex prefix hashes and scratchpad offloading...</p>
           </article>
           <article class="stage-card" id="notebook-mcp">
-            <h3>4. MCP Pre-Prune Filter (#notebook-mcp)</h3>
+            <h3>4. MCP Tool Pruner (#notebook-mcp)</h3>
             <p class="hint" id="nb-mcp-summary">Checking readOnlyHint intersection before threshold=20...</p>
           </article>
           <article class="stage-card" id="notebook-growth">
-            <h3>5. Growth Fail-Closed Dispatch (#notebook-growth)</h3>
+            <h3>5. Approval Gate &amp; Dispatch (#notebook-growth)</h3>
             <p class="hint" id="nb-growth-summary">Checking 5-state readiness, quotas, and kill-switch...</p>
           </article>
           <article class="stage-card" id="notebook-receipts">
@@ -87,6 +91,24 @@
       </div>
     </section>
   </main>
+
+  <footer class="lab-footer">
+    <div class="lab-footer-inner">
+      <div class="footer-return-row">
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <div class="footer-links">
+          <a class="nav-link" href="https://1235357.github.io/projects/weflow-harness.html">&larr; Portfolio Case Study</a>
+          <a class="nav-link" href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
+          <a class="nav-link" href="https://1235357.github.io/" target="_top">Portfolio Home</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>WeFlow-Harness v6.3.0 &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span><a href="../SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="../index.html">WeFlow-Harness Lab Home</a></span>
+      </div>
+    </div>
+  </footer>
 
   <script type="module" src="app.mjs"></script>
 </body>

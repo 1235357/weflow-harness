@@ -24,28 +24,28 @@ from weflow_site.sanitization import scan_tier_a
 DIAGRAMS_DIR = REPO_ROOT / "docs" / "diagrams"
 
 COLORS = {
-    "canvas": "#f7f8fa",
-    "surface": "#ffffff",
-    "ink": "#172033",
-    "muted": "#46536b",
-    "accent": "#234ccf",
-    "line": "#d8dfeb",
-    "soft": "#eef2f8",
-    "emerald_fill": "#ecfdf5",
-    "emerald_stroke": "#059669",
-    "emerald_ink": "#064e3b",
-    "cobalt_fill": "#eff6ff",
-    "cobalt_stroke": "#234ccf",
-    "cobalt_ink": "#172033",
-    "warm_fill": "#fbf1e3",
-    "warm_stroke": "#6a481d",
-    "warm_ink": "#6a481d",
-    "danger_fill": "#fef2f2",
-    "danger_stroke": "#b85450",
-    "danger_ink": "#7f1d1d",
-    "slate_fill": "#f8fafc",
-    "slate_stroke": "#46536b",
-    "slate_ink": "#172033",
+    "canvas": "#fafaf8",
+    "surface": "#fdfdfb",
+    "ink": "#121417",
+    "muted": "#555b68",
+    "accent": "#002fa7",
+    "line": "#d5d5ce",
+    "soft": "#f3f3ef",
+    "emerald_fill": "#edf6f3",
+    "emerald_stroke": "#155e4a",
+    "emerald_ink": "#121417",
+    "cobalt_fill": "#ebf0fc",
+    "cobalt_stroke": "#002fa7",
+    "cobalt_ink": "#121417",
+    "warm_fill": "#f8f3e7",
+    "warm_stroke": "#7d5612",
+    "warm_ink": "#121417",
+    "danger_fill": "#faf1ef",
+    "danger_stroke": "#9e3b28",
+    "danger_ink": "#121417",
+    "slate_fill": "#f3f3ef",
+    "slate_stroke": "#495163",
+    "slate_ink": "#121417",
 }
 
 
@@ -130,7 +130,7 @@ def _edge_color(tone: str) -> str:
         "emerald": COLORS["emerald_stroke"],
         "warm": COLORS["warm_stroke"],
         "danger": COLORS["danger_stroke"],
-    }.get(tone, "#334155")
+    }.get(tone, "#495163")
 
 
 def build_diagram_specs() -> list[DiagramSpec]:
@@ -430,7 +430,7 @@ def render_drawio_xml(spec: DiagramSpec) -> str:
     for lane in spec.lanes:
         style = (
             f"rounded=1;arcSize=10;fillColor={COLORS['accent']};strokeColor={COLORS['accent']};"
-            f"fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;"
+            f"fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;"
             f"horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;"
         )
         lines.extend(
@@ -458,7 +458,7 @@ def render_drawio_xml(spec: DiagramSpec) -> str:
         style = (
             f"edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;"
             f"strokeColor={color};strokeWidth=2.5;{dash_part}html=0;fontSize=11;fontStyle=1;"
-            f"fontColor={COLORS['ink']};labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;"
+            f"fontColor={COLORS['ink']};labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;"
             f"exitX={edge.exit_xy[0]};exitY={edge.exit_xy[1]};entryX={edge.entry_xy[0]};entryY={edge.entry_xy[1]};"
         )
         pts = "\n".join(f'              <mxPoint x="{px}" y="{py}" />' for px, py in edge.points)

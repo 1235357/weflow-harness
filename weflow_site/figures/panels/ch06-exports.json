@@ -1,28 +1,28 @@
 [
   {
-    "file": "ch06-panel-1-9356ccb9cb-7e36caae5c.svg",
+    "file": "ch06-panel-1-8232917527-f6d60da14f.svg",
     "slug": "ch06",
     "panel_index": 1,
     "source_digest": "5981cd810cdd2494043ba17f4c3765a9e3c30b067d22526dc949964bf1978caf",
-    "layout_digest": "9356ccb9cb6093b44c10479d62521038e4f46dbac725d74618bba0f5028e880c",
-    "svg_sha256": "7e36caae5cb2323927828357dc6927aa1f7d430debdb789277d1e07b7ee87c96",
+    "layout_digest": "823291752774151c06246b557722338b77fa94fb3117e03cffd64f35c58e0f53",
+    "svg_sha256": "f6d60da14fa8be706a19b5a8ad358389c2125cc6c9378778dc4c422b1e937333",
     "width": 360,
     "height": 664,
     "panel_height": 524,
     "export_context": "Solid path: frozen bytes feed cold reviewers and objective exit_code=0 checks across Windows & Linux. Unanimous agreement without current evidence does not certify.",
-    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+    "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   },
   {
-    "file": "ch06-panel-2-e53bb34b91-27ac71f36a.svg",
+    "file": "ch06-panel-2-275e372920-073ecc6d4a.svg",
     "slug": "ch06",
     "panel_index": 2,
     "source_digest": "5981cd810cdd2494043ba17f4c3765a9e3c30b067d22526dc949964bf1978caf",
-    "layout_digest": "e53bb34b911a26d3b803f67564cf051018b5e65bc0657e653458e3d941b821f8",
-    "svg_sha256": "27ac71f36abbec7e028413945e9f66d223f7ee957225e4ebea0fbd71c4225353",
+    "layout_digest": "275e3729207eabf8855e8d2a8c06d86df4ccf4fea30e3e8b7ca67a24a6f6f716",
+    "svg_sha256": "073ecc6d4a5e4ba4a4a2763366e6a7472b3dc2bf06705f98829bb928c16bba4d",
     "width": 360,
     "height": 616,
     "panel_height": 476,
     "export_context": "Solid path: frozen bytes feed cold reviewers and objective exit_code=0 checks across Windows & Linux. Unanimous agreement without current evidence does not certify.",
-    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+    "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   }
 ]

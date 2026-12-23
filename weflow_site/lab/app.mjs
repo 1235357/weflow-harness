@@ -13,11 +13,11 @@ import {
 } from "./engines/growth-engine.mjs";
 
 const STAGE_LABELS = [
-  "Scope Matrix",
-  "RBAC RAG & Guardrails",
-  "Context Ledger & Prefix",
+  "Caller Scope",
+  "SQL Pre-Filter RAG",
+  "Context Ledger",
   "MCP Tool Pruner",
-  "Growth Dispatch",
+  "Approval Gate",
 ];
 
 let fixtures = null;
@@ -83,7 +83,7 @@ function renderScopeStage(root) {
       <button type="button" id="preset-scope-private">Isolated Private Caller</button>
       <button type="button" id="preset-scope-familiar">Contrastive: familiar vs family</button>
     </div>
-    <div class="controls-grid">
+    <div class="controls-grid controls-grid-scope">
       <div class="control-group">
         <label for="scope-caller">Caller Scope Identity</label>
         <select id="scope-caller">

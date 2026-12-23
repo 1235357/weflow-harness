@@ -41,13 +41,22 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     for html_path in html_files:
         raw = html_path.read_text(encoding="utf-8")
         assert '<meta name="color-scheme" content="light">' in raw, f"{html_path.name}: missing light meta"
+        assert '<meta name="theme-color" content="#fafaf8">' in raw, f"{html_path.name}: missing Sunlit Paper 2.0 theme-color"
+        assert "https://1235357.github.io/" in raw, f"{html_path.name}: missing Portfolio Ecosystem return link"
+        assert "https://1235357.github.io/projects/weflow-harness.html" in raw, f"{html_path.name}: missing Case Study return link"
 
     lab_html = (out_dir / "lab" / "index.html").read_text(encoding="utf-8")
     assert re.search(r"<head>[\s\S]*?<script src=\"lab-presentation\.js\"></script>[\s\S]*?</head>", lab_html)
+    for stage_pill in ("01 Caller Scope", "02 SQL Pre-Filter RAG", "03 Context Ledger", "04 MCP Tool Pruner", "05 Approval Gate"):
+        assert stage_pill in lab_html
 
     home_html = (out_dir / "index.html").read_text(encoding="utf-8")
     assert '<iframe id="lab-iframe" src="lab/index.html?embed=1"' in home_html
     assert "<select" not in home_html
+    assert "How WeFlow keeps private chats out of team AI answers" in home_html
+    assert "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html" in home_html
+    assert "https://1235357.github.io/#universe" in home_html
+    assert 'class="stat-strip"' not in home_html
 
     exercise_count = 0
     for ch in range(1, 7):
@@ -58,10 +67,14 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
         assert "`" not in re.search(r'<aside class="article-toc"[\s\S]*?</aside>', ch_html).group(0)
     assert exercise_count == 6
 
-    # Assert CSS mobile inset (<= 38px), >=16px floor, >=44px touch targets, and Emil press/motion craft
+    # Assert Sunlit Paper 2.0 tokens, mobile inset (<= 38px), >=16px floor, >=44px touch targets, and Emil press/motion craft
     style_css = (out_dir / "style.css").read_text(encoding="utf-8")
     lab_css = (out_dir / "lab" / "lab.css").read_text(encoding="utf-8")
     for css_text in (style_css, lab_css):
+        assert "--paper: #fafaf8" in css_text
+        assert "--panel: #fdfdfb" in css_text
+        assert "--ink: #121417" in css_text
+        assert "--accent: #002fa7" in css_text
         assert "font-size: 16px" in css_text
         assert "min-height: 44px" in css_text
         assert "scale(0.97)" in css_text

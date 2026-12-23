@@ -250,11 +250,11 @@ def _check_panel_text_widths(slug: str, panel: dict) -> None:
 
 def _tone_attrs(tone: str) -> tuple[str, str]:
     return {
-        "emerald": ("#ecfdf5", "#059669"),
-        "warm": ("#fbf1e3", "#6a481d"),
-        "danger": ("#fef2f2", "#b85450"),
-        "slate": ("#f8fafc", "#46536b"),
-    }.get(tone, ("#eff6ff", "#234ccf"))
+        "emerald": ("#edf6f3", "#155e4a"),
+        "warm": ("#f8f3e7", "#7d5612"),
+        "danger": ("#faf1ef", "#9e3b28"),
+        "slate": ("#f3f3ef", "#495163"),
+    }.get(tone, ("#ebf0fc", "#002fa7"))
 
 
 def render_panel_flow_html(slug: str) -> tuple[str, dict]:
@@ -314,7 +314,7 @@ def render_panel_flow_html(slug: str) -> tuple[str, dict]:
             y_end, _, _ = centers[edge["to"]]
             marker_id = f"{slug}-{panel['key']}-{edge['id']}"
             dash = ' stroke-dasharray="7 5"' if edge.get("dashed") else ""
-            col = "#b85450" if edge.get("dashed") else "#234ccf"
+            col = "#9e3b28" if edge.get("dashed") else "#002fa7"
             mid_y = (y_start + y_end) / 2
             lbl = edge["label"]
             lbl_w = min(220, max(96, len(lbl) * 9.8 + 18))

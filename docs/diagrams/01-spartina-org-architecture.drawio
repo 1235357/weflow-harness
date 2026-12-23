@@ -1,64 +1,64 @@
 <mxfile host="app.diagrams.net" modified="2026-12-09T23:00:00Z" agent="WeFlow-Harness v6.3.0" version="24.7.17">
   <diagram id="weflow-decoupled-topology" name="WeFlow Decoupled 3-Tier Harness Topology">
-    <mxGraphModel dx="1280" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="780" math="0" shadow="0" background="#f7f8fa">
+    <mxGraphModel dx="1280" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="780" math="0" shadow="0" background="#fafaf8">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="hdr_title" value="WeFlow-Harness: Decoupled 3-Tier Agent Architecture" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#172033;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_title" value="WeFlow-Harness: Decoupled 3-Tier Agent Architecture" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#121417;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="14" width="1232" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="Edge Runtime (thin client / messaging) | PowerContext SQLite Data Hub | SQL RBAC + Control Plane + 5-Stage Lab Pool" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#46536b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="Edge Runtime (thin client / messaging) | PowerContext SQLite Data Hub | SQL RBAC + Control Plane + 5-Stage Lab Pool" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="48" width="1232" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="lane_edge" value="1. Edge Layer" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_edge" value="1. Edge Layer" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="92" width="36" height="138" as="geometry" />
         </mxCell>
-        <mxCell id="lane_hub" value="2. Data Hub" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_hub" value="2. Data Hub" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="258" width="36" height="144" as="geometry" />
         </mxCell>
-        <mxCell id="lane_ctrl" value="3. Control" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_ctrl" value="3. Control" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="430" width="36" height="140" as="geometry" />
         </mxCell>
-        <mxCell id="lane_llm" value="4. Compute" style="rounded=1;arcSize=10;fillColor=#234ccf;strokeColor=#234ccf;fontColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="lane_llm" value="4. Compute" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="626" width="36" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="b_edge_hb" value="Thin Edge Heartbeat&#10;weflow/edge_heartbeat.py&#10;stdlib python -S (&lt; 1 MB)&#10;Zero-hook UIA observer" style="shape=process;size=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_edge_hb" value="Thin Edge Heartbeat&#10;weflow/edge_heartbeat.py&#10;stdlib python -S (&lt; 1 MB)&#10;Zero-hook UIA observer" style="shape=process;size=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="104" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_transport" value="Protocol Driver&#10;transport_adapter.py&#10;Win32 UIA + External&#10;Delta anchor event ingest" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_transport" value="Protocol Driver&#10;transport_adapter.py&#10;Win32 UIA + External&#10;Delta anchor event ingest" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="470" y="104" width="340" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_ingest" value="Scope &amp; Dedupe&#10;(scope_id, sha256)&#10;Unique content hash" style="rhombus;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8fafc;strokeColor=#46536b;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_ingest" value="Scope &amp; Dedupe&#10;(scope_id, sha256)&#10;Unique content hash" style="rhombus;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f3f3ef;strokeColor=#495163;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="890" y="98" width="350" height="122" as="geometry" />
         </mxCell>
-        <mxCell id="b_pc" value="Scope Matrix ACL&#10;org:* | project:* | priv:*&#10;Two-way fail-closed" style="rhombus;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_pc" value="Scope Matrix ACL&#10;org:* | project:* | priv:*&#10;Two-way fail-closed" style="rhombus;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="270" width="320" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="b_rev" value=".weflow/*.db Hub&#10;SQLite WAL + FTS5 index&#10;Atomic rev = 1, 2, ..." style="shape=cylinder3;size=14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_rev" value=".weflow/*.db Hub&#10;SQLite WAL + FTS5 index&#10;Atomic rev = 1, 2, ..." style="shape=cylinder3;size=14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="484" y="268" width="330" height="124" as="geometry" />
         </mxCell>
-        <mxCell id="b_ledger" value="Context Ledger DB&#10;context_ledger.py + JSONL&#10;rsi_eligible=0/1 isolation" style="shape=cylinder3;size=14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=2;fontColor=#6a481d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_ledger" value="Context Ledger DB&#10;context_ledger.py + JSONL&#10;rsi_eligible=0/1 isolation" style="shape=cylinder3;size=14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="890" y="268" width="350" height="124" as="geometry" />
         </mxCell>
-        <mxCell id="b_mcp" value="SQL RBAC + MCP (34)&#10;WHERE domain BEFORE MATCH&#10;11 RO | 23 Write JSON-RPC" style="shape=process;size=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_mcp" value="SQL RBAC + MCP (34)&#10;WHERE domain BEFORE MATCH&#10;11 RO | 23 Write JSON-RPC" style="shape=process;size=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="444" width="320" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="b_prune" value="RRF + Tool Pruner&#10;rbac_hybrid_rag + cache&#10;Filter before threshold&lt;=20" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_prune" value="RRF + Tool Pruner&#10;rbac_hybrid_rag + cache&#10;Filter before threshold&lt;=20" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="484" y="444" width="330" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="b_growth" value="Growth + EGM Gates&#10;BEGIN IMMEDIATE quota lock&#10;0-token exit code gates" style="shape=document;size=0.14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=2;fontColor=#6a481d;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_growth" value="Growth + EGM Gates&#10;BEGIN IMMEDIATE quota lock&#10;0-token exit code gates" style="shape=document;size=0.14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="890" y="444" width="350" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="b_down" value="" style="blockArrow=down;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_down" value="" style="blockArrow=down;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="830" y="574" width="40" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="b_pri" value="Dual-262K Inference Pool&#10;Circuit-breaker failover + Vision QC&#10;Zero idle GPU lockup" style="shape=process;size=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8fafc;strokeColor=#46536b;strokeWidth=2;fontColor=#172033;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_pri" value="Dual-262K Inference Pool&#10;Circuit-breaker failover + Vision QC&#10;Zero idle GPU lockup" style="shape=process;size=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f3f3ef;strokeColor=#495163;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="634" width="350" height="84" as="geometry" />
         </mxCell>
-        <mxCell id="b_lab" value="5-Stage Browser Lab Pool (weflow_site/lab/)&#10;Stage 1 Ingest | Stage 2 SQL RBAC | Stage 3 RRF+Prune | Stage 4 Offload | Stage 5 EGM&#10;Interactive browser parity benchmark harness" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#064e3b;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_lab" value="5-Stage Browser Lab Pool (weflow_site/lab/)&#10;Stage 1 Ingest | Stage 2 SQL RBAC | Stage 3 RRF+Prune | Stage 4 Offload | Stage 5 EGM&#10;Interactive browser parity benchmark harness" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="520" y="634" width="720" height="84" as="geometry" />
         </mxCell>
-        <mxCell id="e01_1" value="1. Ping" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_edge_hb" target="b_transport">
+        <mxCell id="e01_1" value="1. Ping" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#155e4a;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_edge_hb" target="b_transport">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="390" y="159" />
@@ -66,7 +66,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_2" value="2. Hash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_transport" target="b_ingest">
+        <mxCell id="e01_2" value="2. Hash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#495163;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_transport" target="b_ingest">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="810" y="159" />
@@ -74,7 +74,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_3" value="3. Matrix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_ingest" target="b_pc">
+        <mxCell id="e01_3" value="3. Matrix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_ingest" target="b_pc">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1065" y="220" />
@@ -84,7 +84,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_4" value="4. Store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_pc" target="b_rev">
+        <mxCell id="e01_4" value="4. Store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_pc" target="b_rev">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="410" y="330" />
@@ -92,7 +92,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_5" value="5. Append" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#6a481d;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_rev" target="b_ledger">
+        <mxCell id="e01_5" value="5. Append" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#7d5612;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_rev" target="b_ledger">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="814" y="330" />
@@ -100,7 +100,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_6" value="6. SQL ACL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_pc" target="b_mcp">
+        <mxCell id="e01_6" value="6. SQL ACL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_pc" target="b_mcp">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="250" y="390" />
@@ -108,7 +108,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_7" value="7. RRF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#234ccf;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_mcp" target="b_prune">
+        <mxCell id="e01_7" value="7. RRF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#002fa7;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_mcp" target="b_prune">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="410" y="500" />
@@ -116,7 +116,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_8" value="8. EGM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#6a481d;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_prune" target="b_growth">
+        <mxCell id="e01_8" value="8. EGM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#7d5612;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_prune" target="b_growth">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="814" y="500" />
@@ -124,7 +124,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_9" value="9. Failover" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=0.35;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_prune" target="b_pri">
+        <mxCell id="e01_9" value="9. Failover" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#495163;strokeWidth=2.5;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=0.35;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="b_prune" target="b_pri">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="600" y="556" />
@@ -134,7 +134,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e01_10" value="10. Lab QA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 4;html=0;fontSize=11;fontStyle=1;fontColor=#172033;labelBackgroundColor=#ffffff;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_pri" target="b_lab">
+        <mxCell id="e01_10" value="10. Lab QA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#9e3b28;strokeWidth=2.5;dashed=1;dashPattern=8 4;html=0;fontSize=11;fontStyle=1;fontColor=#121417;labelBackgroundColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="b_pri" target="b_lab">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="440" y="676" />
@@ -142,7 +142,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="ftr_legend" value="Semantic shapes: Cylinder (.weflow/*.db) | Rhombus (scope matrix) | Process (SQL RBAC) | Hexagon (RRF/pruner) | Down arrow (5-stage lab pool)." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#46536b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="ftr_legend" value="Semantic shapes: Cylinder (.weflow/*.db) | Rhombus (scope matrix) | Process (SQL RBAC) | Hexagon (RRF/pruner) | Down arrow (5-stage lab pool)." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="742" width="1232" height="24" as="geometry" />
         </mxCell>
       </root>

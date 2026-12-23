@@ -1,28 +1,28 @@
 [
   {
-    "file": "ch05-panel-1-7a8b5e5715-fe271d9292.svg",
+    "file": "ch05-panel-1-461639aed2-b4410b1318.svg",
     "slug": "ch05",
     "panel_index": 1,
     "source_digest": "143a993b3c187315b4cda3174ec2bb542748feef243648636e575f1ebb93b248",
-    "layout_digest": "7a8b5e5715ff4332e03b7e640e918c255cbef0194b1114caddbc24ca48c3bf31",
-    "svg_sha256": "fe271d9292fc60eea1b9e6850608346182f6ecb9d976a8c7d32700a706ba152c",
+    "layout_digest": "461639aed2bd706e75ce4b681f6a94b0dde71d44eb36d752c484dab9328d1613",
+    "svg_sha256": "b4410b1318771319824df25579b7dc1d405a27a7ce5a52e98a402e2a611a3c6a",
     "width": 360,
     "height": 642,
     "panel_height": 524,
     "export_context": "Solid path: promote readiness, acquire atomic quota, confirm post ID. Dashed paths: EMERGENCY_STOP halt or AMBIGUOUS_MANUAL_CHECK (no blind retry).",
-    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+    "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   },
   {
-    "file": "ch05-panel-2-1028204072-f8a6053ea4.svg",
+    "file": "ch05-panel-2-91a3ef97ad-c786be53ed.svg",
     "slug": "ch05",
     "panel_index": 2,
     "source_digest": "143a993b3c187315b4cda3174ec2bb542748feef243648636e575f1ebb93b248",
-    "layout_digest": "10282040728a023faf0e98f7f193f0b49f4b061cb67b7ee0d7ddeff0509f6d69",
-    "svg_sha256": "f8a6053ea4ba59e31f8182aef9304760ae467d3caa45df17ae8b9fd849ec5b5d",
+    "layout_digest": "91a3ef97ad1b765f5c5e7ee4afab79e1b19f741c8bff55839b5c7aee65581a33",
+    "svg_sha256": "c786be53ede56f818f1b3beefbfc684186f38fd44e6ca92f28a574c45f74dc65",
     "width": 360,
     "height": 594,
     "panel_height": 476,
     "export_context": "Solid path: promote readiness, acquire atomic quota, confirm post ID. Dashed paths: EMERGENCY_STOP halt or AMBIGUOUS_MANUAL_CHECK (no blind retry).",
-    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+    "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   }
 ]

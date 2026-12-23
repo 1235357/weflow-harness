@@ -38,10 +38,17 @@ SITE_LICENSE_TEXT = """WeFlow-Harness Documentation Showcase & Interactive Lab N
 
 1. Code, documentation prose, diagrams, and static site tooling:
    Apache License 2.0 (see repository LICENSE).
-   Original WeFlow-Harness & Spartina Forge architectural credit: Yingda Yu & contributors.
+   Original WeFlow-Harness & Spartina Forge architectural credit: Yingda Yu & Spartina contributors.
 
-2. Typography (assets/typography/Manrope-Variable.ttf):
-   Manrope Open Font License 1.1 (see assets/typography/Manrope-OFL.txt).
+2. Typography (assets/typography/):
+   - Newsreader (newsreader-normal.woff2, newsreader-italic.woff2):
+     SIL Open Font License 1.1 (see assets/typography/Newsreader-OFL.txt).
+   - Atkinson Hyperlegible Next & Mono (AtkinsonHyperlegibleNext-Variable.woff2,
+     AtkinsonHyperlegibleMono-Variable.woff2):
+     SIL Open Font License 1.1 (see assets/typography/AtkinsonHyperlegibleNext-OFL.txt
+     and assets/typography/AtkinsonHyperlegibleMono-OFL.txt).
+   - Manrope (Manrope-Variable.ttf):
+     SIL Open Font License 1.1 (see assets/typography/Manrope-OFL.txt).
 
 3. Interactive Archify architecture viewers (figures/*.archify.html):
    MIT License (see figures/ARCHIFY-LICENSE.txt and figures/ARCHIFY-THIRD-PARTY-NOTICES.txt).
@@ -273,7 +280,11 @@ def _plain_toc_label(text: str) -> str:
     return clean
 
 
-DEFAULT_REPO_URL = "https://github.com/Spartina-Technology/weflow-harness"
+DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
+PORTFOLIO_HOME_URL = "https://1235357.github.io/"
+CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
+ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html"
+UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 
 def _render_article_page(
@@ -292,14 +303,14 @@ def _render_article_page(
     )
 
     prev_link = (
-        f'<a class="nav-link" href="{escape(prev_ch["slug"])}.html">&lt;- Chapter {escape(prev_ch["chapter"])}</a>'
+        f'<a class="nav-link" href="{escape(prev_ch["slug"])}.html">&larr; Appendix {escape(prev_ch["chapter"])}</a>'
         if prev_ch
-        else '<a class="nav-link" href="guide/index.html">&lt;- Field guide</a>'
+        else '<a class="nav-link" href="guide/index.html">&larr; Appendix index</a>'
     )
     next_link = (
-        f'<a class="primary-link" href="{escape(next_ch["slug"])}.html">Chapter {escape(next_ch["chapter"])} -&gt;</a>'
+        f'<a class="primary-link" href="{escape(next_ch["slug"])}.html">Appendix {escape(next_ch["chapter"])} &rarr;</a>'
         if next_ch
-        else '<a class="primary-link" href="lab/index.html">Open Interactive Lab -&gt;</a>'
+        else '<a class="primary-link" href="lab/index.html">Open 5-Stage Sandbox &rarr;</a>'
     )
 
     return f"""<!DOCTYPE html>
@@ -308,29 +319,32 @@ def _render_article_page(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
-  <title>Chapter {escape(meta["chapter"])}: {escape(meta["title"])} — WeFlow-Harness v{escape(version)}</title>
+  <meta name="theme-color" content="#fafaf8">
+  <title>Appendix {escape(meta["chapter"])}: {escape(meta["title"])} — WeFlow-Harness v{escape(version)}</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="reading-page">
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="index.html">
-        <span class="site-brand-dot" aria-hidden="true"></span>
-        <span>WeFlow-Harness</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="index.html">Overview</a>
-        <a class="nav-link" href="guide/index.html">Field guide</a>
-        <a class="nav-link" href="lab/index.html">Interactive lab</a>
-        <a class="nav-link" href="{escape(repo_url, quote=True)}">GitHub</a>
+      <div class="site-signature">
+        <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
+        <span class="sig-sep" aria-hidden="true">/</span>
+        <a class="sig-lab" href="index.html">WeFlow-Harness Lab</a>
+      </div>
+      <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
+        <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
+        <a href="lab/index.html">5-Stage Lab</a>
+        <a href="index.html#figures">Architecture</a>
+        <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
+        <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
+        <a class="nav-accent" href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
       </nav>
     </div>
   </header>
 
   <main class="site-main reading-main">
     <details class="mobile-outline">
-      <summary>Chapter {escape(meta["chapter"])} outline</summary>
+      <summary>Appendix {escape(meta["chapter"])} outline</summary>
       <ul>
         {toc_links}
       </ul>
@@ -338,13 +352,16 @@ def _render_article_page(
 
     <div class="reading-layout">
       <aside class="article-toc" aria-label="On this page">
-        <h2>Chapter {escape(meta["chapter"])} Contents</h2>
+        <h2>Appendix {escape(meta["chapter"])} Contents</h2>
         <ul>
           {toc_links}
         </ul>
       </aside>
 
       <article class="article-body">
+        <div class="appendix-callout">
+          <p><strong>Local Reference Appendix {escape(meta["chapter"])}:</strong> Read the canonical Obsidian-style narrative in <a href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24)</a>, or test these invariants live in the <a href="lab/index.html">5-Stage Lab</a>.</p>
+        </div>
         {content_html}
         <div class="chapter-pager">
           {prev_link}
@@ -356,8 +373,19 @@ def _render_article_page(
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>WeFlow-Harness v{escape(version)} · Apache-2.0 · Attribution to Yingda Yu &amp; contributors</span>
-      <a class="nav-link" href="SITE-LICENSE.txt">Licenses &amp; Notices</a>
+      <div class="footer-return-row">
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <div class="footer-links">
+          <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
+          <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>WeFlow-Harness v{escape(version)} &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span><a href="SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="guide/index.html">All Appendices</a></span>
+      </div>
     </div>
   </footer>
 </body>

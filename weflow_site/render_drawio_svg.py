@@ -33,7 +33,7 @@ def _parse_style(style_str: str) -> dict[str, str]:
 
 
 def _color_id(hex_color: str) -> str:
-    return re.sub(r"[^0-9a-zA-Z]", "", hex_color or "334155")
+    return re.sub(r"[^0-9a-zA-Z]", "", hex_color or "495163")
 
 
 def _rects_overlap(
@@ -128,7 +128,7 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
         raise ValueError(f"Missing mxGraphModel in {drawio_path}")
     width = int(float(model.attrib.get("pageWidth", "1160")))
     height = int(float(model.attrib.get("pageHeight", "740")))
-    bg = model.attrib.get("background", "#f7f8fa")
+    bg = model.attrib.get("background", "#fafaf8")
 
     vertices: list[tuple[str, str, dict[str, str], float, float, float, float]] = []
     edges: list[tuple[str, str, dict[str, str], list[tuple[float, float]]]] = []
@@ -159,7 +159,7 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
             edges.append((cid, val, style, pts))
 
     # Build marker defs per unique stroke color
-    edge_colors = sorted({s.get("strokeColor", "#334155") for _, _, s, _ in edges})
+    edge_colors = sorted({s.get("strokeColor", "#495163") for _, _, s, _ in edges})
     defs_lines = [
         f'    <marker id="arrow-{_color_id(col)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
         f'<path d="M0 0 L10 5 L0 10 Z" fill="{escape(col)}" /></marker>'
@@ -187,12 +187,12 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
     lane_ys = sorted([y for cid, _, _, _, y, _, _ in vertices if cid.startswith("lane_")])
     for ly in lane_ys[1:]:
         div_y = ly - 9
-        svg_parts.append(f'  <line x1="72" y1="{div_y:.0f}" x2="{width - 36}" y2="{div_y:.0f}" stroke="#d8dfeb" stroke-width="1.5" stroke-dasharray="6 4" />')
+        svg_parts.append(f'  <line x1="72" y1="{div_y:.0f}" x2="{width - 36}" y2="{div_y:.0f}" stroke="#d5d5ce" stroke-width="1.5" stroke-dasharray="6 4" />')
 
     for cid, val, style, x, y, w, h in vertices:
-        fill = style.get("fillColor", "#ffffff")
-        stroke = style.get("strokeColor", "#234ccf")
-        ink = style.get("fontColor", "#172033")
+        fill = style.get("fillColor", "#fdfdfb")
+        stroke = style.get("strokeColor", "#002fa7")
+        ink = style.get("fontColor", "#121417")
         if cid in ("hdr_title", "hdr_sub", "ftr_legend"):
             cls = "wf-title" if cid == "hdr_title" else "wf-sub"
             svg_parts.append(
@@ -290,7 +290,7 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
     for cid, val, style, pts in edges:
         if len(pts) < 2:
             continue
-        col = style.get("strokeColor", "#334155")
+        col = style.get("strokeColor", "#495163")
         dash = ' stroke-dasharray="8 4"' if style.get("dashed") == "1" else ""
         pts_str = " ".join(f"{px:.0f},{py:.0f}" for px, py in pts)
         # Position label near longest segment midpoint with collision-free white pill behind it
@@ -320,8 +320,8 @@ def render_drawio_file_to_svg(drawio_path: Path, data_uri: str, ofl_text: str) -
             )
             pill_fragment = (
                 leader
-                + f'<rect x="{cx - lbl_w / 2:.1f}" y="{cy - lbl_h / 2:.1f}" width="{lbl_w:.1f}" height="{lbl_h:.0f}" rx="4" fill="#ffffff" stroke="#d8dfeb" stroke-width="1" />'
-                + f'<text x="{cx:.1f}" y="{cy + 3:.1f}" class="wf-edge-lbl" fill="#172033">{escape(val)}</text>'
+                + f'<rect x="{cx - lbl_w / 2:.1f}" y="{cy - lbl_h / 2:.1f}" width="{lbl_w:.1f}" height="{lbl_h:.0f}" rx="4" fill="#fdfdfb" stroke="#d5d5ce" stroke-width="1" />'
+                + f'<text x="{cx:.1f}" y="{cy + 3:.1f}" class="wf-edge-lbl" fill="#121417">{escape(val)}</text>'
             )
         svg_parts.append(
             f'  <g data-edge="{escape(cid)}">'

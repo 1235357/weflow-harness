@@ -20,17 +20,17 @@ from weflow_site.visual_panels import CHAPTER_PANEL_SPECS, render_panel_flow_htm
 PANELS_OUT_DIR = Path(__file__).resolve().parent / "figures" / "panels"
 
 PORTABLE_PANEL_CSS = (
-    "svg{background:#ffffff;font-family:Arial,sans-serif;}"
-    ".vf-title{font-family:Arial,sans-serif;font-size:19px;font-weight:700;fill:#172033;text-anchor:middle;}"
-    ".vf-node-title{font-family:Arial,sans-serif;font-size:19px;font-weight:700;fill:#172033;text-anchor:middle;}"
-    ".vf-label{font-family:Arial,sans-serif;font-size:17px;font-weight:500;fill:#172033;text-anchor:middle;}"
+    "svg{background:#fdfdfb;font-family:Arial,sans-serif;}"
+    ".vf-title{font-family:Arial,sans-serif;font-size:19px;font-weight:700;fill:#121417;text-anchor:middle;}"
+    ".vf-node-title{font-family:Arial,sans-serif;font-size:19px;font-weight:700;fill:#121417;text-anchor:middle;}"
+    ".vf-label{font-family:Arial,sans-serif;font-size:17px;font-weight:500;fill:#121417;text-anchor:middle;}"
     ".vf-edge{fill:none;stroke-width:2.5;}"
-    ".vf-pill-bg{fill:#ffffff;stroke:#d8dfeb;stroke-width:1;}"
-    ".vf-edge-lbl{font-family:Arial,sans-serif;font-size:16px;font-weight:600;fill:#172033;text-anchor:middle;}"
-    ".vf-port{fill:#eef2f8;stroke:#234ccf;stroke-width:2;}"
+    ".vf-pill-bg{fill:#fdfdfb;stroke:#d5d5ce;stroke-width:1;}"
+    ".vf-edge-lbl{font-family:Arial,sans-serif;font-size:16px;font-weight:600;fill:#121417;text-anchor:middle;}"
+    ".vf-port{fill:#ebf0fc;stroke:#002fa7;stroke-width:2;}"
     ".vf-node{stroke-width:2;}"
-    ".vf-badge{fill:#eef2f8;stroke:#234ccf;stroke-width:1.8;}"
-    ".vf-badge-text{font-family:Arial,sans-serif;font-size:16px;font-weight:700;fill:#234ccf;text-anchor:middle;}"
+    ".vf-badge{fill:#ebf0fc;stroke:#002fa7;stroke-width:1.8;}"
+    ".vf-badge-text{font-family:Arial,sans-serif;font-size:16px;font-weight:700;fill:#002fa7;text-anchor:middle;}"
 )
 
 
@@ -90,12 +90,12 @@ def write_panel_exports(html: str, slug: str, spec: dict, output_dir: Path) -> l
             ET.SubElement(
                 footer,
                 "rect",
-                {"x": "0", "y": str(original_height), "width": str(width), "height": str(height - original_height), "fill": "#f7f8fa"},
+                {"x": "0", "y": str(original_height), "width": str(width), "height": str(height - original_height), "fill": "#fafaf8"},
             )
             caption = ET.SubElement(
                 footer,
                 "text",
-                {"x": "14", "y": str(original_height + 24), "style": "font-family:Arial,sans-serif;font-size:16px;font-weight:400;fill:#172033;text-anchor:start"},
+                {"x": "14", "y": str(original_height + 24), "style": "font-family:Arial,sans-serif;font-size:16px;font-weight:400;fill:#121417;text-anchor:start"},
             )
             for li, line in enumerate(lines):
                 ET.SubElement(caption, "tspan", {"x": "14", "dy": str(0 if li == 0 else 22)}).text = line

@@ -1,28 +1,28 @@
 [
   {
-    "file": "ch01-panel-1-e6fee9740b-802a21a251.svg",
+    "file": "ch01-panel-1-3462b8bf01-3d236c4104.svg",
     "slug": "ch01",
     "panel_index": 1,
     "source_digest": "f556f549a4eb2a90ec0bf66a74b634c829b988d08b776393fb9dea2464f862a1",
-    "layout_digest": "e6fee9740b9a3ad0bd54572d1fac7525c60539cfb777b8df6921fbcd318fcb09",
-    "svg_sha256": "802a21a251056e713946c94e8c220898ebd25c063a527eb572f5a0d60d99fb27",
+    "layout_digest": "3462b8bf010e59adc1cffc700432b85a29b609081c5b066eaa02563e4bc39be3",
+    "svg_sha256": "3d236c410438c5b1be51c11882411d4834ae71a215a4ff1ebf74f422921ac59e",
     "width": 360,
     "height": 834,
     "panel_height": 694,
     "export_context": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: automatic standby failover on timeout. Pill H links shared PowerContext scope across panels.",
-    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+    "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   },
   {
-    "file": "ch01-panel-2-95f971eae1-80a2ae12b5.svg",
+    "file": "ch01-panel-2-36ad126445-ff95b319ba.svg",
     "slug": "ch01",
     "panel_index": 2,
     "source_digest": "f556f549a4eb2a90ec0bf66a74b634c829b988d08b776393fb9dea2464f862a1",
-    "layout_digest": "95f971eae17c37fbd8df5d8b8dc55fb5da5d10674c6cf287b06d5c9867b8a6ad",
-    "svg_sha256": "80a2ae12b55bc8efdc9caa77fe5691393a632ea21e75e32349f3a3a3eba01253",
+    "layout_digest": "36ad1264458afcf3c3f4998b1fa1b3a11f473f1dbc1d919532b2636e45a52788",
+    "svg_sha256": "ff95b319bac627a40a6fd4053267a73b7a9cbe114f42323e010cce63c90d5a95",
     "width": 360,
     "height": 616,
     "panel_height": 476,
     "export_context": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: automatic standby failover on timeout. Pill H links shared PowerContext scope across panels.",
-    "style_digest": "40547f52ae2953450e9274460b888b00eb2c2cc79d051c3dfa8ed0b6d819a77d"
+    "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   }
 ]

@@ -220,8 +220,8 @@ function runArchifyWithStubs(html) {
           {
             type: 1,
             selectorText: '[data-theme="light"]',
-            cssText: '[data-theme="light"] { --bg: #f7f8fa; --text: #172033; }',
-            style: { cssText: "--bg: #f7f8fa; --text: #172033;" },
+            cssText: '[data-theme="light"] { --bg: #fafaf8; --text: #121417; }',
+            style: { cssText: "--bg: #fafaf8; --text: #121417;" },
           },
         ],
       },
@@ -293,9 +293,9 @@ function runArchifyWithStubs(html) {
     matchMedia: () => ({ matches: true, addEventListener() {}, addListener() {} }),
     getComputedStyle: () => ({
       getPropertyValue(prop) {
-        if (prop === "--bg") return "#f7f8fa";
-        if (prop === "--text") return "#172033";
-        return "#ffffff";
+        if (prop === "--bg") return "#fafaf8";
+        if (prop === "--text") return "#121417";
+        return "#fdfdfb";
       },
     }),
     requestAnimationFrame() {
@@ -354,7 +354,7 @@ function runArchifyWithStubs(html) {
   }
 }
 
-test("Static site and Lab CSS enforce unified light theme, Manrope, >=16px text, >=44px targets, <=38px mobile inset, and Emil craft", () => {
+test("Static site and Lab CSS enforce Sunlit Paper 2.0 tokens, typography, >=16px text, >=44px targets, <=38px mobile inset, and Emil craft", () => {
   const siteCss = fs.readFileSync(path.join(SITE_ROOT, "style.css"), "utf8");
   const labCss = fs.readFileSync(path.join(SITE_ROOT, "lab/lab.css"), "utf8");
   const labHtml = fs.readFileSync(path.join(SITE_ROOT, "lab/index.html"), "utf8");
@@ -362,14 +362,20 @@ test("Static site and Lab CSS enforce unified light theme, Manrope, >=16px text,
 
   for (const css of [siteCss, labCss]) {
     assert.match(css, /color-scheme:\s*light/);
-    assert.match(css, /--paper:\s*#f7f8fa/);
-    assert.match(css, /--panel:\s*#ffffff/);
-    assert.match(css, /--ink:\s*#172033/);
-    assert.match(css, /--accent:\s*#234ccf/);
+    assert.match(css, /--paper:\s*#fafaf8/);
+    assert.match(css, /--panel:\s*#fdfdfb/);
+    assert.match(css, /--surface:\s*#f3f3ef/);
+    assert.match(css, /--ink:\s*#121417/);
+    assert.match(css, /--accent:\s*#002fa7/);
+    assert.match(css, /--line:\s*#d5d5ce/);
+    assert.match(css, /--ease-out:\s*cubic-bezier\(0\.23,\s*1,\s*0\.32,\s*1\)/);
     assert.match(css, /min-height:\s*44px/);
     assert.match(css, /scale\(0\.97\)/);
     assert.match(css, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/);
     assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+    assert.match(css, /newsreader-normal\.woff2/);
+    assert.match(css, /AtkinsonHyperlegibleNext-Variable\.woff2/);
+    assert.match(css, /AtkinsonHyperlegibleMono-Variable\.woff2/);
     assert.match(css, /Manrope-Variable\.ttf/);
     assert.match(css, /font-display:\s*swap/);
     assert.equal(/transition\s*:\s*all\b/i.test(css), false, "Disallow transition: all");
@@ -383,15 +389,21 @@ test("Static site and Lab CSS enforce unified light theme, Manrope, >=16px text,
   assert.match(siteCss, /\.flow-panel\s*\{\s*border:\s*0;/);
 
   assert.match(labHtml, /<meta name="color-scheme" content="light">/);
+  assert.match(labHtml, /<meta name="theme-color" content="#fafaf8">/);
+  assert.match(labHtml, /https:\/\/1235357\.github\.io\//);
+  assert.match(labHtml, /https:\/\/1235357\.github\.io\/projects\/weflow-harness\.html/);
   assert.match(labHtml, /<head>[\s\S]*?<script src="lab-presentation\.js"><\/script>[\s\S]*?<\/head>/);
   assert.match(labPres, /embedded-lab/);
 });
 
-test("Archify HTML explorers stay light under ?theme=dark&embed=1&present=1, toggle(), and _testSerializeSvg", () => {
+test("Archify HTML explorers stay Sunlit Paper 2.0 light with ecosystem bar under ?theme=dark&embed=1&present=1, toggle(), and _testSerializeSvg", () => {
   for (const fname of ["weflow-architecture.archify.html", "growth-dispatch.archify.html"]) {
     const html = fs.readFileSync(path.join(SITE_ROOT, "figures", fname), "utf8");
     assert.match(html, /<meta name="color-scheme" content="light">/);
+    assert.match(html, /<meta name="theme-color" content="#fafaf8">/);
     assert.match(html, /id="site-light-policy"/);
+    assert.match(html, /class="sp-ecosystem-bar"/);
+    assert.match(html, /https:\/\/1235357\.github\.io\//);
     assert.equal(html.includes("@media (prefers-color-scheme: light)"), false);
 
     const { doc, win } = runArchifyWithStubs(html);
@@ -405,7 +417,7 @@ test("Archify HTML explorers stay light under ?theme=dark&embed=1&present=1, tog
 
     const serialized = win.Archify._testSerializeSvg(1, { theme: "dark", autoTheme: true });
     const exportedSvg = serialized.svgString;
-    assert.match(exportedSvg, /#f7f8fa/);
+    assert.match(exportedSvg, /#fafaf8/);
     assert.match(exportedSvg, /data-theme="light"/);
     assert.equal(exportedSvg.includes("prefers-color-scheme: dark"), false);
   }

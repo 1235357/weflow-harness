@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#fafaf8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.0.1">
   <meta name="archify-reader-contract" content="declared-wide-v1">
@@ -4859,26 +4859,183 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   </style>
   <style id="site-light-policy">
-    :root { color-scheme: light; }
+    :root {
+      color-scheme: light;
+      --sp-paper: #fafaf8;
+      --sp-panel: #fdfdfb;
+      --sp-surface: #f3f3ef;
+      --sp-ink: #121417;
+      --sp-body: #252830;
+      --sp-muted: #555b68;
+      --sp-line: #d5d5ce;
+      --sp-accent: #002fa7;
+      --sp-accent-deep: #001f75;
+      --sp-accent-wash: #ebf0fc;
+      --sp-cinnabar: #9e3b28;
+      --sp-celadon: #155e4a;
+      --sp-brass: #7d5612;
+      --sp-graphite: #495163;
+      --sp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
     [data-theme="light"],
     [data-preset="classic"][data-theme="light"],
     [data-preset="signal-flow"][data-theme="light"],
     [data-preset="blueprint"][data-theme="light"],
     [data-preset="editorial"][data-theme="light"] {
-      --bg: #f7f8fa;
-      --panel: #ffffff;
-      --text: #172033;
-      --text-muted: #46536b;
-      --arrow-emphasis: #234ccf;
-      --panel-border: #d8dfeb;
+      --bg: #fafaf8;
+      --panel: #fdfdfb;
+      --surface: #f3f3ef;
+      --text: #121417;
+      --text-muted: #555b68;
+      --arrow-emphasis: #002fa7;
+      --panel-border: #d5d5ce;
+      --edge-color: #495163;
+      --backend-stroke: #002fa7;
+      --database-stroke: #155e4a;
+      --external-stroke: #7d5612;
+      --danger-stroke: #9e3b28;
     }
     #btn-theme,
     [data-format="svg-dark"],
     .diagram-guide-shortcuts span:nth-child(2) {
       display: none !important;
     }
+    html[data-embed="true"] .sp-ecosystem-bar,
+    html[data-present="true"] .sp-ecosystem-bar {
+      display: none !important;
+    }
+    html:not([data-embed="true"]):not([data-present="true"]) body {
+      padding-top: 0;
+    }
+    html:not([data-embed="true"]):not([data-present="true"]) .toolbar {
+      top: calc(var(--archify-page-top, 2rem) + 3.75rem);
+    }
+    .sp-ecosystem-bar {
+      position: relative;
+      z-index: 60;
+      margin: 0 -2rem 1.5rem;
+      padding: 8px 24px;
+      background: var(--sp-panel);
+      border-bottom: 1px solid var(--sp-line);
+      color: var(--sp-body);
+    }
+    .sp-ecosystem-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+    .sp-eco-sig {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 19px;
+      font-weight: 560;
+      letter-spacing: -0.02em;
+      color: var(--sp-ink);
+    }
+    .sp-eco-sig a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--sp-ink);
+      text-decoration: none;
+    }
+    .sp-eco-sig .sp-eco-lab {
+      color: var(--sp-accent);
+    }
+    .sp-eco-sep {
+      color: #9e9e96;
+      user-select: none;
+    }
+    .sp-eco-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+    }
+    .sp-eco-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+      font-weight: 520;
+      color: var(--sp-body);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms var(--sp-ease-out), border-color 140ms var(--sp-ease-out), transform 120ms var(--sp-ease-out);
+    }
+    .sp-eco-links a:active,
+    .sp-eco-sig a:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .sp-eco-sig a:hover {
+        color: var(--sp-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
+      }
+      .sp-eco-links a:hover {
+        color: var(--sp-accent);
+        border-bottom-color: var(--sp-accent);
+      }
+    }
+    @media (max-width: 720px) {
+      .sp-ecosystem-bar {
+        margin: 0 -1.25rem 1rem;
+        padding: 8px 14px;
+      }
+      html:not([data-embed="true"]):not([data-present="true"]) .toolbar {
+        position: static;
+        justify-content: flex-end;
+        margin: 0 0 0.75rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sp-eco-links a,
+      .sp-eco-sig a {
+        transition-duration: 0.01ms !important;
+      }
+      .sp-eco-links a:active,
+      .sp-eco-sig a:active {
+        transform: none !important;
+      }
+    }
   </style>
   <style id="site-figure-typography">
+    @font-face {
+      font-family: "Newsreader";
+      src: url('../assets/typography/newsreader-normal.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Newsreader";
+      src: url('../assets/typography/newsreader-italic.woff2') format('woff2');
+      font-style: italic;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Atkinson Hyperlegible Next";
+      src: url('../assets/typography/AtkinsonHyperlegibleNext-Variable.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Atkinson Hyperlegible Mono";
+      src: url('../assets/typography/AtkinsonHyperlegibleMono-Variable.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+    }
     @font-face {
       font-family: Manrope;
       src: url('../assets/typography/Manrope-Variable.ttf') format('truetype');
@@ -4887,14 +5044,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-display: swap;
     }
     body,
-    html[data-preset] h1,
     html[data-preset] .card h3 {
-      font-family: Manrope, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif;
+      font-family: "Atkinson Hyperlegible Next", Manrope, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif;
+    }
+    html[data-preset] h1 {
+      font-family: "Newsreader", Georgia, serif;
+      letter-spacing: -0.02em;
     }
     .card { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
+  <nav class="sp-ecosystem-bar" aria-label="Portfolio ecosystem return navigation">
+    <div class="sp-ecosystem-bar-inner">
+      <div class="sp-eco-sig">
+        <a href="https://1235357.github.io/" target="_top">Zhentong (Tony) Ye</a>
+        <span class="sp-eco-sep" aria-hidden="true">/</span>
+        <a class="sp-eco-lab" href="../index.html">WeFlow-Harness Lab</a>
+      </div>
+      <div class="sp-eco-links">
+        <a href="https://1235357.github.io/projects/weflow-harness.html">&larr; Case Study</a>
+        <a href="../lab/index.html">5-Stage Lab</a>
+        <a href="../index.html#figures">Architecture</a>
+        <a href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes &nearr;</a>
+        <a href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
+      </div>
+    </div>
+  </nav>
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, and export.
        Motion appears only for trace-enabled artifacts and has no shortcut;
        Keyboard: T toggles theme, S cycles style, F toggles the stage, E opens export. -->
@@ -6276,7 +6452,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ":root, svg { " + vars + " }\n";
 
           if (requestedTheme) clone.setAttribute('data-theme', lockedTheme);
-          bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#f7f8fa');
+          bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#fafaf8');
         }
 
         if (opts.routeSnapshot) {
