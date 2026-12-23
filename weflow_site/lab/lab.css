@@ -367,6 +367,7 @@ progress#lab-progress {
 .controls-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: end;
   gap: 14px;
   margin-bottom: 16px;
 }

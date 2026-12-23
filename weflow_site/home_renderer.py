@@ -5,6 +5,9 @@ from html import escape
 from typing import Any
 
 
+from weflow_site.reading_guide import CHAPTER_SUMMARIES
+
+
 DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
 PORTFOLIO_HOME_URL = "https://1235357.github.io/"
 CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
@@ -26,13 +29,19 @@ def render_home_html(
         slug = escape(ch["slug"])
         num = escape(ch["chapter"])
         title = escape(ch["title"])
+        summary = escape(
+            CHAPTER_SUMMARIES.get(
+                ch["chapter"],
+                "Architecture diagram, responsive panel stack, and contrastive failure walkthrough.",
+            )
+        )
         chapter_cards.append(
             f"""
             <article class="card-tile">
               <div>
                 <div class="card-kicker">Appendix {num}</div>
                 <h3>{title}</h3>
-                <p>Offline reference with <code>{escape(ch["diagram"])}.svg</code>, responsive panel stack, and diagnostic check.</p>
+                <p>{summary}</p>
               </div>
               <div class="cta-row">
                 <a class="primary-link" href="{slug}.html">Open Appendix {num}</a>

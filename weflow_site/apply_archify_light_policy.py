@@ -48,7 +48,9 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
     }
     #btn-theme,
     [data-format="svg-dark"],
-    .diagram-guide-shortcuts span:nth-child(2) {
+    .diagram-guide-shortcuts span:nth-child(2),
+    .source-evidence-beacon,
+    svg [data-source-evidence-beacon] {
       display: none !important;
     }
     html[data-embed="true"] .sp-ecosystem-bar,

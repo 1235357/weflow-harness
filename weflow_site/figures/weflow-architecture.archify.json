@@ -59,7 +59,7 @@
       "sublabel": "WAL + daily JSONL archive",
       "pos": [340, 460],
       "size": [200, 78],
-      "tag": "rsi_eligible=0/1",
+      "tag": "eligibility=0/1",
       "sources": [{ "path": "weflow/memory/context_ledger.py", "line": 55, "end_line": 195 }]
     },
     {
@@ -93,8 +93,8 @@
     {
       "id": "egm_gate",
       "type": "security",
-      "label": "EGM Manifest Gate",
-      "sublabel": "Frozen SHA-256 + 0-token CI",
+      "label": "Manifest Verification Gate",
+      "sublabel": "Frozen SHA-256 + Offline CI",
       "pos": [940, 290],
       "size": [200, 78],
       "sources": [{ "path": "weflow/egm/gate.py", "line": 1, "end_line": 120 }]
@@ -109,7 +109,7 @@
     { "id": "hb-to-tr", "from": "edge_heartbeat", "to": "transport_adapter", "label": "health telemetry" },
     { "id": "tr-to-pc", "from": "transport_adapter", "to": "power_context", "label": "sanitized scope ingest", "variant": "emphasis" },
     { "id": "pc-to-rag", "from": "power_context", "to": "rbac_rag", "label": "allowed domains" },
-    { "id": "rag-to-ledger", "from": "rbac_rag", "to": "context_ledger", "label": "rsi_eligible gate", "variant": "security" },
+    { "id": "rag-to-ledger", "from": "rbac_rag", "to": "context_ledger", "label": "Eligibility filter", "variant": "security" },
     { "id": "pc-to-mcp", "from": "power_context", "to": "mcp_server", "label": "recall budget" },
     { "id": "mcp-to-pruner", "from": "mcp_server", "to": "tool_pruner", "label": "readOnlyHint set", "variant": "security" },
     { "id": "pruner-to-growth", "from": "tool_pruner", "to": "growth_registry", "label": "safe read/report", "variant": "emphasis" },
@@ -120,6 +120,6 @@
   "cards": [
     { "dot": "emerald", "title": "Decoupled Data Hub", "items": ["PowerContext isolates personal scopes fail-closed before ranking", "LosslessContextLedger keeps SQLite WAL plus daily JSONL without silent deletions"] },
     { "dot": "cyan", "title": "Fail-Closed Tool Governance", "items": ["WeFlowMCPServer exposes 34 tools (11 pure read-only, 23 fail-closed write)", "RoleToolPruner filters read-only tools before small-pool threshold checks"] },
-    { "dot": "rose", "title": "Atomic Dispatch & EGM Verification", "items": ["GrowthDistributionRegistry uses BEGIN IMMEDIATE SQLite locks and EMERGENCY_STOP", "Unavailable telemetry returns literal N/A instead of fabricated zeros"] }
+    { "dot": "rose", "title": "Atomic Dispatch & Manifest Verification", "items": ["GrowthDistributionRegistry uses BEGIN IMMEDIATE SQLite locks and EMERGENCY_STOP", "Unavailable telemetry returns literal N/A instead of fabricated zeros"] }
   ]
 }

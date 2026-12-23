@@ -97,6 +97,22 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     assert "padding: 14px 0" in style_css
     assert "padding: 10px" in style_css
     assert "border: 0;" in style_css
+    assert "align-items: end;" in lab_css
+
+    guide_html = (out_dir / "guide" / "index.html").read_text(encoding="utf-8")
+    assert ".svg</code>" not in guide_html
+
+    arch_html = (out_dir / "figures" / "weflow-architecture.archify.html").read_text(encoding="utf-8")
+    assert "Manifest Verification Gate" in arch_html
+    assert "Frozen SHA-256 + Offline CI" in arch_html
+    assert "Eligibility filter" in arch_html
+    assert "EGM Manifest Gate" not in arch_html
+    assert "0-token CI" not in arch_html
+    assert "rsi_eligible gate" not in arch_html
+    for fig_name in ("weflow-architecture.archify.html", "growth-dispatch.archify.html"):
+        fig_html = (out_dir / "figures" / fig_name).read_text(encoding="utf-8")
+        assert ".source-evidence-beacon" in fig_html
+        assert "svg [data-source-evidence-beacon]" in fig_html
 
     assert validate_built_site(out_dir, public_mode=True) == []
 

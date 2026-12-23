@@ -4897,7 +4897,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     #btn-theme,
     [data-format="svg-dark"],
-    .diagram-guide-shortcuts span:nth-child(2) {
+    .diagram-guide-shortcuts span:nth-child(2),
+    .source-evidence-beacon,
+    svg [data-source-evidence-beacon] {
       display: none !important;
     }
     html[data-embed="true"] .sp-ecosystem-bar,
@@ -5236,7 +5238,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
           <path data-graph-role="automatic-crossover-underlay" d="M 440 368 L 440 460" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="rbac_rag" data-edge-to="context_ledger" data-edge-label="rsi_eligible gate" data-edge-key="3" data-edge-id="rag-to-ledger" data-composition-points="440,368;440,460" data-composition-crossover="halo" data-composition-independent="true" d="M 440 368 L 440 460" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
+          <path data-edge-from="rbac_rag" data-edge-to="context_ledger" data-edge-label="Eligibility filter" data-edge-key="3" data-edge-id="rag-to-ledger" data-composition-points="440,368;440,460" data-composition-crossover="halo" data-composition-independent="true" d="M 440 368 L 440 460" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
           <path data-graph-role="automatic-crossover-underlay" d="M 540 159 L 650 159" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -5314,8 +5316,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="440" y="343" class="t-muted" font-size="9" text-anchor="middle">FTS5 BM25 + 0.64 floor</text>
         </g>
 
-        <g id="node-context_ledger" data-node-id="context_ledger" data-node-label="Lossless Context Ledger" tabindex="0" role="button" aria-label="Focus Lossless Context Ledger, WAL + daily JSONL archive, PowerContext &amp; Isolated Storage" aria-pressed="false" data-node-kind="database" data-node-sublabel="WAL + daily JSONL archive" data-node-tag="rsi_eligible=0/1" data-node-context="PowerContext &amp; Isolated Storage">
-          <title>Lossless Context Ledger · WAL + daily JSONL archive · PowerContext &amp; Isolated Storage · rsi_eligible=0/1</title>
+        <g id="node-context_ledger" data-node-id="context_ledger" data-node-label="Lossless Context Ledger" tabindex="0" role="button" aria-label="Focus Lossless Context Ledger, WAL + daily JSONL archive, PowerContext &amp; Isolated Storage" aria-pressed="false" data-node-kind="database" data-node-sublabel="WAL + daily JSONL archive" data-node-tag="eligibility=0/1" data-node-context="PowerContext &amp; Isolated Storage">
+          <title>Lossless Context Ledger · WAL + daily JSONL archive · PowerContext &amp; Isolated Storage · eligibility=0/1</title>
           <rect x="340" y="460" width="200" height="78" rx="6" class="c-mask"/>
           <rect x="340" y="460" width="200" height="78" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(346 466) scale(0.6875)">
@@ -5324,7 +5326,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </g>
           <text data-node-label="" data-detail-anchor="" x="440" y="497" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Lossless Context Ledger</text>
         <text data-detail="context" x="440" y="513" class="t-muted" font-size="9" text-anchor="middle">WAL + daily JSONL archive</text>
-        <text data-detail="fine" x="440" y="530" class="t-database" font-size="7" text-anchor="middle">rsi_eligible=0/1</text>
+        <text data-detail="fine" x="440" y="530" class="t-database" font-size="7" text-anchor="middle">eligibility=0/1</text>
         </g>
 
         <g id="node-mcp_server" data-node-id="mcp_server" data-node-label="WeFlowMCPServer" tabindex="0" role="button" aria-label="Focus WeFlowMCPServer, 34 tools (11 RO / 23 RW), Fail-Closed Control &amp; Verification Plane" aria-pressed="false" data-node-kind="backend" data-node-sublabel="34 tools (11 RO / 23 RW)" data-node-tag="readOnlyHint" data-node-context="Fail-Closed Control &amp; Verification Plane">
@@ -5362,16 +5364,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="750" y="513" class="t-muted" font-size="9" text-anchor="middle">Atomic quotas + kill-switch</text>
         </g>
 
-        <g id="node-egm_gate" data-node-id="egm_gate" data-node-label="EGM Manifest Gate" tabindex="0" role="button" aria-label="Focus EGM Manifest Gate, Frozen SHA-256 + 0-token CI, Fail-Closed Control &amp; Verification Plane" aria-pressed="false" data-node-kind="security" data-node-sublabel="Frozen SHA-256 + 0-token CI" data-node-context="Fail-Closed Control &amp; Verification Plane">
-          <title>EGM Manifest Gate · Frozen SHA-256 + 0-token CI · Fail-Closed Control &amp; Verification Plane</title>
+        <g id="node-egm_gate" data-node-id="egm_gate" data-node-label="Manifest Verification Gate" tabindex="0" role="button" aria-label="Focus Manifest Verification Gate, Frozen SHA-256 + Offline CI, Fail-Closed Control &amp; Verification Plane" aria-pressed="false" data-node-kind="security" data-node-sublabel="Frozen SHA-256 + Offline CI" data-node-context="Fail-Closed Control &amp; Verification Plane">
+          <title>Manifest Verification Gate · Frozen SHA-256 + Offline CI · Fail-Closed Control &amp; Verification Plane</title>
           <rect x="940" y="290" width="200" height="78" rx="6" class="c-mask"/>
           <rect x="940" y="290" width="200" height="78" rx="6" class="c-security" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(946 296) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1040" y="327" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">EGM Manifest Gate</text>
-        <text data-detail="context" x="1040" y="343" class="t-muted" font-size="9" text-anchor="middle">Frozen SHA-256 + 0-token CI</text>
+          <text data-node-label="" data-detail-anchor="" x="1040" y="327" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Manifest Verification Gate</text>
+        <text data-detail="context" x="1040" y="343" class="t-muted" font-size="9" text-anchor="middle">Frozen SHA-256 + Offline CI</text>
         </g>
 
         <!-- Connection labels -->
@@ -5387,9 +5389,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="352" y="237" width="82" height="14" rx="3" class="c-mask"/>
           <text x="393" y="247" class="t-edge-default" font-size="8" text-anchor="middle">allowed domains</text>
         </g>
-        <g data-detail="context" data-edge-from="rbac_rag" data-edge-to="context_ledger" data-edge-label="rsi_eligible gate" data-edge-key="3" data-edge-id="rag-to-ledger">
-          <rect x="342.4" y="407" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="388.2" y="417" class="t-edge-security" font-size="8" text-anchor="middle">rsi_eligible gate</text>
+        <g data-detail="context" data-edge-from="rbac_rag" data-edge-to="context_ledger" data-edge-label="Eligibility filter" data-edge-key="3" data-edge-id="rag-to-ledger">
+          <rect x="340.2" y="407" width="96" height="14" rx="3" class="c-mask"/>
+          <text x="388.2" y="417" class="t-edge-security" font-size="8" text-anchor="middle">Eligibility filter</text>
         </g>
         <g data-detail="context" data-edge-from="power_context" data-edge-to="mcp_server" data-edge-label="recall budget" data-edge-key="4" data-edge-id="pc-to-mcp">
           <rect x="558.8" y="139" width="72.4" height="14" rx="3" class="c-mask"/>
@@ -5653,7 +5655,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="card">
         <div class="card-header">
           <div class="card-dot rose"></div>
-          <h3>Atomic Dispatch &amp; EGM Verification</h3>
+          <h3>Atomic Dispatch &amp; Manifest Verification</h3>
         </div>
         <ul>
           <li>GrowthDistributionRegistry uses BEGIN IMMEDIATE SQLite locks and EMERGENCY_STOP</li>

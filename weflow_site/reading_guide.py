@@ -12,6 +12,16 @@ ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes
 UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 
+CHAPTER_SUMMARIES: dict[str, str] = {
+    "01": "Three-tier edge, hub, and control-plane boundaries, lazy startup footprint, and standby gateway failover.",
+    "02": "SQL pre-filtered role access, two-way scope isolation, hybrid ranking, and zero-token abstention floors.",
+    "03": "Exact-token privacy filters, append-only SQLite WAL history, and prefix-stable context compaction.",
+    "04": "Fail-closed read-only tool registries, pre-early-return tool pruning, and telemetry scrubbing.",
+    "05": "Five-stage platform readiness, atomic SQLite daily quotas, kill-switch halts, and honest N/A reporting.",
+    "06": "Frozen SHA-256 verification manifests, cold-read isolation, cross-OS determinism, and offline CI checks.",
+}
+
+
 def render_guide_html(
     chapters: list[dict[str, Any]],
     fixtures: dict[str, Any],
@@ -26,9 +36,14 @@ def render_guide_html(
         slug = escape(ch["slug"])
         title = escape(ch["title"])
         num = escape(ch["chapter"])
-        diagram = escape(ch["diagram"])
+        summary = escape(
+            CHAPTER_SUMMARIES.get(
+                ch["chapter"],
+                "Architecture diagram, responsive mobile panel stack, and contrastive failure walkthrough.",
+            )
+        )
         arch_link = (
-            f'<a class="nav-link" href="../{escape(ch["archify"])}">Interactive figure</a>'
+            f'<a class="nav-link" href="../{escape(ch["archify"])}">Interactive</a>'
             if ch.get("archify")
             else ""
         )
@@ -38,7 +53,7 @@ def render_guide_html(
               <div>
                 <div class="card-kicker">Appendix {num}</div>
                 <h3>{title}</h3>
-                <p>Diagram: <code>{diagram}.svg</code> &middot; Responsive mobile panels &amp; worked failure diagnostic included.</p>
+                <p>{summary}</p>
               </div>
               <div class="cta-row">
                 <a class="primary-link" href="../{slug}.html">Open Appendix {num}</a>
