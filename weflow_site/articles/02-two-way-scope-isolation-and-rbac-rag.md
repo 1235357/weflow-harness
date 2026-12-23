@@ -65,19 +65,7 @@ And during ingestion, `fact_key` enforces monotonic provenance: attempting to ov
 - **CS 461 (`Large Language Models`):** L2-normalized vector dot products equal cosine similarity on unit hyperspheres, which measures directional alignment rather than calibrated truth probability; applying softmax or RRF cannot rescue missing evidence, necessitating an explicit calibrated abstention gate (`0.64` / `4.5`).
 - **CS 310 (`Scalable Software Architectures`):** Enforcing `domain IN (...)` inside SQLite FTS5 SQL joins uses index predicates as an authorization perimeter before ranking computation begins.
 
-<details class="exercise-check">
-<summary>Predict before opening feedback: Vector index offline plus weak lexical overlap</summary>
-
-<p><strong>Scenario (unseen boundary):</strong> Suppose dense vector lookup is unavailable (<code>vec_active = False</code>) on an out-of-domain client query whose best eligible chunk scores <code>top_bm25 = 0.28</code> with provenance <code>user_fact</code>.</p>
-
-<p><strong>Before opening this feedback, predict:</strong> Does the <code>1.12</code> provenance multiplier override the lexical floor and return a grounded answer? Test your prediction interactively in the <a href="lab/index.html">WeFlow Harness Lab</a> (<code>#notebook-retrieval</code>) before revealing.</p>
-
-<div class="exercise-answer">
-<p><strong>Expected outcome:</strong> No. Provenance multiplies eligible chunk ordering inside ranking, whereas abstention inspects raw floor satisfaction (<code>top_bm25 &lt; 0.35</code> when <code>vec_active = False</code>). Because <code>0.28 &lt; 0.35</code>, the engine abstains at <code>0</code> LLM tokens and returns zero grounded claims.</p>
-<p><strong>Key check:</strong> Ranking modifiers never bypass fail-closed floor gates.</p>
-</div>
-
-</details>
+{{NOTES_BRIDGE}}
 
 ## Honest evidence and verification boundary
 

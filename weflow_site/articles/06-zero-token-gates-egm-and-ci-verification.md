@@ -36,7 +36,7 @@ Two Windows-specific bugs routinely break otherwise clean Python/JS suites in CI
 
 Just as CI gates refuse unverified scripts at `0` tokens, `weflow/wechat/transport_adapter.py` enforces a deterministic allowlist on desktop transport drivers: `FORBIDDEN_PROTOCOLS` blocks native DLL hooks, unofficial iPad protocols, and direct database decryption (`PermissionError`), permitting only OS accessibility (`Win32UIATransportAdapter`) or authorized enterprise callbacks while `StickerToImagePipeline` (`weflow/multimodal/sticker_vision.py`) normalizes stickers into compact horizontal PNG contact sheets (`<= 512px`) rather than shipping untrusted binaries.
 
-## Contrastive pair (`学习观` Ch.32–33): self-certified skip vs exit-code 0 receipt
+## Contrastive pair: self-certified skip vs exit-code 0 receipt
 
 - **Valid EGM Completion (`weflow/egm/gate.py`):** Every cold review targets the current manifest SHA-256, `code-ledger` resolves blockers with verified manifest paths, and `run_tests` captures exact `before_digest == after_digest` with `0` skipped tests and `exit_code == 0`.
 - **Invalid Verification Shortcut (Counterexample):** Declaring a release "verified" because an earlier commit passed CI before final edits or because one sub-test passed via skipped/mocked assertions fails `validate_completion()`.
@@ -48,18 +48,7 @@ Just as CI gates refuse unverified scripts at `0` tokens, `weflow/wechat/transpo
 - **CS 381 (`Software Design Principles and Practices`):** Separating pure-function contracts from side-effectful I/O and encoding invariants as automated test assertions (`test_diagrams_and_exports.py`, `test_site_build_and_contracts.py`) stops regression creep across commits.
 - **CS 496-9 (`Special Topics in Agent AI`):** Deterministic `0`-token verifiers (XML parsers, AST checks, DOM contract tests) provide cheap, non-hallucinating feedback signals that anchor stochastic agent loops.
 
-<details class="exercise-check">
-<summary>Predict before opening feedback: Two Draw.io cards separated horizontally while wrapped in a background vertex</summary>
-
-<p><strong>Scenario (unseen boundary):</strong> Suppose a contributor draws an attractive enclosing background rectangle (<code>vertex="1"</code>, <code>x=40, y=90, w=800, h=300</code>) around two non-overlapping child boxes inside <code>05-agent-first-mcp-readonly-and-scheduler.drawio</code>.</p>
-
-<p><strong>Before opening this feedback, predict:</strong> Does the flat bounding-box checker in <code>tests/test_v620_agent_first_mcp_scheduler.py</code> allow an enclosing background <code>vertex="1"</code> rectangle? Check our diagram design rules or run <code>pytest</code> mentally before revealing.</p>
-
-<div class="exercise-answer">
-<p><strong>Expected outcome:</strong> It fails immediately with <code>AssertionError: Overlapping boxes</code>. Because <code>test_v620</code> and <code>test_v630</code> test ALL <code>&lt;mxCell vertex="1"&gt;</code> pairs flatly for bounding-box intersection, outer container rectangles intersect every enclosed child. Modeling swimlanes as left vertical header strips (<code>x=24, width=36</code>) completely outside card bounds avoids every intersection while preserving visual grouping.</p>
-</div>
-
-</details>
+{{NOTES_BRIDGE}}
 
 ## Honest evidence and verification boundary
 
@@ -68,4 +57,4 @@ Just as CI gates refuse unverified scripts at `0` tokens, `weflow/wechat/transpo
 | EGM runtime gates & cold packet exclusion | `tests/test_egm_runtime.py` (`test_egm_runtime`) | Adversarial OS filesystem attacks on unprivileged local machines |
 | Multi-stage Win32 UIA & Sticker Vision pipeline | `tests/test_wechat_driver.py` & `tests/test_v610_multimodal_memory_transport.py` | Physical proprietary desktop client UI tree mutations across OS versions |
 
-[<- Previous: Chapter 05](05-atomic-quotas-killswitch-and-honest-telemetry.html) · [Explore Interactive Lab ->](lab/index.html) · [Back to Field Guide ->](guide/index.html)
+[<- Previous: Chapter 05](05-atomic-quotas-killswitch-and-honest-telemetry.html) · [Explore Interactive Lab ->](lab/index.html) · [Back to Appendix Index ->](guide/index.html)

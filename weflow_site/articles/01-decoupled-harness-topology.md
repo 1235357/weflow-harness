@@ -52,19 +52,7 @@ To see why tier placement is not merely organizational taste, contrast two place
 - **CS 310 (`Scalable Software Architectures`):** Separating short-lived Edge stateless ingestion from stateful storage (`PowerContextEngine` + SQLite WAL) and GPU compute mirrors multi-tier horizontal scaling, ensuring compute backpressure never drops stateless edge heartbeats.
 - **CS 381 (`Software Design Principles and Practices`):** Depending on explicit interfaces (`TransportAdapter`, `WeFlowMCPServer`) rather than concrete vendor SDKs exemplifies Dependency Inversion: higher-level orchestration policies remain stable even when transport or LLM providers rotate.
 
-<details class="exercise-check">
-<summary>Predict before opening feedback: Adding a new video MCP module at package root</summary>
-
-<p><strong>Scenario (unseen boundary):</strong> Suppose a contributor adds <code>from weflow.multimodal.studio import MultimodalStudio</code> directly at top level inside <code>weflow/__init__.py</code> to save two lines in an example script.</p>
-
-<p><strong>Before opening this feedback, predict:</strong> Which baseline invariant breaks immediately in a fresh subprocess running <code>import sys, weflow</code>? Open only after forming your answer; merely reading the explanation below does not establish operational mastery—verify predictions against <code>python -m pytest -q tests/test_v630_context_ledger_and_growth_engine.py</code> or inside the <a href="lab/index.html">WeFlow Harness Lab</a>.</p>
-
-<div class="exercise-answer">
-<p><strong>Expected outcome:</strong> <code>test_v610_version_and_lazy_import_footprint</code>, <code>test_v620_version_and_pep562_lazy_footprint</code>, and <code>test_v630_version_and_pep562_lazy_footprint</code> fail immediately because <code>[m for m in sys.modules if m.startswith('weflow.')]</code> increases from <code>0</code> to <code>&gt;= 2</code> (<code>weflow.multimodal</code>, <code>weflow.multimodal.studio</code>), exceeding the <code>0</code> eager submodule contract even if total <code>sys.modules</code> happened to stay near the threshold.</p>
-<p><strong>Correction rule:</strong> Register new public symbols in <code>_LAZY_EXPORTS</code> inside <code>weflow/__init__.py</code> and defer module loading to <code>__getattr__</code>.</p>
-</div>
-
-</details>
+{{NOTES_BRIDGE}}
 
 ## Honest evidence and verification boundary
 

@@ -186,6 +186,12 @@ def _compile_markdown(body: str, meta: dict[str, str]) -> tuple[str, list[tuple[
             i += 1
             continue
 
+        # Editorial Engineering Notes bridge callout
+        if stripped == "{{NOTES_BRIDGE}}":
+            out.append(_render_notes_bridge(meta))
+            i += 1
+            continue
+
         # Fenced code block
         if stripped.startswith("```"):
             lang = stripped[3:].strip()
@@ -261,6 +267,7 @@ def _compile_markdown(body: str, meta: dict[str, str]) -> tuple[str, list[tuple[
                 or nxt.startswith("```")
                 or nxt.startswith("<details")
                 or nxt.startswith("{{FIGURE:")
+                or nxt == "{{NOTES_BRIDGE}}"
                 or nxt.startswith("|")
                 or re.match(r"^[-*]\s+", nxt)
                 or re.match(r"^\d+\.\s+", nxt)
@@ -283,8 +290,77 @@ def _plain_toc_label(text: str) -> str:
 DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
 PORTFOLIO_HOME_URL = "https://1235357.github.io/"
 CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
-ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html"
+NOTES_BASE_URL = "https://1235357.github.io/agent-delivery-handbook/notes"
+ENGINEERING_NOTES_URL = f"{NOTES_BASE_URL}/blog-weflow-harness.html"
 UNIVERSE_URL = "https://1235357.github.io/#universe"
+
+CHAPTER_NOTES_BRIDGE: dict[str, dict[str, str]] = {
+    "01": {
+        "note_file": "blog-weflow-harness.html",
+        "note_title": "Engineering Notes: Decoupled Harness Topology",
+        "summary": (
+            "Continue into the narrative architecture overview covering the three-tier boundary, "
+            "PEP 562 lazy startup footprint, and hot-standby gateway failover."
+        ),
+    },
+    "02": {
+        "note_file": "blog-weflow-02-rbac-ledger.html",
+        "note_title": "Engineering Notes: RBAC Hybrid RAG & Context Ledger",
+        "summary": (
+            "Read the companion engineering narrative on SQL pre-filtered RBAC retrieval, "
+            "two-way scope isolation, and zero-token abstention floors."
+        ),
+    },
+    "03": {
+        "note_file": "blog-weflow-02-rbac-ledger.html",
+        "note_title": "Engineering Notes: RBAC Hybrid RAG & Context Ledger",
+        "summary": (
+            "Read the companion engineering narrative on exact-token privacy firewalls, "
+            "append-only SQLite WAL ledgers, and prefix-stable history compaction."
+        ),
+    },
+    "04": {
+        "note_file": "blog-weflow-03-mcp-pruner-ast.html",
+        "note_title": "Engineering Notes: MCP Governance, Pruner & AST Gates",
+        "summary": (
+            "Continue into the full design narrative on fail-closed readOnlyHint registries, "
+            "pre-early-return tool pruning, and CRM telemetry scrubbing."
+        ),
+    },
+    "05": {
+        "note_file": "blog-weflow-04-production-ops.html",
+        "note_title": "Engineering Notes: Production Ops, Quotas & Kill-Switch",
+        "summary": (
+            "Continue into the production-ops chapter on five-stage platform readiness, "
+            "BEGIN IMMEDIATE daily quotas, ambiguous timeouts, and honest N/A reporting."
+        ),
+    },
+    "06": {
+        "note_file": "blog-weflow-05-evidence-and-completion.html",
+        "note_title": "Engineering Notes: Zero-Token Gates & Frozen Evidence",
+        "summary": (
+            "Continue into the verification chapter covering frozen SHA-256 manifests, "
+            "cold-read isolation, cross-OS determinism, and zero-token CI gates."
+        ),
+    },
+}
+
+
+def _render_notes_bridge(meta: dict[str, str]) -> str:
+    ch_num = meta["chapter"]
+    bridge = CHAPTER_NOTES_BRIDGE[ch_num]
+    note_url = f"{NOTES_BASE_URL}/{bridge['note_file']}"
+    return (
+        '<aside class="notes-bridge" aria-label="Continue in Engineering Notes">\n'
+        '  <h3 class="notes-bridge-title">Continue in Engineering Notes</h3>\n'
+        f'  <p>{escape(bridge["summary"])}</p>\n'
+        '  <div class="notes-bridge-links">\n'
+        f'    <a class="notes-bridge-primary" href="{escape(note_url, quote=True)}">{escape(bridge["note_title"])} &nearr;</a>\n'
+        '    <a class="notes-bridge-link" href="lab/index.html">Interactive 5-Stage Lab</a>\n'
+        f'    <a class="notes-bridge-link" href="{CASE_STUDY_URL}">&larr; Case Study</a>\n'
+        '  </div>\n'
+        '</aside>'
+    )
 
 
 def _render_article_page(
@@ -297,6 +373,8 @@ def _render_article_page(
     repo_url: str = DEFAULT_REPO_URL,
 ) -> str:
     content_html, toc, _ = _compile_markdown(raw_body, meta)
+    bridge = CHAPTER_NOTES_BRIDGE[meta["chapter"]]
+    companion_note_url = f"{NOTES_BASE_URL}/{bridge['note_file']}"
     toc_links = "\n".join(
         f'<li><a href="#{escape(hid)}">{escape(_plain_toc_label(txt))}</a></li>'
         for hid, txt in toc
@@ -360,7 +438,7 @@ def _render_article_page(
 
       <article class="article-body">
         <div class="appendix-callout">
-          <p><strong>Local Reference Appendix {escape(meta["chapter"])}:</strong> Read the canonical Obsidian-style narrative in <a href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24)</a>, or test these invariants live in the <a href="lab/index.html">5-Stage Lab</a>.</p>
+          <p><strong>Local Reference Appendix {escape(meta["chapter"])}:</strong> Read the companion narrative in <a href="{escape(companion_note_url, quote=True)}">{escape(bridge["note_title"])}</a>, or test these invariants live in the <a href="lab/index.html">Interactive 5-Stage Lab</a>.</p>
         </div>
         {content_html}
         <div class="chapter-pager">

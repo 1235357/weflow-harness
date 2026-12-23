@@ -248,6 +248,17 @@ button:active,
     border-color: var(--accent-deep);
     color: var(--accent-on);
   }
+
+  .notes-bridge-links a:hover {
+    color: var(--accent-deep);
+    border-bottom-color: var(--accent-deep);
+  }
+
+  .notes-bridge-links a.notes-bridge-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-on);
+  }
 }
 
 .site-main {
@@ -299,26 +310,6 @@ button:active,
   color: var(--muted);
   font-size: 16px;
   line-height: 1.55;
-}
-
-.stat-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.stat-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--ink);
 }
 
 .cta-row {
@@ -407,6 +398,64 @@ button:active,
 
 .appendix-callout strong {
   color: var(--ink);
+}
+
+.notes-bridge {
+  margin: 26px 0;
+  padding: 18px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+.article-body .notes-bridge-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 560;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.notes-bridge p {
+  margin: 0 0 14px;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.notes-bridge-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.notes-bridge-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.notes-bridge-links a.notes-bridge-primary {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.notes-bridge-links a:active {
+  transform: scale(0.97);
 }
 
 .demo-controls {
@@ -971,6 +1020,16 @@ summary {
     padding-right: 10px;
   }
 
+  .article-body > .appendix-callout {
+    margin: 0 10px 18px;
+    padding: 14px 16px;
+  }
+
+  .article-body > .notes-bridge {
+    margin: 20px 10px;
+    padding: 14px 16px;
+  }
+
   .architecture-figure {
     padding: 10px;
     border-width: 1px;
@@ -1009,7 +1068,8 @@ summary {
   .primary-link:active,
   .nav-link:active,
   .site-nav a:active,
-  .site-signature a:active {
+  .site-signature a:active,
+  .notes-bridge-links a:active {
     transform: none !important;
   }
 }

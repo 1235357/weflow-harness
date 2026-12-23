@@ -50,7 +50,7 @@ Notice one subtle consequence across the full `34`-tool `WeFlowMCPServer` catalo
 2. **`is_verbatim_echo(directive, reply)`**: Normalizes punctuation/whitespace and rejects empty replies or polite thin copies around the prompt directive so no echo reaches clients.
 3. **`classify_crm_telemetry(summary)`**: Detects `demo-*` / `-demo` account IDs and `blocked` endpoints (`401 UNAUTHORIZED`), scrubbing raw URLs and `Bearer` tokens while returning `production_verified: False`.
 
-## Contrastive pair (`学习观` Ch.32–33): finite relative delay vs invalid/bool delay
+## Contrastive pair: finite relative delay vs invalid/bool delay
 
 - **Valid Delay (`compute_relative_run_at(delay_minutes=5, now_epoch=1765000000)`):** Computes timezone-aware ISO-8601 timestamp `+300s` in `Asia/Shanghai`.
 - **Rejected Counterexamples (`delay_minutes=True`, `NaN`, `inf`, or `0.5s < 1s`):** Even though `isinstance(True, int)` is `True` in Python, explicit `isinstance(raw, bool)` and finite bounds reject booleans and sub-second durations with `ValueError`.
@@ -62,18 +62,7 @@ Notice one subtle consequence across the full `34`-tool `WeFlowMCPServer` catalo
 - **CS 381 (`Software Design Principles and Practices`):** Early-return optimizations (`if len(pool) <= threshold: return pool`) silently violate loop/filter preconditions if security filtering runs afterward. Placing authorization invariants as mandatory pre-conditions before fast paths eliminates this class of bug.
 - **CS 496-9 (`Special Topics in Agent AI`):** Metadata schemas (`readOnlyHint`) inform planners, but defense-in-depth requires server/dispatcher enforcement (stripping unavailable tools, checking chat ACLs pre-synthesis, and rejecting empty/echo LLM outputs).
 
-<details class="exercise-check">
-<summary>Predict before opening feedback: Missing read_only_tools registry on a 34-tool catalog</summary>
-
-<p><strong>Scenario (unseen boundary):</strong> Suppose a caller passes <code>read_only_tools_only=True</code> and accidentally supplies <code>read_only_tools=None</code> against all <code>34</code> tools from <code>WeFlowMCPServer</code> while asking <code>"list tools"</code>.</p>
-
-<p><strong>Before opening this feedback, predict:</strong> Does <code>RoleToolPruner.prune</code> fall back to <code>WEFLOW_PURE_READ_TOOLS</code>, return all 34 tools because of <code>"list tools"</code>, or return an empty list? Verify inside the <a href="lab/index.html#notebook-mcp">Lab MCP Pruner</a> before revealing.</p>
-
-<div class="exercise-answer">
-<p><strong>Expected outcome:</strong> It returns <code>[]</code> (empty list). <code>RoleToolPruner</code> refuses to guess an allowlist when <code>read_only_tools_only=True</code> and <code>read_only_tools=None</code>, executing fail-closed before inspecting <code>len(pool)</code> or <code>"list tools"</code> keywords.</p>
-</div>
-
-</details>
+{{NOTES_BRIDGE}}
 
 ## Honest evidence and verification boundary
 

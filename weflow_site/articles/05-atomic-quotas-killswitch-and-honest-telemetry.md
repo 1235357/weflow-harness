@@ -37,7 +37,7 @@ And look at timeout recovery in `reconcile_ambiguous_timeout(project_id, job_id,
 - If `remote_post_id` is non-empty, `status` promotes cleanly to `"PUBLISHED"`.
 - If `remote_post_id == ""` (HTTP timeout before receiving a post ID), the post *may* have already been accepted remotely — transitioning to `"AMBIGUOUS_MANUAL_CHECK"` forbids blind automatic retry until a human operator confirms.
 
-## Contrastive pair (`学习观` Ch.32–33): unavailable metrics vs zero metrics
+## Contrastive pair: unavailable metrics vs zero metrics
 
 - **Honest Null Aggregation (`generate_daily_report` with `impressions=None`):** `vals = [j[col] for j in jobs if j.get(col) is not None]`. Because `vals` is empty, `metrics["impressions"]` returns literal `"N/A"`.
 - **Dishonest Zero Coercion (Counterexample):** Coercing `None` to `0` misleads reviewers into diagnosing `"zero audience reach"` when the platform read API actually timed out or lacked analytics scope.
@@ -48,18 +48,7 @@ And look at timeout recovery in `reconcile_ambiguous_timeout(project_id, job_id,
 
 - **CS 310 (`Scalable Software Architectures`):** Write-ahead serializable transactions (`BEGIN IMMEDIATE`) eliminate check-then-act TOCTOU races without distributed consensus overhead on single-node state stores; flagging ambiguous remote timeouts mirrors payment/publish idempotency best practices where blind retries create duplicate external side effects.
 
-<details class="exercise-check">
-<summary>Predict before opening feedback: Platform TESTED while EMERGENCY_STOP is disabled</summary>
-
-<p><strong>Scenario (unseen boundary):</strong> Platform <code>"38"</code> is promoted to <code>TESTED</code> for <code>project="proj-a"</code>, global <code>EMERGENCY_STOP = False</code>, daily quota has <code>0 / 5</code> used, and the caller passes <code>approved=True</code>.</p>
-
-<p><strong>Before opening this feedback, predict:</strong> Does <code>schedule_or_fail_closed</code> reserve quota slot <code>1 / 5</code>, or reject before touching quotas? Verify in the <a href="lab/index.html#notebook-growth">Lab Growth Simulator</a> before opening.</p>
-
-<div class="exercise-answer">
-<p><strong>Expected outcome:</strong> It rejects with <code>PermissionError</code> requiring <code>PRODUCTION_READY</code> <strong>before</strong> reserving daily quota (slot remains <code>0 / 5</code>). Checking <code>EMERGENCY_STOP</code> and <code>PRODUCTION_READY</code> before calling <code>reserve_daily_quota</code> prevents failed preflight calls from burning real daily send budgets.</p>
-</div>
-
-</details>
+{{NOTES_BRIDGE}}
 
 ## Honest evidence and verification boundary
 

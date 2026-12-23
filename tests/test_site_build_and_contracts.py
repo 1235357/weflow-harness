@@ -58,14 +58,29 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     assert "https://1235357.github.io/#universe" in home_html
     assert 'class="stat-strip"' not in home_html
 
+    expected_note_targets = {
+        1: "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html",
+        2: "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-02-rbac-ledger.html",
+        3: "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-02-rbac-ledger.html",
+        4: "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-03-mcp-pruner-ast.html",
+        5: "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-04-production-ops.html",
+        6: "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-05-evidence-and-completion.html",
+    }
     exercise_count = 0
     for ch in range(1, 7):
         ch_files = list(out_dir.glob(f"0{ch}-*.html"))
         assert len(ch_files) == 1
         ch_html = ch_files[0].read_text(encoding="utf-8")
         exercise_count += ch_html.count('<details class="exercise-check">')
+        assert 'class="notes-bridge"' in ch_html
+        assert ch_html.count('class="notes-bridge"') == 1
+        assert "Continue in Engineering Notes" in ch_html
+        assert expected_note_targets[ch] in ch_html
+        assert 'href="lab/index.html"' in ch_html
+        assert "https://1235357.github.io/projects/weflow-harness.html" in ch_html
+        assert "学习观" not in ch_html
         assert "`" not in re.search(r'<aside class="article-toc"[\s\S]*?</aside>', ch_html).group(0)
-    assert exercise_count == 6
+    assert exercise_count == 0
 
     # Assert Sunlit Paper 2.0 tokens, mobile inset (<= 38px), >=16px floor, >=44px touch targets, and Emil press/motion craft
     style_css = (out_dir / "style.css").read_text(encoding="utf-8")
