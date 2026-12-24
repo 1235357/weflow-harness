@@ -254,9 +254,13 @@ body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #1d3b2a;
   box-shadow: inset 0 0 0 1px rgba(24, 23, 21, 0.16);
   flex-shrink: 0;
+}
+
+html[data-paper="forest"] .paper-variant-btn .paper-swatch-dot {
+  background: #002fa7;
 }
 
 @media (max-width: 600px) {

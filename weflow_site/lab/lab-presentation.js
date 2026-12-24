@@ -13,7 +13,7 @@
     if (btn) {
       btn.setAttribute("aria-pressed", norm === "forest" ? "true" : "false");
       var lbl = btn.querySelector(".paper-swatch-label");
-      if (lbl) lbl.textContent = norm === "forest" ? "Forest" : "Klein";
+      if (lbl) lbl.textContent = norm === "forest" ? "Klein" : "Forest";
     }
   }
 

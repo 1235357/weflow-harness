@@ -182,9 +182,12 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
       width: 0.62rem;
       height: 0.62rem;
       border-radius: 50%;
-      background: var(--sp-accent);
+      background: #1d3b2a;
       box-shadow: inset 0 0 0 1px rgba(24, 23, 21, 0.16);
       flex-shrink: 0;
+    }
+    html[data-paper="forest"] .paper-variant-btn .paper-swatch-dot {
+      background: #002fa7;
     }
     .sp-eco-links a:active,
     .sp-eco-sig a:active {
@@ -302,7 +305,7 @@ SP_ECOSYSTEM_BAR_HTML = """  <nav class="sp-ecosystem-bar" aria-label="Portfolio
         <a href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes &nearr;</a>
         <a href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
         <a href="https://1235357.github.io/" target="_top">Portfolio &rarr;</a>
-        <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Klein</span></button>
+        <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Forest</span></button>
       </div>
     </div>
   </nav>"""
@@ -353,7 +356,7 @@ ARCHIFY_THEME_LIGHT_IIFE = """    Archify.theme = (function () {
           if (pBtn) {
             pBtn.setAttribute('aria-pressed', isForest ? 'true' : 'false');
             var lbl = pBtn.querySelector('.paper-swatch-label');
-            if (lbl) lbl.textContent = isForest ? 'Forest' : 'Klein';
+            if (lbl) lbl.textContent = isForest ? 'Klein' : 'Forest';
           }
         }
         if (typeof localStorage !== 'undefined') {
