@@ -72,7 +72,7 @@ def render_guide_html(
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fbfaf8">
   <title>Architecture Reference Appendices — WeFlow-Harness v{version}</title>
-  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}}}catch(e){{}}}})();</script>
+  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}if(localStorage.getItem("sunlit-paper-variant")==="forest"){{document.documentElement.setAttribute("data-paper","forest");}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="reading-page">
@@ -90,6 +90,7 @@ def render_guide_html(
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
         <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
         <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
+        <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Klein</span></button>
       </nav>
     </div>
   </header>
@@ -97,7 +98,7 @@ def render_guide_html(
   <main class="site-main reading-main">
     <section class="hero-card">
       <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Offline Reference Appendices</p>
-      <h1>Local Architecture Reference Appendices</h1>
+      <h1>Local Architecture Reference <em class="brush-accent">Appendices<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
       <p class="hero-lead">For the full narrative walkthrough and cross-linked systems lessons, start with the canonical Obsidian-style <a href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24)</a>. These six self-contained pages keep the Draw.io architecture figures, mobile panel stacks, and contrastive failure checks available directly alongside the browser sandbox.</p>
       <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
@@ -139,6 +140,33 @@ def render_guide_html(
       </div>
     </div>
   </footer>
+  <script>
+    (function () {{
+      var KEY = "sunlit-paper-variant";
+      var btn = document.getElementById("paper-variant-btn");
+      function applyPaper(v) {{
+        var isForest = v === "forest";
+        if (isForest) document.documentElement.setAttribute("data-paper", "forest");
+        else document.documentElement.removeAttribute("data-paper");
+        if (btn) {{
+          btn.setAttribute("aria-pressed", isForest ? "true" : "false");
+          var lbl = btn.querySelector(".paper-swatch-label");
+          if (lbl) lbl.textContent = isForest ? "Forest" : "Klein";
+        }}
+      }}
+      try {{ applyPaper(localStorage.getItem(KEY) === "forest" ? "forest" : "klein"); }} catch (_) {{ applyPaper("klein"); }}
+      if (btn) {{
+        btn.addEventListener("click", function () {{
+          var next = document.documentElement.getAttribute("data-paper") === "forest" ? "klein" : "forest";
+          try {{ localStorage.setItem(KEY, next); }} catch (_) {{}}
+          applyPaper(next);
+        }});
+      }}
+      window.addEventListener("storage", function (ev) {{
+        if (ev.key === KEY) applyPaper(ev.newValue === "forest" ? "forest" : "klein");
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """

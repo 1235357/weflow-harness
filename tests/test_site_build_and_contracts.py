@@ -53,7 +53,10 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     home_html = (out_dir / "index.html").read_text(encoding="utf-8")
     assert '<iframe id="lab-iframe" src="lab/index.html?embed=1"' in home_html
     assert "<select" not in home_html
-    assert "How WeFlow keeps private chats out of team AI answers" in home_html
+    assert "How WeFlow keeps private chats out of " in home_html
+    assert '<em class="brush-accent">team AI answers<svg class="brush-underline"' in home_html
+    assert "sunlit-paper-variant" in home_html
+    assert "paper-variant-btn" in home_html
     assert "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html" in home_html
     assert "https://1235357.github.io/#universe" in home_html
     assert 'class="stat-strip"' not in home_html
@@ -87,6 +90,9 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     lab_css = (out_dir / "lab" / "lab.css").read_text(encoding="utf-8")
     for css_text in (style_css, lab_css):
         assert "--paper: #fbfaf8" in css_text
+        assert 'html[data-paper="forest"]' in css_text
+        assert "h1 em.brush-accent" in css_text
+        assert "prefers-color-scheme: dark" not in css_text
         assert "--panel: #fffefa" in css_text
         assert "--ink: #181715" in css_text
         assert "--accent: #002fa7" in css_text

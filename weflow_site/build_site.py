@@ -399,7 +399,7 @@ def _render_article_page(
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fbfaf8">
   <title>Appendix {escape(meta["chapter"])}: {escape(meta["title"])} — WeFlow-Harness v{escape(version)}</title>
-  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}}}catch(e){{}}}})();</script>
+  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}if(localStorage.getItem("sunlit-paper-variant")==="forest"){{document.documentElement.setAttribute("data-paper","forest");}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="reading-page">
@@ -417,6 +417,7 @@ def _render_article_page(
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
         <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
         <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
+        <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Klein</span></button>
       </nav>
     </div>
   </header>
@@ -467,6 +468,33 @@ def _render_article_page(
       </div>
     </div>
   </footer>
+  <script>
+    (function () {{
+      var KEY = "sunlit-paper-variant";
+      var btn = document.getElementById("paper-variant-btn");
+      function applyPaper(v) {{
+        var isForest = v === "forest";
+        if (isForest) document.documentElement.setAttribute("data-paper", "forest");
+        else document.documentElement.removeAttribute("data-paper");
+        if (btn) {{
+          btn.setAttribute("aria-pressed", isForest ? "true" : "false");
+          var lbl = btn.querySelector(".paper-swatch-label");
+          if (lbl) lbl.textContent = isForest ? "Forest" : "Klein";
+        }}
+      }}
+      try {{ applyPaper(localStorage.getItem(KEY) === "forest" ? "forest" : "klein"); }} catch (_) {{ applyPaper("klein"); }}
+      if (btn) {{
+        btn.addEventListener("click", function () {{
+          var next = document.documentElement.getAttribute("data-paper") === "forest" ? "klein" : "forest";
+          try {{ localStorage.setItem(KEY, next); }} catch (_) {{}}
+          applyPaper(next);
+        }});
+      }}
+      window.addEventListener("storage", function (ev) {{
+        if (ev.key === KEY) applyPaper(ev.newValue === "forest" ? "forest" : "klein");
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """

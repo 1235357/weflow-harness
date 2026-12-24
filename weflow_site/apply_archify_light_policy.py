@@ -46,6 +46,35 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
       --external-stroke: #7d5612;
       --danger-stroke: #9e3b28;
     }
+    html[data-paper="forest"],
+    html[data-paper="forest"][data-theme="light"],
+    html[data-paper="forest"][data-preset="classic"][data-theme="light"],
+    html[data-paper="forest"][data-preset="signal-flow"][data-theme="light"],
+    html[data-paper="forest"][data-preset="blueprint"][data-theme="light"],
+    html[data-paper="forest"][data-preset="editorial"][data-theme="light"] {
+      color-scheme: light;
+      --sheet: #f8f9f5;
+      --paper: #f8f9f5;
+      --elevated: #ffffff;
+      --sp-paper: #f8f9f5;
+      --sp-panel: #ffffff;
+      --sp-surface: #f3f6f0;
+      --sp-ink: #18261d;
+      --sp-body: #223529;
+      --sp-muted: #5b6d62;
+      --sp-line: #dce3da;
+      --sp-accent: #1d3b2a;
+      --sp-accent-deep: #13281c;
+      --sp-accent-wash: #e8efe6;
+      --bg: #f8f9f5;
+      --panel: #ffffff;
+      --surface: #f3f6f0;
+      --text: #18261d;
+      --text-muted: #5b6d62;
+      --arrow-emphasis: #1d3b2a;
+      --panel-border: #dce3da;
+      --backend-stroke: #1d3b2a;
+    }
     #btn-theme,
     [data-format="svg-dark"],
     .diagram-guide-shortcuts span:nth-child(2),
@@ -128,9 +157,34 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
       border-bottom: 0;
       transition: color 140ms var(--sp-ease-out), transform 120ms var(--sp-ease-out);
     }
-    .sp-eco-links a:last-child {
+    .sp-eco-links a:last-of-type {
       color: var(--sp-accent);
       font-weight: 560;
+    }
+    .paper-variant-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--sp-line);
+      background: var(--sp-panel);
+      color: var(--sp-muted);
+      font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms var(--sp-ease-out), color 140ms var(--sp-ease-out), background-color 140ms var(--sp-ease-out), transform 120ms var(--sp-ease-out);
+    }
+    .paper-variant-btn .paper-swatch-dot {
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 50%;
+      background: var(--sp-accent);
+      box-shadow: inset 0 0 0 1px rgba(24, 23, 21, 0.16);
+      flex-shrink: 0;
     }
     .sp-eco-links a:active,
     .sp-eco-sig a:active {
@@ -248,6 +302,7 @@ SP_ECOSYSTEM_BAR_HTML = """  <nav class="sp-ecosystem-bar" aria-label="Portfolio
         <a href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes &nearr;</a>
         <a href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
         <a href="https://1235357.github.io/" target="_top">Portfolio &rarr;</a>
+        <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Klein</span></button>
       </div>
     </div>
   </nav>"""
@@ -261,6 +316,9 @@ FIRST_PAINT_SCRIPT = """  <script>
         }
         if (params.get('present') === '1') {
           document.documentElement.setAttribute('data-present', 'true');
+        }
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('sunlit-paper-variant') === 'forest') {
+          document.documentElement.setAttribute('data-paper', 'forest');
         }
       } catch (_) {}
       document.documentElement.setAttribute('data-theme', 'light');
@@ -285,6 +343,33 @@ ARCHIFY_THEME_LIGHT_IIFE = """    Archify.theme = (function () {
       }
 
       applyLight();
+      try {
+        var PAPER_KEY = 'sunlit-paper-variant';
+        var pBtn = document.getElementById('paper-variant-btn');
+        function applyPaper(v) {
+          var isForest = v === 'forest';
+          if (isForest) html.setAttribute('data-paper', 'forest');
+          else html.removeAttribute('data-paper');
+          if (pBtn) {
+            pBtn.setAttribute('aria-pressed', isForest ? 'true' : 'false');
+            var lbl = pBtn.querySelector('.paper-swatch-label');
+            if (lbl) lbl.textContent = isForest ? 'Forest' : 'Klein';
+          }
+        }
+        if (typeof localStorage !== 'undefined') {
+          applyPaper(localStorage.getItem(PAPER_KEY) === 'forest' ? 'forest' : 'klein');
+        }
+        if (pBtn) {
+          pBtn.addEventListener('click', function () {
+            var next = html.getAttribute('data-paper') === 'forest' ? 'klein' : 'forest';
+            try { if (typeof localStorage !== 'undefined') localStorage.setItem(PAPER_KEY, next); } catch (_) {}
+            applyPaper(next);
+          });
+        }
+        window.addEventListener('storage', function (ev) {
+          if (ev.key === PAPER_KEY) applyPaper(ev.newValue === 'forest' ? 'forest' : 'klein');
+        });
+      } catch (_) {}
       try {
         var media = window.matchMedia('(prefers-color-scheme: light)');
         var keepLight = function () { applyLight(); };
@@ -319,9 +404,9 @@ def apply_light_policy_to_html(html: str) -> str:
             count=1,
         )
 
-    if "document.documentElement.setAttribute('data-theme', 'light');" not in patched:
+    if "sunlit-paper-variant" not in patched:
         patched, n_script = re.subn(
-            r"  <script>\s*// Resolve the theme before first paint[\s\S]*?  </script>",
+            r"  <script>\s*(?:// Resolve the theme before first paint|\(function \(\) \{\s*try \{\s*var params = new URLSearchParams)[\s\S]*?  </script>",
             FIRST_PAINT_SCRIPT,
             patched,
             count=1,

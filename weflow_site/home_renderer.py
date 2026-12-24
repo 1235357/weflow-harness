@@ -61,7 +61,7 @@ def render_home_html(
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fbfaf8">
   <title>WeFlow-Harness Lab — How WeFlow Keeps Private Chats Out of Team AI Answers</title>
-  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}}}catch(e){{}}}})();</script>
+  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}if(localStorage.getItem("sunlit-paper-variant")==="forest"){{document.documentElement.setAttribute("data-paper","forest");}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -79,6 +79,7 @@ def render_home_html(
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
         <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
         <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
+        <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Klein</span></button>
       </nav>
     </div>
   </header>
@@ -86,7 +87,7 @@ def render_home_html(
   <main class="site-main">
     <section class="hero-card">
       <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Local demo</p>
-      <h1>How WeFlow keeps private chats out of team AI answers</h1>
+      <h1>How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
       <p class="hero-lead">A teammate asks the assistant to search a private chat. Which messages can it read? Choose <strong>Enterprise Caller</strong>, then <strong>Isolated Private Caller</strong>. Compare which groups each request can reach. The examples run in your browser with sample data. They never read your chats or publish posts.</p>
       <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
@@ -178,10 +179,59 @@ def render_home_html(
 
   <script>
     (function () {{
+      var PAPER_KEY = "sunlit-paper-variant";
+      var paperBtn = document.getElementById("paper-variant-btn");
       var stage = document.getElementById("demo-stage");
       var iframe = document.getElementById("lab-iframe");
       var expandBtn = document.getElementById("expand-lab-btn");
       var collapseBtn = document.getElementById("collapse-lab-btn");
+
+      function syncIframePaper(variant) {{
+        if (!iframe) return;
+        try {{
+          var doc = iframe.contentDocument;
+          if (doc && doc.documentElement) {{
+            if (variant === "forest") doc.documentElement.setAttribute("data-paper", "forest");
+            else doc.documentElement.removeAttribute("data-paper");
+          }}
+        }} catch (_) {{}}
+        try {{
+          if (iframe.contentWindow) {{
+            iframe.contentWindow.postMessage({{ type: "sunlit-paper-variant", variant: variant }}, window.location.origin);
+          }}
+        }} catch (_) {{}}
+      }}
+
+      function applyPaper(variant) {{
+        var norm = variant === "forest" ? "forest" : "klein";
+        if (norm === "forest") document.documentElement.setAttribute("data-paper", "forest");
+        else document.documentElement.removeAttribute("data-paper");
+        if (paperBtn) {{
+          paperBtn.setAttribute("aria-pressed", norm === "forest" ? "true" : "false");
+          var lbl = paperBtn.querySelector(".paper-swatch-label");
+          if (lbl) lbl.textContent = norm === "forest" ? "Forest" : "Klein";
+        }}
+        syncIframePaper(norm);
+      }}
+
+      var initialPaper = "klein";
+      try {{
+        if (localStorage.getItem(PAPER_KEY) === "forest") initialPaper = "forest";
+      }} catch (_) {{}}
+      applyPaper(initialPaper);
+
+      if (paperBtn) {{
+        paperBtn.addEventListener("click", function () {{
+          var next = document.documentElement.getAttribute("data-paper") === "forest" ? "klein" : "forest";
+          try {{ localStorage.setItem(PAPER_KEY, next); }} catch (_) {{}}
+          applyPaper(next);
+        }});
+      }}
+
+      window.addEventListener("storage", function (ev) {{
+        if (ev.key === PAPER_KEY) applyPaper(ev.newValue === "forest" ? "forest" : "klein");
+      }});
+
       if (!stage || !expandBtn || !collapseBtn) return;
 
       function applyEmbeddedHeight(h) {{
@@ -212,6 +262,7 @@ def render_home_html(
 
       if (iframe) {{
         iframe.addEventListener("load", function () {{
+          syncIframePaper(document.documentElement.getAttribute("data-paper") === "forest" ? "forest" : "klein");
           measureSameOriginIframe();
           setTimeout(measureSameOriginIframe, 250);
         }});
