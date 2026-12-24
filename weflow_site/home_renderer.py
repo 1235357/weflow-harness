@@ -85,12 +85,12 @@ def render_home_html(
 
   <main class="site-main">
     <section class="hero-card">
-      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Browser-Runnable Safety Sandbox</p>
+      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Local demo</p>
       <h1>How WeFlow keeps private chats out of team AI answers</h1>
-      <p class="hero-lead">When an assistant searches workplace chats and calls external tools, one leaked scope or unpruned write tool can expose private messages or trigger unintended actions. Switch caller roles, inspect retrieval and memory, filter the tool list and try scheduling without approval. Five JavaScript simulations use examples exported from Python. The lab runs locally in your browser without accessing chats or publishing posts.</p>
+      <p class="hero-lead">A teammate asks the assistant to search a private chat. Which messages can it read? Choose <strong>Enterprise Caller</strong>, then <strong>Isolated Private Caller</strong>. Compare which groups each request can reach. The examples run in your browser with sample data. They never read your chats or publish posts.</p>
       <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
-        <a class="primary-link" href="#demo">Try 5-Stage Sandbox</a>
+        <a class="primary-link" href="#demo">Compare access</a>
         <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Read Engineering Notes &nearr;</a>
         <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
       </div>

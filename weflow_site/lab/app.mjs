@@ -77,7 +77,7 @@ function renderScopeStage(root) {
       <h2>01 \u00b7 Scope Isolation Matrix</h2>
       <span class="stage-badge">PowerContextEngine</span>
     </div>
-    <p class="hint">Test caller isolation across enterprise scopes and personal boundaries before any retrieval index runs.</p>
+    <p class="hint">Choose a caller below. Check whether the private group is included before the search starts.</p>
     <div class="button-row">
       <button type="button" id="preset-scope-enterprise">Enterprise Caller</button>
       <button type="button" id="preset-scope-private">Isolated Private Caller</button>
