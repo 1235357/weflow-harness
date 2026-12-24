@@ -12,13 +12,13 @@ if str(REPO_ROOT) not in sys.path:
 SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
     :root {
       color-scheme: light;
-      --sp-paper: #fafaf8;
-      --sp-panel: #fdfdfb;
-      --sp-surface: #f3f3ef;
-      --sp-ink: #121417;
-      --sp-body: #252830;
-      --sp-muted: #555b68;
-      --sp-line: #d5d5ce;
+      --sp-paper: #fbfaf8;
+      --sp-panel: #fffefa;
+      --sp-surface: #f5f4f1;
+      --sp-ink: #181715;
+      --sp-body: #2b2926;
+      --sp-muted: #585653;
+      --sp-line: #c7c4c0;
       --sp-accent: #002fa7;
       --sp-accent-deep: #001f75;
       --sp-accent-wash: #ebf0fc;
@@ -33,13 +33,13 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
     [data-preset="signal-flow"][data-theme="light"],
     [data-preset="blueprint"][data-theme="light"],
     [data-preset="editorial"][data-theme="light"] {
-      --bg: #fafaf8;
-      --panel: #fdfdfb;
-      --surface: #f3f3ef;
-      --text: #121417;
-      --text-muted: #555b68;
+      --bg: #fbfaf8;
+      --panel: #fffefa;
+      --surface: #f5f4f1;
+      --text: #181715;
+      --text-muted: #585653;
       --arrow-emphasis: #002fa7;
-      --panel-border: #d5d5ce;
+      --panel-border: #c7c4c0;
       --edge-color: #495163;
       --backend-stroke: #002fa7;
       --database-stroke: #155e4a;
@@ -63,33 +63,37 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
     html:not([data-embed="true"]):not([data-present="true"]) .toolbar {
       top: calc(var(--archify-page-top, 2rem) + 3.75rem);
     }
+    html, body {
+      overflow-x: clip;
+    }
     .sp-ecosystem-bar {
       position: relative;
       z-index: 60;
       margin: 0 -2rem 1.5rem;
-      padding: 8px 24px;
-      background: var(--sp-panel);
+      padding: 0.52rem clamp(0.9rem, 2.4vw, 3rem);
+      background: var(--sp-paper);
       border-bottom: 1px solid var(--sp-line);
       color: var(--sp-body);
     }
     .sp-ecosystem-bar-inner {
-      max-width: 1440px;
+      max-width: 100rem;
+      min-height: 3.9rem;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 18px;
+      gap: 0.45rem 1.25rem;
     }
     .sp-eco-sig {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 0.45rem;
       font-family: "Newsreader", Georgia, serif;
-      font-size: 19px;
+      font-size: clamp(1.08rem, 1.45vw, 1.32rem);
       font-weight: 560;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.035em;
       color: var(--sp-ink);
     }
     .sp-eco-sig a {
@@ -100,28 +104,33 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
       text-decoration: none;
     }
     .sp-eco-sig .sp-eco-lab {
-      color: var(--sp-accent);
+      color: var(--sp-ink);
     }
     .sp-eco-sep {
-      color: #9e9e96;
+      color: #aba9a4;
       user-select: none;
     }
     .sp-eco-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px 16px;
+      gap: 0.2rem clamp(0.65rem, 1.5vw, 1.55rem);
     }
     .sp-eco-links a {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      font-size: 16px;
-      font-weight: 520;
-      color: var(--sp-body);
+      font-size: 0.94rem;
+      font-weight: 530;
+      color: var(--sp-muted);
       text-decoration: none;
-      border-bottom: 2px solid transparent;
-      transition: color 140ms var(--sp-ease-out), border-color 140ms var(--sp-ease-out), transform 120ms var(--sp-ease-out);
+      white-space: nowrap;
+      border-bottom: 0;
+      transition: color 140ms var(--sp-ease-out), transform 120ms var(--sp-ease-out);
+    }
+    .sp-eco-links a:last-child {
+      color: var(--sp-accent);
+      font-weight: 560;
     }
     .sp-eco-links a:active,
     .sp-eco-sig a:active {
@@ -134,14 +143,32 @@ SITE_LIGHT_POLICY_CSS = """  <style id="site-light-policy">
         text-underline-offset: 0.22em;
       }
       .sp-eco-links a:hover {
-        color: var(--sp-accent);
-        border-bottom-color: var(--sp-accent);
+        color: var(--sp-ink);
+        text-decoration: underline;
+        text-underline-offset: 0.21em;
       }
     }
     @media (max-width: 720px) {
       .sp-ecosystem-bar {
-        margin: 0 -1.25rem 1rem;
-        padding: 8px 14px;
+        margin: 0 -1rem 1rem;
+        padding: 0.38rem 0.85rem;
+      }
+      .sp-ecosystem-bar-inner {
+        min-height: 3.5rem;
+        gap: 0.15rem 0.65rem;
+      }
+      .sp-eco-sig {
+        font-size: clamp(0.98rem, 4.1vw, 1.12rem);
+      }
+      .sp-eco-sig a,
+      .sp-eco-links a {
+        min-height: 40px;
+      }
+      .sp-eco-links {
+        gap: 0.1rem 0.85rem;
+      }
+      .sp-eco-links a {
+        font-size: 0.86rem;
       }
       html:not([data-embed="true"]):not([data-present="true"]) .toolbar {
         position: static;
@@ -218,9 +245,9 @@ SP_ECOSYSTEM_BAR_HTML = """  <nav class="sp-ecosystem-bar" aria-label="Portfolio
       <div class="sp-eco-links">
         <a href="https://1235357.github.io/projects/weflow-harness.html">&larr; Case Study</a>
         <a href="../lab/index.html">5-Stage Lab</a>
-        <a href="../index.html#figures">Architecture</a>
         <a href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes &nearr;</a>
         <a href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
+        <a href="https://1235357.github.io/" target="_top">Portfolio &rarr;</a>
       </div>
     </div>
   </nav>"""
@@ -281,13 +308,13 @@ def apply_light_policy_to_html(html: str) -> str:
     if '<meta name="color-scheme"' not in patched:
         meta_block = (
             '  <meta name="color-scheme" content="light">\n'
-            '  <meta name="theme-color" content="#fafaf8">\n'
+            '  <meta name="theme-color" content="#fbfaf8">\n'
         )
         patched = patched.replace('  <meta name="viewport"', meta_block + '  <meta name="viewport"', 1)
     else:
         patched = re.sub(
             r'<meta name="theme-color" content="[^"]*">',
-            '<meta name="theme-color" content="#fafaf8">',
+            '<meta name="theme-color" content="#fbfaf8">',
             patched,
             count=1,
         )
@@ -354,7 +381,7 @@ def apply_light_policy_to_html(html: str) -> str:
     if n_theme != 1:
         raise ValueError("Could not locate Archify.theme IIFE")
 
-    # Lock serializeSvg(scale, opts) to always emit light theme (#fafaf8) and expose _testSerializeSvg
+    # Lock serializeSvg(scale, opts) to always emit light theme (#fbfaf8) and expose _testSerializeSvg
     patched = patched.replace(
         "var requestedTheme = opts.theme || (opts.autoTheme === true ? 'auto' : null);",
         "opts = Object.assign({}, opts || {}, { theme: 'light', autoTheme: false });\n"
@@ -368,12 +395,17 @@ def apply_light_policy_to_html(html: str) -> str:
     )
     patched = patched.replace(
         "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#ffffff');",
-        "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#fafaf8');",
+        "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#fbfaf8');",
         1,
     )
     patched = patched.replace(
         "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#f7f8fa');",
+        "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#fbfaf8');",
+        1,
+    )
+    patched = patched.replace(
         "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#fafaf8');",
+        "bgRect.setAttribute('fill', (resolvedTheme ? resolvedTheme.background : computed.getPropertyValue('--bg').trim()) || '#fbfaf8');",
         1,
     )
     patched = patched.replace("if (autoTheme) {", "if (false) {", 1)

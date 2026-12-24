@@ -40,22 +40,22 @@
 
 :root {
   color-scheme: light;
-  --paper: #fafaf8;
-  --panel: #fdfdfb;
-  --surface: #f3f3ef;
-  --surface-2: #ecece6;
-  --ink: #121417;
-  --body: #252830;
-  --muted: #555b68;
-  --line: #d5d5ce;
-  --line-subtle: #e4e4df;
-  --line-strong: #9e9e96;
+  --paper: #fbfaf8;
+  --panel: #fffefa;
+  --surface: #f5f4f1;
+  --surface-2: #ecebe7;
+  --ink: #181715;
+  --body: #2b2926;
+  --muted: #585653;
+  --line: #c7c4c0;
+  --line-subtle: #d8d6d2;
+  --line-strong: #aba9a4;
   --accent: #002fa7;
   --accent-deep: #001f75;
   --accent-hover: #001f75;
   --accent-wash: #ebf0fc;
-  --accent-on: #fdfdfb;
-  --soft: #f3f3ef;
+  --accent-on: #fffefa;
+  --soft: #f5f4f1;
   --cinnabar: #9e3b28;
   --cinnabar-wash: #faf1ef;
   --celadon: #155e4a;
@@ -104,12 +104,16 @@ body.reading-page {
 }
 
 /* Unified Portfolio Ecosystem Masthead */
+.embedded-lab .site-header,
+.embedded-lab .site-footer {
+  display: none !important;
+}
+
 .site-header {
-  background: var(--panel);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
-.site-header-inner,
 .site-main,
 .site-footer-inner {
   width: 100%;
@@ -119,24 +123,28 @@ body.reading-page {
 }
 
 .site-header-inner {
+  width: 100%;
+  max-width: 100rem;
+  min-height: 3.9rem;
+  margin: 0 auto;
+  padding: 0.52rem clamp(0.9rem, 2.4vw, 3rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  gap: 0.45rem 1.25rem;
 }
 
 .site-signature {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
   font-weight: 560;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
@@ -150,7 +158,7 @@ body.reading-page {
 }
 
 .site-signature .sig-lab {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .site-signature .sig-sep {
@@ -163,26 +171,27 @@ body.reading-page {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 18px;
+  gap: 0.2rem clamp(0.65rem, 1.5vw, 1.55rem);
 }
 
 .site-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 2px;
-  color: var(--body);
+  padding: 4px 0;
+  color: var(--muted);
   font-family: var(--font-ui);
   font-size: 16px;
-  font-weight: 520;
+  font-weight: 530;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+  white-space: nowrap;
+  border-bottom: 0;
+  transition: color 140ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .site-nav a.nav-accent {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 560;
 }
 
 .site-nav a:active,
@@ -231,8 +240,9 @@ button:active,
   }
 
   .site-nav a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.21em;
   }
 
   .nav-link:hover,
@@ -980,13 +990,26 @@ summary {
   }
 
   .site-header-inner {
-    gap: 4px 12px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    min-height: 3.5rem;
+    gap: 0.15rem 0.65rem;
+    padding: 0.38rem 0.85rem;
+  }
+
+  .site-signature {
+    font-size: clamp(0.98rem, 4.1vw, 1.12rem);
+  }
+
+  .site-signature a {
+    min-height: 40px;
   }
 
   .site-nav {
-    gap: 0 12px;
+    gap: 0.1rem 0.85rem;
+  }
+
+  .site-nav a {
+    font-size: 14px;
+    min-height: 40px;
   }
 
   .site-main {

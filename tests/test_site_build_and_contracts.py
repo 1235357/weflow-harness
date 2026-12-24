@@ -41,7 +41,7 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     for html_path in html_files:
         raw = html_path.read_text(encoding="utf-8")
         assert '<meta name="color-scheme" content="light">' in raw, f"{html_path.name}: missing light meta"
-        assert '<meta name="theme-color" content="#fafaf8">' in raw, f"{html_path.name}: missing Sunlit Paper 2.0 theme-color"
+        assert '<meta name="theme-color" content="#fbfaf8">' in raw, f"{html_path.name}: missing Sunlit Paper 2.0 theme-color"
         assert "https://1235357.github.io/" in raw, f"{html_path.name}: missing Portfolio Ecosystem return link"
         assert "https://1235357.github.io/projects/weflow-harness.html" in raw, f"{html_path.name}: missing Case Study return link"
 
@@ -86,9 +86,9 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     style_css = (out_dir / "style.css").read_text(encoding="utf-8")
     lab_css = (out_dir / "lab" / "lab.css").read_text(encoding="utf-8")
     for css_text in (style_css, lab_css):
-        assert "--paper: #fafaf8" in css_text
-        assert "--panel: #fdfdfb" in css_text
-        assert "--ink: #121417" in css_text
+        assert "--paper: #fbfaf8" in css_text
+        assert "--panel: #fffefa" in css_text
+        assert "--ink: #181715" in css_text
         assert "--accent: #002fa7" in css_text
         assert "font-size: 16px" in css_text
         assert "min-height: 44px" in css_text

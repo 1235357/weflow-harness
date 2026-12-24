@@ -70,8 +70,9 @@ def render_guide_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#fbfaf8">
   <title>Architecture Reference Appendices — WeFlow-Harness v{version}</title>
+  <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="reading-page">
@@ -85,10 +86,10 @@ def render_guide_html(
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
         <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
         <a href="../lab/index.html">5-Stage Lab</a>
-        <a href="../index.html#figures">Architecture</a>
         <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
-        <a class="nav-accent" href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
+        <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
+        <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
       </nav>
     </div>
   </header>
