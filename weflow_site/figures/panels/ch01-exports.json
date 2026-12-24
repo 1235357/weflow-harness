@@ -1,28 +1,28 @@
 [
   {
-    "file": "ch01-panel-1-3462b8bf01-3d236c4104.svg",
+    "file": "ch01-panel-1-0bed1bda67-5ede3284f8.svg",
     "slug": "ch01",
     "panel_index": 1,
-    "source_digest": "f556f549a4eb2a90ec0bf66a74b634c829b988d08b776393fb9dea2464f862a1",
-    "layout_digest": "3462b8bf010e59adc1cffc700432b85a29b609081c5b066eaa02563e4bc39be3",
-    "svg_sha256": "3d236c410438c5b1be51c11882411d4834ae71a215a4ff1ebf74f422921ac59e",
+    "source_digest": "7002ac6d7893bfac16e2aaa1dc9a885b50f1f403e76fd7a0ef351b69a90d70ec",
+    "layout_digest": "0bed1bda672dd4d28063c6c6ca29fb82533855352a9504730950af836da96458",
+    "svg_sha256": "5ede3284f86c9317ed158fb8a6486024b561cbb81747b6febb01b4eff283357c",
     "width": 360,
     "height": 834,
     "panel_height": 694,
-    "export_context": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: automatic standby failover on timeout. Pill H links shared PowerContext scope across panels.",
+    "export_context": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: try the next eligible tier after an error. Pill H links shared PowerContext scope across panels.",
     "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   },
   {
-    "file": "ch01-panel-2-36ad126445-ff95b319ba.svg",
+    "file": "ch01-panel-2-01483ee067-50415f6f08.svg",
     "slug": "ch01",
     "panel_index": 2,
-    "source_digest": "f556f549a4eb2a90ec0bf66a74b634c829b988d08b776393fb9dea2464f862a1",
-    "layout_digest": "36ad1264458afcf3c3f4998b1fa1b3a11f473f1dbc1d919532b2636e45a52788",
-    "svg_sha256": "ff95b319bac627a40a6fd4053267a73b7a9cbe114f42323e010cce63c90d5a95",
+    "source_digest": "7002ac6d7893bfac16e2aaa1dc9a885b50f1f403e76fd7a0ef351b69a90d70ec",
+    "layout_digest": "01483ee06728d1b68cfed86dc81f4373a59a2bf5140754379355cd844d42d8b3",
+    "svg_sha256": "50415f6f0853fd79dcd34473f3b0a57dde82962f4366938ca8893e8df18367df",
     "width": 360,
     "height": 616,
     "panel_height": 476,
-    "export_context": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: automatic standby failover on timeout. Pill H links shared PowerContext scope across panels.",
+    "export_context": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: try the next eligible tier after an error. Pill H links shared PowerContext scope across panels.",
     "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   }
 ]

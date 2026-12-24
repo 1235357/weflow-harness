@@ -7,7 +7,7 @@
         <mxCell id="hdr_title" value="Scope Before Score: Two-Way Isolation &amp; Fail-Closed Hybrid Recall" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#121417;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="14" width="1112" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="Hard ACL filtering and provenance locking execute before BM25/Vector RRF ranking and 0.64 abstention" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="HybridRAGStore checks eligible IDs before rank fusion. The lexical search reads up to 40 global matches." style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="48" width="1112" height="24" as="geometry" />
         </mxCell>
         <mxCell id="lane_caller" value="1. Caller ACL" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -28,13 +28,13 @@
         <mxCell id="b_scope" value="PowerContext Scope Check&#10;enterprise_access: true/false&#10;Isolated scopes require match&#10;Prevents cross-boundary leak" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="440" y="108" width="320" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_prov" value="Toonflow Provenance Lock&#10;user_fact (3) &gt; system (2) &gt; ai (1)&#10;Rejects lower-rank overwrites&#10;fact_key monotonically guarded" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_prov" value="Toonflow Provenance Lock&#10;user_fact (3) &gt; system (2) &gt; ai (1)&#10;Rejects lower-rank overwrites&#10;Checks existing chunk ID" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="810" y="108" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_tok" value="CJK Bigram + ASCII Tokenizer&#10;weflow/rag/rbac_hybrid_rag.py&#10;Splits ASCII + 2-char CJK runs&#10;Exact-token boundaries intact" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_tok" value="CJK Bigram + ASCII Tokenizer&#10;weflow/rag/engine.py&#10;Splits ASCII + 2-char CJK runs&#10;Exact-token boundaries intact" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="90" y="274" width="300" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_fts" value="SQLite FTS5 BM25 Table&#10;domain IN (allowed_domains)&#10;Pre-filtered BEFORE MATCH&#10;Computes lexical score bm25_i" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_fts" value="SQLite FTS5 BM25 Table&#10;Global MATCH LIMIT 40&#10;Keep allowed IDs only&#10;Add token overlap to BM25" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#ebf0fc;strokeColor=#002fa7;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="440" y="274" width="320" height="110" as="geometry" />
         </mxCell>
         <mxCell id="b_vec" value="Normalized Dense Vectors&#10;L2-normalized embedding matrix&#10;Computes cosine cos(q, d)&#10;Optional CPU embedding tier" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f3f3ef;strokeColor=#495163;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">

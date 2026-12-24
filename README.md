@@ -3,9 +3,11 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-234ccf)](https://1235357.github.io/weflow-harness/)
 
-> **Live Interactive Showcase & 5-Stage Browser Lab:** [https://1235357.github.io/weflow-harness/](https://1235357.github.io/weflow-harness/) (6-chapter Field Guide, collision-free Draw.io architecture figures, Archify viewers, and Python-parity Interactive Lab).
+[Try the five-stage lab](https://1235357.github.io/weflow-harness/lab/index.html) · [Read the field guide](https://1235357.github.io/weflow-harness/guide/index.html)
 
-**WeFlow-Harness (`v6.3.0`)** is a decoupled multi-agent runtime and verification harness separating desktop messaging adapters, local storage hubs, and fail-closed orchestration gates. It organizes **20 subpackages** and **6 top-level modules** (**26** top-level Python units, **7** top-level `.py` files including `__init__.py`, **78** Python source files total) across **16 architectural pillars**, exposing **34 MCP tools** (**11** `WEFLOW_PURE_READ_TOOLS` read-only + **23** write/mutation) and **16 Growth distribution platforms**.
+**WeFlow-Harness v6.3.0** separates desktop messaging, scoped storage and tool selection. Consider a team assistant asked for a customer briefing. It needs to decide which records the caller can see, how much evidence supports an answer and which actions the assistant may propose.
+
+The browser lab uses JavaScript and sample data exported from Python. Change the caller role, inspect retrieval and memory, filter the tool list, then try scheduling without approval. The lab simulates these decisions locally. It never connects to your chat client or publishes a post.
 
 Original `WeFlow-Harness` and `Spartina Forge` architectural foundation by **Yingda Yu** & contributors (`Apache-2.0`).
 
@@ -15,15 +17,14 @@ Original `WeFlow-Harness` and `Spartina Forge` architectural foundation by **Yin
 
 ---
 
-## Key Architectural Guarantees
+## What the runtime checks
 
-1. **Decoupled Three-Tier Runtime (`weflow/`)**:
-   - **Edge Plane**: Thin Windows telemetry heartbeat (`weflow/edge_heartbeat.py`), offload router (`weflow/edge_offload.py`), and Win32/UIA personal client adapter (`weflow/wechat/`) isolated from GPU stalls and database decryption.
-   - **Hub Plane**: `PowerContextEngine` (`weflow/power_context/`) and `LosslessContextLedger` (`weflow/memory/context_ledger.py`) enforce symmetric two-way isolation (`enterprise_access: false, isolated: true`), blocking personal/private scopes from enterprise queries while isolating private callers from corporate data.
-   - **Control Plane**: `WeFlowMCPServer` (`weflow/mcp_server.py`) runs JSON-RPC 2.0 `initialize`, `tools/list`, and `tools/call` with `MCPReadOnlyAnnotationRegistry` and `RoleToolPruner` (`read_only_tools_only` pre-filtering before `threshold=20`), plus `ConcurrentGitCoordinator` AST/arity merge gates (`weflow/git_pool/`) and `GrowthDistributionRegistry` (`weflow/distribution/growth_registry.py`) atomic quota reservations, kill-switch halting, and `N/A` telemetry reporting.
-2. **PEP 562 Lazy Footprint (`weflow/__init__.py`)**: Importing `weflow` triggers `0` eager `weflow.*` submodules and stays below `85` `sys.modules` entries so thin heartbeats start quickly.
-3. **4-Tier Fail-Closed Hybrid RAG (`weflow/rag/`)**: Enforces `ALLOWED_DOMAINS_BY_ROLE` (`client`, `welcoming`, `sales`, `dev`) inside SQL `WHERE domain IN (...)` before BM25/Dense RRF (`k=60`) scoring, applies calibrated `0.64`/`4.5` vs `0.35` 0-token abstention, and enforces monotonic `PROVENANCE_RANK` (`user_fact > verified_system > ai_candidate`).
-4. **Static Showcase Site & 5-Stage Browser Lab (`weflow_site/`)**: Zero-dependency ES modules mirroring Python parity across Scope Matrix, RBAC RAG, Context Ledger, MCP Pruner, and Growth Dispatch, paired with sanitized Draw.io SVGs, responsive small-multiple panels, light-theme Archify figures, and a 6-chapter Engineering Field Guide.
+| Decision | Implementation and limit |
+| --- | --- |
+| Which messages belong in the briefing? | [PowerContext](weflow/power_context/engine.py) resolves isolated and enterprise scopes. The [ledger](weflow/memory/context_ledger.py) records eligibility separately from the compact prompt. |
+| Which results can be ranked? | [HybridRAGStore](weflow/rag/engine.py) scores vectors for authorized records. SQLite returns at most 40 full-text matches across the index. Only IDs in the authorized set enter rank fusion. This cap can hide an eligible match. The browser uses a token-overlap approximation of lexical scores. |
+| Which tools appear? | The [MCP server](weflow/mcp_server.py) marks 11 of 34 tools as read-only. The [pruner](weflow/orchestration/context_cache.py) can exclude the other 23 before small-list shortcuts. A direct `tools/call` invokes a registered handler independently of this filter. |
+| What counts as delivery? | The [growth registry](weflow/distribution/growth_registry.py) defines 16 platform records. Scheduling checks the stop flag, readiness, approval and quota, then stores a local job. Reconciliation records a supplied post ID or flags an uncertain outcome for manual review. External publication needs independent evidence. |
 
 ---
 
@@ -50,10 +51,10 @@ Interactive Archify architecture explorers (generated under `weflow_site/figures
 
 ```bash
 python -m pip install --upgrade pip
-pip install -e ".[dev]" pillow psutil
+pip install -e ".[dev]" pillow psutil tzdata
 ```
 
-### 2. Run smoke demo & Python parity tests
+### 2. Run the smoke demo and check the Python fixtures
 
 ```bash
 python examples/quickstart_demo.py

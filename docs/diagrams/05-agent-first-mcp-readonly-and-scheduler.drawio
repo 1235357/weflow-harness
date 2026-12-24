@@ -7,7 +7,7 @@
         <mxCell id="hdr_title" value="Annotations Are Not Enforcement: MCP readOnlyHint &amp; Pre-Prune Gates" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=19;fontStyle=1;fontColor=#121417;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="14" width="1112" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="34 WeFlow MCP tools (11 read-only / 23 write) + pre-early-return pruning + anti-echo scheduler" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="34 WeFlow MCP tools (11 read-only / 23 other) + pre-early-return pruning + anti-echo scheduler" style="text;html=0;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontColor=#555b68;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="24" y="48" width="1112" height="24" as="geometry" />
         </mxCell>
         <mxCell id="lane_reg" value="1. MCP Registry" style="rounded=1;arcSize=10;fillColor=#002fa7;strokeColor=#002fa7;fontColor=#fdfdfb;fontFamily=Manrope,Arial,sans-serif;fontSize=12;fontStyle=1;horizontal=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -28,7 +28,7 @@
         <mxCell id="b_ro" value="WEFLOW_PURE_READ_TOOLS&#10;11 audited read-only tools&#10;readOnlyHint: true&#10;destructiveHint: false" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#edf6f3;strokeColor=#155e4a;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="340" y="108" width="240" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="b_rw" value="Fail-Closed Write Tools&#10;23 write/mutating tools&#10;Unlisted -&gt; readOnlyHint: false&#10;Raw input dict never mutated" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#faf1ef;strokeColor=#9e3b28;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="b_rw" value="Outside the allowlist&#10;23 other tools&#10;Unlisted -&gt; readOnlyHint: false&#10;Raw input dict never mutated" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#faf1ef;strokeColor=#9e3b28;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="610" y="108" width="240" height="110" as="geometry" />
         </mxCell>
         <mxCell id="b_cls" value="classify_access(schema)&#10;Returns &#x27;read&#x27; or &#x27;write&#x27;&#10;Client hint for LLM UI&#10;NOT a runtime execution lock" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=10;fillColor=#f8f3e7;strokeColor=#7d5612;strokeWidth=2;fontColor=#121417;fontFamily=Manrope,Arial,sans-serif;fontSize=12;" vertex="1" parent="1">

@@ -182,9 +182,9 @@ function renderRagStage(root) {
   root.innerHTML = `
     <div class="stage-card-head">
       <h2>02 \u00b7 4-Tier RBAC Hybrid RAG &amp; Hard Guardrails</h2>
-      <span class="stage-badge">Fail-Closed SQL Filter</span>
+      <span class="stage-badge">Role filter simulation</span>
     </div>
-    <p class="hint">Role filtering executes inside SQL <code>WHERE domain IN (...)</code> before scoring; low-confidence probes abstain with zero LLM tokens.</p>
+    <p class="hint">The browser filters examples by role and estimates lexical scores from token overlap. Python intersects up to 40 SQLite full-text matches with allowed IDs before combining ranks.</p>
     <div class="button-row">
       <button type="button" id="preset-rag-normal">Multi-Domain Query</button>
       <button type="button" id="preset-rag-abstain">0-Token Abstention Probe</button>
@@ -256,7 +256,7 @@ function renderRagStage(root) {
         <strong>Allowed domains:</strong> <code>${esc(ret.allowed_domains.join(", "))}</code><br>
         <strong>Abstained:</strong> ${ret.abstained ? `YES (${esc(ret.abstain_reason)})` : "NO"} \u00b7
         <strong>LLM tokens burned:</strong> ${ret.llm_tokens_burned} \u00b7
-        <strong>Top BM25:</strong> ${ret.top_bm25_score}
+        <strong>Lexical estimate:</strong> ${ret.top_bm25_score}
       </div>
       <div class="result-banner">
         <strong>Guardrail violations:</strong> <code>${esc(guard.violations.join(", ") || "none")}</code><br>
@@ -683,7 +683,7 @@ function renderNotebookReceipts() {
   document.getElementById("nb-receipts-body").innerHTML = `
     <p class="hint">Version <code>${esc(fixtures.weflow_version)}</code> \u00b7 ${fixtures.package_counts.subpackages} subpackages, ${fixtures.package_counts.top_modules} top modules, ${fixtures.package_counts.total_py_files} .py files, ${fixtures.mcp_tools.total_count} MCP tools, ${fixtures.growth_platforms.length} Growth platforms.</p>
     <details>
-      <summary>Inspect raw Python parity JSON receipt</summary>
+      <summary>Inspect the Python reference fixtures</summary>
       <pre>${esc(JSON.stringify(s.growth_dispatch.daily_report, null, 2))}</pre>
     </details>
   `;

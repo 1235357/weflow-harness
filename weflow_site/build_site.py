@@ -307,7 +307,7 @@ CHAPTER_NOTES_BRIDGE: dict[str, dict[str, str]] = {
         "note_file": "blog-weflow-02-rbac-ledger.html",
         "note_title": "Engineering Notes: RBAC Hybrid RAG & Context Ledger",
         "summary": (
-            "Read the companion engineering narrative on SQL pre-filtered RBAC retrieval, "
+            "Read the companion engineering narrative on role-based retrieval, "
             "two-way scope isolation, and zero-token abstention floors."
         ),
     },

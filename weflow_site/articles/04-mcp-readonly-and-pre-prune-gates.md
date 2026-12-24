@@ -10,13 +10,13 @@ panel_slug: ch04
 
 Attaching `"readOnlyHint": true` to a JSON-RPC `tools/list` schema advises well-behaved clients, yet an agent loop with write tools left in its active tool pool can still schedule messages or mutate state during a read-only synthesis pass. Worse, a real early-return defect occurs whenever a pruner returns the entire small pool (`len <= 20`) or dumps inventory on keyword queries **before** stripping mutating tools.
 
-**Learning goal.** *Discrimination model:* classify every tool in `WeFlowMCPServer`'s `34`-tool catalog (`11` `WEFLOW_PURE_READ_TOOLS` vs `23` fail-closed write tools) and detect mocked/401 CRM telemetry (`demo-*`) via `classify_crm_telemetry`. *Connection model:* predict how moving read-only allowlist filtering ahead of `len <= threshold` and inventory early returns eliminates write leakage across small and full pools alike.
+**Learning goal.** *Discrimination model:* classify every tool in `WeFlowMCPServer`'s `34`-tool catalog (`11` `WEFLOW_PURE_READ_TOOLS` vs `23` outside the allowlist) and detect mocked/401 CRM telemetry (`demo-*`) via `classify_crm_telemetry`. *Connection model:* predict how moving read-only allowlist filtering ahead of `len <= threshold` and inventory early returns eliminates write leakage across small and full pools alike.
 
 {{FIGURE:ch04}}
 
 ## Pre-early-return tool pruning and fail-closed `annotations`
 
-Two independent safeguards govern tool visibility across `weflow/forge_bridge/mcp_readonly_registry.py` and `weflow/orchestration/context_cache.py`:
+The JSON-RPC server dispatches a direct `tools/call` independently of the pruner. A host that needs read-only execution must also restrict dispatch. Two mechanisms govern tool visibility across `weflow/forge_bridge/mcp_readonly_registry.py` and `weflow/orchestration/context_cache.py`:
 
 1. **`MCPReadOnlyAnnotationRegistry`**: Maintains an audited frozen allowlist (`WEFLOW_PURE_READ_TOOLS`, `11` tools on `WeFlowMCPServer`). `annotate_schema(name, raw)` returns a shallow copy carrying `{"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True}` for audited tools and fails closed to `{"readOnlyHint": False}` for all other `23` tools without mutating raw input dictionaries.
 2. **Pre-Early-Return Ordering in `RoleToolPruner.prune()`**:
@@ -32,14 +32,14 @@ Step D (MATCH): Select CORE + matching ROLES prefixes; fallback pool[:threshold]
 
 ## Worked pruning trace: the 4-tool trap vs the 34-tool catalog
 
-Consider a scheduled read-only briefing prompt `"list tools available for morning status"` run across `small_pool = ["get_current_time", "forge_org_brief", "schedule_create", "weflow_wechat_send"]` (`len = 4 <= 20`, where `WEFLOW_RO` includes `get_current_time` and `forge_org_brief`):
+Consider a scheduled read-only briefing prompt `"list tools available for morning status"` run across `small_pool = ["weflow_status", "weflow_context_ledger_search", "weflow_trace_record", "weflow_wechat_send"]` (`len = 4 <= 20`, where `WEFLOW_PURE_READ_TOOLS` includes `weflow_status` and `weflow_context_ledger_search`):
 
 | Order Variant | Pool Tested | Result Returned | Write Leak? |
 | :--- | :--- | :--- | :--- |
-| Old (early return before RO filter) | `small_pool` (`4 <= 20`) | All `4` tools (`schedule_create`, `weflow_wechat_send` leaked!) | **Yes — critical** |
-| Fixed (`RoleToolPruner` v6.2.0) | `small_pool` (`4 <= 20`) | `["get_current_time", "forge_org_brief"]` | **No — fail-closed** |
+| Old (early return before RO filter) | `small_pool` (`4 <= 20`) | All `4` tools (`weflow_trace_record`, `weflow_wechat_send` leaked!) | **Yes — critical** |
+| Fixed (`RoleToolPruner` v6.2.0) | `small_pool` (`4 <= 20`) | `["weflow_status", "weflow_context_ledger_search"]` | **No — fail-closed** |
 | Fixed (`read_only_tools=None`) | Any pool | `[]` (refuses unknown allowlist) | **No — fail-closed** |
-| Fixed on `WeFlowMCPServer` (`34` tools) | `mcp_tools` (`read_only_tools_only=True`) | Strictly `11` `WEFLOW_PURE_READ_TOOLS` (`<= 20` -> returns all `11`) | **No — 23 RW dropped** |
+| Fixed on `WeFlowMCPServer` (`34` tools) | `mcp_tools` (`read_only_tools_only=True`) | Strictly `11` `WEFLOW_PURE_READ_TOOLS` (`<= 20` -> returns all `11`) | **No — 23 excluded** |
 
 Notice one subtle consequence across the full `34`-tool `WeFlowMCPServer` catalog when `read_only_tools_only=False`: `RoleToolPruner.ROLES` checks prefixes (`forge_`, `schedule_`, `opencode_`, `task_`), which match fewer than half of `weflow_*` names; on broad prompts that hit zero role keywords, `RoleToolPruner` safely caps the fallback to `pool[:threshold]` (`20` tools), whereas with `read_only_tools_only=True`, Step A reduces the `34`-tool catalog to `11` pure read-only tools immediately.
 
@@ -68,7 +68,7 @@ Notice one subtle consequence across the full `34`-tool `WeFlowMCPServer` catalo
 
 | Aspect | Verified Local Check | Unverified Boundary |
 | :--- | :--- | :--- |
-| `34` MCP tools (`11` RO / `23` RW) & input immutability | `tests/test_v620_agent_first_mcp_scheduler.py` & `test_v630` | External closed-source LLM clients respecting `readOnlyHint` hints unassisted |
+| `34` MCP tools (`11` RO / `23` other) & input immutability | `tests/test_v620_agent_first_mcp_scheduler.py` & `test_v630` | External closed-source LLM clients respecting `readOnlyHint` hints unassisted |
 | Pre-early-return pruner & `is_verbatim_echo` + CRM scrubber | Unit tests in `test_v620_agent_first_mcp_scheduler.py` | Live third-party webhook retries on external enterprise CRM servers |
 
 [<- Previous: Chapter 03](03-lossless-context-ledger-and-compaction.html) · [Inspect MCP Pruning in Lab ->](lab/index.html#notebook-mcp) · [Continue to Chapter 05 ->](05-atomic-quotas-killswitch-and-honest-telemetry.html)

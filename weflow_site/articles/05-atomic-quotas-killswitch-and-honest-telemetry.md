@@ -18,9 +18,9 @@ Under concurrent worker threads, a naive read-then-increment quota check lets th
 ## Why three state layers cannot be collapsed into one linear chain
 
 Conflating platform readiness, kill-switch gates, and job execution hides bugs:
-1. **Capability Readiness FSM (`growth_platform_readiness`)**: Tracks (`DOCUMENTED -> AUTHORIZED -> TESTED -> PUBLIC_VERIFIED -> PRODUCTION_READY`) across `16` default platforms (`DEFAULT_GROWTH_PLATFORMS` in `weflow/distribution/growth_registry.py`). Staging a platform in `DOCUMENTED` or `TESTED` fails closed (`PermissionError`) inside `schedule_or_fail_closed()`.
-2. **Pre-Dispatch Guards (`growth_control_flags` + `growth_daily_quotas`)**: Checks global `EMERGENCY_STOP` flag, explicit `approved=True`, and `BEGIN IMMEDIATE` atomic SQLite daily quota reservation.
-3. **Job Outcome Lifecycle (`growth_jobs`)**: Tracks (`PENDING_APPROVAL -> SCHEDULED -> PUBLISHED | AMBIGUOUS_MANUAL_CHECK | FAILED | DEAD_LETTER`) plus pure read-only reporting (`generate_daily_report()`).
+1. The registry stores a readiness label for each project and platform. It has 16 default platform records. The setter accepts any recognized state, so the five labels describe a suggested progression.
+2. Scheduling checks the emergency flag, requires `PRODUCTION_READY` and `approved=True`, then reserves quota. The flag blocks new scheduling attempts that observe it.
+3. A successful call inserts a local `SCHEDULED` row. Reconciliation stores a caller-supplied ID as `PUBLISHED` or marks a missing ID as `AMBIGUOUS_MANUAL_CHECK`. The registry makes no remote publishing or verification request.
 
 ## Worked concurrent race calculation (`BEGIN IMMEDIATE`)
 
@@ -35,7 +35,7 @@ SQLite BEGIN IMMEDIATE : Exclusive write lock acquired serially:
 
 And look at timeout recovery in `reconcile_ambiguous_timeout(project_id, job_id, remote_post_id)`:
 - If `remote_post_id` is non-empty, `status` promotes cleanly to `"PUBLISHED"`.
-- If `remote_post_id == ""` (HTTP timeout before receiving a post ID), the post *may* have already been accepted remotely — transitioning to `"AMBIGUOUS_MANUAL_CHECK"` forbids blind automatic retry until a human operator confirms.
+- If `remote_post_id == ""` (HTTP timeout before receiving a post ID), the post *may* have already been accepted remotely — transitioning to `"AMBIGUOUS_MANUAL_CHECK"` signals the need for manual verification before retrying.
 
 ## Contrastive pair: unavailable metrics vs zero metrics
 

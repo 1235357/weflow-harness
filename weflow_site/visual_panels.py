@@ -22,17 +22,17 @@ _MEASURER = FontMetricMeasurer()
 
 CHAPTER_PANEL_SPECS: dict[str, dict] = {
     "ch01": {
-        "title": "Decoupled 3-tier execution and zero-downtime failover",
-        "legend": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: automatic standby failover on timeout. Pill H links shared PowerContext scope across panels.",
+        "title": "Decoupled 3-tier execution and model failover",
+        "legend": "Solid arrows: primary request path across Edge, Hub, and Control Plane. Dashed lines: try the next eligible tier after an error. Pill H links shared PowerContext scope across panels.",
         "panels": [
             {
                 "key": "runtime",
                 "title": "A. Primary Runtime",
                 "nodes": [
-                    {"id": "edge", "label": "1. Thin Edge Client", "sub": ["edge_heartbeat.py", "RAM under 1 MB"], "tone": "emerald", "badge": ""},
+                    {"id": "edge", "label": "1. Thin Edge Client", "sub": ["edge_heartbeat.py", "Optional memory trim"], "tone": "emerald", "badge": ""},
                     {"id": "hub", "label": "H. PowerContext Hub", "sub": ["Scoped artifact ledger", "Single-winner lock"], "tone": "cobalt", "badge": "H"},
-                    {"id": "ctrl", "label": "3. MCP Control", "sub": ["34 tools: 11RO / 23RW", "Pre-prune allowlist"], "tone": "cobalt", "badge": ""},
-                    {"id": "pri", "label": "4. Primary 262K Tier", "sub": ["Vision + long context", "Zero idle GPU waste"], "tone": "slate", "badge": ""},
+                    {"id": "ctrl", "label": "3. MCP Control", "sub": ["11 read-only of 34", "Pre-prune allowlist"], "tone": "cobalt", "badge": ""},
+                    {"id": "pri", "label": "4. First model tier", "sub": ["Check context size", "Check circuit state"], "tone": "slate", "badge": ""},
                 ],
                 "edges": [
                     {"id": "e1", "from": "edge", "to": "hub", "label": "Scoped event", "dashed": False},
@@ -45,8 +45,8 @@ CHAPTER_PANEL_SPECS: dict[str, dict] = {
                 "title": "B. Standby Failover",
                 "pills": [{"id": "hub_ref", "ref": "hub", "label": "H. PowerContext Hub"}],
                 "nodes": [
-                    {"id": "brk", "label": "Circuit Breaker", "sub": ["Catches 262K timeouts", "Halts retries early"], "tone": "danger", "badge": ""},
-                    {"id": "bk", "label": "Standby 262K Node", "sub": ["Hot failover inference", "Preserves 262K window"], "tone": "warm", "badge": ""},
+                    {"id": "brk", "label": "Circuit Breaker", "sub": ["Tracks call failures", "Halts retries early"], "tone": "danger", "badge": ""},
+                    {"id": "bk", "label": "Next eligible tier", "sub": ["Try another model", "Check window again"], "tone": "warm", "badge": ""},
                 ],
                 "edges": [
                     {"id": "e4", "from": "hub_ref", "to": "brk", "label": "Timeout trip", "dashed": True},
@@ -57,7 +57,7 @@ CHAPTER_PANEL_SPECS: dict[str, dict] = {
     },
     "ch02": {
         "title": "Two-way scope isolation and dual-floor abstention",
-        "legend": "Solid arrows: RBAC pre-filtering before scoring. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
+        "legend": "Solid arrows: intersect up to 40 global FTS matches with authorized IDs before rank fusion. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
         "panels": [
             {
                 "key": "scope",
@@ -65,7 +65,7 @@ CHAPTER_PANEL_SPECS: dict[str, dict] = {
                 "nodes": [
                     {"id": "role", "label": "1. Role Resolver", "sub": ["client / sales / dev", "Unknown fails closed"], "tone": "cobalt", "badge": ""},
                     {"id": "acl", "label": "2. Scope & Provenance", "sub": ["Holds isolated scopes", "user_fact beats AI"], "tone": "warm", "badge": "S"},
-                    {"id": "fts", "label": "3. Hybrid Score Matrix", "sub": ["CJK bigram BM25 + L2", "RRF weighted merge"], "tone": "cobalt", "badge": ""},
+                    {"id": "fts", "label": "3. Hybrid Score Matrix", "sub": ["FTS cap: 40 matches", "RRF weighted merge"], "tone": "cobalt", "badge": ""},
                 ],
                 "edges": [
                     {"id": "e1", "from": "role", "to": "acl", "label": "Allowed domains", "dashed": False},
@@ -120,14 +120,14 @@ CHAPTER_PANEL_SPECS: dict[str, dict] = {
         ],
     },
     "ch04": {
-        "title": "MCP readOnlyHint enforcement before early returns",
+        "title": "MCP tool filtering before early returns",
         "legend": "Solid arrows: filter read-only tools BEFORE checking threshold<=20 and BEFORE Agent synthesis. Dashed arrows: echo rejection without retry storms.",
         "panels": [
             {
                 "key": "prune",
                 "title": "A. Pre-Early-Return Fix",
                 "nodes": [
-                    {"id": "reg", "label": "1. readOnlyHint Audit", "sub": ["11 RO | 23 write tools", "Unlisted fails closed"], "tone": "cobalt", "badge": "M"},
+                    {"id": "reg", "label": "1. readOnlyHint Audit", "sub": ["11 read-only of 34", "Unlisted fails closed"], "tone": "cobalt", "badge": "M"},
                     {"id": "flt", "label": "2. Filter BEFORE <=20", "sub": ["Drops write tools 1st", "Neutralizes pool trap"], "tone": "emerald", "badge": ""},
                     {"id": "rle", "label": "3. Role Prefix Match", "sub": ["Keeps CORE + ROLES", "Caps prompt bloat"], "tone": "cobalt", "badge": ""},
                 ],

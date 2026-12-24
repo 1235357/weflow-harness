@@ -8,20 +8,19 @@ panel_slug: ch02
 
 # Scope before score in RBAC hybrid recall
 
-A cosine similarity score of `0.81` between a customer query and an internal pricing note proves geometric closeness, not authorization or factual support. When `WeFlowRBACHybridRAG` indexes both public catalogs and internal cost tiers in one SQLite store, running `MATCH` or dense vector comparison across the full table risks leaking restricted rows whenever a high-scoring private chunk slips through.
-
-**Learning goal.** *Discrimination model:* given a `(caller_role, scope_id, provenance, query)` request, determine which domains are permitted, whether lower provenance overwrites are rejected (`user_fact > verified_system > ai_candidate`), and whether top retrieval scores trigger abstention. *Connection model:* predict how shifting between vector-active and lexical-only modes or swapping a caller role changes candidate eligibility before ranking ever starts.
+A client asks a question that matches an internal price sheet and a public guide. A retrieval system must exclude the price sheet. It can still miss the public answer if the search engine limits the match list too early.
 
 {{FIGURE:ch02}}
 
-## Two-way scope isolation vs RBAC role domain filtering
+## Where the two retrieval paths apply access rules
 
-`WeFlow-Harness` separates two distinct authorization layers that beginners frequently confuse:
+`HybridRAGStore.retrieve()` in `weflow/rag/engine.py` rejects unknown roles. It builds a set of IDs by role and optional project, then computes vector similarity only for those rows. A separate FTS5 query takes up to 40 matches across the entire index. Only matches in the authorized set enter the lexical ranking. The score combines SQLite BM25 with a token-overlap bonus.
 
-1. **`WeFlowRBACHybridRAG` (`weflow/rag/rbac_hybrid_rag.py`) & `HybridRAGStore` (`weflow/rag/engine.py`)**: Map normalized caller roles (`client`, `welcoming`, `sales`, `dev`) onto allowed storage domains (`public_client`, `welcoming_showcase`, `private_company`, `internal_dev`). Filtering happens in the SQL `WHERE domain IN (...)` clause **before** `bm25(chunks_fts)` ranking runs. Any unrecognized caller role fails closed in `HybridRAGStore.retrieve()`.
-2. **`PowerContextEngine._resolve_scopes` (`weflow/power_context/engine.py`)**: Enforces symmetric two-way isolation on named scopes registered with `enterprise_access: false, isolated: true`. Enterprise callers with omitted or `org:*` scope strip isolated personal scopes fail-closed; conversely, an isolated personal caller scope strips enterprise scopes so private notes cannot pollute organizational briefings.
+In a local lexical-only example, 39 internal rows and one public row shared one search term. The client received the public row. With 40 internal rows inserted before that row, the client received `no_authorized_chunks_matched`. The FTS query has no explicit ordering, so the exact rows can vary. The example shows how an allowed result can disappear without exposing a private record.
 
-Crucially, [Anyscale's RAG pipeline documentation](https://docs.anyscale.com/rag) emphasizes separating retrieval ranking from application-level correctness guarantees: filtering candidate scope precedes score ordering.
+`WeFlowRBACHybridRAG.retrieve()` in `weflow/rag/rbac_hybrid_rag.py` instead applies the domain condition in the FTS query before its limit. An unknown role defaults to `public_client`. Both paths are distinct from the isolated workspace checks in `PowerContextEngine._resolve_scopes`.
+
+The browser lab filters sample rows and approximates lexical scores with token overlap. Use the Python implementation to investigate SQLite ranking or the 40-match limit.
 
 ## Worked hybrid scoring and dual-floor calculation
 
@@ -42,7 +41,7 @@ Work an explicit synthetic comparison on two eligible `public_client` chunks for
 | Provenance multiplier (`1 + 0.04*rank`) | `1 + 0.12 = 1.12` | `1 + 0.04 = 1.04` |
 | Weighted RRF score | `0.03642` (Wins Rank 1) | `0.03382` |
 
-Both chunks beat the vector-active abstention threshold (`topVec = 0.72 >= 0.64`, `topBm25 = 5.20 >= 4.5`). Now contrast what happens if both drop below BOTH floors (`topVec = 0.51 < 0.64` **AND** `topBm25 = 3.10 < 4.5`): `HybridRAGStore.grounded_answer()` refuses to answer at `0` LLM tokens (`ABSTAIN`), and in lexical-only mode (`vectors off`), it abstains whenever `topBm25 < 0.35`.
+The gate checks the best score for each signal across eligible candidates. Here the best cosine is 0.72 and the best lexical score is 5.20. With vectors active, the gate abstains when both fall below the defaults of 0.64 and 4.5. With vectors disabled the lexical floor is 0.35. An empty candidate set also triggers abstention.
 
 ## Guardrail checks and provenance locking (`DEFAULT_RULES`)
 
@@ -52,18 +51,6 @@ Even after retrieval selects eligible chunks, `validate_output` (`weflow/rag/rba
 - Numeric currency strings are compared against cited evidence chunks (`HC_UNGROUNDED_NUMBER`).
 
 And during ingestion, `fact_key` enforces monotonic provenance: attempting to overwrite a `user_fact` (`rank = 3`) with an `ai_candidate` (`rank = 1`) returns `{"inserted": 0, "rejected_provenance": True}`.
-
-## Contrastive pair: client role vs unknown role with an isolated scope
-
-- **Positive Case (`caller_role="sales"`, `scope="project:showcase"`):** Permits `("public_client", "welcoming_showcase", "private_company")`; excludes `internal_dev` and any `isolated=True` personal scopes.
-- **Negative Counterexample (`caller_role="guest"`, unknown role in `HybridRAGStore`):** Instead of guessing `"client"`, `HybridRAGStore.retrieve()` fails closed and raises `PermissionError` rather than silently downgrading permissions.
-
-## Coursework synthesis: MSCS retrieval geometry and database isolation
-
-*Author engineering synthesis (course materials do not implement `WeFlow-Harness`):*
-
-- **CS 461 (`Large Language Models`):** L2-normalized vector dot products equal cosine similarity on unit hyperspheres, which measures directional alignment rather than calibrated truth probability; applying softmax or RRF cannot rescue missing evidence, necessitating an explicit calibrated abstention gate (`0.64` / `4.5`).
-- **CS 310 (`Scalable Software Architectures`):** Enforcing `domain IN (...)` inside SQLite FTS5 SQL joins uses index predicates as an authorization perimeter before ranking computation begins.
 
 {{NOTES_BRIDGE}}
 

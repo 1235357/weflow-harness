@@ -14,7 +14,7 @@ UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 CHAPTER_SUMMARIES: dict[str, str] = {
     "01": "Three-tier edge, hub, and control-plane boundaries, lazy startup footprint, and standby gateway failover.",
-    "02": "SQL pre-filtered role access, two-way scope isolation, hybrid ranking, and zero-token abstention floors.",
+    "02": "Role-based candidate selection, two-way scope isolation, hybrid ranking, and zero-token abstention floors.",
     "03": "Exact-token privacy filters, append-only SQLite WAL history, and prefix-stable context compaction.",
     "04": "Fail-closed read-only tool registries, pre-early-return tool pruning, and telemetry scrubbing.",
     "05": "Five-stage platform readiness, atomic SQLite daily quotas, kill-switch halts, and honest N/A reporting.",

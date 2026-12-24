@@ -86,7 +86,7 @@ def render_home_html(
     <section class="hero-card">
       <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Browser-Runnable Safety Sandbox</p>
       <h1>How WeFlow keeps private chats out of team AI answers</h1>
-      <p class="hero-lead">When an assistant searches workplace chats and calls external tools, one leaked scope or unpruned write tool can expose private messages or trigger unintended actions. Test all five live safety checks below&mdash;switch caller identities, run SQL pre-filtered retrieval, inspect prefix-stable memory compaction, verify read-only MCP tool pruning, and trip the fail-closed approval gate against the exact Python test fixtures.</p>
+      <p class="hero-lead">When an assistant searches workplace chats and calls external tools, one leaked scope or unpruned write tool can expose private messages or trigger unintended actions. Switch caller roles, inspect retrieval and memory, filter the tool list and try scheduling without approval. Five JavaScript simulations use examples exported from Python. The lab runs locally in your browser without accessing chats or publishing posts.</p>
       <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
         <a class="primary-link" href="#demo">Try 5-Stage Sandbox</a>
@@ -115,13 +115,13 @@ def render_home_html(
       <div class="section-head">
         <h2>Interactive Architecture Figures &amp; Source Diagrams</h2>
       </div>
-      <p class="section-lead">Explore how capture boundaries, SQLite storage, read-only MCP enforcement, and fail-closed approval locks connect end to end.</p>
+      <p class="section-lead">Explore how capture boundaries, SQLite storage, MCP tool selection, and fail-closed approval locks connect end to end.</p>
       <div class="cards-grid">
         <article class="card-tile">
           <div>
             <div class="card-kicker">Interactive System Graph</div>
             <h3>Decoupled Harness Architecture</h3>
-            <p>Trace live module boundaries across thin client capture, PowerContext Hub, SQL RBAC hybrid RAG, lossless ledger, and tool pruner.</p>
+            <p>Trace module boundaries across thin client capture, PowerContext Hub, SQL RBAC hybrid RAG, lossless ledger, and tool pruner.</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/weflow-architecture.archify.html">Open Archify viewer</a>

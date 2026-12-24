@@ -1,28 +1,28 @@
 [
   {
-    "file": "ch02-panel-1-b5b9dc1e7b-3401152e64.svg",
+    "file": "ch02-panel-1-da46dd6a7c-5b9fd9b766.svg",
     "slug": "ch02",
     "panel_index": 1,
-    "source_digest": "5128820adf60a157176f423daf1f7cd0a05397d1a76e0df01c99cf1ba32b417c",
-    "layout_digest": "b5b9dc1e7b3576a6f28c5c84fa58ab3ad52c18e440b7eb6a6dc338b814da1a64",
-    "svg_sha256": "3401152e646d3bd12f56aaf1fed4405e7beb5927266f00df8bc488620066d74f",
+    "source_digest": "87cb7ca407a1c45f64fca5b26f274f8b1525f8d28ed2a2783faa14a656ddaa22",
+    "layout_digest": "da46dd6a7cbbfa78f8705ef60c765f02438ca5e0ef08542a6a0967969e59921a",
+    "svg_sha256": "5b9fd9b7663c01704415af08fd83257699225dbebea7085d1265868362f4cff7",
     "width": 360,
-    "height": 642,
+    "height": 664,
     "panel_height": 524,
-    "export_context": "Solid arrows: RBAC pre-filtering before scoring. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
+    "export_context": "Solid arrows: intersect up to 40 global FTS matches with authorized IDs before rank fusion. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
     "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   },
   {
-    "file": "ch02-panel-2-d914b101b3-0607593159.svg",
+    "file": "ch02-panel-2-d914b101b3-e3426c5f9a.svg",
     "slug": "ch02",
     "panel_index": 2,
-    "source_digest": "5128820adf60a157176f423daf1f7cd0a05397d1a76e0df01c99cf1ba32b417c",
+    "source_digest": "87cb7ca407a1c45f64fca5b26f274f8b1525f8d28ed2a2783faa14a656ddaa22",
     "layout_digest": "d914b101b3b58b494cf0b9db299a99d01f8385637d109368e5fd4a353a5acb08",
-    "svg_sha256": "06075931593c3e7daab67d7a3d7cdd96c184146789d3983a8f06bec377fb4c99",
+    "svg_sha256": "e3426c5f9a5a805e9fb7266c7253ff4e37b2e9e3150760509a031a449e056e5a",
     "width": 360,
-    "height": 594,
+    "height": 616,
     "panel_height": 476,
-    "export_context": "Solid arrows: RBAC pre-filtering before scoring. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
+    "export_context": "Solid arrows: intersect up to 40 global FTS matches with authorized IDs before rank fusion. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
     "style_digest": "356fb34d42bfc9ace2cf95f6c972f5a48cb011c68b0106ea6745019e600854e7"
   }
 ]
