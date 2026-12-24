@@ -111,8 +111,9 @@ body {
 }
 
 .embedded-lab .lab-header,
-.embedded-lab .lab-footer {
-  display: none;
+.embedded-lab .lab-footer,
+.embedded-lab #computation-notebook {
+  display: none !important;
 }
 
 /* Unified Portfolio Ecosystem Masthead */
@@ -206,6 +207,33 @@ body {
   font-weight: 560;
 }
 
+@media (max-width: 600px) {
+  .progress-strip {
+    padding: 8px 12px;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .stage-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .stage-pill {
+    padding: 7px 10px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .stage-pill:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 560px) {
   .lab-header-inner {
     min-height: 3.5rem;
@@ -253,8 +281,12 @@ body {
 }
 
 .embedded-lab .lab-shell {
-  padding-top: 14px;
-  padding-bottom: 24px;
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+
+.embedded-lab .stage-card {
+  margin-bottom: 0;
 }
 
 .lab-title {
@@ -759,6 +791,33 @@ th {
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .progress-strip {
+    padding: 8px 12px;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .stage-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .stage-pill {
+    padding: 7px 10px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .stage-pill:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 560px) {

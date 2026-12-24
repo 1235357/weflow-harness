@@ -179,15 +179,53 @@ def render_home_html(
   <script>
     (function () {{
       var stage = document.getElementById("demo-stage");
+      var iframe = document.getElementById("lab-iframe");
       var expandBtn = document.getElementById("expand-lab-btn");
       var collapseBtn = document.getElementById("collapse-lab-btn");
       if (!stage || !expandBtn || !collapseBtn) return;
+
+      function applyEmbeddedHeight(h) {{
+        if (!iframe || stage.classList.contains("is-expanded")) return;
+        var num = Number(h);
+        if (Number.isFinite(num) && num >= 360 && num <= 4000) {{
+          iframe.style.height = Math.ceil(num) + "px";
+        }}
+      }}
+
+      function measureSameOriginIframe() {{
+        if (!iframe || stage.classList.contains("is-expanded")) return;
+        try {{
+          var doc = iframe.contentDocument;
+          if (!doc) return;
+          var shell = doc.querySelector(".lab-shell");
+          var h = shell ? shell.getBoundingClientRect().bottom + 12 : doc.documentElement.scrollHeight;
+          applyEmbeddedHeight(h);
+        }} catch (_) {{}}
+      }}
+
+      window.addEventListener("message", function (ev) {{
+        if (ev.origin !== window.location.origin) return;
+        if (ev.data && ev.data.type === "weflow-lab-height") {{
+          applyEmbeddedHeight(ev.data.height);
+        }}
+      }});
+
+      if (iframe) {{
+        iframe.addEventListener("load", function () {{
+          measureSameOriginIframe();
+          setTimeout(measureSameOriginIframe, 250);
+        }});
+        window.addEventListener("resize", measureSameOriginIframe);
+      }}
 
       function setExpanded(on) {{
         stage.classList.toggle("is-expanded", on);
         document.body.classList.toggle("demo-scroll-locked", on);
         expandBtn.setAttribute("aria-expanded", on ? "true" : "false");
         expandBtn.textContent = on ? "Collapse lab" : "Expand lab";
+        if (!on) {{
+          setTimeout(measureSameOriginIframe, 60);
+        }}
       }}
 
       expandBtn.addEventListener("click", function () {{
