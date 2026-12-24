@@ -220,8 +220,8 @@ function runArchifyWithStubs(html) {
           {
             type: 1,
             selectorText: '[data-theme="light"]',
-            cssText: '[data-theme="light"] { --bg: #fafaf8; --text: #121417; }',
-            style: { cssText: "--bg: #fafaf8; --text: #121417;" },
+            cssText: '[data-theme="light"] { --bg: #fbfaf8; --text: #181715; }',
+            style: { cssText: "--bg: #fbfaf8; --text: #181715;" },
           },
         ],
       },
@@ -293,9 +293,9 @@ function runArchifyWithStubs(html) {
     matchMedia: () => ({ matches: true, addEventListener() {}, addListener() {} }),
     getComputedStyle: () => ({
       getPropertyValue(prop) {
-        if (prop === "--bg") return "#fafaf8";
-        if (prop === "--text") return "#121417";
-        return "#fdfdfb";
+        if (prop === "--bg") return "#fbfaf8";
+        if (prop === "--text") return "#181715";
+        return "#fffefa";
       },
     }),
     requestAnimationFrame() {
@@ -362,12 +362,12 @@ test("Static site and Lab CSS enforce Sunlit Paper 2.0 tokens, typography, >=16p
 
   for (const css of [siteCss, labCss]) {
     assert.match(css, /color-scheme:\s*light/);
-    assert.match(css, /--paper:\s*#fafaf8/);
-    assert.match(css, /--panel:\s*#fdfdfb/);
-    assert.match(css, /--surface:\s*#f3f3ef/);
-    assert.match(css, /--ink:\s*#121417/);
+    assert.match(css, /--paper:\s*#fbfaf8/);
+    assert.match(css, /--panel:\s*#fffefa/);
+    assert.match(css, /--surface:\s*#f5f4f1/);
+    assert.match(css, /--ink:\s*#181715/);
     assert.match(css, /--accent:\s*#002fa7/);
-    assert.match(css, /--line:\s*#d5d5ce/);
+    assert.match(css, /--line:\s*#c7c4c0/);
     assert.match(css, /--ease-out:\s*cubic-bezier\(0\.23,\s*1,\s*0\.32,\s*1\)/);
     assert.match(css, /min-height:\s*44px/);
     assert.match(css, /scale\(0\.97\)/);
@@ -389,7 +389,7 @@ test("Static site and Lab CSS enforce Sunlit Paper 2.0 tokens, typography, >=16p
   assert.match(siteCss, /\.flow-panel\s*\{\s*border:\s*0;/);
 
   assert.match(labHtml, /<meta name="color-scheme" content="light">/);
-  assert.match(labHtml, /<meta name="theme-color" content="#fafaf8">/);
+  assert.match(labHtml, /<meta name="theme-color" content="#fbfaf8">/);
   assert.match(labHtml, /https:\/\/1235357\.github\.io\//);
   assert.match(labHtml, /https:\/\/1235357\.github\.io\/projects\/weflow-harness\.html/);
   assert.match(labHtml, /<head>[\s\S]*?<script src="lab-presentation\.js"><\/script>[\s\S]*?<\/head>/);
@@ -400,7 +400,7 @@ test("Archify HTML explorers stay Sunlit Paper 2.0 light with ecosystem bar unde
   for (const fname of ["weflow-architecture.archify.html", "growth-dispatch.archify.html"]) {
     const html = fs.readFileSync(path.join(SITE_ROOT, "figures", fname), "utf8");
     assert.match(html, /<meta name="color-scheme" content="light">/);
-    assert.match(html, /<meta name="theme-color" content="#fafaf8">/);
+    assert.match(html, /<meta name="theme-color" content="#fbfaf8">/);
     assert.match(html, /id="site-light-policy"/);
     assert.match(html, /class="sp-ecosystem-bar"/);
     assert.match(html, /https:\/\/1235357\.github\.io\//);
@@ -417,7 +417,7 @@ test("Archify HTML explorers stay Sunlit Paper 2.0 light with ecosystem bar unde
 
     const serialized = win.Archify._testSerializeSvg(1, { theme: "dark", autoTheme: true });
     const exportedSvg = serialized.svgString;
-    assert.match(exportedSvg, /#fafaf8/);
+    assert.match(exportedSvg, /#fbfaf8/);
     assert.match(exportedSvg, /data-theme="light"/);
     assert.equal(exportedSvg.includes("prefers-color-scheme: dark"), false);
   }
