@@ -975,3 +975,21 @@ summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .stage-pill { font-size: 16px; padding: 0; }
   .stage-badge { display: none; }
 }
+
+
+#stage-switcher, .notebook-grid article { scroll-margin-top: .85rem; }
+.stage-context { display: flex; align-items: center; justify-content: space-between; gap: 0 1rem; flex-wrap: wrap; margin: 0 0 1.3rem; }
+.stage-context a, .stage-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.45;
+  color: var(--accent);
+  font-size: 1rem;
+  text-underline-offset: .2em;
+}
+.stage-context a:focus-visible, .stage-return:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.embedded-lab .stage-context { display: none; }

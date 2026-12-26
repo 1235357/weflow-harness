@@ -71,4 +71,4 @@ Notice one subtle consequence across the full `34`-tool `WeFlowMCPServer` catalo
 | `34` MCP tools (`11` RO / `23` other) & input immutability | `tests/test_v620_agent_first_mcp_scheduler.py` & `test_v630` | External closed-source LLM clients respecting `readOnlyHint` hints unassisted |
 | Pre-early-return pruner & `is_verbatim_echo` + CRM scrubber | Unit tests in `test_v620_agent_first_mcp_scheduler.py` | Live third-party webhook retries on external enterprise CRM servers |
 
-[<- Previous: Chapter 03](03-lossless-context-ledger-and-compaction.html) · [Inspect MCP Pruning in Lab ->](lab/index.html#notebook-mcp) · [Continue to Chapter 05 ->](05-atomic-quotas-killswitch-and-honest-telemetry.html)
+[<- Previous: Chapter 03](03-lossless-context-ledger-and-compaction.html) · [Change the approved tools →](lab/index.html?stage=tools#stage-switcher) · [Continue to Chapter 05 ->](05-atomic-quotas-killswitch-and-honest-telemetry.html)

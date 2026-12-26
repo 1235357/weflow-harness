@@ -65,4 +65,4 @@ And if a session has `10` turns with `tail_keep=12` (`len <= tail_keep`), zero c
 | Lossless SQLite WAL + JSONL & privacy isolation | `tests/test_v630_context_ledger_and_growth_engine.py` | Multi-gigabyte archive rotation performance across years of traffic |
 | Segment compaction (`[20..100]`, `tail_keep`) | `tests/test_v610_multimodal_memory_transport.py` | Measured vLLM prefix cache hit speedup on live GPU clusters |
 
-[<- Previous: Chapter 02](02-two-way-scope-isolation-and-rbac-rag.html) · [Inspect Compaction in Lab ->](lab/index.html#notebook-ledger) · [Continue to Chapter 04 ->](04-mcp-readonly-and-pre-prune-gates.html)
+[<- Previous: Chapter 02](02-two-way-scope-isolation-and-rbac-rag.html) · [Compare short and long updates →](lab/index.html?stage=memory#stage-switcher) · [Continue to Chapter 04 ->](04-mcp-readonly-and-pre-prune-gates.html)

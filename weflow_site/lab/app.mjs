@@ -21,8 +21,34 @@ const STAGE_NOTES = [
   ["blog-weflow-05-evidence-and-completion", "Why a scheduled post needs a receipt"],
 ];
 
+// The URL names one view. Messages, searches and simulated actions stay in memory.
+const STAGE_ROUTES = [
+  ["chats", "scope", "01-decoupled-harness-topology", "Which chat can read the note?"],
+  ["search", "retrieval", "02-two-way-scope-isolation-and-rbac-rag", "Who can find the cost sheet?"],
+  ["memory", "ledger", "03-lossless-context-ledger-and-compaction", "What survives a long update?"],
+  ["tools", "mcp", "04-mcp-readonly-and-pre-prune-gates", "Which tools can a reader use?"],
+  ["send", "growth", "05-atomic-quotas-killswitch-and-honest-telemetry", "Did the post go through?"],
+];
+
+function initialStage() {
+  const url = new URL(window.location.href);
+  const name = url.searchParams.get("stage");
+  const stage = STAGE_ROUTES.findIndex(([key, ref]) =>
+    name ? key === name : url.hash === `#notebook-${ref}`
+  );
+  return Math.max(0, stage);
+}
+
+function rememberStage() {
+  if (window.self !== window.top) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set("stage", STAGE_ROUTES[currentStage][0]);
+  url.hash = "stage-switcher";
+  window.history.replaceState(window.history.state, "", url);
+}
+
 let fixtures = null;
-let currentStage = 0;
+let currentStage = initialStage();
 let growthState = null;
 
 const state = {
@@ -56,6 +82,12 @@ function esc(value) {
 }
 
 function updateProgressChrome() {
+  const [, ref, chapter, topic] = STAGE_ROUTES[currentStage];
+  document.title = `WeFlow Lab · ${topic}`;
+  const chapterLink = document.getElementById("stage-chapter");
+  chapterLink.href = `../${chapter}.html`;
+  chapterLink.textContent = `Read chapter ${currentStage + 1} · ${STAGE_LABELS[currentStage]}`;
+  document.getElementById("stage-reference").href = `#notebook-${ref}`;
   const prog = document.getElementById("lab-progress");
   const label = document.getElementById("progress-label");
   if (prog) {
@@ -694,6 +726,7 @@ function renderGrowthStage(root, lastAction = null) {
     ensureGrowthState();
     renderGrowthStage(root, { ok: true, message: "The sample account has two slots available again." });
   });
+  addReadingLink(root);
 }
 
 function renderNotebookReceipts() {
@@ -728,7 +761,11 @@ function renderCurrentStage() {
   else if (currentStage === 1) renderRagStage(root);
   else if (currentStage === 2) renderLedgerStage(root);
   else if (currentStage === 3) renderMcpStage(root);
-  else renderGrowthStage(root);
+  else return renderGrowthStage(root);
+  addReadingLink(root);
+}
+
+function addReadingLink(root) {
   const [slug, label] = STAGE_NOTES[currentStage];
   const link = document.createElement("a");
   link.href = `https://1235357.github.io/agent-delivery-handbook/notes/${slug}.html`;
@@ -761,10 +798,19 @@ async function init() {
       btn.addEventListener("click", () => {
         currentStage = Number(btn.dataset.stage) || 0;
         renderCurrentStage();
+        rememberStage();
       });
     });
     renderNotebookReceipts();
     renderCurrentStage();
+    // The saved examples move down when the live panel finishes loading.
+    const hash = window.location.hash;
+    if (hash === "#stage-switcher" && (!document.activeElement || document.activeElement === document.body)) {
+      tabs[currentStage].focus({ preventScroll: true });
+    }
+    if (hash === "#stage-switcher" || /^#notebook-(scope|retrieval|ledger|mcp|growth|receipts)$/.test(hash)) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+    }
   } catch (err) {
     if (statusEl) {
       statusEl.textContent = "Sample data unavailable.";

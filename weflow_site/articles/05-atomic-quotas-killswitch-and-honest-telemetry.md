@@ -57,4 +57,4 @@ And look at timeout recovery in `reconcile_ambiguous_timeout(project_id, job_id,
 | 5-thread `BEGIN IMMEDIATE` quota atomicity & `"N/A"` report | `test_growth_registry_atomic_quota_kill_switch_and_honest_na` (`tests/test_v630`) | Multi-host distributed DB lock contention beyond single SQLite WAL file |
 | Readiness FSM + Kill-Switch + Ambiguous Reconciliation | Verified Python unit tests + interactive [growth-dispatch.archify.html](figures/growth-dispatch.archify.html) | Live OAuth rate limits across external social platform APIs |
 
-[<- Previous: Chapter 04](04-mcp-readonly-and-pre-prune-gates.html) · [Simulate Quotas in Lab ->](lab/index.html#notebook-growth) · [Continue to Chapter 06 ->](06-zero-token-gates-egm-and-ci-verification.html)
+[<- Previous: Chapter 04](04-mcp-readonly-and-pre-prune-gates.html) · [Try a post with no receipt →](lab/index.html?stage=send#stage-switcher) · [Continue to Chapter 06 ->](06-zero-token-gates-egm-and-ci-verification.html)

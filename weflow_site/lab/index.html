@@ -43,7 +43,7 @@
       <span class="status-text" id="fixture-status">Loading sample messages…</span>
     </div>
 
-    <div class="stage-pills" role="tablist" aria-label="Interactive harness stages">
+    <div id="stage-switcher" class="stage-pills" role="tablist" aria-label="Interactive harness stages">
       <button type="button" class="stage-pill" role="tab" data-stage="0" aria-selected="true" id="stage-tab-0" aria-controls="stage-viewport" title="01 Caller Scope" tabindex="0">Chats</button>
       <button type="button" class="stage-pill" role="tab" data-stage="1" aria-selected="false" id="stage-tab-1" aria-controls="stage-viewport" title="02 SQL Pre-Filter RAG" tabindex="-1">Search</button>
       <button type="button" class="stage-pill" role="tab" data-stage="2" aria-selected="false" id="stage-tab-2" aria-controls="stage-viewport" title="03 Context Ledger" tabindex="-1">Memory</button>
@@ -59,6 +59,11 @@
       <p class="hint">Loading the three sample notes…</p>
     </section>
 
+    <nav class="stage-context" aria-label="Related to this example">
+      <a id="stage-chapter" href="../01-decoupled-harness-topology.html" target="_top">Read chapter 1</a>
+      <a id="stage-reference" href="#notebook-scope">Check the saved Python result ↓</a>
+    </nav>
+
     <section id="computation-notebook" aria-label="Computation Notebook">
       <div class="notebook-section">
         <h2>How the examples compare with Python</h2>
@@ -67,22 +72,27 @@
           <article class="stage-card" id="notebook-scope">
             <h3>1. Which chats were visible?</h3>
             <p class="hint" id="nb-scope-summary">Checking ASCII + SHA-256 private token boundaries...</p>
+            <a class="stage-return" href="?stage=chats#stage-switcher">Open Chats with sample data ↑</a>
           </article>
           <article class="stage-card" id="notebook-retrieval">
             <h3>2. Which search stopped early?</h3>
             <p class="hint" id="nb-retrieval-summary">Checking SQL domain filters, RRF, and 0-token abstention...</p>
+            <a class="stage-return" href="?stage=search#stage-switcher">Open Search with sample data ↑</a>
           </article>
           <article class="stage-card" id="notebook-ledger">
             <h3>3. Did the beginning change?</h3>
             <p class="hint" id="nb-ledger-summary">Checking 16-hex prefix hashes and scratchpad offloading...</p>
+            <a class="stage-return" href="?stage=memory#stage-switcher">Open Memory with sample data ↑</a>
           </article>
           <article class="stage-card" id="notebook-mcp">
             <h3>4. Which tools were available?</h3>
             <p class="hint" id="nb-mcp-summary">Checking readOnlyHint intersection before threshold=20...</p>
+            <a class="stage-return" href="?stage=tools#stage-switcher">Open Tools with sample data ↑</a>
           </article>
           <article class="stage-card" id="notebook-growth">
             <h3>5. Did the post go through?</h3>
             <p class="hint" id="nb-growth-summary">Checking 5-state readiness, quotas, and kill-switch...</p>
+            <a class="stage-return" href="?stage=send#stage-switcher">Open Send with sample data ↑</a>
           </article>
           <article class="stage-card" id="notebook-receipts">
             <h3>6. What did the test cover?</h3>

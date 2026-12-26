@@ -27,4 +27,4 @@ For example, a 400,000-token prompt exceeds a 262,144-token window. A second can
 
 {{NOTES_BRIDGE}}
 
-[Try this in the interactive Lab ->](lab/index.html) · [Continue to Chapter 02 ->](02-two-way-scope-isolation-and-rbac-rag.html)
+[Switch chats →](lab/index.html?stage=chats#stage-switcher) · [Continue to Chapter 02 ->](02-two-way-scope-isolation-and-rbac-rag.html)

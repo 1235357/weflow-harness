@@ -61,4 +61,4 @@ And during ingestion, `fact_key` enforces monotonic provenance: attempting to ov
 | RBAC role isolation & provenance lock | `tests/test_weflow_v44_phase_f.py` + `tests/test_v600_power_context.py` | Adversarial SQL/prompt injection inside uploaded binary PDFs |
 | RRF + `0.64`/`4.5` vs `0.35` abstention | `HybridRAGStore.retrieve` (`weflow/rag/engine.py`) + Node engine tests | Retrieval recall/MRR on unseen external financial corpora |
 
-[<- Previous: Chapter 01](01-decoupled-harness-topology.html) · [Try Retrieval in the Lab ->](lab/index.html#notebook-retrieval) · [Continue to Chapter 03 ->](03-lossless-context-ledger-and-compaction.html)
+[<- Previous: Chapter 01](01-decoupled-harness-topology.html) · [Try the cost sheet search →](lab/index.html?stage=search#stage-switcher) · [Continue to Chapter 03 ->](03-lossless-context-ledger-and-compaction.html)

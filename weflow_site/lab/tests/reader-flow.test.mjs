@@ -38,6 +38,7 @@ test("The five views work from sample data and preserve a reader's choices", asy
       querySelector(sel) { return elements.get(sel.slice(1)); },
       set innerHTML(text) {
         this.markup = text;
+        this.last = null;
         for (const [,name] of text.matchAll(/ id="([^"]+)"/g)) create(name).parent = this;
       },
       get innerHTML() { return this.markup; },
@@ -53,12 +54,22 @@ test("The five views work from sample data and preserve a reader's choices", asy
     tab.dataset.stage = String(i);
     return tab;
   });
+  const previousWindow = globalThis.window;
+  const fakeWindow = {
+    location: {href: "https://example.test/lab/index.html?stage=search#stage-switcher", hash: "#stage-switcher"},
+    history: { replaceState(_state, _title, url) { fakeWindow.location.href = url.href; } },
+  };
+  fakeWindow.self = fakeWindow.top = fakeWindow;
+  globalThis.window = fakeWindow;
+  get("stage-switcher").scrollIntoView = () => { fakeWindow.scrolled = true; };
   const previous = globalThis.document;
   const previousFetch = globalThis.fetch;
   t.after(() => {
     if (previous === undefined) delete globalThis.document;
     else globalThis.document = previous;
     globalThis.fetch = previousFetch;
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
   });
   globalThis.document = {
     getElementById: get, querySelectorAll: () => tabs,
@@ -71,12 +82,23 @@ test("The five views work from sample data and preserve a reader's choices", asy
   await import("../app.mjs");
   await new Promise(resolve => setImmediate(resolve));
   const panel = get("stage-viewport");
+  assert.equal(fakeWindow.scrolled, true);
+  assert.equal(document.activeElement, tabs[1]);
+  assert.equal(panel.attrs["aria-labelledby"], "stage-tab-1");
+  assert.match(panel.innerHTML, /Who can find the cost sheet/);
+  assert.equal(get("stage-reference").href, "#notebook-retrieval");
   const references = new Set();
   const visit = i => {
     tabs[i].click();
     assert.equal(panel.attrs["aria-labelledby"], tabs[i].id);
     assert.equal(tabs.filter(tab => tab.tabIndex === 0).length, 1);
     assert.equal(panel.last.target, "_top");
+    const address = new URL(fakeWindow.location.href);
+    assert.equal(address.search, "?stage=" + ["chats", "search", "memory", "tools", "send"][i]);
+    assert.equal(address.hash, "#stage-switcher");
+    assert.equal(get("stage-reference").href, "#notebook-" + ["scope", "retrieval", "ledger", "mcp", "growth"][i]);
+    const chapter = get("stage-chapter").href.replace(".html", ".md").replace("../", "../articles/");
+    assert.ok(source(chapter).includes("(lab/index.html" + address.search + address.hash + ")"));
     references.add(panel.last.href);
   };
   visit(0);
@@ -112,9 +134,22 @@ test("The five views work from sample data and preserve a reader's choices", asy
   get("growth-plat").fire("change");
   click("btn-growth-timeout");
   assert.match(panel.innerHTML, /No receipt/);
+  assert.match(panel.last.href, /blog-weflow-05-evidence-and-completion/);
   click("btn-growth-reset");
   assert.match(panel.innerHTML, /two slots available/);
   tabs[4].fire("keydown", "ArrowRight");
   assert.match(get("scope-summary").innerHTML, /groceries/);
   assert.equal(references.size, 5);
+  fakeWindow.location.href = "https://example.test/lab/index.html#notebook-ledger";
+  fakeWindow.location.hash = "#notebook-ledger";
+  get("notebook-ledger").scrollIntoView = () => { fakeWindow.scrolled = "ledger"; };
+  await import("../app.mjs?bookmark");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(panel.attrs["aria-labelledby"], "stage-tab-2");
+  assert.equal(fakeWindow.scrolled, "ledger");
+  fakeWindow.location.href = "https://example.test/lab/index.html?stage=missing";
+  fakeWindow.location.hash = "";
+  await import("../app.mjs?fallback");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(panel.attrs["aria-labelledby"], "stage-tab-0");
 });
