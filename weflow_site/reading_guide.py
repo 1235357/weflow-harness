@@ -5,6 +5,7 @@ from html import escape
 from typing import Any
 
 
+PROJECT_NOTICE = "Copyright 2026 Zhentong Ye, Yingda Yu & Spartina Technology"
 DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
 PORTFOLIO_HOME_URL = "https://1235357.github.io/"
 CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
@@ -81,15 +82,14 @@ def render_guide_html(
       <div class="site-signature">
         <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="../index.html">WeFlow Lab</a>
+        <a class="sig-lab" href="../index.html">WeFlow overview</a>
       </div>
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
         <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
-        <a href="../lab/index.html">5-Stage Lab</a>
+        <a href="../lab/index.html">Open lab</a>
         <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
         <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
-        <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
         <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Forest</span></button>
       </nav>
     </div>
@@ -100,7 +100,6 @@ def render_guide_html(
       <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Reading guide</p>
       <h1>Why did the assistant <em class="brush-accent">go quiet?<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
       <p class="hero-lead">A customer asks for the delivery date. The message is in the chat. Follow it from the first search to the reply the customer sees.</p>
-      <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
         <a class="primary-link" href="../01-decoupled-harness-topology.html">Start with the missing reply &rarr;</a>
         <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Read the case in Engineering Notes &nearr;</a>
@@ -128,13 +127,13 @@ def render_guide_html(
         <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes (11&ndash;20) &nearr;</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes</a>
           <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
           <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
         </div>
       </div>
       <div class="footer-meta">
-        <span>WeFlow-Harness v{version} &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span>WeFlow-Harness v{version} &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
         <span><a href="../SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="../index.html">WeFlow-Harness Lab Home</a></span>
       </div>
     </div>

@@ -1284,7 +1284,11 @@ summary {
   .site-nav a[href*="github.com/"], .site-nav a[href$="#universe"] { display: none; }
 }
 @media (max-width: 560px) {
-  .site-nav a[href="#demo"], .site-nav a[href*="agent-delivery-handbook"] { display: none; }
+  .site-nav a[href="#demo"], body:not(.showcase-home) .site-nav a[href*="agent-delivery-handbook"] { display: none; }
+  .showcase-home .site-nav { gap: .3rem; }
+  .showcase-home .site-nav a { min-height: 44px; font-size: 16px; }
+  .showcase-home .paper-variant-btn { min-width: 44px; min-height: 44px; margin: 0; padding: 0; justify-content: center; }
+  .showcase-home .paper-swatch-label { display: none; }
   .site-nav { width: 100%; justify-content: space-between; }
   .site-signature a { min-height: 44px; }
   .showcase-home .hero-card { margin-bottom: 10px; padding-bottom: 12px; }

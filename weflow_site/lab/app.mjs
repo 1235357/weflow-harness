@@ -82,11 +82,14 @@ function esc(value) {
 }
 
 function updateProgressChrome() {
-  const [, ref, chapter, topic] = STAGE_ROUTES[currentStage];
+  const [key, ref, chapter, topic] = STAGE_ROUTES[currentStage];
+  if (window.self !== window.top) {
+    window.parent.postMessage({ type: "weflow-lab-stage", key }, window.location.origin);
+  }
   document.title = `WeFlow Lab · ${topic}`;
   const chapterLink = document.getElementById("stage-chapter");
   chapterLink.href = `../${chapter}.html`;
-  chapterLink.textContent = `Read chapter ${currentStage + 1} · ${STAGE_LABELS[currentStage]}`;
+  chapterLink.textContent = `Read appendix ${currentStage + 1} · ${STAGE_LABELS[currentStage]}`;
   document.getElementById("stage-reference").href = `#notebook-${ref}`;
   const prog = document.getElementById("lab-progress");
   const label = document.getElementById("progress-label");
@@ -224,34 +227,36 @@ function renderRagStage(root) {
       <h2>Who can find the cost sheet?</h2>
       <span class="stage-badge">Search</span>
     </div>
-    <p class="hint">Search for “unit cost margin” as a client. Switch to sales and keep the same words. The role changes which records the search can rank.</p>
-    <div class="button-row">
-      <button type="button" id="preset-rag-cost">Cost sheet</button>
-      <button type="button" id="preset-rag-normal">Search across topics</button>
-      <button type="button" id="preset-rag-abstain">Try an unrelated query</button>
-    </div>
-    <div class="controls-grid">
+    <p class="hint">Switch roles to search four fictional records. This example runs locally without a model.</p>
+    <div class="controls-grid search-controls">
+      <div class="control-group">
+        <label for="rag-query">Search words</label>
+        <input id="rag-query" type="text">
+      </div>
       <div class="control-group">
         <label for="rag-role">Search as</label>
         <select id="rag-role">
           ${["client", "welcoming", "sales", "dev"].map((r) => `<option value="${r}">${r}</option>`).join("")}
         </select>
       </div>
-      <div class="control-group">
-        <label for="rag-query">Search words</label>
-        <input id="rag-query" type="text">
-      </div>
+      <button type="button" class="primary" id="rag-switch-role">Try as sales</button>
     </div>
-    <div id="rag-output" role="status"></div>
+    <div id="rag-output" role="status" aria-atomic="true"></div>
+    <div class="button-row" role="group" aria-label="Change only the search words">
+      <button type="button" id="preset-rag-cost">Cost sheet</button>
+      <button type="button" id="preset-rag-normal">Across topics</button>
+      <button type="button" id="preset-rag-abstain">Unrelated words</button>
+    </div>
     <details class="inspection">
       <summary>How does the search work?</summary>
-      <p>The browser counts matching words in permitted examples. The Python implementation checks up to 40 SQLite full-text matches against the permitted records before combining rankings.</p>
+      <p>The browser counts matching words in permitted examples. It never calls a model. The Python implementation checks up to 40 SQLite full-text matches against the permitted records before combining rankings.</p>
       <div id="rag-ranks"></div>
       <div class="control-group">
         <label class="checkbox-row" for="rag-vec-mode">
-          <input id="rag-vec-mode" type="checkbox">
-          <span>Add a weak similarity score (0.42, below the 0.64 threshold)</span>
+          <input id="rag-vec-mode" type="checkbox" aria-describedby="rag-threshold">
+          <span>Add weak similarity scores (0.25 to 0.42)</span>
         </label>
+        <p class="hint" id="rag-threshold">With similarity on, the search stops if the best similarity is below 0.64 and the best word score is below 4.5. One strong word match keeps the whole search open.</p>
       </div>
     </details>
     <details class="inspection">
@@ -273,6 +278,7 @@ function renderRagStage(root) {
 
   const selRole = root.querySelector("#rag-role");
   const inpQuery = root.querySelector("#rag-query");
+  const switchRole = root.querySelector("#rag-switch-role");
   const chkVec = root.querySelector("#rag-vec-mode");
   const inpGuard = root.querySelector("#rag-guard-input");
   const provBanner = root.querySelector("#rag-prov-banner");
@@ -301,16 +307,22 @@ function renderRagStage(root) {
       state.ragRole === "welcoming" ? "welcoming_showcase" : "public_client",
     );
 
+    switchRole.textContent = state.ragRole === "sales" ? "Try as client" : "Try as sales";
+    const records = corpus.filter(row => row.project_id === "open-showcase");
+    const accessible = records.filter(row => ret.allowed_domains.includes(row.domain));
+    const weak = ret.abstain_reason.startsWith("below_calibrated_confidence");
     outEl.innerHTML = `
       <div class="result-banner ${ret.abstained ? "" : "pass"}">
-        <strong>${ret.abstained ? "No eligible match" : `${ret.hits.length} matching ${ret.hits.length === 1 ? "record" : "records"}`}</strong>
-        ${ret.abstained ? "<p>The assistant stops before asking a model to write an answer.</p>" : ""}
-        ${ret.hits.map((h) => `<p>${esc(h.section)} · <code>${esc(h.domain)}</code></p>`).join("")}
+        <div class="search-access">${esc(ret.caller_role)} · ${accessible.length} of ${records.length} records available</div>
+        <strong>${ret.abstained ? "No eligible match · search stopped" : `${ret.hits.length} ranked ${ret.hits.length === 1 ? "record" : "records"}`}</strong>
+        ${ret.abstained ? `<p>${weak ? "The scores fall below both thresholds." : "No allowed record matched those words."}</p>` : ""}
+        ${ret.hits.map((h) => `<p>${esc(h.section)} · <code>${esc(h.domain)}</code>${h.bm25_score === 0 ? " · Similarity only" : ""}${ret.vector_active ? " · " + h.vec_score.toFixed(2) : ""}</p>`).join("")}
+        ${ret.hits.some(h => h.bm25_score === 0) ? "<p>Some records share no search words. Their similarity scores put them in the list. Check the words before citing a record.</p>" : ""}
       </div>`;
     root.querySelector("#rag-ranks").innerHTML = `<div class="result-banner">
         <strong>Allowed sources</strong> <code>${esc(ret.allowed_domains.join(", "))}</code><br>
         <strong>Stopped early</strong> ${ret.abstained ? `YES (${esc(ret.abstain_reason)})` : "NO"} \u00b7
-        <strong>Model tokens used</strong> ${ret.llm_tokens_burned} \u00b7
+        <strong>Simulated model tokens</strong> ${ret.llm_tokens_burned} \u00b7
         <strong>Word match score</strong> ${ret.top_bm25_score}
       </div>`;
     root.querySelector("#rag-guard-result").innerHTML = `
@@ -324,6 +336,11 @@ function renderRagStage(root) {
   syncControls();
   updateOutput();
 
+  switchRole.addEventListener("click", () => {
+    state.ragRole = state.ragRole === "sales" ? "client" : "sales";
+    syncControls();
+    updateOutput();
+  });
   selRole.addEventListener("change", (e) => {
     state.ragRole = e.target.value;
     updateOutput();
@@ -342,13 +359,11 @@ function renderRagStage(root) {
   });
   root.querySelector("#preset-rag-cost").addEventListener("click", () => {
     state.ragQuery = "Unit cost margin";
-    state.ragVectorMode = false;
     syncControls();
     updateOutput();
   });
   root.querySelector("#preset-rag-normal").addEventListener("click", () => {
     state.ragQuery = "Harness Decoupling Showcase Margin Internal";
-    state.ragVectorMode = false;
     syncControls();
     updateOutput();
   });
@@ -660,7 +675,7 @@ function renderGrowthStage(root, lastAction = null) {
       <button type="button" id="btn-growth-reset">Reset example</button>
     </div>
     <div role="status">${actionBanner}</div>
-    <div class="table-scroll">
+    <div class="table-scroll" role="region" aria-label="Sample publishing report" tabindex="0">
       <table>
         <thead>
           <tr><th>Report Window</th><th>Planned</th><th>Published</th><th>Ambiguous / Failed</th><th>Metrics</th></tr>
@@ -745,7 +760,7 @@ function renderNotebookReceipts() {
     <p class="hint">Version <code>${esc(fixtures.weflow_version)}</code> \u00b7 ${fixtures.package_counts.subpackages} subpackages, ${fixtures.package_counts.top_modules} top modules, ${fixtures.package_counts.total_py_files} .py files, ${fixtures.mcp_tools.total_count} MCP tools, ${fixtures.growth_platforms.length} Growth platforms.</p>
     <details>
       <summary>View the sample daily report</summary>
-      <pre>${esc(JSON.stringify(s.growth_dispatch.daily_report, null, 2))}</pre>
+      <pre tabindex="0">${esc(JSON.stringify(s.growth_dispatch.daily_report, null, 2))}</pre>
     </details>
   `;
 }

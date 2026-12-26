@@ -77,6 +77,12 @@
   function wireObservers() {
     wirePaperButton();
     if (!isEmbedded) return;
+    // Keyboard events inside a frame do not bubble to the surrounding dialog.
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !ev.defaultPrevented) {
+        window.parent.postMessage({ type: "weflow-lab-escape" }, window.location.origin);
+      }
+    });
     reportHeight();
     if (typeof ResizeObserver !== "undefined" && document.body) {
       new ResizeObserver(reportHeight).observe(document.body);

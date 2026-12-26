@@ -5,7 +5,7 @@ from html import escape
 from typing import Any
 
 
-from weflow_site.reading_guide import CHAPTER_SUMMARIES
+from weflow_site.reading_guide import CHAPTER_SUMMARIES, PROJECT_NOTICE
 
 
 DEFAULT_REPO_URL = "https://github.com/1235357/weflow-harness"
@@ -70,15 +70,13 @@ def render_home_html(
       <div class="site-signature">
         <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="index.html">WeFlow Lab</a>
+        <a class="sig-lab" href="lab/index.html">WeFlow lab</a>
       </div>
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
-        <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
-        <a href="#demo">5-Stage Lab</a>
-        <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
+        <a href="{CASE_STUDY_URL}">&larr; Case study</a>
+        <a href="{ENGINEERING_NOTES_URL}">Engineering Notes</a>
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
         <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
-        <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
         <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Forest</span></button>
       </nav>
     </div>
@@ -89,8 +87,7 @@ def render_home_html(
       <div>
       <p class="hero-eyebrow">WeFlow v{version} &middot; Sample chats</p>
       <h1>How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">Your team is planning a release. You’ve also saved a reminder to pick up groceries at six. When a teammate asks for an update, which notes can the assistant use?</p>
-      <a class="primary-link" href="#demo">Switch chats &darr;</a>
+      <p class="hero-lead">Your team needs a release update. Can the assistant also read your grocery reminder?</p>
       </div>
       <aside class="message-pair" aria-label="Two fictional messages">
         <p><strong>Project chat</strong>“The release guide is ready.”</p>
@@ -100,19 +97,19 @@ def render_home_html(
 
     <section class="workbench-card" id="demo">
       <div class="section-head">
-        <h2>Which notes can the assistant see?</h2>
+        <h2>Switch chats to compare the notes</h2>
         <div class="demo-controls">
-          <button type="button" id="expand-lab-btn" aria-expanded="false">Expand lab</button>
-          <a class="nav-link" href="lab/index.html">Open lab &nearr;</a>
+          <button type="button" id="expand-lab-btn" aria-expanded="false" aria-controls="demo-stage" aria-haspopup="dialog">Expand lab</button>
+          <a class="nav-link" id="open-lab" href="lab/index.html?stage=chats#stage-switcher">Open Chats &nearr;</a>
         </div>
       </div>
-      <div class="demo-stage" id="demo-stage">
+      <div class="demo-stage" id="demo-stage" aria-label="WeFlow sample lab" role="group">
         <div class="expanded-bar">
           <button type="button" id="collapse-lab-btn">Exit fullscreen (Esc)</button>
         </div>
         <iframe id="lab-iframe" src="lab/index.html?embed=1" title="WeFlow Harness Interactive Lab" allowfullscreen></iframe>
       </div>
-      <p class="hero-attribution">This browser demo uses fictional messages. WeFlow architecture by Yingda Yu and Spartina contributors &middot; Apache-2.0.</p>
+      <p class="hero-attribution">The agent checks which notes the chat can read before searching. All messages here are fictional.</p>
     </section>
 
     <section class="surface-card" id="figures">
@@ -167,13 +164,13 @@ def render_home_html(
         <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes (11&ndash;20) &nearr;</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes</a>
           <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
           <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
         </div>
       </div>
       <div class="footer-meta">
-        <span>WeFlow-Harness v{version} &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span>WeFlow-Harness v{version} &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
         <span><a href="SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="guide/index.html">Local Appendices</a></span>
       </div>
     </div>
@@ -187,6 +184,8 @@ def render_home_html(
       var iframe = document.getElementById("lab-iframe");
       var expandBtn = document.getElementById("expand-lab-btn");
       var collapseBtn = document.getElementById("collapse-lab-btn");
+      var openLink = document.getElementById("open-lab");
+      var samples = ["chats", "search", "memory", "tools", "send"];
 
       function syncIframePaper(variant) {{
         if (!iframe) return;
@@ -258,8 +257,15 @@ def render_home_html(
 
       window.addEventListener("message", function (ev) {{
         if (ev.origin !== window.location.origin || ev.source !== iframe.contentWindow) return;
-        if (ev.data && ev.data.type === "weflow-lab-height") {{
+        if (!ev.data) return;
+        if (ev.data.type === "weflow-lab-height") {{
           applyEmbeddedHeight(ev.data.height);
+        }} else if (ev.data.type === "weflow-lab-stage" && samples.includes(ev.data.key)) {{
+          var name = ev.data.key;
+          openLink.href = "lab/index.html?stage=" + name + "#stage-switcher";
+          openLink.textContent = "Open " + name[0].toUpperCase() + name.slice(1) + " ↗";
+        }} else if (ev.data.type === "weflow-lab-escape") {{
+          closeExpanded();
         }}
       }});
 
@@ -273,54 +279,45 @@ def render_home_html(
       }}
 
       function setExpanded(on) {{
+        if (on === stage.classList.contains("is-expanded")) return;
         stage.classList.toggle("is-expanded", on);
         document.body.classList.toggle("demo-scroll-locked", on);
-        expandBtn.setAttribute("aria-expanded", on ? "true" : "false");
-        expandBtn.textContent = on ? "Collapse lab" : "Expand lab";
-        if (!on) {{
+        expandBtn.setAttribute("aria-expanded", String(on));
+        stage.setAttribute("role", on ? "dialog" : "group");
+        document.querySelectorAll(".site-header, .site-footer, .site-main > :not(#demo), #demo > :not(#demo-stage)")
+          .forEach(function (el) {{ el.inert = on; }});
+        if (on) {{
+          stage.setAttribute("aria-modal", "true");
+          collapseBtn.focus();
+        }} else {{
+          stage.removeAttribute("aria-modal");
+          expandBtn.focus();
           setTimeout(measureSameOriginIframe, 60);
         }}
       }}
 
-      expandBtn.addEventListener("click", function () {{
-        if (stage.classList.contains("is-expanded")) {{
-          if (document.fullscreenElement && document.exitFullscreen) {{
-            document.exitFullscreen().catch(function () {{ setExpanded(false); }});
-          }} else {{
-            setExpanded(false);
-          }}
-          return;
-        }}
-        setExpanded(true);
-        if (stage.requestFullscreen) {{
-          stage.requestFullscreen().then(function () {{ setExpanded(true); }}).catch(function () {{ setExpanded(true); }});
-        }}
-      }});
-
-      collapseBtn.addEventListener("click", function () {{
-        if (document.fullscreenElement && document.exitFullscreen) {{
+      function closeExpanded() {{
+        if (!stage.classList.contains("is-expanded")) return;
+        if (document.fullscreenElement === stage && document.exitFullscreen) {{
           document.exitFullscreen().catch(function () {{ setExpanded(false); }});
         }} else {{
           setExpanded(false);
         }}
-      }});
+      }}
 
+      expandBtn.addEventListener("click", function () {{
+        setExpanded(true);
+        if (stage.requestFullscreen) {{
+          // Browsers without fullscreen permission keep the same in-page dialog.
+          stage.requestFullscreen().catch(function () {{}});
+        }}
+      }});
+      collapseBtn.addEventListener("click", closeExpanded);
       document.addEventListener("fullscreenchange", function () {{
-        if (document.fullscreenElement === stage) {{
-          setExpanded(true);
-        }} else if (!document.fullscreenElement) {{
-          setExpanded(false);
-        }}
+        if (!document.fullscreenElement) setExpanded(false);
       }});
-
       document.addEventListener("keydown", function (ev) {{
-        if (ev.key === "Escape" && stage.classList.contains("is-expanded")) {{
-          if (document.fullscreenElement && document.exitFullscreen) {{
-            document.exitFullscreen().catch(function () {{ setExpanded(false); }});
-          }} else {{
-            setExpanded(false);
-          }}
-        }}
+        if (ev.key === "Escape" && !ev.defaultPrevented) closeExpanded();
       }});
     }})();
   </script>

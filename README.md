@@ -7,9 +7,9 @@
 
 **WeFlow-Harness v6.3.0** separates desktop messaging, scoped storage and tool selection. Consider a team assistant asked for a customer briefing. It needs to decide which records the caller can see, how much evidence supports an answer and which actions the assistant may propose.
 
-The browser lab uses JavaScript and sample data exported from Python. Change the caller role, inspect retrieval and memory, filter the tool list, then try scheduling without approval. The lab simulates these decisions locally. It never connects to your chat client or publishes a post.
+[Search for the cost sheet](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher). The client can search one of four sample records. Select **Try as sales** to keep the same words and search three records. The cost sheet now appears. Choose **Unrelated words** and the search stops for both roles.
 
-Original `WeFlow-Harness` and `Spartina Forge` architectural foundation by **Yingda Yu** & contributors (`Apache-2.0`).
+The lab runs JavaScript against public samples exported from Python. Its word scores and token counts are simulated. Opening an example from the overview starts that stage with its sample data. Your edits stay in the page. The lab never connects to a chat client, calls a model or publishes a post.
 
 ![WeFlow-Harness Architecture](docs/diagrams/01-spartina-org-architecture.svg)
 
@@ -81,4 +81,4 @@ Then open `http://127.0.0.1:8791/index.html` (embedded workbench), `http://127.0
 
 ## License & Attribution
 
-Licensed under the [Apache License 2.0](LICENSE). Copyright and upstream architectural credit to **Yingda Yu** & contributors. Third-party documentation site typography (`Manrope`, SIL OFL 1.1) and `Archify` figure runtime (`MIT`) notices are bundled under `weflow_site/assets/typography/` and `weflow_site/figures/`.
+Copyright 2026 Zhentong Ye, Yingda Yu & Spartina Technology. Licensed under the [Apache License 2.0](LICENSE). The [site notices](https://1235357.github.io/weflow-harness/SITE-LICENSE.txt) include the upstream architecture credit. Third-party documentation site typography (`Manrope`, SIL OFL 1.1) and `Archify` figure runtime (`MIT`) notices are bundled under `weflow_site/assets/typography/` and `weflow_site/figures/`.

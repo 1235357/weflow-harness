@@ -1,7 +1,7 @@
 # WeFlow-Harness Technical Architecture Overview (`v6.3.0`)
 
 **Showcase repository:** [1235357/weflow-harness](https://github.com/1235357/weflow-harness) (`Apache-2.0`)
-**Upstream Foundation:** Architected by **Yingda Yu** & contributors
+[Copyright 2026 Zhentong Ye, Yingda Yu & Spartina Technology](LICENSE)
 
 ---
 

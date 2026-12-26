@@ -29,15 +29,16 @@ DIAGRAMS_SRC = REPO_ROOT / "docs" / "diagrams"
 
 from weflow_site.home_renderer import render_home_html
 from weflow_site.readable_architecture import render_accessible_panel_list
-from weflow_site.reading_guide import render_guide_html
+from weflow_site.reading_guide import PROJECT_NOTICE, render_guide_html
 from weflow_site.sanitization import scan_tier_b
 from weflow_site.visual_panels import render_panel_flow_html
 
-SITE_LICENSE_TEXT = """WeFlow-Harness Documentation Showcase & Interactive Lab Notices
+SITE_LICENSE_TEXT = f"""WeFlow-Harness Documentation Showcase & Interactive Lab Notices
 ====================================================================
 
 1. Code, documentation prose, diagrams, and static site tooling:
    Apache License 2.0 (see repository LICENSE).
+   {PROJECT_NOTICE}
    Original WeFlow-Harness & Spartina Forge architectural credit: Yingda Yu & Spartina contributors.
 
 2. Typography (assets/typography/):
@@ -418,15 +419,14 @@ def _render_article_page(
       <div class="site-signature">
         <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="index.html">WeFlow Lab</a>
+        <a class="sig-lab" href="index.html">WeFlow overview</a>
       </div>
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
         <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
-        <a href="lab/index.html">5-Stage Lab</a>
+        <a href="lab/index.html">Open lab</a>
         <a href="{ENGINEERING_NOTES_URL}">Engineering Notes &nearr;</a>
         <a href="{UNIVERSE_URL}">3D Universe &nearr;</a>
         <a href="{escape(repo_url, quote=True)}">GitHub &nearr;</a>
-        <a class="nav-accent" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio &rarr;</a>
         <button type="button" class="paper-variant-btn" id="paper-variant-btn" aria-label="Switch paper ink between Sunlit Klein and Forest Ink" aria-pressed="false" title="Paper ink: Sunlit · Klein / Forest"><span class="paper-swatch-dot" aria-hidden="true"></span><span class="paper-swatch-label">Forest</span></button>
       </nav>
     </div>
@@ -465,13 +465,13 @@ def _render_article_page(
         <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes (11&ndash;20) &nearr;</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes</a>
           <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
           <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
         </div>
       </div>
       <div class="footer-meta">
-        <span>WeFlow-Harness v{escape(version)} &middot; Apache-2.0 Open Source &middot; Attribution to Yingda Yu &amp; Spartina contributors</span>
+        <span>WeFlow-Harness v{escape(version)} &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
         <span><a href="SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="guide/index.html">All Appendices</a></span>
       </div>
     </div>

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -38,8 +39,13 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
 
     html_files = sorted(out_dir.rglob("*.html"))
     assert len(html_files) >= 11
+    notice = next(line for line in (REPO_ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()
+                  if line.startswith("Copyright "))
+    assert notice in (out_dir / "SITE-LICENSE.txt").read_text(encoding="utf-8")
     for html_path in html_files:
         raw = html_path.read_text(encoding="utf-8")
+        if html_path.parent.name != "figures":
+            assert notice in unescape(raw), f"Check joint project credit in {html_path.name}"
         assert '<meta name="color-scheme" content="light">' in raw, f"{html_path.name}: missing light meta"
         assert '<meta name="theme-color" content="#fbfaf8">' in raw, f"{html_path.name}: missing Sunlit Paper 2.0 theme-color"
         assert "https://1235357.github.io/" in raw, f"{html_path.name}: missing Portfolio Ecosystem return link"
@@ -52,6 +58,9 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
 
     home_html = (out_dir / "index.html").read_text(encoding="utf-8")
     assert '<iframe id="lab-iframe" src="lab/index.html?embed=1"' in home_html
+    assert 'id="open-lab" href="lab/index.html?stage=chats#stage-switcher"' in home_html
+    assert 'aria-controls="demo-stage"' in home_html
+    assert 'WeFlow <em class="brush-accent">playground' in lab_html
     assert "<select" not in home_html
     assert "How WeFlow keeps private chats out of " in home_html
     assert '<em class="brush-accent">team AI answers<svg class="brush-underline"' in home_html
@@ -164,7 +173,7 @@ def test_readme_and_architecture_docs_sanitized_and_accurate() -> None:
         assert "6.3.0" in content
         assert "34" in content
         assert "16" in content
-        assert "Yingda Yu" in content
+        assert "Zhentong Ye, Yingda Yu & Spartina Technology" in content
 
 
 def test_fixture_exporter_check_and_pep562_lazy_import() -> None:
