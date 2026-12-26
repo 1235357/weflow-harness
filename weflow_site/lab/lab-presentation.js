@@ -28,8 +28,9 @@
       applyPaperVariant("forest");
     }
   } catch (err) {
-    document.documentElement.classList.add("embedded-lab");
-    isEmbedded = true;
+    // Storage can be disabled even on the standalone page.
+    isEmbedded = window.self !== window.top;
+    if (isEmbedded) document.documentElement.classList.add("embedded-lab");
   }
 
   window.addEventListener("storage", function (ev) {

@@ -408,7 +408,7 @@ def _render_article_page(
       <div class="site-signature">
         <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="index.html">WeFlow-Harness Lab</a>
+        <a class="sig-lab" href="index.html">WeFlow Lab</a>
       </div>
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
         <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
@@ -454,10 +454,10 @@ def _render_article_page(
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-return-row">
-        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes (11&ndash;20) &nearr;</a>
           <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
           <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
         </div>

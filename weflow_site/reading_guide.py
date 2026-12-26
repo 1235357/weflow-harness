@@ -13,12 +13,12 @@ UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 
 CHAPTER_SUMMARIES: dict[str, str] = {
-    "01": "Three-tier edge, hub, and control-plane boundaries, lazy startup footprint, and standby gateway failover.",
-    "02": "Role-based candidate selection, two-way scope isolation, hybrid ranking, and zero-token abstention floors.",
-    "03": "Exact-token privacy filters, append-only SQLite WAL history, and prefix-stable context compaction.",
-    "04": "Fail-closed read-only tool registries, pre-early-return tool pruning, and telemetry scrubbing.",
-    "05": "Five-stage platform readiness, atomic SQLite daily quotas, kill-switch halts, and honest N/A reporting.",
-    "06": "Frozen SHA-256 verification manifests, cold-read isolation, cross-OS determinism, and offline CI checks.",
+    "01": "Follow a message from the desktop to the service that stores it. See which part takes over if the gateway stops.",
+    "02": "Find out why a private note stays out of a team search even when every word matches.",
+    "03": "See how a long update can move out of the prompt while the original conversation stays available.",
+    "04": "Check which tools an assistant can use when it only has permission to read.",
+    "05": "Follow a post through approval and a daily limit, then see what happens if the reply times out.",
+    "06": "Compare the same set of examples on two systems and trace a difference back to its source.",
 }
 
 
@@ -81,7 +81,7 @@ def render_guide_html(
       <div class="site-signature">
         <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="../index.html">WeFlow-Harness Lab</a>
+        <a class="sig-lab" href="../index.html">WeFlow Lab</a>
       </div>
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
         <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
@@ -99,7 +99,7 @@ def render_guide_html(
     <section class="hero-card">
       <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Offline Reference Appendices</p>
       <h1>Local Architecture Reference <em class="brush-accent">Appendices<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">For the full narrative walkthrough and cross-linked systems lessons, start with the canonical Obsidian-style <a href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24)</a>. These six self-contained pages keep the Draw.io architecture figures, mobile panel stacks, and contrastive failure checks available directly alongside the browser sandbox.</p>
+      <p class="hero-lead">A teammate asks a simple question and gets no answer. <a href="{ENGINEERING_NOTES_URL}">Follow the search in Engineering Notes</a>, or open an appendix below to trace an individual check in the code.</p>
       <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
         <a class="primary-link" href="{ENGINEERING_NOTES_URL}">Read Canonical Engineering Notes &nearr;</a>
@@ -126,10 +126,10 @@ def render_guide_html(
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-return-row">
-        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes (11&ndash;20) &nearr;</a>
           <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
           <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
         </div>

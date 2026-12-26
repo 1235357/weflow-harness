@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { readNotes, PRIVATE_CHAT } from "../scope-view.mjs";
+
+const source = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
+const fixtures = JSON.parse(source("fixtures/verified-weflow-fixtures.json"));
+
+test("Changing the caller alone reveals the expected records without a keyword filter", () => {
+  const cases = fixtures.scenarios.scope_matrix;
+  const docs = cases.corpus_documents;
+  const team = readNotes(docs, "");
+  const household = readNotes(docs, PRIVATE_CHAT);
+  const denied = readNotes(docs, "project:open-showcase", PRIVATE_CHAT);
+  assert.equal(team.itemCount, cases.enterprise_default_recall.items_returned);
+  assert.equal(household.itemCount, cases.private_caller_isolation.items_returned);
+  assert.equal(denied.itemCount, cases.cross_private_denied.items_returned);
+  assert.deepEqual(team.notes.filter(n => n.text).map(n => n.source), ["Team", "Project"]);
+  assert.deepEqual(household.notes.filter(n => n.text).map(n => n.source), ["Private"]);
+  assert.ok(denied.notes.every(n => n.text === null));
+});
+
+// Small DOM substitute for event wiring only. Layout and keyboard behavior in
+// real browsers are separate checks.
+test("The five views work from sample data and preserve a reader's choices", async (t) => {
+  const elements = new Map();
+  const create = (id) => {
+    const events = {};
+    const el = {
+      id, dataset: {}, attrs: {}, textContent: "", value: "",
+      addEventListener(type, handler) { events[type] = handler; },
+      setAttribute(name, value) { this.attrs[name] = value; },
+      fire(type, key) { events[type]({ target: this, key, preventDefault() {} }); },
+      click() { this.fire("click"); },
+      focus() { document.activeElement = this; },
+      contains(child) { return child && child.parent === this; },
+      append(child) { this.last = child; },
+      querySelector(sel) { return elements.get(sel.slice(1)); },
+      set innerHTML(text) {
+        this.markup = text;
+        for (const [,name] of text.matchAll(/ id="([^"]+)"/g)) create(name).parent = this;
+      },
+      get innerHTML() { return this.markup; },
+    };
+    elements.set(id, el);
+    return el;
+  };
+  const get = id => elements.get(id);
+  const click = id => get(id).click();
+  for (const [,id] of source("index.html").matchAll(/ id="([^"]+)"/g)) create(id);
+  const tabs = Array.from({length: 5}, (_,i) => {
+    const tab = get("stage-tab-" + i);
+    tab.dataset.stage = String(i);
+    return tab;
+  });
+  const previous = globalThis.document;
+  const previousFetch = globalThis.fetch;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+    globalThis.fetch = previousFetch;
+  });
+  globalThis.document = {
+    getElementById: get, querySelectorAll: () => tabs,
+    createElement: () => create("outgoing-note"),
+  };
+  globalThis.fetch = async (path) => {
+    assert.equal(path, "fixtures/verified-weflow-fixtures.json");
+    return {ok: true, json: async () => fixtures};
+  };
+  await import("../app.mjs");
+  await new Promise(resolve => setImmediate(resolve));
+  const panel = get("stage-viewport");
+  const references = new Set();
+  const visit = i => {
+    tabs[i].click();
+    assert.equal(panel.attrs["aria-labelledby"], tabs[i].id);
+    assert.equal(tabs.filter(tab => tab.tabIndex === 0).length, 1);
+    assert.equal(panel.last.target, "_top");
+    references.add(panel.last.href);
+  };
+  visit(0);
+  assert.match(get("scope-summary").innerHTML, /2 notes available/);
+  assert.doesNotMatch(get("scope-summary").innerHTML, /groceries/);
+  click("preset-scope-private");
+  assert.match(get("scope-summary").innerHTML, /groceries/);
+  assert.doesNotMatch(get("scope-summary").innerHTML, /release guide/);
+  click("preset-scope-denied");
+  assert.match(get("scope-summary").innerHTML, /0 notes available/);
+  click("preset-scope-private");
+  tabs[0].fire("keydown", "ArrowRight");
+  assert.equal(document.activeElement, tabs[1]);
+  visit(1);
+  assert.match(get("rag-output").innerHTML, /No eligible match/);
+  get("rag-role").value = "sales";
+  get("rag-role").fire("change");
+  assert.match(get("rag-output").innerHTML, /Unit Cost &amp; Margin/);
+  visit(2);
+  get("ledger-long").checked = true;
+  get("ledger-long").fire("change");
+  assert.match(get("ledger-output").innerHTML, /stored separately<[/]strong> 1/);
+  visit(3);
+  click("preset-mcp-null");
+  assert.match(get("mcp-output").innerHTML, /No tools available/);
+  visit(4);
+  click("btn-growth-schedule");
+  get("growth-plat").value = "06";
+  get("growth-plat").fire("change");
+  click("btn-growth-timeout");
+  assert.match(panel.innerHTML, /on this platform first/);
+  get("growth-plat").value = "07";
+  get("growth-plat").fire("change");
+  click("btn-growth-timeout");
+  assert.match(panel.innerHTML, /No receipt/);
+  click("btn-growth-reset");
+  assert.match(panel.innerHTML, /two slots available/);
+  tabs[4].fire("keydown", "ArrowRight");
+  assert.match(get("scope-summary").innerHTML, /groceries/);
+  assert.equal(references.size, 5);
+});

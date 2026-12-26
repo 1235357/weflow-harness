@@ -64,13 +64,13 @@ def render_home_html(
   <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}if(localStorage.getItem("sunlit-paper-variant")==="forest"){{document.documentElement.setAttribute("data-paper","forest");}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="showcase-home">
   <header class="site-header">
     <div class="site-header-inner">
       <div class="site-signature">
         <a href="{PORTFOLIO_HOME_URL}" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="index.html">WeFlow-Harness Lab</a>
+        <a class="sig-lab" href="index.html">WeFlow Lab</a>
       </div>
       <nav class="site-nav" aria-label="Portfolio ecosystem navigation">
         <a href="{CASE_STUDY_URL}">&larr; Case Study</a>
@@ -85,24 +85,25 @@ def render_home_html(
   </header>
 
   <main class="site-main">
-    <section class="hero-card">
-      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Local demo</p>
+    <section class="hero-card scope-intro">
+      <div>
+      <p class="hero-eyebrow">WeFlow v{version} &middot; Sample chats</p>
       <h1>How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">A teammate asks the assistant to search a private chat. Which messages can it read? Choose <strong>Enterprise Caller</strong>, then <strong>Isolated Private Caller</strong>. Compare which groups each request can reach. The examples run in your browser with sample data. They never read your chats or publish posts.</p>
-      <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
-      <div class="cta-row">
-        <a class="primary-link" href="#demo">Compare access</a>
-        <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Read Engineering Notes &nearr;</a>
-        <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
+      <p class="hero-lead">Your team is planning a release. You’ve also saved a reminder to pick up groceries at six. When a teammate asks for an update, which notes can the assistant use?</p>
+      <a class="primary-link" href="#demo">Switch chats &darr;</a>
       </div>
+      <aside class="message-pair" aria-label="Two fictional messages">
+        <p><strong>Project chat</strong>“The release guide is ready.”</p>
+        <p><strong>Private chat</strong>“Pick up groceries at six.”</p>
+      </aside>
     </section>
 
     <section class="workbench-card" id="demo">
       <div class="section-head">
-        <h2>Interactive 5-Stage Harness Sandbox</h2>
+        <h2>Which notes can the assistant see?</h2>
         <div class="demo-controls">
           <button type="button" id="expand-lab-btn" aria-expanded="false">Expand lab</button>
-          <a class="nav-link" href="lab/index.html">Open standalone lab &nearr;</a>
+          <a class="nav-link" href="lab/index.html">Open lab &nearr;</a>
         </div>
       </div>
       <div class="demo-stage" id="demo-stage">
@@ -111,33 +112,34 @@ def render_home_html(
         </div>
         <iframe id="lab-iframe" src="lab/index.html?embed=1" title="WeFlow Harness Interactive Lab" allowfullscreen></iframe>
       </div>
+      <p class="hero-attribution">This browser demo uses fictional messages. WeFlow architecture by Yingda Yu and Spartina contributors &middot; Apache-2.0.</p>
     </section>
 
     <section class="surface-card" id="figures">
       <div class="section-head">
-        <h2>Interactive Architecture Figures &amp; Source Diagrams</h2>
+        <h2>Follow a message through WeFlow</h2>
       </div>
-      <p class="section-lead">Explore how capture boundaries, SQLite storage, MCP tool selection, and fail-closed approval locks connect end to end.</p>
+      <p class="section-lead">The first diagram follows a search. The second follows a post that needs approval.</p>
       <div class="cards-grid">
         <article class="card-tile">
           <div>
-            <div class="card-kicker">Interactive System Graph</div>
-            <h3>Decoupled Harness Architecture</h3>
-            <p>Trace module boundaries across thin client capture, PowerContext Hub, SQL RBAC hybrid RAG, lossless ledger, and tool pruner.</p>
+            <div class="card-kicker">Search</div>
+            <h3>Where does a search begin?</h3>
+            <p>Trace a request from the chat window to the records the assistant can read.</p>
           </div>
           <div class="cta-row">
-            <a class="primary-link" href="figures/weflow-architecture.archify.html">Open Archify viewer</a>
+            <a class="primary-link" href="figures/weflow-architecture.archify.html">Explore diagram</a>
             <a class="nav-link" href="figures/drawio/01-spartina-org-architecture.svg">Open full SVG</a>
           </div>
         </article>
         <article class="card-tile">
           <div>
-            <div class="card-kicker">Interactive Control Flow</div>
-            <h3>Growth Fail-Closed Dispatch Pipeline</h3>
-            <p>Follow 5-stage readiness promotion, explicit owner approval, atomic SQLite quota locks, kill-switch halts, and honest N/A reporting.</p>
+            <div class="card-kicker">Publishing</div>
+            <h3>What can stop a post?</h3>
+            <p>Follow a scheduled post through approval and the daily limit. See why a timeout calls for a manual check.</p>
           </div>
           <div class="cta-row">
-            <a class="primary-link" href="figures/growth-dispatch.archify.html">Open Archify viewer</a>
+            <a class="primary-link" href="figures/growth-dispatch.archify.html">Explore diagram</a>
             <a class="nav-link" href="figures/drawio/06-spartina-ecosystem-and-growth-engine-v630.svg">Open full SVG</a>
           </div>
         </article>
@@ -146,11 +148,11 @@ def render_home_html(
 
     <section id="chapters">
       <div class="section-head">
-        <h2>Local Architecture Reference Appendices</h2>
+        <h2>How the checks work</h2>
         <a class="nav-link" href="guide/index.html">Appendix index &rarr;</a>
       </div>
       <div class="appendix-callout">
-        <p><strong>Canonical reading path:</strong> For the full narrative walkthrough and cross-linked design lessons (Ch. 15&ndash;24), read the Obsidian-style <a href="{ENGINEERING_NOTES_URL}">Engineering Notes</a>. The six local reference appendices below mirror the diagrams, responsive mobile panels, and worked diagnostic checks offline.</p>
+        <p>What happens when the assistant misses a public answer? The first WeFlow note follows one such search. The six appendices below explain the code behind the examples.</p>
         <a class="primary-link" href="{ENGINEERING_NOTES_URL}">Open Engineering Notes &nearr;</a>
       </div>
       <div class="cards-grid">
@@ -162,10 +164,10 @@ def render_home_html(
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-return-row">
-        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="{CASE_STUDY_URL}">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="{ENGINEERING_NOTES_URL}">WeFlow notes (11&ndash;20) &nearr;</a>
           <a class="nav-link" href="{UNIVERSE_URL}">3D Universe &nearr;</a>
           <a class="nav-link" href="{PORTFOLIO_HOME_URL}" target="_top">Portfolio Home</a>
         </div>
@@ -237,8 +239,9 @@ def render_home_html(
       function applyEmbeddedHeight(h) {{
         if (!iframe || stage.classList.contains("is-expanded")) return;
         var num = Number(h);
-        if (Number.isFinite(num) && num >= 360 && num <= 4000) {{
-          iframe.style.height = Math.ceil(num) + "px";
+        if (Number.isFinite(num) && num >= 200 && num <= 12000) {{
+          var target = Math.ceil(num) + "px";
+          if (iframe.style.height !== target) iframe.style.height = target;
         }}
       }}
 
@@ -254,7 +257,7 @@ def render_home_html(
       }}
 
       window.addEventListener("message", function (ev) {{
-        if (ev.origin !== window.location.origin) return;
+        if (ev.origin !== window.location.origin || ev.source !== iframe.contentWindow) return;
         if (ev.data && ev.data.type === "weflow-lab-height") {{
           applyEmbeddedHeight(ev.data.height);
         }}

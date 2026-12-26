@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fbfaf8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'">
-  <title>WeFlow-Harness Lab — 5-Stage Interactive Safety Sandbox</title>
+  <title>WeFlow Lab · Which messages can the assistant read?</title>
   <script src="lab-presentation.js"></script>
   <link rel="stylesheet" href="lab.css">
 </head>
@@ -16,7 +16,7 @@
       <div class="site-signature">
         <a href="https://1235357.github.io/" target="_top">Zhentong (Tony) Ye</a>
         <span class="sig-sep" aria-hidden="true">/</span>
-        <a class="sig-lab" href="../index.html">WeFlow-Harness Lab</a>
+        <a class="sig-lab" href="../index.html">WeFlow Lab</a>
       </div>
       <nav class="lab-nav" aria-label="Portfolio ecosystem navigation">
         <a href="https://1235357.github.io/projects/weflow-harness.html">&larr; Case Study</a>
@@ -32,60 +32,60 @@
 
   <main class="lab-shell" id="lab-workspace">
     <h1 class="lab-title">How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-    <p class="hero-lead">Switch caller identities, query SQL pre-filtered RAG, inspect prefix-stable memory compaction, verify read-only MCP tool pruning, and test fail-closed approval gates right in your browser against the exact Python test fixtures.</p>
-    <p class="lab-attribution">Apache-2.0 open source &middot; Attribution to Yingda Yu &amp; Spartina contributors.</p>
+    <p class="hero-lead">A project update belongs in the team chat. A reminder to buy groceries belongs at home. Switch chats to see which notes the assistant can read.</p>
+    <p class="lab-attribution">Fictional messages &middot; WeFlow by Yingda Yu and Spartina contributors &middot; Apache-2.0</p>
 
     <div class="progress-strip" aria-live="polite">
       <div class="progress-meta">
         <progress id="lab-progress" max="5" value="1" aria-label="Lab stage progress"></progress>
-        <strong id="progress-label">Stage 1 of 5 &middot; Caller Scope</strong>
+        <strong id="progress-label">1 of 5 &middot; Chats</strong>
       </div>
-      <span class="status-text" id="fixture-status">Loading verified Python 6.3.0 fixtures...</span>
+      <span class="status-text" id="fixture-status">Loading sample messages…</span>
     </div>
 
     <div class="stage-pills" role="tablist" aria-label="Interactive harness stages">
-      <button type="button" class="stage-pill" role="tab" data-stage="0" aria-selected="true" aria-controls="stage-viewport">01 Caller Scope</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="1" aria-selected="false" aria-controls="stage-viewport">02 SQL Pre-Filter RAG</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="2" aria-selected="false" aria-controls="stage-viewport">03 Context Ledger</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="3" aria-selected="false" aria-controls="stage-viewport">04 MCP Tool Pruner</button>
-      <button type="button" class="stage-pill" role="tab" data-stage="4" aria-selected="false" aria-controls="stage-viewport">05 Approval Gate</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="0" aria-selected="true" id="stage-tab-0" aria-controls="stage-viewport" title="01 Caller Scope" tabindex="0">Chats</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="1" aria-selected="false" id="stage-tab-1" aria-controls="stage-viewport" title="02 SQL Pre-Filter RAG" tabindex="-1">Search</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="2" aria-selected="false" id="stage-tab-2" aria-controls="stage-viewport" title="03 Context Ledger" tabindex="-1">Memory</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="3" aria-selected="false" id="stage-tab-3" aria-controls="stage-viewport" title="04 MCP Tool Pruner" tabindex="-1">Tools</button>
+      <button type="button" class="stage-pill" role="tab" data-stage="4" aria-selected="false" id="stage-tab-4" aria-controls="stage-viewport" title="05 Approval Gate" tabindex="-1">Send</button>
     </div>
 
-    <section id="stage-viewport" class="stage-card" aria-live="polite">
+    <section id="stage-viewport" class="stage-card" role="tabpanel" tabindex="0" aria-labelledby="stage-tab-0">
       <div class="stage-card-head">
-        <h2>01 &middot; Scope Isolation Matrix</h2>
-        <span class="stage-badge">Interactive Gate</span>
+        <h2>Which chat is asking?</h2>
+        <span class="stage-badge">Sample data</span>
       </div>
-      <p class="hint">Loading verified stage controls...</p>
+      <p class="hint">Loading the three sample notes…</p>
     </section>
 
     <section id="computation-notebook" aria-label="Computation Notebook">
       <div class="notebook-section">
-        <h2>Computation Notebook &amp; Python Parity Receipts</h2>
-        <p class="hint">Each notebook section inspects worked invariants pinned against the real Python test suite in <code>verified-weflow-fixtures.json</code>.</p>
+        <h2>How the examples compare with Python</h2>
+        <p class="hint">These results come from the <a href="fixtures/verified-weflow-fixtures.json">saved Python examples</a>. Changing the demo above leaves this reference unchanged.</p>
         <div class="notebook-grid">
           <article class="stage-card" id="notebook-scope">
-            <h3>1. Caller Scope Isolation (#notebook-scope)</h3>
+            <h3>1. Which chats were visible?</h3>
             <p class="hint" id="nb-scope-summary">Checking ASCII + SHA-256 private token boundaries...</p>
           </article>
           <article class="stage-card" id="notebook-retrieval">
-            <h3>2. SQL Pre-Filter RAG (#notebook-retrieval)</h3>
+            <h3>2. Which search stopped early?</h3>
             <p class="hint" id="nb-retrieval-summary">Checking SQL domain filters, RRF, and 0-token abstention...</p>
           </article>
           <article class="stage-card" id="notebook-ledger">
-            <h3>3. Prefix Hash &amp; Context Ledger (#notebook-ledger)</h3>
+            <h3>3. Did the beginning change?</h3>
             <p class="hint" id="nb-ledger-summary">Checking 16-hex prefix hashes and scratchpad offloading...</p>
           </article>
           <article class="stage-card" id="notebook-mcp">
-            <h3>4. MCP Tool Pruner (#notebook-mcp)</h3>
+            <h3>4. Which tools were available?</h3>
             <p class="hint" id="nb-mcp-summary">Checking readOnlyHint intersection before threshold=20...</p>
           </article>
           <article class="stage-card" id="notebook-growth">
-            <h3>5. Approval Gate &amp; Dispatch (#notebook-growth)</h3>
+            <h3>5. Did the post go through?</h3>
             <p class="hint" id="nb-growth-summary">Checking 5-state readiness, quotas, and kill-switch...</p>
           </article>
           <article class="stage-card" id="notebook-receipts">
-            <h3>6. Python Parity Receipts (#notebook-receipts)</h3>
+            <h3>6. What did the test cover?</h3>
             <div id="nb-receipts-body"><p class="hint">Waiting for fixture bundle...</p></div>
           </article>
         </div>
@@ -96,10 +96,10 @@
   <footer class="lab-footer">
     <div class="lab-footer-inner">
       <div class="footer-return-row">
-        <span class="footer-brand">Zhentong (Tony) Ye &middot; Portfolio Ecosystem</span>
+        <span class="footer-brand">Zhentong (Tony) Ye &middot; WeFlow</span>
         <div class="footer-links">
           <a class="nav-link" href="https://1235357.github.io/projects/weflow-harness.html">&larr; Portfolio Case Study</a>
-          <a class="nav-link" href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">Engineering Notes (Ch. 15&ndash;24) &nearr;</a>
+          <a class="nav-link" href="https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html">WeFlow notes (11&ndash;20) &nearr;</a>
           <a class="nav-link" href="https://1235357.github.io/#universe">3D Universe &nearr;</a>
           <a class="nav-link" href="https://1235357.github.io/" target="_top">Portfolio Home</a>
         </div>
