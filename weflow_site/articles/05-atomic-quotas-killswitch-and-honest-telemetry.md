@@ -1,5 +1,5 @@
 ---
-title: Dispatch is not delivery in growth automation
+title: Did the post go through?
 slug: 05-atomic-quotas-killswitch-and-honest-telemetry
 chapter: 05
 diagram: 06-spartina-ecosystem-and-growth-engine-v630
@@ -7,54 +7,50 @@ panel_slug: ch05
 archify: figures/growth-dispatch.archify.html
 ---
 
-# Dispatch is not delivery in growth automation
+# Did the post go through?
 
-Under concurrent worker threads, a naive read-then-increment quota check lets three threads read `used = 1 < 2` together and publish twice over a daily safety limit. Meanwhile, retrying a timed-out HTTP request when the remote platform actually created the post spawns duplicate public broadcasts, and reporting missing impression counts as `0` hides dead telemetry behind plausible-looking zeros.
+A teammate schedules a post. The request goes out, the clock runs down and no receipt comes back. Perhaps the platform never saw the request. Perhaps it published the post and the reply got lost.
 
-**Learning goal.** *Discrimination model:* separate `GrowthDistributionRegistry`'s three independent layers — per-`(project, platform)` readiness states (`DOCUMENTED`..`PRODUCTION_READY`), pre-dispatch guards (`EMERGENCY_STOP`, `approved`, `BEGIN IMMEDIATE` quota), and per-job states (`SCHEDULED`, `PUBLISHED`, `AMBIGUOUS_MANUAL_CHECK`). *Connection model:* predict concurrent race serialization outcomes (`5` workers vs `limit=2`) and timeout state transitions with empty vs populated remote post IDs.
+A second attempt could publish the same announcement twice. Before anyone tries again, the team needs to know what the local scheduler recorded and what the destination can confirm.
+
+[Try a post with no receipt →](lab/index.html?stage=send#stage-switcher)
 
 {{FIGURE:ch05}}
 
-## Why three state layers cannot be collapsed into one linear chain
+## What did the scheduler record? {#why-three-state-layers-cannot-be-collapsed-into-one-linear-chain}
 
-Conflating platform readiness, kill-switch gates, and job execution hides bugs:
+Follow one announcement from approval to the record a teammate sees.
 1. The registry stores a readiness label for each project and platform. It has 16 default platform records. The setter accepts any recognized state, so the five labels describe a suggested progression.
 2. Scheduling checks the emergency flag, requires `PRODUCTION_READY` and `approved=True`, then reserves quota. The flag blocks new scheduling attempts that observe it.
 3. A successful call inserts a local `SCHEDULED` row. Reconciliation stores a caller-supplied ID as `PUBLISHED` or marks a missing ID as `AMBIGUOUS_MANUAL_CHECK`. The registry makes no remote publishing or verification request.
 
-## Worked concurrent race calculation (`BEGIN IMMEDIATE`)
+## Five workers compete for two slots {#worked-concurrent-race-calculation-begin-immediate}
 
-Suppose `5` parallel workers invoke `reserve_daily_quota("acc1", "33", day, limit=2)` simultaneously (`ThreadPoolExecutor(max_workers=5)` verified in `tests/test_v630`):
+Suppose five workers try to reserve the last two slots for an account. If every worker reads the same counter before any of them changes it, all five could decide to go ahead.
 
-```text
-Naive READ-then-UPDATE : Workers 1..5 read used=0 < 2 -> all 5 write used=1..5 (OVERSUBSCRIBED!)
-SQLite BEGIN IMMEDIATE : Exclusive write lock acquired serially:
-                         Worker A commits used=1 (True) -> Worker B commits used=2 (True)
-                         Workers C, D, E read used=2 >= limit=2 -> ROLLBACK -> return False
-```
+The registry uses SQLite’s `BEGIN IMMEDIATE` to take turns writing to the same database. The first worker reads zero and reserves a slot. The second reads one and reserves the other. Each remaining worker reads two and stops. Which two win can vary.
 
-And look at timeout recovery in `reconcile_ambiguous_timeout(project_id, job_id, remote_post_id)`:
-- If `remote_post_id` is non-empty, `status` promotes cleanly to `"PUBLISHED"`.
-- If `remote_post_id == ""` (HTTP timeout before receiving a post ID), the post *may* have already been accepted remotely — transitioning to `"AMBIGUOUS_MANUAL_CHECK"` signals the need for manual verification before retrying.
+| Step | Reservations in the database | What the team knows |
+| --- | --- | --- |
+| Before the first worker | 0 | Two slots are free. |
+| After two successful reservations | 2 | The daily limit is full. |
+| After a request times out | 2 in this example | The counter alone cannot tell us what appeared on the platform. |
 
-## Contrastive pair: unavailable metrics vs zero metrics
+After a timeout, a teammate can check the destination for the post. If they pass its ID to `reconcile_ambiguous_timeout`, the registry records `PUBLISHED`. With no ID it records `AMBIGUOUS_MANUAL_CHECK`. The registry accepts the supplied information. It never contacts the platform to confirm the ID itself.
 
-- **Honest Null Aggregation (`generate_daily_report` with `impressions=None`):** `vals = [j[col] for j in jobs if j.get(col) is not None]`. Because `vals` is empty, `metrics["impressions"]` returns literal `"N/A"`.
-- **Dishonest Zero Coercion (Counterexample):** Coercing `None` to `0` misleads reviewers into diagnosing `"zero audience reach"` when the platform read API actually timed out or lacked analytics scope.
+## How many people saw the post? {#contrastive-pair-unavailable-metrics-vs-zero-metrics}
 
-## Coursework synthesis: MSCS transactions and idempotency
+A zero tells a colleague that the measurement came back and nobody saw the post. If the platform never returned a count, `generate_daily_report` shows `N/A` when all values are missing. The next call should go to the person who can check the data connection before the team rewrites the announcement.
 
-*Author engineering synthesis (course materials do not implement `WeFlow-Harness`):*
+## Which decision can the database protect? {#coursework-synthesis-mscs-transactions-and-idempotency}
 
-- **CS 310 (`Scalable Software Architectures`):** Write-ahead serializable transactions (`BEGIN IMMEDIATE`) eliminate check-then-act TOCTOU races without distributed consensus overhead on single-node state stores; flagging ambiguous remote timeouts mirrors payment/publish idempotency best practices where blind retries create duplicate external side effects.
+A database transaction can decide which worker gets the last slot. The platform decides whether a post appears. If the reply disappears, the team needs evidence from that second system before it can decide whether to try again.
 
 {{NOTES_BRIDGE}}
 
-## Honest evidence and verification boundary
+## What the tests cover {#honest-evidence-and-verification-boundary}
 
-| Aspect | Verified Local Check | Unverified Boundary |
+| Aspect | Where to look | What remains open |
 | :--- | :--- | :--- |
 | 5-thread `BEGIN IMMEDIATE` quota atomicity & `"N/A"` report | `test_growth_registry_atomic_quota_kill_switch_and_honest_na` (`tests/test_v630`) | Multi-host distributed DB lock contention beyond single SQLite WAL file |
 | Readiness FSM + Kill-Switch + Ambiguous Reconciliation | Verified Python unit tests + interactive [growth-dispatch.archify.html](figures/growth-dispatch.archify.html) | Live OAuth rate limits across external social platform APIs |
-
-[<- Previous: Chapter 04](04-mcp-readonly-and-pre-prune-gates.html) · [Try a post with no receipt →](lab/index.html?stage=send#stage-switcher) · [Continue to Chapter 06 ->](06-zero-token-gates-egm-and-ci-verification.html)

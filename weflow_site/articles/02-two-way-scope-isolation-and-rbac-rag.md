@@ -1,37 +1,43 @@
 ---
-title: Scope before score in RBAC hybrid recall
+title: Who can find the cost sheet?
 slug: 02-two-way-scope-isolation-and-rbac-rag
 chapter: 02
 diagram: 02-grass-forge-powercontext-dataflow
 panel_slug: ch02
 ---
 
-# Scope before score in RBAC hybrid recall
+# Who can find the cost sheet?
 
-A client asks a question that matches an internal price sheet and a public guide. A retrieval system must exclude the price sheet. It can still miss the public answer if the search engine limits the match list too early.
+A client and a salesperson type the same three words into the same search box. Only the salesperson finds the cost sheet. The client can read the product guide, but the company keeps its costs private.
+
+Now imagine the client can open that guide directly and still gets an empty search result. We need to find out which records the search saw before it decided what to show.
+
+[Try the cost sheet search →](lab/index.html?stage=search#stage-switcher)
 
 {{FIGURE:ch02}}
 
-## Where the two retrieval paths apply access rules
+## Which records enter the search? {#where-the-two-retrieval-paths-apply-access-rules}
 
-`HybridRAGStore.retrieve()` in `weflow/rag/engine.py` rejects unknown roles. It builds a set of IDs by role and optional project, then computes vector similarity only for those rows. A separate FTS5 query takes up to 40 matches across the entire index. Only matches in the authorized set enter the lexical ranking. The score combines SQLite BM25 with a token-overlap bonus.
+In the Python search, a record has an ID. Think of two lists of IDs. The first contains the records a client can read in this project. The second contains the matches for the words they typed. A record has to appear on both lists to get a keyword score.
 
-In a local lexical-only example, 39 internal rows and one public row shared one search term. The client received the public row. With 40 internal rows inserted before that row, the client received `no_authorized_chunks_matched`. The FTS query has no explicit ordering, so the exact rows can vary. The example shows how an allowed result can disappear without exposing a private record.
+In `weflow/rag/engine.py`, `HybridRAGStore.retrieve` rejects unknown roles. It compares vectors only for permitted records. The keyword search, however, asks SQLite for up to 40 matches across the index, then checks the IDs against the first list. A matching record can miss the cut before it gets a score.
 
-`WeFlowRBACHybridRAG.retrieve()` in `weflow/rag/rbac_hybrid_rag.py` instead applies the domain condition in the FTS query before its limit. An unknown role defaults to `public_client`. Both paths are distinct from the isolated workspace checks in `PowerContextEngine._resolve_scopes`.
+In a local run with vectors off, the search term appeared in 39 internal records and one public guide. The guide came back. With one more internal record inserted before it, the database handed back 40 internal IDs. The client saw an empty list. That run exposed a missing answer without exposing any private text. The query specifies no order, so another run can return a different group of 40.
+
+Compare `WeFlowRBACHybridRAG.retrieve` in `weflow/rag/rbac_hybrid_rag.py`. It puts the domain condition inside the database query, before the limit. An unknown role gets the public client view. To reproduce a report, record which of these two functions ran.
 
 The browser lab filters sample rows and approximates lexical scores with token overlap. Use the Python implementation to investigate SQLite ranking or the 40-match limit.
 
-## Worked hybrid scoring and dual-floor calculation
+## How two rankings become one {#worked-hybrid-scoring-and-dual-floor-calculation}
 
-In `HybridRAGStore.retrieve()` (`weflow/rag/engine.py`), eligible chunks are scored across two signals and merged via **Reciprocal Rank Fusion (RRF)** (`k = 60`), then weighted by Toonflow provenance rank (`ai_candidate=1`, `verified_system=2`, `user_fact=3`):
+One passage uses the exact words in the question. Another uses different words to express the same idea. A keyword search can put the first passage ahead while a vector search prefers the second. Reciprocal rank fusion (RRF) gives each passage credit for its position in each list. WeFlow then gives more weight to facts that came from the user.
 
 ```text
 rrf(chunk)   = 1 / (60 + rank_bm25) + 1 / (60 + rank_vec)
 final_score  = rrf(chunk) * (1 + 0.04 * provenance_rank)
 ```
 
-Work an explicit synthetic comparison on two eligible `public_client` chunks for query `"cold chain SLA"`:
+Here the two passages trade first and second place. Their base scores tie. The source of each passage breaks the tie.
 
 | Quantity | Chunk A (`user_fact`, rank 3) | Chunk B (`ai_candidate`, rank 1) |
 | :--- | :--- | :--- |
@@ -43,22 +49,20 @@ Work an explicit synthetic comparison on two eligible `public_client` chunks for
 
 The gate checks the best score for each signal across eligible candidates. Here the best cosine is 0.72 and the best lexical score is 5.20. With vectors active, the gate abstains when both fall below the defaults of 0.64 and 4.5. With vectors disabled the lexical floor is 0.35. An empty candidate set also triggers abstention.
 
-## Guardrail checks and provenance locking (`DEFAULT_RULES`)
+## What happens to a claim without a source? {#guardrail-checks-and-provenance-locking-default-rules}
 
-Even after retrieval selects eligible chunks, `validate_output` (`weflow/rag/rbac_hybrid_rag.py`) applies zero-token post-checks on `public_client` outputs:
+The fact that a customer may read a passage leaves another question. Does the passage support the price in the answer? The output checks in `weflow/rag/rbac_hybrid_rag.py` look for the following problems before a reply goes out.
 - Infrastructure strings such as `127.0.0.1:8080`, `/etc/secrets/token`, or credentials like `sk-test1234567890ab` trigger `REDACT` (`[REDACTED]`).
 - Exaggerated marketing claims trigger `BLOCK`.
 - Numeric currency strings are compared against cited evidence chunks (`HC_UNGROUNDED_NUMBER`).
 
-And during ingestion, `fact_key` enforces monotonic provenance: attempting to overwrite a `user_fact` (`rank = 3`) with an `ai_candidate` (`rank = 1`) returns `{"inserted": 0, "rejected_provenance": True}`.
+A similar check protects a stored fact. Suppose a user supplied the delivery date and a model later guessed a different one. For the same `fact_key`, the user’s record has rank 3 and the suggestion has rank 1. The lower rank prevents the suggestion from overwriting the date.
 
 {{NOTES_BRIDGE}}
 
-## Honest evidence and verification boundary
+## What the tests cover {#honest-evidence-and-verification-boundary}
 
-| Aspect | Verified Local Check | Unverified Boundary |
+| Aspect | Where to look | What remains open |
 | :--- | :--- | :--- |
 | RBAC role isolation & provenance lock | `tests/test_weflow_v44_phase_f.py` + `tests/test_v600_power_context.py` | Adversarial SQL/prompt injection inside uploaded binary PDFs |
 | RRF + `0.64`/`4.5` vs `0.35` abstention | `HybridRAGStore.retrieve` (`weflow/rag/engine.py`) + Node engine tests | Retrieval recall/MRR on unseen external financial corpora |
-
-[<- Previous: Chapter 01](01-decoupled-harness-topology.html) · [Try the cost sheet search →](lab/index.html?stage=search#stage-switcher) · [Continue to Chapter 03 ->](03-lossless-context-ledger-and-compaction.html)

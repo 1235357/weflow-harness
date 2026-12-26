@@ -1,68 +1,60 @@
 ---
-title: Never delete history to save context
+title: Where did the end of the message go?
 slug: 03-lossless-context-ledger-and-compaction
 chapter: 03
 diagram: 03-weflow-harness-decoupling-patterns
 panel_slug: ch03
 ---
 
-# Never delete history to save context
+# Where did the end of the message go?
 
-Long-running agent sessions overflow context windows long before tasks end. Destructively overwriting older messages erases debugging provenance and breaks KV-cache prefixes across consecutive model turns. `WeFlow-Harness` resolves both failure modes together: `LosslessContextLedger` (`weflow/memory/context_ledger.py`) persists every turn to SQLite WAL + append-only daily JSONL, while `compact_history_segments` (`weflow/context_compiler/segment_compactor.py`) and `DynamicContextCompiler` (`weflow/context_compiler/compiler.py`) compress older segments on read without mutating history.
+The last word in a customer’s update is WED. It settles the delivery date. You can still see it in the chat, yet the assistant asks when the order is due.
 
-**Learning goal.** *Discrimination model:* given a `scope_id`, `channel`, and metadata dictionary, classify `is_private_scope` exact/prefix matches vs harmless substring collisions (`family` vs `familiar`). *Connection model:* given `N` ledger turns and a turn budget clamped to `[20, 100]`, trace how immutable `prefix_hash` (`16`-hex SHA-256) stabilizes KV prefixes while keeping recent `tail_keep` turns verbatim.
+There are two copies to check. One is the record the service kept. The other is the shorter text it assembled for the next reply. A word can survive in the first copy and disappear from the second.
+
+[Compare short and long updates →](lab/index.html?stage=memory#stage-switcher)
 
 {{FIGURE:ch03}}
 
-## Exact-token privacy firewall vs naive substring matching
+## Which messages may travel together? {#exact-token-privacy-firewall-vs-naive-substring-matching}
 
-Privacy leaks rarely fail loudly; they fail either by allowing restricted scopes into shared channels or by breaking ordinary enterprise words through over-broad substring rules:
+A chat record belongs to a conversation. Before reusing it elsewhere, `LosslessContextLedger.record_turn` checks the conversation name and its privacy settings. If a private message reaches the shared enterprise channel, the write raises `PermissionError`. A channel that accepts private records can store one locally and still keep it out of shared search by setting `rsi_eligible` to zero.
 
-- `LosslessContextLedger.record_turn()` checks `is_private_scope(scope_id, metadata, enterprise_access=..., isolated=...)`.
-- Exact private tokens (`family`, `daily_life`, `family_group`, plus explicit private group identifiers) or explicit prefixes (`private:`, `family:`, `personal:`) set `rsi_eligible = 0`.
-- Attempting to write an isolated scope into `grass_enterprise` raises `PermissionError` immediately (`fail-closed`).
-- On channels that accept private notes for local user recall, `rsi_eligible = 0` locks those rows out of `query_turns`, `search_turns`, and `synthesize_rsi_cold_read()`.
+That leaves two separate questions. Was the message allowed into this conversation? If it was, how much of that message reached the next step?
 
-Look carefully at the **non-substring discipline**: checking `"family" in scope` would falsely quarantine `"familiar"` or `"family_friendly_catalog"`. Requiring exact equality after `strip().lower()` or prefix matching with a trailing delimiter (`"private:"`, `"family:"`, `"personal:"`) closes both leaks and false positives.
+## How a longer chat can keep more of the last message {#prefix-stable-compaction-calculation-compiler-segment-compactor}
 
-## Prefix-stable compaction calculation (`compiler` + `segment_compactor`)
+Consider a short update that grew into a long one. For an example we can count exactly, let the first 696 characters be the letter A, followed by a space and WED. There are 700 characters in all. Put that same update at the end of three conversations. Every earlier message says “ok”.
 
-`WeFlow-Harness` keeps two separate responsibilities explicit so developers do not misattribute KV hashing to the turn slicer:
+| Messages in the chat | Characters in the original update | Characters in the last output message | Does WED survive? |
+| --- | --- | --- | --- |
+| 10 | 700 | 600 | No |
+| 12 | 700 | 600 | No |
+| 13 | 700 | 700 | Yes |
 
-1. **System Prefix Hashing (`weflow/context_compiler/compiler.py:93-94`)**: `DynamicContextCompiler.compile()` hashes `[WeFlow Harness Runtime | role=<role> | stage=<stage>]\n<system_rules>` with SHA-256 and stores `prefix_hash = sha256[:16]`. Because `<system_rules>` is deterministic across turns in the same stage, the leading KV-cache blocks stay warm.
-2. **Sliding Window Compaction (`weflow/context_compiler/segment_compactor.py:44-101`)**: `compact_history_segments(turns, max_turns=50, tail_keep=12, max_chars=9000)` clamps `max_turns` strictly into `[20, 100]`. Older turns beyond `tail_keep` summarize into a single `[system]` recap header (`max 18 lines, 90 chars each`), while the latest `tail_keep` turns stay verbatim (`<= 800 chars` each).
+Why would **one extra message** bring the date back? The [history helper](https://github.com/1235357/weflow-harness/blob/5b03f0b438bd702c2f965b6027f7a21e1042c9ee/weflow/context_compiler/segment_compactor.py#L57-L100) takes a shortcut when it has at most 12 messages under the default settings. It keeps the first 600 characters of each nonempty message. WED begins at character 698.
 
-Worked trace with `20` recorded turns (`max_turns=20`, `tail_keep=4`):
+At 13 messages, the helper summarizes the oldest one and handles the last 12 in a different loop. That loop can keep up to 800 characters per message while space remains. The other messages are short enough to leave room for all 700 characters. Both loops leave the input alone.
 
-```text
-Input turns [0..19]   -> clamp(max_turns=20) = 20
-Older segment [0..15] -> 16 older turns summarized -> 1 compact [system] recap entry
-Tail segment [16..19] -> 4 recent turns preserved verbatim -> 4 user/assistant entries
-Compiled output       -> total 5 messages (1 recap + 4 verbatim) + 16-hex prefix_hash
-Original SQLite WAL   -> ALL 20 raw turns intact + append-only daily JSONL untouched
-```
+This small example measures the output of `compact_history_segments`. To trace a real reply, compare that output with the text the caller actually sent. The browser example above illustrates a separate choice about putting long text in storage.
 
-And if a session has `10` turns with `tail_keep=12` (`len <= tail_keep`), zero compaction triggers: all `10` non-empty turns pass through directly with no synthetic recap header.
+## Why a family catalog can be a work file {#contrastive-pair-personal-family-vs-familiar}
 
-## Contrastive pair: `personal:family` vs `familiar`
+Compare `personal:family` and `family_friendly_catalog`. With no other flags, the first name begins with a private prefix. The second could be the name of a product catalog. It contains the letters “family” but matches neither the exact word nor the prefix `family:`. A simple substring check would hide this work file.
 
-- **Positive Privacy Hit (`scope_id="personal:family"`, `channel="grass_enterprise"`):** Matches `PRIVATE_PREFIXES` (`"personal:"`); `is_private_scope` returns `True`, writing to `grass_enterprise` raises `PermissionError`, and writing on `forge_chat` sets `rsi_eligible = 0`.
-- **Negative Non-Private Counterexample (`scope_id="familiar"`, `channel="super_agent"`):** Not equal to `"family"` and does not start with `"family:"`. `is_private_scope` returns `False`, sets `rsi_eligible = 1`, and participates cleanly in friction synthesis (`runtime_error`, `timeout_latency`, `404`).
+The name `familiar` is also public by default. It lacks the full word “family”, so it would pass even a substring check. The catalog is the example that distinguishes the two rules. An explicit isolation flag still takes precedence.
 
-## Coursework synthesis: MSCS KV caching and agent memory architecture
+## What a matching fingerprint tells us {#coursework-synthesis-mscs-kv-caching-and-agent-memory-architecture}
 
-*Author engineering synthesis (course materials do not implement `WeFlow-Harness`):*
+The compiler builds an opening block from the role, stage and system instructions. In `weflow/context_compiler/compiler.py` it stores the first 16 hexadecimal characters of the block’s SHA-256 digest. Add a customer message without changing that opening and the fingerprint stays the same.
 
-- **CS 461 (`Large Language Models`):** Autoregressive transformer inference caches key/value projections over identical token prefixes. Mutating earlier conversation turns invalidates every subsequent KV position; pinning deterministic system prompts (`prefix_hash`) and freezing recent verbatim suffixes avoids re-encoding stable context.
-- **CS 496-9 (`Special Topics in Agent AI`):** Long-horizon agents distinguish append-only episodic storage (durable external ledgers) from bounded context windows (working views compiled per step). Separating storage from view compaction enables offline cold-read diagnostics without corrupting live agent reasoning.
+Repeated openings can let a model server reuse earlier computation. The fingerprint tells us which opening to compare. To measure reuse, we would also need the server’s cache records and timing data for those requests.
 
 {{NOTES_BRIDGE}}
 
-## Honest evidence and verification boundary
+## What the tests cover {#honest-evidence-and-verification-boundary}
 
-| Aspect | Verified Local Check | Unverified Boundary |
+| Aspect | Where to look | What remains open |
 | :--- | :--- | :--- |
 | Lossless SQLite WAL + JSONL & privacy isolation | `tests/test_v630_context_ledger_and_growth_engine.py` | Multi-gigabyte archive rotation performance across years of traffic |
 | Segment compaction (`[20..100]`, `tail_keep`) | `tests/test_v610_multimodal_memory_transport.py` | Measured vLLM prefix cache hit speedup on live GPU clusters |
-
-[<- Previous: Chapter 02](02-two-way-scope-isolation-and-rbac-rag.html) · [Compare short and long updates →](lab/index.html?stage=memory#stage-switcher) · [Continue to Chapter 04 ->](04-mcp-readonly-and-pre-prune-gates.html)

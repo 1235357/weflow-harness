@@ -77,6 +77,15 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
         exercise_count += ch_html.count('<details class="exercise-check">')
         assert 'class="notes-bridge"' in ch_html
         assert ch_html.count('class="notes-bridge"') == 1
+        assert 'class="chapter-pager" aria-label="Read another appendix"' in ch_html
+        assert "Learning goal." not in ch_html
+        assert "{#" not in ch_html
+        if ch <= 5:
+            stage = ("chats", "search", "memory", "tools", "send")[ch - 1]
+            assert ch_html.count(f'href="lab/index.html?stage={stage}#stage-switcher"') == 1
+        if ch == 3:
+            assert 'id="prefix-stable-compaction-calculation-compiler-segment-compactor"' in ch_html
+            assert 'class="field-caption" aria-hidden="true">Messages in the chat' in ch_html
         assert "Continue in Engineering Notes" in ch_html
         assert expected_note_targets[ch] in ch_html
         assert 'href="lab/index.html"' in ch_html
@@ -87,6 +96,7 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
 
     # Assert Sunlit Paper 2.0 tokens, mobile inset (<= 38px), >=16px floor, >=44px touch targets, and Emil press/motion craft
     style_css = (out_dir / "style.css").read_text(encoding="utf-8")
+    assert re.search(r"\.chapter-pager a\.primary-link\s*\{\s*color: var\(--accent-on\)", style_css)
     lab_css = (out_dir / "lab" / "lab.css").read_text(encoding="utf-8")
     for css_text in (style_css, lab_css):
         assert "--paper: #fbfaf8" in css_text

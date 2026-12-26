@@ -13,9 +13,9 @@ UNIVERSE_URL = "https://1235357.github.io/#universe"
 
 
 CHAPTER_SUMMARIES: dict[str, str] = {
-    "01": "Follow a message from the desktop to the service that stores it. See which part takes over if the gateway stops.",
-    "02": "Find out why a private note stays out of a team search even when every word matches.",
-    "03": "See how a long update can move out of the prompt while the original conversation stays available.",
+    "01": "Follow a request from a Windows process to the model that has to answer it.",
+    "02": "Keep the search words the same. Switch from client to sales and watch the result change.",
+    "03": "The delivery date disappears in a 12-message chat and comes back in a longer one.",
     "04": "Check which tools an assistant can use when it only has permission to read.",
     "05": "Follow a post through approval and a daily limit, then see what happens if the reply times out.",
     "06": "Compare the same set of examples on two systems and trace a difference back to its source.",
@@ -97,20 +97,19 @@ def render_guide_html(
 
   <main class="site-main reading-main">
     <section class="hero-card">
-      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Offline Reference Appendices</p>
-      <h1>Local Architecture Reference <em class="brush-accent">Appendices<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">A teammate asks a simple question and gets no answer. <a href="{ENGINEERING_NOTES_URL}">Follow the search in Engineering Notes</a>, or open an appendix below to trace an individual check in the code.</p>
+      <p class="hero-eyebrow">WeFlow-Harness v{version} &middot; Reading guide</p>
+      <h1>Why did the assistant <em class="brush-accent">go quiet?<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
+      <p class="hero-lead">A customer asks for the delivery date. The message is in the chat. Follow it from the first search to the reply the customer sees.</p>
       <p class="hero-attribution">Apache-2.0 open source &middot; Architectural attribution to Yingda Yu &amp; Spartina contributors.</p>
       <div class="cta-row">
-        <a class="primary-link" href="{ENGINEERING_NOTES_URL}">Read Canonical Engineering Notes &nearr;</a>
-        <a class="nav-link" href="../lab/index.html">Open 5-Stage Sandbox</a>
-        <a class="nav-link" href="../01-decoupled-harness-topology.html">Start at Appendix 01</a>
+        <a class="primary-link" href="../01-decoupled-harness-topology.html">Start with the missing reply &rarr;</a>
+        <a class="nav-link" href="{ENGINEERING_NOTES_URL}">Read the case in Engineering Notes &nearr;</a>
       </div>
     </section>
 
     <section aria-label="Architecture reference appendices">
       <div class="section-head">
-        <h2>Six Figure-First Reference Pages</h2>
+        <h2>Where did the answer change?</h2>
       </div>
       <div class="cards-grid">
         {cards_html}
@@ -118,8 +117,8 @@ def render_guide_html(
     </section>
 
     <section class="surface-card" style="margin-top: 28px;">
-      <h2>How These Appendices Complement the Lab</h2>
-      <p>Each appendix opens directly with its verified Draw.io figure, pairs concrete worked calculations with contrastive failure cases, and ties the underlying invariants back to the live controls in the 5-stage browser sandbox.</p>
+      <h2>Compare two runs</h2>
+      <p>In the <a href="../lab/index.html?stage=search#stage-switcher">cost sheet example</a>, change only the reader’s role. The search at the top runs in your browser. The saved example below it records an earlier Python run with different search words.</p>
     </section>
   </main>
 

@@ -1,26 +1,26 @@
 ---
-title: Annotations are not enforcement in MCP governance
+title: When can a reader send a message?
 slug: 04-mcp-readonly-and-pre-prune-gates
 chapter: 04
 diagram: 05-agent-first-mcp-readonly-and-scheduler
 panel_slug: ch04
 ---
 
-# Annotations are not enforcement in MCP governance
+# When can a reader send a message?
 
-Attaching `"readOnlyHint": true` to a JSON-RPC `tools/list` schema advises well-behaved clients, yet an agent loop with write tools left in its active tool pool can still schedule messages or mutate state during a read-only synthesis pass. Worse, a real early-return defect occurs whenever a pruner returns the entire small pool (`len <= 20`) or dumps inventory on keyword queries **before** stripping mutating tools.
+Imagine asking for a morning briefing. The assistant needs to read last night’s updates. If its menu also offers a Send button, a mistake in the next step could turn a private draft into a message to a client.
 
-**Learning goal.** *Discrimination model:* classify every tool in `WeFlowMCPServer`'s `34`-tool catalog (`11` `WEFLOW_PURE_READ_TOOLS` vs `23` outside the allowlist) and detect mocked/401 CRM telemetry (`demo-*`) via `classify_crm_telemetry`. *Connection model:* predict how moving read-only allowlist filtering ahead of `len <= threshold` and inventory early returns eliminates write leakage across small and full pools alike.
+A tool can carry a label that says it only reads data. The label helps a planner choose. The service still decides which tools to offer and which calls it will accept.
+
+[Change the approved tools →](lab/index.html?stage=tools#stage-switcher)
 
 {{FIGURE:ch04}}
 
-## Pre-early-return tool pruning and fail-closed `annotations`
+## Which tools appear in a briefing? {#pre-early-return-tool-pruning-and-fail-closed-annotations}
 
-The JSON-RPC server dispatches a direct `tools/call` independently of the pruner. A host that needs read-only execution must also restrict dispatch. Two mechanisms govern tool visibility across `weflow/forge_bridge/mcp_readonly_registry.py` and `weflow/orchestration/context_cache.py`:
+The briefing needs two actions, reading the current status and searching past messages. In this version, `WEFLOW_PURE_READ_TOOLS` lists 11 of the 34 tools as read-only. The service adds a hint to their descriptions. The planner filters its menu using the approved list.
 
-1. **`MCPReadOnlyAnnotationRegistry`**: Maintains an audited frozen allowlist (`WEFLOW_PURE_READ_TOOLS`, `11` tools on `WeFlowMCPServer`). `annotate_schema(name, raw)` returns a shallow copy carrying `{"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True}` for audited tools and fails closed to `{"readOnlyHint": False}` for all other `23` tools without mutating raw input dictionaries.
-2. **Pre-Early-Return Ordering in `RoleToolPruner.prune()`**:
-
+Order matters in `RoleToolPruner.prune`. A short menu usually needs no further trimming. If the function returns at that point before checking permissions, it also hands back any tools that can write. The safe order is easy to see by following a four-item menu.
 ```text
 Step A (FIRST): If read_only_tools_only:
                   if read_only_tools is None -> return [] (fail closed!)
@@ -30,45 +30,39 @@ Step C (AFTER): If inventory keyword ("list tools", "available tools"): return p
 Step D (MATCH): Select CORE + matching ROLES prefixes; fallback pool[:threshold]
 ```
 
-## Worked pruning trace: the 4-tool trap vs the 34-tool catalog
+## What happens with just four tools? {#worked-pruning-trace-the-4-tool-trap-vs-the-34-tool-catalog}
 
-Consider a scheduled read-only briefing prompt `"list tools available for morning status"` run across `small_pool = ["weflow_status", "weflow_context_ledger_search", "weflow_trace_record", "weflow_wechat_send"]` (`len = 4 <= 20`, where `WEFLOW_PURE_READ_TOOLS` includes `weflow_status` and `weflow_context_ledger_search`):
+Start with status, history search, trace recording and message sending. The last two can change something. Asking for a list of all tools should still give a reader only the first two.
 
-| Order Variant | Pool Tested | Result Returned | Write Leak? |
+| Order Variant | Pool Tested | Result Returned | Can the menu offer a write? |
 | :--- | :--- | :--- | :--- |
-| Old (early return before RO filter) | `small_pool` (`4 <= 20`) | All `4` tools (`weflow_trace_record`, `weflow_wechat_send` leaked!) | **Yes — critical** |
-| Fixed (`RoleToolPruner` v6.2.0) | `small_pool` (`4 <= 20`) | `["weflow_status", "weflow_context_ledger_search"]` | **No — fail-closed** |
-| Fixed (`read_only_tools=None`) | Any pool | `[]` (refuses unknown allowlist) | **No — fail-closed** |
-| Fixed on `WeFlowMCPServer` (`34` tools) | `mcp_tools` (`read_only_tools_only=True`) | Strictly `11` `WEFLOW_PURE_READ_TOOLS` (`<= 20` -> returns all `11`) | **No — 23 excluded** |
+| If the early return ran first | `small_pool` (`4 <= 20`) | All `4` tools (`weflow_trace_record`, `weflow_wechat_send` included) | Yes |
+| Fixed (`RoleToolPruner` v6.2.0) | `small_pool` (`4 <= 20`) | `["weflow_status", "weflow_context_ledger_search"]` | No |
+| Fixed (`read_only_tools=None`) | Any pool | `[]` (refuses unknown allowlist) | No |
+| Fixed on `WeFlowMCPServer` (`34` tools) | `mcp_tools` (`read_only_tools_only=True`) | Strictly `11` `WEFLOW_PURE_READ_TOOLS` (`<= 20` -> returns all `11`) | No, 23 excluded |
 
-Notice one subtle consequence across the full `34`-tool `WeFlowMCPServer` catalog when `read_only_tools_only=False`: `RoleToolPruner.ROLES` checks prefixes (`forge_`, `schedule_`, `opencode_`, `task_`), which match fewer than half of `weflow_*` names; on broad prompts that hit zero role keywords, `RoleToolPruner` safely caps the fallback to `pool[:threshold]` (`20` tools), whereas with `read_only_tools_only=True`, Step A reduces the `34`-tool catalog to `11` pure read-only tools immediately.
+In the full catalog, filtering first leaves 11 tools. All 11 fit under the limit of 20. When the approved list is missing, the reader gets an empty menu. Guessing which tools are safe by their names could offer a write action.
 
-## `AgentReportDispatcher` and CRM telemetry honesty
+## Can the report go to this chat? {#agentreportdispatcher-and-crm-telemetry-honesty}
 
-`weflow/orchestration/agent_report_dispatcher.py` guards outbound scheduled synthesis through three non-skippable barriers:
+A scheduled report still has to reach the right conversation. The dispatcher in `weflow/orchestration/agent_report_dispatcher.py` checks the recipient before asking for a draft, then checks the reply and the origin of its data.
 1. **`acl_checker(chat_id)` before synthesis**: Denied chats return `permanent_failure: True` without waking the Agent model or retrying.
 2. **`is_verbatim_echo(directive, reply)`**: Normalizes punctuation/whitespace and rejects empty replies or polite thin copies around the prompt directive so no echo reaches clients.
 3. **`classify_crm_telemetry(summary)`**: Detects `demo-*` / `-demo` account IDs and `blocked` endpoints (`401 UNAUTHORIZED`), scrubbing raw URLs and `Bearer` tokens while returning `production_verified: False`.
 
-## Contrastive pair: finite relative delay vs invalid/bool delay
+## How long should the job wait? {#contrastive-pair-finite-relative-delay-vs-invalid-bool-delay}
 
-- **Valid Delay (`compute_relative_run_at(delay_minutes=5, now_epoch=1765000000)`):** Computes timezone-aware ISO-8601 timestamp `+300s` in `Asia/Shanghai`.
-- **Rejected Counterexamples (`delay_minutes=True`, `NaN`, `inf`, or `0.5s < 1s`):** Even though `isinstance(True, int)` is `True` in Python, explicit `isinstance(raw, bool)` and finite bounds reject booleans and sub-second durations with `ValueError`.
+A five-minute delay adds 300 seconds. Python also treats `True` as a kind of integer, so accepting every positive number could turn a checkbox into a schedule. `compute_relative_run_at` rejects booleans explicitly. It also rejects nonfinite values and waits shorter than one second.
 
-## Coursework synthesis: MSCS fail-closed contracts & agent safety
+## Where the service checks permission {#coursework-synthesis-mscs-fail-closed-contracts-agent-safety}
 
-*Author engineering synthesis (course materials do not implement `WeFlow-Harness`):*
-
-- **CS 381 (`Software Design Principles and Practices`):** Early-return optimizations (`if len(pool) <= threshold: return pool`) silently violate loop/filter preconditions if security filtering runs afterward. Placing authorization invariants as mandatory pre-conditions before fast paths eliminates this class of bug.
-- **CS 496-9 (`Special Topics in Agent AI`):** Metadata schemas (`readOnlyHint`) inform planners, but defense-in-depth requires server/dispatcher enforcement (stripping unavailable tools, checking chat ACLs pre-synthesis, and rejecting empty/echo LLM outputs).
+The menu tells us what the assistant can choose. A caller could also send a `tools/call` request directly to the server. The server must check that request separately. A test of the menu alone cannot establish what a direct caller may execute.
 
 {{NOTES_BRIDGE}}
 
-## Honest evidence and verification boundary
+## What the tests cover {#honest-evidence-and-verification-boundary}
 
-| Aspect | Verified Local Check | Unverified Boundary |
+| Aspect | Where to look | What remains open |
 | :--- | :--- | :--- |
 | `34` MCP tools (`11` RO / `23` other) & input immutability | `tests/test_v620_agent_first_mcp_scheduler.py` & `test_v630` | External closed-source LLM clients respecting `readOnlyHint` hints unassisted |
 | Pre-early-return pruner & `is_verbatim_echo` + CRM scrubber | Unit tests in `test_v620_agent_first_mcp_scheduler.py` | Live third-party webhook retries on external enterprise CRM servers |
-
-[<- Previous: Chapter 03](03-lossless-context-ledger-and-compaction.html) · [Change the approved tools →](lab/index.html?stage=tools#stage-switcher) · [Continue to Chapter 05 ->](05-atomic-quotas-killswitch-and-honest-telemetry.html)

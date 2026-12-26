@@ -752,9 +752,81 @@ h1 em.brush-accent svg {
   color: var(--ink);
 }
 
-.article-body a {
+:where(.article-body) a {
   color: var(--accent);
   overflow-wrap: anywhere;
+}
+
+.article-body .chapter-index,
+.article-body > p > a[href^="lab/index.html"]:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 16px/1.4 var(--font-ui);
+  text-underline-offset: 0.2em;
+}
+
+.article-body > p > a[href^="lab/index.html"]:only-child {
+  background: var(--accent-wash);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 16px;
+  max-width: 100%;
+}
+
+.article-body .chapter-pager a.primary-link {
+  color: var(--accent-on);
+}
+
+.article-body .field-caption {
+  display: none;
+}
+
+/* Cards repeat the column label for each value. The column headers stay
+   in the accessibility tree for people navigating the original table. */
+@media (max-width: 720px) {
+  .article-body .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .article-body .table-wrap table,
+  .article-body .table-wrap tbody,
+  .article-body .table-wrap tbody tr,
+  .article-body .table-wrap td {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body .table-wrap tbody tr {
+    padding: 10px 2px 14px;
+  }
+
+  .article-body .table-wrap tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+
+  .article-body .table-wrap td {
+    padding: 5px 6px;
+    border: none;
+  }
+
+  .article-body .field-caption {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--accent);
+    font: 600 16px/1.4 var(--font-ui);
+  }
+
+  .article-body .chapter-pager > a {
+    flex: 1 1 126px;
+    text-align: center;
+    padding-inline: 8px;
+  }
 }
 
 .article-body code {

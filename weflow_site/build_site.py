@@ -212,7 +212,13 @@ def _compile_markdown(body: str, meta: dict[str, str]) -> tuple[str, list[tuple[
             if hashes == 1:
                 out.append(f"<h1>{_render_inline(text)}</h1>")
             elif hashes == 2:
-                hid = _slugify(text, used_ids)
+                # Preserve published fragments when an editor changes a heading.
+                label, _, anchor = text.rpartition(" {#")
+                if label and re.fullmatch(r"[a-z0-9-]+}", anchor):
+                    text = label
+                    hid = _slugify(anchor[:-1], used_ids)
+                else:
+                    hid = _slugify(text, used_ids)
                 toc.append((hid, text))
                 out.append(f'<h2 id="{escape(hid)}">{_render_inline(text)}</h2>')
             else:
@@ -228,11 +234,18 @@ def _compile_markdown(body: str, meta: dict[str, str]) -> tuple[str, list[tuple[
             rows_html: list[str] = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
-                rows_html.append("<tr>" + "".join(f"<td>{_render_inline(c)}</td>" for c in cells) + "</tr>")
+                if len(cells) != len(headers):
+                    raise ValueError(f"Uneven table in {meta.get('slug')} near line {i + 1}")
+                fields = (
+                    f'<td role="cell"><span class="field-caption" aria-hidden="true">{_render_inline(h)}</span>{_render_inline(c)}</td>'
+                    for h, c in zip(headers, cells)
+                )
+                rows_html.append('<tr role="row">' + "".join(fields) + "</tr>")
                 i += 1
-            th_html = "".join(f"<th>{_render_inline(h)}</th>" for h in headers)
+            th_html = "".join(f'<th role="columnheader" scope="col">{_render_inline(h)}</th>' for h in headers)
             out.append(
-                f'<div class="table-wrap"><table><thead><tr>{th_html}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
+                f'<div class="table-wrap"><table role="table"><thead role="rowgroup"><tr role="row">{th_html}</tr></thead>'
+                f'<tbody role="rowgroup">{"".join(rows_html)}</tbody></table></div>'
             )
             continue
 
@@ -356,7 +369,6 @@ def _render_notes_bridge(meta: dict[str, str]) -> str:
         f'  <p>{escape(bridge["summary"])}</p>\n'
         '  <div class="notes-bridge-links">\n'
         f'    <a class="notes-bridge-primary" href="{escape(note_url, quote=True)}">{escape(bridge["note_title"])} &nearr;</a>\n'
-        '    <a class="notes-bridge-link" href="lab/index.html">Interactive 5-Stage Lab</a>\n'
         f'    <a class="notes-bridge-link" href="{CASE_STUDY_URL}">&larr; Case Study</a>\n'
         '  </div>\n'
         '</aside>'
@@ -373,8 +385,6 @@ def _render_article_page(
     repo_url: str = DEFAULT_REPO_URL,
 ) -> str:
     content_html, toc, _ = _compile_markdown(raw_body, meta)
-    bridge = CHAPTER_NOTES_BRIDGE[meta["chapter"]]
-    companion_note_url = f"{NOTES_BASE_URL}/{bridge['note_file']}"
     toc_links = "\n".join(
         f'<li><a href="#{escape(hid)}">{escape(_plain_toc_label(txt))}</a></li>'
         for hid, txt in toc
@@ -388,7 +398,7 @@ def _render_article_page(
     next_link = (
         f'<a class="primary-link" href="{escape(next_ch["slug"])}.html">Appendix {escape(next_ch["chapter"])} &rarr;</a>'
         if next_ch
-        else '<a class="primary-link" href="lab/index.html">Open 5-Stage Sandbox &rarr;</a>'
+        else '<a class="primary-link" href="guide/index.html">All six chapters &rarr;</a>'
     )
 
     return f"""<!DOCTYPE html>
@@ -439,14 +449,12 @@ def _render_article_page(
       </aside>
 
       <article class="article-body">
-        <div class="appendix-callout">
-          <p><strong>Local Reference Appendix {escape(meta["chapter"])}:</strong> Read the companion narrative in <a href="{escape(companion_note_url, quote=True)}">{escape(bridge["note_title"])}</a>, or test these invariants live in the <a href="lab/index.html">Interactive 5-Stage Lab</a>.</p>
-        </div>
+        <a class="chapter-index" href="guide/index.html">WeFlow / Appendix {escape(meta["chapter"])} of 06</a>
         {content_html}
-        <div class="chapter-pager">
+        <nav class="chapter-pager" aria-label="Read another appendix">
           {prev_link}
           {next_link}
-        </div>
+        </nav>
       </article>
     </div>
   </main>
