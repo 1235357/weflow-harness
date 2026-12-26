@@ -2,8 +2,8 @@
   "schema_version": 2,
   "diagram_type": "lifecycle",
   "meta": {
-    "title": "Growth Engine Readiness, Dispatch Gates & Job Lifecycle",
-    "subtitle": "Three distinct state machines in growth_registry.py preventing race oversubscription and duplicate public posts",
+    "title": "Did the post go through?",
+    "subtitle": "If the request times out without a post ID, check the platform before you retry.",
     "output": ".archify/growth-dispatch/growth-dispatch.html",
     "visual_preset": "classic",
     "quality_profile": "showcase",
@@ -27,10 +27,10 @@
 
     { "id": "kill_switch", "type": "decision", "label": "EMERGENCY_STOP Check", "sublabel": "global halt flag", "lane": "guards", "col": 1, "tag": "PermissionError", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 147, "end_line": 172 }] },
     { "id": "owner_approval", "type": "waiting", "label": "Owner Approval Gate", "sublabel": "approved=True check", "lane": "guards", "col": 2, "tag": "human signoff", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 257, "end_line": 258 }] },
-    { "id": "quota_lock", "type": "active", "label": "BEGIN IMMEDIATE Quota", "sublabel": "atomic SQLite slot", "lane": "guards", "col": 3, "tag": "zero race", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 211, "end_line": 247 }] },
+    { "id": "quota_lock", "type": "active", "label": "BEGIN IMMEDIATE Quota", "sublabel": "atomic SQLite slot", "lane": "guards", "col": 3, "tag": "one at a time", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 211, "end_line": 247 }] },
 
     { "id": "ambiguous", "type": "failure", "label": "Manual Check Required", "sublabel": "timeout without post ID", "lane": "terminal", "col": 0, "tag": "no blind retry", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 274, "end_line": 288 }] },
-    { "id": "scheduled", "type": "active", "label": "SCHEDULED", "sublabel": "single remote try", "lane": "terminal", "col": 1, "step": "06", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 261, "end_line": 272 }] },
+    { "id": "scheduled", "type": "active", "label": "SCHEDULED", "sublabel": "job saved locally", "lane": "terminal", "col": 1, "step": "06", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 261, "end_line": 272 }] },
     { "id": "published", "type": "success", "label": "PUBLISHED", "sublabel": "remote post_id saved", "lane": "terminal", "col": 2, "step": "07", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 274, "end_line": 288 }] },
     { "id": "daily_report", "type": "neutral", "label": "Daily 20:00 CST Report", "sublabel": "missing metrics shown as N/A", "lane": "terminal", "col": 3, "tag": "read-only", "sources": [{ "path": "weflow/distribution/growth_registry.py", "line": 290, "end_line": 308 }] }
   ],
@@ -48,8 +48,8 @@
     { "from": "published", "to": "daily_report" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "Separated Domain Layers", "items": ["Readiness state machine governs per-(project, platform) capability readiness", "EMERGENCY_STOP is a global control flag checked prior to scheduling"] },
-    { "dot": "emerald", "title": "Zero Quota Oversubscription", "items": ["BEGIN IMMEDIATE serializes concurrent workers inside SQLite WAL", "Verified against 5 concurrent threads with limit=2 (2 win, 3 rejected)"] },
-    { "dot": "rose", "title": "Safe Ambiguity & Honest Metrics", "items": ["Timeouts without remote post_id halt for manual verification", "Missing impressions/views/leads serialize strictly to 'N/A'"] }
+    { "dot": "cyan", "title": "Can the job start?", "items": ["The platform must be ready for this project, and the owner must approve the post.", "The emergency stop blocks new jobs even after approval."] },
+    { "dot": "emerald", "title": "Five workers, two slots", "items": ["In a local test, five workers competed for two daily slots on the same account and platform.", "SQLite processed one reservation at a time. Two workers got a slot each. The other three got none."] },
+    { "dot": "rose", "title": "What counts as published?", "items": ["WeFlow records a post as published when it receives a post ID. Without one, it flags the job for review.", "If every view count is missing, the report shows N/A. A recorded zero stays zero."] }
   ]
 }

@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 
+from weflow_site.apply_archify_light_policy import apply_light_policy_to_html
 from weflow_site.build_site import build_site, validate_built_site
 from weflow_site.sanitization import scan_tier_b
 
@@ -137,10 +138,11 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
 
     growth_html = (out_dir / "figures" / "growth-dispatch.archify.html").read_text(encoding="utf-8")
     assert "1. Platform Readiness Stages" in growth_html
-    assert "Readiness state machine" in growth_html
+    assert "The platform must be ready for this project" in growth_html
+    assert "Five workers, two slots" in growth_html
     assert "human signoff" in growth_html
     assert "Manual Check Required" in growth_html
-    assert "halt for manual verification" in growth_html
+    assert "Without one, it flags the job for review." in growth_html
     assert "timeout without post ID" in growth_html
     assert "missing metrics shown as N/A" in growth_html
     assert "Platform Readiness FSM" not in growth_html
@@ -161,6 +163,63 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
         assert "https://github.com/1235357/weflow-harness" in fig_json
 
     assert validate_built_site(out_dir, public_mode=True) == []
+
+
+def test_archify_reader_matches_source_and_keeps_zoom_separate_from_tools() -> None:
+    """Pages copies these files verbatim. Reapplying the adapter must be a no-op."""
+    for stem in ("growth-dispatch", "weflow-architecture"):
+        viewer = REPO_ROOT / "weflow_site" / "figures" / f"{stem}.archify.html"
+        html = viewer.read_text(encoding="utf-8")
+        source = json.loads(viewer.with_suffix(".json").read_text(encoding="utf-8"))
+        assert html == apply_light_policy_to_html(html)
+        title = source["meta"]["title"]
+        subtitle = source["meta"]["subtitle"]
+        decoded = unescape(html)
+        assert f"<h1>{title}</h1>" in decoded
+        assert f'<title id="archify-diagram-title">{title}</title>' in decoded
+        assert f'<p class="subtitle">{subtitle}</p>' in decoded
+        assert f'<desc id="archify-diagram-description">{subtitle}</desc>' in decoded
+        for card in source["cards"]:
+            assert f'<h3>{card["title"]}</h3>' in decoded
+            for item in card["items"]:
+                assert f"<li>{item}</li>" in decoded
+        header = html.split('<nav class="sp-ecosystem-bar"')[1].split("</nav>", 1)[0]
+        assert re.findall(r'<span class="sp-short">([^<]+)</span>', header) == [
+            "WeFlow Lab", "Case", "Lab", "Notes", "Map", "Home",
+        ]
+        assert re.findall(r'href="([^"]+)"', header) == [
+            "https://1235357.github.io/", "../index.html",
+            "https://1235357.github.io/projects/weflow-harness.html", "../lab/index.html",
+            "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html",
+            "https://1235357.github.io/#universe", "https://1235357.github.io/",
+        ]
+        assert "diagram.setAttribute('data-wide-diagram', 'true')" not in html
+        tools, zoom = html.split('<div class="sp-diagram-tools">')[1].split("</div>", 1)
+        assert re.findall(r'id="btn-([^"]+)"', tools) == [
+            "route-probe", "overview-map", "semantic-lens", "node-finder", "diagram-guide",
+        ]
+        assert re.findall(r'<button data-view="([^"]+)"', zoom.split("</div>", 1)[0]) == [
+            "out", "reset", "in",
+        ]
+
+
+def test_archify_read_only_example_matches_tool_annotations() -> None:
+    """Check both the full tool count and the two choices in the phone caption."""
+    from weflow.orchestration.context_cache import RoleToolPruner
+
+    root = REPO_ROOT / "weflow_site"
+    fixture = json.loads((root / "lab/fixtures/verified-weflow-fixtures.json").read_text(encoding="utf-8"))
+    tools = fixture["mcp_tools"]["all"]
+    allowed = [t["name"] for t in tools if t["readOnlyHint"]]
+    assert (len(tools), len(allowed), len(tools) - len(allowed)) == (34, 11, 23)
+    html = (root / "figures/weflow-architecture.archify.html").read_text(encoding="utf-8")
+    assert "11 of its 34 tools as read-only" in html and "excludes the other 23" in html
+    sample = ["weflow_growth_daily_report", "weflow_wechat_send"]
+    assert set(sample) <= {t["name"] for t in tools}
+    assert RoleToolPruner.prune(
+        "list tools", sample, read_only_tools_only=True, read_only_tools=allowed,
+    ) == ["weflow_growth_daily_report"]
+    assert RoleToolPruner.prune("list tools", sample, read_only_tools_only=True) == []
 
 
 def test_readme_and_architecture_docs_sanitized_and_accurate() -> None:

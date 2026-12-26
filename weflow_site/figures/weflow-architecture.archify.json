@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "WeFlow-Harness Decoupled Agent Architecture",
-    "subtitle": "Edge drivers, PowerContext federated memory, MCP readOnlyHint control plane, and isolated context ledger",
+    "title": "Which tools can a read-only agent use?",
+    "subtitle": "In this example, WeFlow keeps the daily report tool and removes the option to send a message.",
     "output": ".archify/weflow-arch/weflow-architecture.html",
     "visual_preset": "classic",
     "quality_profile": "showcase",
@@ -18,7 +18,7 @@
       "id": "edge_heartbeat",
       "type": "external",
       "label": "Thin Edge Heartbeat",
-      "sublabel": "stdlib python -S (<1MB)",
+      "sublabel": "Python standard library",
       "pos": [40, 120],
       "size": [190, 74],
       "sources": [{ "path": "weflow/edge_heartbeat.py", "line": 1, "end_line": 120 }]
@@ -47,7 +47,7 @@
       "id": "rbac_rag",
       "type": "database",
       "label": "RBAC Hybrid RAG",
-      "sublabel": "FTS5 BM25 + 0.64 floor",
+      "sublabel": "Search by caller role",
       "pos": [340, 290],
       "size": [200, 78],
       "sources": [{ "path": "weflow/rag/rbac_hybrid_rag.py", "line": 21, "end_line": 161 }]
@@ -66,7 +66,7 @@
       "id": "mcp_server",
       "type": "backend",
       "label": "WeFlowMCPServer",
-      "sublabel": "34 tools (11 RO / 23 RW)",
+      "sublabel": "11 of 34 marked read-only",
       "pos": [650, 120],
       "size": [200, 78],
       "tag": "readOnlyHint",
@@ -76,7 +76,7 @@
       "id": "tool_pruner",
       "type": "security",
       "label": "RoleToolPruner",
-      "sublabel": "Filters RO before <=20",
+      "sublabel": "Checks short lists too",
       "pos": [650, 290],
       "size": [200, 78],
       "sources": [{ "path": "weflow/orchestration/context_cache.py", "line": 85, "end_line": 140 }]
@@ -118,8 +118,8 @@
     { "id": "pruner-to-egm", "from": "tool_pruner", "to": "egm_gate", "label": "tool audit trail" }
   ],
   "cards": [
-    { "dot": "emerald", "title": "Decoupled Data Hub", "items": ["PowerContext isolates personal scopes fail-closed before ranking", "LosslessContextLedger keeps SQLite WAL plus daily JSONL without silent deletions"] },
-    { "dot": "cyan", "title": "Fail-Closed Tool Governance", "items": ["WeFlowMCPServer exposes 34 tools (11 pure read-only, 23 fail-closed write)", "RoleToolPruner filters read-only tools before small-pool threshold checks"] },
-    { "dot": "rose", "title": "Atomic Dispatch & Manifest Verification", "items": ["GrowthDistributionRegistry uses BEGIN IMMEDIATE SQLite locks and EMERGENCY_STOP", "Unavailable telemetry returns literal N/A instead of fabricated zeros"] }
+    { "dot": "emerald", "title": "How the list gets shorter", "items": ["In version 6.3.0, the server marks 11 of its 34 tools as read-only. The filter excludes the other 23.", "The filter checks even a two-tool list. Without a list of approved read-only tools, it returns none."] },
+    { "dot": "cyan", "title": "Which records can the agent search?", "items": ["The search query limits matches to the collections the caller can read.", "A client can search public records. A developer can also search internal records."] },
+    { "dot": "rose", "title": "What happens when the agent reads a report?", "items": ["The report counts all jobs in the project and shows how many WeFlow marked as published.", "Scheduling a post requires owner approval and an available slot for the day."] }
   ]
 }
