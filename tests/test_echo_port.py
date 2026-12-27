@@ -73,10 +73,26 @@ def test_shorter_outbound_can_also_match_a_merged_bubble(gateway):
     assert gateway.is_recent_outbound_echo(*SCOPE, "a" * 24 + "another message")
 
 
-@pytest.mark.parametrize("state", ["unknown", "failed", "queued", "dry_run"])
+@pytest.mark.parametrize("state", ["unknown", "failed", "dry_run"])
 def test_inactive_outbound_rows_are_ignored(gateway, state):
     gateway.record_outbound(*SCOPE, "out", BODY, state)
     assert not gateway.is_recent_outbound_echo(*SCOPE, BODY)
+
+
+@pytest.mark.parametrize("state", ["queued", "sending", "sent", "partial"])
+def test_active_outbound_and_return_glyph_echo_suppressed_without_swallowing_human_quote(gateway, state):
+    multi = "First paragraph ready.\n\nSecond paragraph confirmed."
+    gateway.record_outbound(*SCOPE, "q1", multi, state)
+    echo_with_return_glyph = (
+        multi.replace("\n\n", "\u23ce\u23ce").replace(" ", "\u2005")
+        + "\u23ceQuote Assistant's message: Earlier turn"
+    )
+    assert gateway.is_recent_outbound_echo(*SCOPE, echo_with_return_glyph)
+    # Human short and full replies quoting the assistant must never be swallowed
+    assert not gateway.is_recent_outbound_echo(*SCOPE, "OK\u23ceQuote Assistant's message: " + multi)
+    assert not gateway.is_recent_outbound_echo(
+        *SCOPE, "Looks good, please archive this version.\nQuote Assistant's message: " + multi
+    )
 
 
 def test_identity_scope_and_age(gateway):
