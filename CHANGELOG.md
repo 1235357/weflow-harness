@@ -1,5 +1,35 @@
 # Self-hosted releases
 
+## self-host-v1.3.0
+
+Adds five Python 3.10+ standard-library runtime guards derived from Grass R25
+production lessons, expanding verified Grass source correspondence in
+[RUNTIME-MAP.md](docs/RUNTIME-MAP.md) from 16 to **20 mapped private paths**
+(plus 2 extra checks):
+
+- **Quote context & desktop key safety** ([quote_context.py](weflow/wechat/quote_context.py)):
+  AST-identical `split_quote_envelope`, implicit quote-to-assistant detection,
+  multiline quote preview bounds (`>=12px` after input shift), and `FORBIDDEN_DESKTOP_KEYS`
+  blocking `Escape` keystrokes.
+- **Restart catch-up overlap & batching** ([catchup.py](weflow/wechat/catchup.py)):
+  AST-identical `has_meaningful_digest_overlap`, SQLite `CatchupSeenStore` (`catchup_seen_events`),
+  `1800s` freshness gate, echo/chitchat/system-notice silence, anchored reply and daily-digest
+  suppression, and max-1 aggregated catch-up reply per batch.
+- **Claim-vs-Code honesty gate** ([claim_gate.py](weflow/egm/claim_gate.py)):
+  Zero-LLM `verify_capability_claims` rejecting present-tense live claims (`我现在的做法`,
+  `目前已经上线`, `currently enforces`, `already live`) on `planned` or `disabled` capabilities.
+- **Dual transport-vs-payload truth & RSI lesson keys**
+  ([dual_ledger.py](weflow/agentops/dual_ledger.py), [lesson_keys.py](weflow/rsi/lesson_keys.py)):
+  AST-identical `is_tool_result_ok` and `DualStageLatencyLedger` (`poll_ms`, `queue_wait_ms`,
+  `context_read_ms`, `llm_ms`, `quote_ms`, `send_ms`) catching HTTP 200 payload denials as
+  silent failures, plus AST-identical `build_rsi_lesson_memory_key`.
+- **Trade-offs & live adapter contract** ([TRADEOFFS.md](docs/TRADEOFFS.md),
+  [LIVE-ADAPTERS.md](docs/LIVE-ADAPTERS.md), [live_adapter_contract.py](examples/live_adapter_contract.py)):
+  Sanitized engineering postmortems and an offline runnable contract for chat transports
+  plus the scoped Forge worker lifecycle (`presence -> inbox -> claim -> heartbeat -> result -> receipt`).
+
+All `self-host-v1.2.0` reconnect, echo, and team ledger endpoints remain unchanged.
+
 ## self-host-v1.2.0
 
 An operator can [replay one batch after a restart](docs/RECONNECT.md) through

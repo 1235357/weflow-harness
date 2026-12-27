@@ -1,6 +1,6 @@
 # What runs on your server?
 
-[Home](../README.md) · [中文](GRASS-FORGE.zh-CN.md) · [Runbook](../DEPLOY.md) · [Trace viewer](https://1235357.github.io/weflow-harness/team.html)
+[Home](../README.md) · [中文](GRASS-FORGE.zh-CN.md) · [Runbook](../DEPLOY.md) · [Trade-offs](TRADEOFFS.md) · [Live adapters](LIVE-ADAPTERS.md) · [Trace viewer](https://1235357.github.io/weflow-harness/team.html)
 
 In a project chat, every person can see one conversation. Behind it, the gateway, agent, worker and sender can restart independently. Someone has to keep the same assignment identifiable across all four. The public distribution uses local databases to reproduce those decisions on one host.
 
@@ -58,7 +58,7 @@ The service stores messages in `team-events.db` and cases in `team-cases.db` und
 
 ## Source correspondence
 
-The source reference is **Grass R24**, inspected on 2026-12-27 UTC. The table distinguishes code shared with the deployment, rules adapted for a single operator and services that require a separate connection. A private comparison checks three complete files and selected functions in adapted modules. The open repository builds without the private checkout.
+The source reference is **Grass R25**, inspected on 2026-12-27 UTC. The table distinguishes code shared with the deployment, rules adapted for a single operator and services that require a separate connection. A private comparison checks **20 mapped private paths** (plus 2 extra function checks) spanning three complete files, selected functions in adapted R24 modules, and four R25 AST-matched helper functions. The open repository builds without the private checkout.
 
 | Source responsibility | Public implementation | Relationship and default use |
 | --- | --- | --- |
@@ -71,8 +71,15 @@ The source reference is **Grass R24**, inspected on 2026-12-27 UTC. The table di
 | Linux observation, address and quote rules | [ingress.py](../weflow/wechat/ingress.py), [reply_policy.py](../weflow/wechat/reply_policy.py) | Portable policy. Ingress runs on operator intake. Classification and editor checks are callable library paths. A desktop login or authenticated event adapter is external. |
 | Conversation recovery and echoes | [reconnect.py](../weflow/wechat/reconnect.py), [echo.py](../weflow/wechat/echo.py) | Adapted. The service compares stored outbound fragments and groups pending messages. The public operator supplies explicit reply IDs. Production can also use conversation history. |
 | Desktop observations and turn boundaries | [linux_snapshot.py](../weflow/wechat/linux_snapshot.py), [conversation.py](../weflow/wechat/conversation.py) | Selected functions for comparing headers, search overlays, quote previews and conversational cues. They accept observed data. A channel adapter collects it. |
+| Quote envelope parsing & desktop key safety (R25) | [quote_context.py](../weflow/wechat/quote_context.py) (`split_quote_envelope`) | R25 AST-identical function match to Grass `agent/quote_envelope.py`. Adds implicit assistant quote detection, multiline preview bounds (`>=12px`), and `FORBIDDEN_DESKTOP_KEYS` (`Escape`). |
+| Restart catch-up overlap & batching (R25) | [catchup.py](../weflow/wechat/catchup.py) (`has_meaningful_digest_overlap`) | R25 AST-identical function match to Grass `agent/catchup_overlap.py`. Adds `1800s` freshness gate, SQLite `catchup_seen_events`, echo/chitchat/notice silence, and max-1 aggregated reply per batch. |
+| Dual transport-vs-payload truth & stage latency (R25) | [dual_ledger.py](../weflow/agentops/dual_ledger.py) (`is_tool_result_ok`) | R25 AST-identical function match to Grass `agent/tool_status.py`. Adds `DualStageLatencyLedger` separating transport status from inner payload status across 6 latency stages. |
+| Deterministic RSI lesson memory keys (R25) | [lesson_keys.py](../weflow/rsi/lesson_keys.py) (`build_rsi_lesson_memory_key`) | R25 AST-identical function match to Grass `reporting/rsi_lessons.py`. Keys sanitized operational lessons by category and content hash. |
+| Claim-vs-Code honesty gate | [claim_gate.py](../weflow/egm/claim_gate.py) | Portable zero-LLM policy. Blocks present-tense live claims on `planned` or `disabled` capabilities before sending drafts. |
 | Admission, dispatch, review and follow-up | [team_service.py](../weflow/orchestration/team_service.py), [team_workflow.py](../weflow/orchestration/team_workflow.py) | Local workflow. Forge's remote scheduler, signed approval service and private connectors remain separate. |
 | Memory and improvements | [memory](../weflow/memory), [RSI](../weflow/rsi), [tool selection](../weflow/orchestration/context_cache.py) | Library components. A suggestion requires a separate review before it can change policy. The sample never promotes it. |
+
+Read [Engineering Trade-Offs and Production Postmortems](TRADEOFFS.md) for the incidents behind these guards (including the 418px scrollback gap, desktop `Escape` hazard, Claim-vs-Code gate, and `<50ms` SQLite vs `10.89s` live UI read path). Read [Live Adapters](LIVE-ADAPTERS.md) and run [live_adapter_contract.py](../examples/live_adapter_contract.py) for the offline transport + scoped Forge worker contract.
 
 ## What changed after the first capture?
 
