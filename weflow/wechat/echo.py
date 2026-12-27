@@ -17,11 +17,11 @@ from .ingress import Ingress, Message, Receipt, Room, _body, _identifier
 
 
 _QUOTE_TAIL = re.compile(
-    r"\n[^\S\n]*(?:Quote\s+(?P<en>[^\n]{1,80}?)(?:'s|’s|'|’)?\s+message|引用\s*(?P<zh>[^\n]{1,80}?)\s*的消息)\s*[:：]",
+    r"(?:\r?\n|\u23ce)[\s\u2005\u00a0]*(?:Quote\s+(?P<en>[^\r\n\u23ce]{1,80}?)(?:'s|’s|'|’)?\s+message|引用\s*(?P<zh>[^\r\n\u23ce]{1,80}?)\s*的消息)\s*[:：]",
     re.IGNORECASE,
 )
 _MORE = re.compile(r"(?:\.{3}\s*More|…\s*更多)\s*$", re.IGNORECASE)
-_INVISIBLE = re.compile(r"[\s\u200b\u200c\u200d\ufeff\ufe0f]+")
+_INVISIBLE = re.compile(r"[\s\u23ce\u2005\u200b\u200c\u200d\ufeff\ufe0f\u00a0]+")
 _STATES = {"queued", "sending", "sent", "partial", "failed", "unknown", "dry_run"}
 
 
@@ -195,7 +195,7 @@ class EchoIngress(Ingress):
         # original digest and 24–28 character prefix signatures.
         rows = db.execute("""WITH recent AS (
             SELECT account,request,size,signatures FROM ingress_outbound
-            WHERE account=? AND room=? AND status IN ('sending','sent','partial')
+            WHERE account=? AND room=? AND status IN ('queued','sending','sent','partial')
             AND updated BETWEEN ? AND ? ORDER BY updated DESC, rowid DESC LIMIT 200)
             SELECT COALESCE(b.size,r.size),COALESCE(b.signatures,r.signatures),b.exact,b.clip_keys
             FROM recent AS r LEFT JOIN ingress_bubbles AS b USING(account,request)""",
