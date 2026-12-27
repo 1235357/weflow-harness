@@ -57,7 +57,7 @@ The service stores messages in `team-events.db` and cases in `team-cases.db` und
 
 ## Source correspondence
 
-The reference is the **R21** Grass deployment inspected on 2026-12-27 UTC. A production process, a source file and a feature exercised by the default Linux service are different evidence. This table distinguishes them. A private comparison checks three complete files and selected functions in the adapted modules. The open repository builds without the private checkout.
+The source reference is the **R23** Grass deployment inspected on 2026-12-27 UTC. A production process, a source file and a feature exercised by the default Linux service are different evidence. This table distinguishes them. A private comparison checks three complete files and selected functions in the adapted modules. The open repository builds without the private checkout.
 
 | Source responsibility | Public implementation | Relationship and default use |
 | --- | --- | --- |
@@ -70,6 +70,28 @@ The reference is the **R21** Grass deployment inspected on 2026-12-27 UTC. A pro
 | Linux observation, address and quote rules | [ingress.py](../weflow/wechat/ingress.py), [reply_policy.py](../weflow/wechat/reply_policy.py) | Portable policy. Ingress runs on operator intake. Classification and editor checks are callable library paths. A desktop login or authenticated event adapter is external. |
 | Admission, dispatch, review and follow-up | [team_service.py](../weflow/orchestration/team_service.py), [team_workflow.py](../weflow/orchestration/team_workflow.py) | Local workflow. Forge's remote scheduler, signed approval service and private connectors remain separate. |
 | Memory and improvements | [memory](../weflow/memory), [RSI](../weflow/rsi), [tool selection](../weflow/orchestration/context_cache.py) | Library components. A suggestion requires a separate review before it can change policy. The sample never promotes it. |
+
+## What changed after the first capture?
+
+The health image below the README's walkthrough predates these changes. In the later deployment, the gateway also has to tell a new question from a copy of its own answer. Otherwise two agents can keep each other busy after the team has stopped talking.
+
+```mermaid
+flowchart TD
+  A[Read a group message] --> B{Recent send in this room?}
+  B -->|Body matches before the quoted tail| C[Hold as a possible echo]
+  B -->|New words| D{Allowed sender and addressee?}
+  D -->|No| E[No work]
+  D -->|Yes| F[Record an incoming case]
+  F --> G[Review and match the reply receipt]
+  G --> H[Record the outbound signature]
+  H -. next observation .-> B
+```
+
+The [echo gate](ECHO.md) runs in the local team service after matched sends. In one test we feed the reply back under a new ID with a trailing quote. No second case appears. An exact human repetition or a shared long prefix can also trigger the hold. Inspect the original source before deciding. A crash between the receipt and signature writes can leave this guard incomplete. Repeat the matching receipt to repair the index.
+
+The [Linux desktop checks](../weflow/wechat/desktop_checks.py) consume recorded observations. They compare numeric X11 window IDs, detect a possible modal from seven- or eight-column listings, reacquire a unique target and require at least 12 visible pixels. Verify the selected quote again after the layout shifts. A different window, changed draft or unknown observation means hold. No mouse event is generated. [Negative tests](../tests/test_desktop_checks.py) include a target reduced to 11 pixels.
+
+An optional [MCP response reader](MCP-EVENTS.md) reassembles a finite UTF-8 event stream before parsing JSON. It checks the response ID even when the transport succeeds. The desktop checks and stream reader are separate adapter interfaces, not calls to production services.
 
 ## Reading the two screens
 

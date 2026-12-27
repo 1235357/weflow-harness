@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from weflow.wechat.ingress import Ingress, Room, Message
+from weflow.wechat.ingress import Room, Message
+from weflow.wechat.echo import EchoIngress
 from weflow.wechat.event_store import EventStore
 from weflow.wechat.outbound import plain_text_binding
 from weflow.wechat.debounce import evaluate_fast_gate
@@ -22,7 +23,7 @@ class TeamService:
 
     def __init__(self, root):
         root = Path(root)
-        self.ingress = Ingress(root / "team-events.db", [
+        self.ingress = EchoIngress(root / "team-events.db", [
             Room("demo", name, "assistant", internal=name == "internal", worker_id="editor")
             for name in ("internal", "external")
         ])
@@ -37,6 +38,13 @@ class TeamService:
             return self.ledger.get(**fields)
         if action == "list" and not fields:
             return self.ledger.list_cases()
+        if action == "receipt":
+            case = self.ledger.apply(action, **fields)
+            if case["state"] == "send_recorded":
+                # Sender evidence is stored first. Replaying the receipt can repair
+                # an interruption between commits without sending another copy.
+                self.ingress.record_outbound("demo", case["room"], case["request_id"], case["body"], "sent")
+            return case
         if action == "follow_up":
             if set(fields) != {"case_id", "message_id", "text"}:
                 raise ValueError("Supply the original case and new message")

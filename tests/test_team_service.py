@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import json
+import os
 import threading
 from urllib.error import HTTPError
 
@@ -91,9 +92,42 @@ def test_new_brief_keeps_root_and_needs_approval(desk):
     assert child["parent_id"] == key and child["state"] == "pending_approval"
 
 
+@pytest.mark.skipif(os.name != 'posix', reason='POSIX file modes')
+def test_embedded_init_is_private_with_default_umask(tmp_path):
+    root = tmp_path / "embedded"
+    old = os.umask(0o022)
+    try:
+        host.init(root)
+    finally:
+        os.umask(old)
+    assert (root / "token").stat().st_mode & 0o777 == 0o600
+    assert host.read_token(root)
+
+
 def test_protocol_probe():
     assert sample_trace()["checks"] == {
         "external": "worker_denied", "gate": "EXPLICIT_REQUEST",
         "restart": True, "reservation": True, "attempt": True,
         "wrong_attempt": False, "reviewed": True, "unbound": False}
     assert not dispatcher_gone(json.dumps(["unknown", 123, "fake"]))
+
+
+def test_http_receipt_holds_a_reobserved_reply_even_after_restart(desk):
+    cmd = lambda **kw: host.call(*desk, "/v1/team", kw)
+    key = cmd(**MSG)["case_id"]
+    cmd(action="approve", case_id=key)
+    task = cmd(action="dispatch", case_id=key)
+    cmd(action="complete", case_id=key, task_id=task["task_id"], summary="The team reviewed version two.")
+    queued = cmd(action="review", case_id=key)
+    fields = {k: queued[k] for k in ("request_id", "room", "case_id", "body")}
+    wrong = cmd(action="receipt", **dict(fields, room="external"), status="sent")
+    assert wrong["state"] == "awaiting_receipt"
+    inspector = TeamService(desk[0]).ingress
+    assert not inspector.is_recent_outbound_echo("demo", "internal", fields["body"])
+    for _ in range(2):
+        assert cmd(action="receipt", **fields, status="sent")["state"] == "send_recorded"
+    repeated = dict(MSG, message_id="reobserved", text=fields["body"]+"\nQuote Alex's message: earlier")
+    result = TeamService(desk[0]).command(repeated)
+    assert result["state"] == "withheld"
+    assert result["receipt"]["decision"] == "outbound_echo_candidate"
+    assert len(cmd(action="list")) == 1

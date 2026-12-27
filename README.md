@@ -33,12 +33,14 @@ The task can succeed while the answer goes missing. Repeating the whole job at t
 | A newer export replaces the reviewed file | Compare the attempt, manifest and actual bytes. An 11-byte v3 can replace an 11-byte v2. | [Try the same-size substitution](docs/INSPECT-DELIVERY.md) |
 | A queue accepts the reply | Match the send request ID, destination and text. Keep uncertain sends for review. | [Outbox and draft recovery](docs/OUTBOX.md) |
 
+What if the gateway sees the reply again under a new ID? [Follow the echo filter](docs/ECHO.md), [recheck the quote target](weflow/wechat/desktop_checks.py) or [reassemble a split MCP response](docs/MCP-EVENTS.md).
+
 ## Run it
 
 On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5 and a systemd user session. The sample needs no GPU or model key.
 
 ```sh
-git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 python3 -I -B -S examples/team_workflow.py
 bash deploy/linux.sh
@@ -51,7 +53,7 @@ The first Python command runs offline and creates a temporary database. Stop the
 <details>
 <summary>Give this to a coding agent on a fresh Linux VM</summary>
 
-> Install https://github.com/1235357/weflow-harness at self-host-v1.1.0. Read AGENTS.md and DEPLOY.md first. Inspect the current services and protect their data. Use the existing non-root SSH user. Verify the service PID, listener, 401 without authentication, document scope and team-check results. Create one sample case and resubmit its ID. Report the case ID, commit and logout persistence. Keep the token local, leave live accounts disconnected and give me the SSH tunnel command.
+> Install https://github.com/1235357/weflow-harness at self-host-v1.1.1. Read AGENTS.md and DEPLOY.md first. Inspect the current services and protect their data. Use the existing non-root SSH user. Verify the service PID, listener, 401 without authentication, document scope and team-check results. Create one sample case and resubmit its ID. Report the case ID, commit and logout persistence. Keep the token local, leave live accounts disconnected and give me the SSH tunnel command.
 
 </details>
 

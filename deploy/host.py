@@ -49,7 +49,9 @@ def init(root):
         raise SystemExit("Use an owner-only state directory (0700)")
     path = root / "token"
     if not path.exists():
-        with path.open("x", encoding="ascii") as output:
+        # Also protect callers that embed init() without main()'s restrictive umask.
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w", encoding="ascii") as output:
             output.write(secrets.token_urlsafe(32) + "\n")
     read_token(root)
     store(root)

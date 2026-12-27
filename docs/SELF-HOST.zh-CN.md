@@ -20,7 +20,7 @@
 推荐 Ubuntu 22.04 或 24.04，普通用户通过 SSH 直接登录。系统需要 Git、Bash、tar、flock、timeout、带 FTS5 的 SQLite、Python 3.10 以上及 systemd 用户会话。镜像只有 root 时先由管理员准备普通账号。默认模式无需 GPU 和模型密钥。
 
 ```sh
-git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 bash deploy/linux.sh
 python3 -I deploy/host.py verify

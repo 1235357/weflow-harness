@@ -22,7 +22,7 @@ A root-only console or a container without a user manager needs a regular login 
 ## 2. Install
 
 ```sh
-git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 bash deploy/linux.sh

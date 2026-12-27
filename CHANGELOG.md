@@ -1,5 +1,13 @@
 # Self-hosted releases
 
+## self-host-v1.1.1
+
+The Linux team ledger now holds suspected outbound echoes after a matching
+send receipt. An optional adapter can read overlapping pages of history,
+recheck a quote after a window change and decode UTF-8 event streams.
+The embedded initializer creates a private token even when a caller bypasses
+the CLI's umask. The Ubuntu tests exposed this in v1.1.0. Use v1.1.1 for new installs.
+
 ## self-host-v1.1.0
 
 The team workflow now ships with the Linux service. [Run the console](docs/RUNTIME-MAP.md)

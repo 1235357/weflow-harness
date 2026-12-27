@@ -35,12 +35,14 @@
 | 收到的文件大小没变 | 把执行次数、产物清单和实际文件逐一对上。两个文件同为 11 字节也能是不同版本。 | [同长度替换实验](docs/INSPECT-DELIVERY.md) |
 | 发送队列显示成功 | 按**发送请求编号**核对目标群和正文。错群回执不结案。 | [发件箱与草稿保护](docs/OUTBOX.md) |
 
+群里刚发过的答复又出现了一遍，应该接着说话吗？[看回声判别图](docs/GRASS-FORGE.zh-CN.md#为什么助手会回复自己) · [重启补读](docs/ECHO.md) · [中文事件流](docs/MCP-EVENTS.md)
+
 ## 在一台 Linux 上复现
 
 使用 Ubuntu 22.04 或 24.04 的普通 SSH 账号，准备 Git、带 SQLite FTS5 的 Python 3.10 以上版本和用户级 systemd。内置样例无需显卡或模型密钥。
 
 ```sh
-git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 python3 -I -B -S examples/team_workflow.py
 bash deploy/linux.sh
@@ -53,7 +55,7 @@ python3 -I deploy/host.py team-check
 <details>
 <summary>把安装交给编程 Agent 时，复制这段话</summary>
 
-> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.1.0 版。先读 AGENTS.md 与 DEPLOY.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限和 team-check。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
+> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.1.1 版。先读 AGENTS.md 与 DEPLOY.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限和 team-check。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
 
 </details>
 
