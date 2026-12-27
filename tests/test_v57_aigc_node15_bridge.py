@@ -1,4 +1,4 @@
-"""Phase N / WeFlow-Harness v5.7.0 unit tests: Node-15 8-GPU 4K/Audio Worker Bridge, Voice/Music/Video Catalog & 4K Gate."""
+"""Phase N / WeFlow-Harness v5.7.0 unit tests: Media Worker Bridge, Voice/Music/Video Catalog & 4K Gate."""
 from __future__ import annotations
 
 import json
@@ -21,7 +21,7 @@ from weflow import (
 def test_v57_version_spec_and_local_30_mcp_tools_preserved(tmp_path: Path):
     ver_tuple = tuple(int(p) for p in weflow.__version__.split("."))
     assert ver_tuple >= (5, 7, 0)
-    assert NODE15_DEFAULT_SPEC["base_url"] == "http://192.168.51.15:8775"
+    assert NODE15_DEFAULT_SPEC["base_url"] == ""
     assert NODE15_DEFAULT_SPEC["gpu_count"] == 8
     assert NODE15_DEFAULT_SPEC["vram_total_gb"] == 208.0
     assert NODE15_DEFAULT_SPEC["idle_vram_mib"] == 0
@@ -94,14 +94,14 @@ def test_v57_node15_worker_client_mocked_http():
         body = json.loads(req.data.decode("utf-8")) if req.data else None
         calls.append({"url": req.full_url, "method": req.get_method(), "body": body, "timeout": timeout})
         if req.full_url.endswith("/health"):
-            return _FakeResp({"ok": True, "node_id": "node-15"})
+            return _FakeResp({"ok": True, "node_id": "media-worker"})
         if req.full_url.endswith("/v1/telemetry"):
             return _FakeResp({"gpu_count": 8, "vram_free_gb": 208.0})
         if req.full_url.endswith("/v1/media/upscale-4k"):
             return _FakeResp({"ok": True, "output_size": [2160, 3848], "meets_4k_gate": True, "blur_data_url": "data:image/webp;base64,AA=="})
         return _FakeResp({"sample_rate": 24000, "peak_dbfs": -8.7})
 
-    client = Node15WorkerClient("http://192.168.51.15:8775/")
+    client = Node15WorkerClient("https://worker.example.test/")
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         h = client.health()
         t = client.telemetry()
@@ -113,10 +113,10 @@ def test_v57_node15_worker_client_mocked_http():
     assert u["meets_4k_gate"] is True
     assert a["sample_rate"] == 24000
     assert [c["url"] for c in calls] == [
-        "http://192.168.51.15:8775/health",
-        "http://192.168.51.15:8775/v1/telemetry",
-        "http://192.168.51.15:8775/v1/media/upscale-4k",
-        "http://192.168.51.15:8775/v1/media/audio-inspect",
+        "https://worker.example.test/health",
+        "https://worker.example.test/v1/telemetry",
+        "https://worker.example.test/v1/media/upscale-4k",
+        "https://worker.example.test/v1/media/audio-inspect",
     ]
     assert calls[2]["method"] == "POST"
     assert calls[2]["body"]["target_width"] == 2160

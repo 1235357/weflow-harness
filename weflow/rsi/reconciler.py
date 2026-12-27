@@ -5,17 +5,26 @@ from collections.abc import Callable
 from typing import Any
 
 
+def _count(value: Any) -> int | None:
+    """An unknown counter is neither a zero nor a reason to skip other checks."""
+    if type(value) is int:
+        return value if 0 <= value <= 2**63 - 1 else None
+    if isinstance(value, str) and 0 < len(value) <= 19 and value.isascii() and value.isdecimal():
+        return _count(int(value))
+    return None
+
+
 class ClosedLoopRSIReconciler:
     """Deterministic 0-Token verifier that auto-closes healed RSI proposals and releases watermark brakes."""
 
     PREDICATES: dict[str, Callable[[dict[str, Any]], str | None]] = {
         "rsi_loopforge_prescriptions_review": lambda sig: (
             "0-Token verified: loopforge_pending_prescriptions == 0"
-            if "loopforge_pending_prescriptions" in sig and int(sig["loopforge_pending_prescriptions"]) == 0
+            if _count(sig.get("loopforge_pending_prescriptions")) == 0
             else None
         ),
         "rsi_node15_aigc_worker_blueprint": lambda sig: (
-            f"0-Token verified: node15_worker_online == True ({sig.get('node15_vram_free_gb', 208.0)} GB free, v{sig.get('node15_worker_version', '1.1.0')})"
+            "0-Token verified: node15_worker_online == True"
             if sig.get("node15_worker_online") is True
             else None
         ),
@@ -24,14 +33,14 @@ class ClosedLoopRSIReconciler:
             if (
                 sig.get("grass_health_ok") is True
                 and sig.get("grass_recent_schedule_fails") is not None
-                and int(sig["grass_recent_schedule_fails"]) == 0
-                and int(sig.get("grass_recent_schedule_runs", 0)) >= 1
+                and _count(sig["grass_recent_schedule_fails"]) == 0
+                and (_count(sig.get("grass_recent_schedule_runs")) or 0) >= 1
             )
             else None
         ),
         "rsi_wechat_popout_window_needed": lambda sig: (
             f"0-Token verified: Windows WeChat popout window active (count={int(sig['wechat_popout_count'])})"
-            if sig.get("wechat_window_found") is True and int(sig.get("wechat_popout_count", 0)) >= 1
+            if sig.get("wechat_window_found") is True and (_count(sig.get("wechat_popout_count")) or 0) >= 1
             else None
         ),
         "rsi_systemd_unit_recovery": lambda sig: (
@@ -43,21 +52,21 @@ class ClosedLoopRSIReconciler:
         ),
         "rsi_wallmock_issue17_4k_separation": lambda sig: (
             f"0-Token verified: {int(sig['wallmock_manifests_count'])} Issue #17 4K/Preview manifests generated"
-            if "wallmock_manifests_count" in sig and int(sig["wallmock_manifests_count"]) >= 1
+            if "wallmock_manifests_count" in sig and (_count(sig["wallmock_manifests_count"]) or 0) >= 1
             else None
         ),
         "rsi_agentcontinue_worker_relay_federation": lambda sig: (
             f"0-Token verified: federated_agents_online == {int(sig['federated_agents_online'])} >= 1"
-            if "federated_agents_online" in sig and int(sig["federated_agents_online"]) >= 1
+            if "federated_agents_online" in sig and (_count(sig["federated_agents_online"]) or 0) >= 1
             else None
         ),
         "rsi_research_worktree_checkpoint_audit": lambda sig: (
-            f"0-Token verified: readonly research worktree audit {sig.get('research_audit_id', 'latest')} fresh (<24h), zero_dirty_mutation=True"
+            f"0-Token verified: readonly research worktree audit {sig.get('research_audit_id', 'reported')} fresh, zero_dirty_mutation=True"
             if sig.get("research_audit_fresh") is True and sig.get("research_audit_zero_mutation") is True
             else None
         ),
         "rsi_b2b_hongmeiren_crm_pulse": lambda sig: (
-            f"0-Token verified: B2B CRM pulse {sig.get('b2b_crm_pulse_id', 'latest')} fresh (<24h), approval_gate_respected=True, rbac_isolated=True, external_messages_sent=0"
+            f"0-Token verified: B2B CRM pulse {sig.get('b2b_crm_pulse_id', 'reported')} fresh, approval_gate_respected=True, rbac_isolated=True"
             if (
                 sig.get("b2b_crm_pulse_fresh") is True
                 and sig.get("b2b_crm_pulse_approval_gated") is True

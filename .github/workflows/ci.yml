@@ -37,24 +37,58 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]" pillow psutil tzdata
 
+      - name: Test installer failures with an isolated service manager
+        if: runner.os == 'Linux'
+        run: bash tests/linux-installer-contract.sh
+
       - name: Exercise user service on a disposable Ubuntu runner
         if: runner.os == 'Linux' && runner.environment == 'github-hosted' && github.event_name == 'push'
         run: |
           set -euo pipefail
+          unset XDG_CONFIG_HOME
           export XDG_RUNTIME_DIR="/run/user/$(id -u)"
           export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
           sudo systemctl start "user@$(id -u).service"
+          base="$HOME/.local/share/weflow-harness"
+          name=weflow-harness.service
+          cli() { /usr/bin/python3 -I -S -B "$base/current/deploy/host.py" "$@"; }
+          pid() { systemctl --user show -p MainPID --value "$name"; }
           bash deploy/linux.sh
-          trap 'systemctl --user disable --now weflow-harness.service' EXIT
+          trap 'systemctl --user disable --now "$name"' EXIT
+          first="$(readlink "$base/current")"
+          first_pid="$(pid)"
+          token="$(sha256sum "$base/token")"
+          [[ -f "$first/deploy/inbox.py" && -f "$first/deploy/console.html" ]]
           bash deploy/linux.sh | grep 'Already running WeFlow revision'
+          [[ "$(pid)" == "$first_pid" && "$(readlink "$base/current")" == "$first" ]]
+          if bash deploy/linux.sh rollback; then exit 1; fi
           printf 'Pickup on Thursday.\n' > "$RUNNER_TEMP/parcel.txt"
-          /usr/bin/python3 -I -S deploy/host.py ingest "$RUNNER_TEMP/parcel.txt"
-          systemctl --user restart weflow-harness.service
-          for i in {1..12}; do
-            if /usr/bin/python3 -I -S deploy/host.py verify 2>/dev/null; then break; fi
-            sleep 1
-          done
-          /usr/bin/python3 -I -S deploy/host.py ask pickup | grep 'Thursday'
+          cli ingest "$RUNNER_TEMP/parcel.txt"
+          cli ask pickup | grep 'Thursday'
+
+          cli submit ci-demo pickup | grep 'Thursday'
+          cli lookup ci-demo | grep 'Thursday'
+          # The first release predates the inbox. Use that host with its own runtime.
+          old=fb2e37f92b99f0301dc2ff3c29d7a5f2938a7195
+          git fetch --no-tags --depth 1 origin "$old"
+          legacy="$(mktemp -d "$base/releases/$old.XXXXXXXX")"
+          git archive "$old" -- deploy/host.py weflow | tar -xf - -C "$legacy"
+          ln -sT "$legacy" "$base/previous"
+          bash deploy/linux.sh rollback
+          [[ "$(readlink "$base/current")" == "$legacy" ]]
+          cli ask pickup | grep 'Thursday'
+          bash deploy/linux.sh
+          upgraded="$(readlink "$base/current")"
+          [[ "$upgraded" == "$base/releases/$(git rev-parse HEAD)."* ]]
+          [[ "$(readlink "$base/previous")" == "$legacy" ]]
+          bash deploy/linux.sh rollback
+          [[ "$(readlink "$base/current")" == "$legacy" ]]
+          bash deploy/linux.sh rollback
+          [[ "$(readlink "$base/current")" == "$upgraded" ]]
+          [[ "$(sha256sum "$base/token")" == "$token" ]]
+          cli verify
+          cli lookup ci-demo | grep 'Thursday'
+          cli ask pickup | grep 'Thursday'
 
       - name: Verify fixture parity with Python runtime
         run: python weflow_site/export_lab_fixtures.py --check
@@ -63,7 +97,7 @@ jobs:
         run: python -m pytest -q tests
 
       - name: Run Browser Lab JS engine and design-system tests
-        run: node --test "weflow_site/lab/tests/*.test.mjs"
+        run: node --test "weflow_site/lab/tests/*.test.mjs" tests/console-behavior.test.mjs
 
       - name: Build and audit public static showcase
         run: python weflow_site/build_site.py --out dist --public

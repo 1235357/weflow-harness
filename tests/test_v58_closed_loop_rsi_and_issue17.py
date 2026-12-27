@@ -122,11 +122,11 @@ def test_v58_node15_client_batch_4k_manifest_mocked():
         captured["body"] = json.loads(req.data.decode("utf-8"))
         return _FakeResp()
 
-    client = Node15WorkerClient()
+    client = Node15WorkerClient("https://worker.example.test")
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         out = client.batch_4k_manifest([{"asset_id": "wp_aurora_01", "title": "Aurora", "image_b64": "AAAA"}])
 
-    assert captured["url"] == "http://192.168.51.15:8775/v1/media/batch-4k-manifest"
+    assert captured["url"] == "https://worker.example.test/v1/media/batch-4k-manifest"
     assert captured["body"]["target_width"] == 2160
     assert out["all_passed_4k_gate"] is True
     assert WallMockIssue17ManifestBuilder.validate_manifest_separation(out)["passed"] is True

@@ -145,7 +145,7 @@ def _rotate_and_append_log(log_path: Path, entry: dict[str, Any], max_log_bytes:
 
 def run_thin_edge_heartbeat(
     *,
-    forge_url: str = "http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register",
+    forge_url: str = "",
     readyz_url: str = "http://127.0.0.1:39140/readyz",
     agent_id: str = "agentcontinue-win-v45",
     bearer_token: str = "",
@@ -163,13 +163,15 @@ def run_thin_edge_heartbeat(
     sleep_fn: Any = None,
 ) -> list[dict[str, Any]]:
     """Run bounded-memory, zero-bloat thin-edge heartbeat daemon."""
+    reg_url = forge_url.strip().rstrip("/")
+    if not reg_url:
+        raise ValueError("Set forge_url to the Forge registration URL")
     if low_power:
         apply_windows_low_power_mode()
     if trim_ws:
         gc.collect()
         trim_process_working_set()
 
-    reg_url = forge_url.strip().rstrip("/")
     if reg_url.endswith("/agents/register"):
         hb_url = f"{reg_url[:-len('/agents/register')]}/agents/{agent_id}/heartbeat"
     else:
@@ -320,7 +322,7 @@ def run_thin_edge_heartbeat(
 
 def _build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="edge_heartbeat", description="WeFlow-Harness Zero-Dependency Thin-Edge Heartbeat")
-    p.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register")
+    p.add_argument("--forge-url", required=True, help="Full Forge registration URL.")
     p.add_argument("--readyz-url", default="http://127.0.0.1:39140/readyz")
     p.add_argument("--agent-id", default="agentcontinue-win-v45")
     p.add_argument("--token", default=os.environ.get("FORGE_API_TOKEN", ""))

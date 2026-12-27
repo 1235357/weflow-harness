@@ -1,4 +1,4 @@
-"""WeFlow-Harness v5.8.0 AIGC & Node-15 Worker Bridge."""
+"""Media worker client and local preflight checks."""
 from .node_worker import (
     NODE15_DEFAULT_SPEC,
     Node15WorkerClient,

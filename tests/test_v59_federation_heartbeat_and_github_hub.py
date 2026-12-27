@@ -75,7 +75,7 @@ def test_v59_agentcontinue_federation_bridge_probe_and_register():
         captured.append({"stage": "register", "url": url, "body": json.loads(req.data.decode("utf-8"))})
         return _FakeResp({"agent_id": "agentcontinue-win-v45", "agent_type": "agentcontinue", "status": "online"})
 
-    bridge = AgentContinueFederationBridge()
+    bridge = AgentContinueFederationBridge(forge_register_url="https://forge.example.test/api/v1/federation/agents/register")
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         res = bridge.probe_and_register()
 

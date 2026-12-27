@@ -1,0 +1,21 @@
+# Self-hosted releases
+
+## self-host-v1.0.0
+
+This release labels the **Linux installation**. The bundled Python library and the lab use the 6.3.0 API baseline. A release tag identifies the exact checkout. The private Grass installation has its own code and deployment schedule.
+
+### What you can run
+
+[Install](DEPLOY.md) on one ordinary Ubuntu account. Connect to the desk over SSH, query an imported memo and [recover a saved answer](docs/LOCAL-INBOX.md) with its ID. Two concurrent submissions of the same ID and question share a claim. A second question with that ID returns a conflict. The inbox makes no external deliveries. The [chat example](docs/DEPLOYMENT-STORY.md) uses a simulated sender.
+
+### Before upgrading from an earlier checkout
+
+1. Finish imports, stop your user service and back up the private state. Keep a copy of the old checkout. The installer checks for a managed unit and uses `flock` and `timeout`. A custom service file needs manual review.
+2. Use `git fetch --tags` and a clean checkout of the desired tag. Run `bash deploy/linux.sh`, then `python3 -I deploy/host.py verify`. A prior release becomes available after a successful upgrade.
+3. Run `bash deploy/linux.sh rollback` to switch the code back. Data stays in place. Check the active release's CLI. Versions before the inbox support search but cannot retrieve saved replies until you switch back.
+
+### Explicit integration settings
+
+The default deployment needs no remote integration. Existing clients that previously relied on implicit lab addresses must now configure their endpoints. The worker client accepts `base_url`. Edge commands accept `--forge-url`, and telemetry uses `--worker-url` or its previous alias `--node15-url`. Supply the repository or project when the command requires it. Register federation heartbeats only with a full, approved registration URL. The vision client accepts explicit endpoints or `WEFLOW_VISION_ENDPOINTS_JSON`. It skips submission without configuration. Configure a trusted certificate chain for HTTPS.
+
+Invalid job counters leave the corresponding review open. Online status alone no longer produces a made-up memory or version value.

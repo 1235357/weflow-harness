@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1024" height="572" viewBox="0 0 1024 572">
+  <title>What happens on retry?</title>
+  <desc>A local POST to /v1/inbox with ID desk-1 and question pickup first reserves the ID, searches allowed evidence and stores a cited result or abstention. An identical retry reads the current state. Changing the question with that ID returns 409. A local receipt does not deliver a chat message.</desc>
+  <rect x="2" y="2" width="1020" height="568" rx="18" stroke="#cad5d6" stroke-width="1.8" fill="#faf9f5" />
+  <text x="34" y="50" fill="#192c3c" font-size="32" font-family="Arial, sans-serif" font-weight="bold">What happens on retry?</text>
+  <text x="770" y="46" fill="#106553" font-size="19" font-family="Arial, sans-serif" font-weight="normal">POST /v1/inbox</text>
+  <rect x="31" y="177" width="222" height="168" rx="14" stroke="#ecf1fe" stroke-width="1.8" fill="#ecf1fe" />
+  <rect x="48" y="195" width="36" height="30" rx="4" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <path d="M49 202l34 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M55 208l6 5" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M61 213l-6 5" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M67 218l8 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="101" y="219" fill="#214caa" font-size="21" font-family="Arial, sans-serif" font-weight="bold">Request</text>
+  <text x="48" y="271" fill="#192c3c" font-size="20" font-family="Arial, sans-serif" font-weight="bold">ID &#183; desk-1</text>
+  <text x="48" y="308" fill="#192c3c" font-size="20" font-family="Arial, sans-serif" font-weight="bold">Text &#183; pickup</text>
+  <path d="M253 261l28 0" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M281 158l0 206" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="281" cy="261" r="3" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <path d="M281 158l26 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="314" y="89" width="268" height="138" rx="12" stroke="#cad5d6" stroke-width="1.8" fill="#ffffff" />
+  <text x="330" y="123" fill="#214caa" font-size="22" font-family="Arial, sans-serif" font-weight="bold">New ID</text>
+  <text x="491" y="122" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#39318;&#27425;&#35831;&#27714;</text>
+  <text x="330" y="164" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Mark the ID pending.</text>
+  <text x="330" y="191" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Search public_client.</text>
+  <path d="M582 158l29 0" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M611 110l0 96" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="611" cy="158" r="3" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <path d="M611 110l24 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="641" y="69" width="350" height="82" rx="10" stroke="#e6f4ee" stroke-width="1.8" fill="#e6f4ee" />
+  <text x="652" y="99" fill="#106553" font-size="20" font-family="Arial, sans-serif" font-weight="bold">200 ready</text>
+  <text x="907" y="98" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#26377;&#20381;&#25454;</text>
+  <text x="652" y="130" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Save Thursday and its citation.</text>
+  <path d="M611 206l24 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="641" y="165" width="350" height="82" rx="10" stroke="#fcf0e8" stroke-width="1.8" fill="#fcf0e8" />
+  <text x="652" y="195" fill="#984525" font-size="20" font-family="Arial, sans-serif" font-weight="bold">200 withheld</text>
+  <text x="907" y="194" fill="#984525" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#20381;&#25454;&#19981;&#36275;</text>
+  <text x="652" y="226" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">No source. Decline to answer.</text>
+  <path d="M281 364l26 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="314" y="295" width="268" height="138" rx="12" stroke="#cad5d6" stroke-width="1.8" fill="#ffffff" />
+  <text x="330" y="329" fill="#214caa" font-size="22" font-family="Arial, sans-serif" font-weight="bold">Known ID</text>
+  <text x="491" y="328" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#24050;&#26377;&#32534;&#21495;</text>
+  <text x="330" y="370" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Does the text match</text>
+  <text x="330" y="397" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">the original exactly?</text>
+  <path d="M582 364l29 0" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M611 316l0 96" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="611" cy="364" r="3" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <path d="M611 316l24 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="641" y="275" width="350" height="82" rx="10" stroke="#ecf1fe" stroke-width="1.8" fill="#ecf1fe" />
+  <text x="652" y="305" fill="#214caa" font-size="20" font-family="Arial, sans-serif" font-weight="bold">Same text</text>
+  <text x="907" y="304" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#21407;&#38382;&#39064;</text>
+  <text x="652" y="336" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Read the stored state only.</text>
+  <path d="M611 412l24 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="641" y="371" width="350" height="82" rx="10" stroke="#fcf0e8" stroke-width="1.8" fill="#fcf0e8" />
+  <text x="652" y="401" fill="#984525" font-size="20" font-family="Arial, sans-serif" font-weight="bold">Changed text</text>
+  <text x="907" y="400" fill="#984525" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#25442;&#20102;&#38382;&#39064;</text>
+  <text x="652" y="432" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">409 conflict. Use a new ID.</text>
+  <path d="M34 482l956 0" stroke="#cad5d6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="35" y="530" fill="#106553" font-size="22" font-family="Arial, sans-serif" font-weight="bold">Local receipt</text>
+  <text x="208" y="529" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#26412;&#22320;&#22238;&#25191;</text>
+  <text x="363" y="530" fill="#435867" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Sending a chat message requires a separate adapter.</text>
+</svg>

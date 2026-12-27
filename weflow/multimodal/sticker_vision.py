@@ -1,13 +1,9 @@
-"""Dual-Node Qwen3.8 262K Multimodal Vision & WeChat Sticker-to-Image Pipeline.
+"""Describe WeChat emoji locally or send a sticker to a configured vision model.
 
-Phase Z / WeFlow-Harness v6.1.0:
-- Zero-token deterministic semantic table (`STANDARD_WECHAT_EMOJI_MAP`) for WeChat `[token]` emojis.
-- `StickerToImagePipeline` converts static/animated `.gif` / `.webp` / `.png` / `.jpg` stickers into
-  budgeted (`<= 512px`) alpha-flattened PNGs or multi-frame keyframe contact sheets via Pillow
-  (with clean pass-through fallback for PNG/JPEG when Pillow is absent).
-- `DualQwenVisionClient` routes natively across `.18:19443` (`nvidia/Qwen3.8-Flash-Next-FP4-Local`)
-  and `.141:18085` (`qwen3.8-flash-next-ud-q5_k_xl`), handling both `reasoning` and
-  `reasoning_content` fields cleanly under `max_tokens >= 640`.
+The image pipeline flattens still images and combines animation frames into a
+contact sheet. The vision client tries endpoints in order. No endpoint ships
+with the package. Set WEFLOW_VISION_ENDPOINTS_JSON to a list of objects with
+name, url (the full chat completions URL), and model, or pass endpoints directly.
 """
 from __future__ import annotations
 
@@ -233,25 +229,23 @@ class StickerToImagePipeline:
 
 def _default_vision_endpoints() -> list[dict[str, str]]:
     env_raw = os.environ.get("WEFLOW_VISION_ENDPOINTS_JSON", "").strip()
-    if env_raw:
-        try:
-            parsed = json.loads(env_raw)
-            if isinstance(parsed, list) and parsed:
-                return parsed
-        except ValueError:
-            pass
-    return [
-        {
-            "name": "node18_262k_vision",
-            "url": "https://192.168.51.18:19443/v1/chat/completions",
-            "model": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-        },
-        {
-            "name": "node141_a5000_vision",
-            "url": "http://10.33.112.141:18085/v1/chat/completions",
-            "model": "qwen3.8-flash-next-ud-q5_k_xl",
-        },
-    ]
+    if not env_raw:
+        return []
+    try:
+        parsed = json.loads(env_raw)
+    except ValueError:
+        return []
+    if not isinstance(parsed, list):
+        return []
+    for endpoint in parsed:
+        if not isinstance(endpoint, dict) or not all(
+            isinstance(endpoint.get(field), str) and endpoint[field].strip()
+            for field in ("name", "url", "model")
+        ):
+            return []
+        if not endpoint["url"].startswith(("https://", "http://")):
+            return []
+    return parsed
 
 
 def _extract_vision_text(msg: dict[str, Any]) -> str:
@@ -262,12 +256,12 @@ def _extract_vision_text(msg: dict[str, Any]) -> str:
 
 
 class DualQwenVisionClient:
-    """OpenAI-compatible multimodal client across `.18:19443` and `.141:18085` Qwen3.8 Vision nodes."""
+    """Send images only to the configured OpenAI-compatible vision endpoints."""
 
     def __init__(self, endpoints: list[dict[str, str]] | None = None, timeout_s: float = 28.0) -> None:
         self.endpoints = endpoints if endpoints is not None else _default_vision_endpoints()
         self.timeout_s = timeout_s
-        self._ssl_ctx = ssl._create_unverified_context()
+        self._ssl_ctx = ssl.create_default_context()
 
     def analyze_media(
         self,
@@ -283,6 +277,8 @@ class DualQwenVisionClient:
         if not raw:
             return {"ok": False, "error": "empty_image_input"}
 
+        if not self.endpoints:
+            return {"ok": False, "error": "vision_endpoints_not_configured"}
         norm = StickerToImagePipeline.normalize_bytes_to_png(raw, is_sticker=is_sticker)
         user_prompt = (prompt or "").strip()
         if not user_prompt:

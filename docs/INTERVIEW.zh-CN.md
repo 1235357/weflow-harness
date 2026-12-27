@@ -1,12 +1,12 @@
 # Who can see the answer, and did it get there?
 
-[WeFlow Harness](../README.md) · [Self-hosted search](#search) · [Reply receipts](#receipt) · [Local replay](#replay)
+[WeFlow Harness](../README.md) · [Self-hosted search](#search) · [Saved answers](#inbox) · [Reply receipts](#receipt) · [Local replay](#replay)
 
 **谁能看到答案，回复又到了哪一步？**
 
-I work on AI assistants for team chats. Say a customer asks when they can pick up a parcel. Which notice can the assistant quote? And if the connection drops halfway through the reply, should anyone send it again? I designed the rules for choosing a source and checking the receipt, then worked with coding agents to implement and test them. WeFlow Harness lets you run the search service on your own Linux server. We use the same design in Grass, our private production deployment. You can follow both decisions here with sample data.
+I work on AI assistants for team chats. Say a customer asks when they can pick up a parcel. Which notice can the assistant quote? And if the connection drops halfway through the reply, should anyone send it again? I designed the rules for choosing a source and checking the receipt, then worked with coding agents to implement and test them. WeFlow Harness lets you search your own documents and recover a saved answer on Linux. Grass, our private production deployment, applies the same idea to team chat. The sample data below shows why recovering an answer and confirming a send take different evidence.
 
-我设计 WeFlow Harness 时，想的是群里一个很日常的场景。有人问几号能取件，助手要从他有权看的资料里找答案。偏偏在回复时断了线，接手的人还得决定要不要再发一遍。我负责设计怎样限定检索范围、怎样核对发送凭据，再和编程 Agent 一起实现和测试。WeFlow Harness 的检索服务可以在自己的 Linux 服务器上运行。Grass 是我们把同一套设计用于实际工作的私有生产实例。下面用虚构资料重现两个判断。
+我设计 WeFlow Harness 时，想的是群里一个很日常的场景。有人问几号能取件，助手要从他有权看的资料里找答案。偏偏在回复时断了线，接手的人还得决定要不要再发一遍。我负责设计怎样限定检索范围、怎样核对发送凭据，再和编程 Agent 一起实现和测试。WeFlow Harness 可以在自己的 Linux 服务器上检索文档、找回旧答。我们也把这套设计思路用到了私有生产实例 Grass 的群聊里。下面用虚构资料讲清楚，找回一条答复和确认它发到了群里，各自需要什么证据。
 
 <a id="search"></a>
 
@@ -37,13 +37,51 @@ All three databases contain the date. Only the first supplies evidence for this 
 
 三份库里都写着日期，只有第一份能给这位客户提供依据。资料变多以后，还会遇到另一种情况。[检索器](../weflow/rag/engine.py)从整个索引最多取 40 条全文命中，再让其中符合权限的记录参与合并排序。如果一条符合权限的记录没进入这 40 条，助手同样可能答不上来。上面的对照只能检验权限这一项，衡量大量资料下能找回多少，还需要单独验证。
 
+<a id="inbox"></a>
+
+## Why would Thursday still be the right answer? · 为什么查出来还是周四？
+
+The first answer says Thursday. The connection drops, and the depot moves pickup to Friday. If I’m covering the support desk, I want to know why someone might arrive a day early. I look up the original request, `desk-1`, and I can see the Thursday answer and the notice it quoted. Then I ask the same question under `desk-2` to check what I should tell the customer now. Friday is the current pickup date. Thursday explains what the system prepared before the call dropped. I still have to find out whether the customer saw it.
+
+助手刚答完周四就断了线。仓库随后把取件日改为周五。假如我接手客服工单，第一件事是弄清楚，客户为什么可能早到一天。我用原编号 `desk-1` 调出当时保存的答复和引用，再用新编号 `desk-2` 重新问一遍，确认现在该怎么说。周五告诉我今天的安排，周四解释了系统当时给出的答复。客户有没有看到那句“周四”，还得另查。
+
+I wanted the person taking over to have both options. The [local inbox](../deploy/inbox.py) saves the request ID before starting the search. As long as the record is available, an exact repeat under the same ID returns its existing state. Reusing that ID for a different question produces a conflict. That keeps a second question from quietly taking the place of the first.
+
+我希望接手的人既能查原答，又能问现状。所以[本地收件箱](../deploy/inbox.py)在检索开始前就登记请求号。在记录有效期内，同号、同一段原文会返回已有状态。拿旧号换个问题，服务会报告冲突，原来的记录也就保住了。
+
+[Run the five-step comparison in a temporary directory · 在临时目录直接复现五步对照](DEPLOYMENT-STORY.md#saved-answer). It counts two searches. The lookup, exact repeat and conflicting request each trigger zero. To run the same sequence through the CLI, use a fresh, disposable [Linux installation](../DEPLOY.md) in its default extractive mode with the service running. Run the commands from the repository root. They add a sample notice and local receipts to that installation.
+
+上面的临时目录示例一共检索两次。查旧记录、原样重提和同号改问都没有触发新检索。如果想看服务端的真实返回，可另用一套空白的 [Linux 测试环境](../DEPLOY.md)，启动默认的原文摘录服务，再从仓库根目录执行下面的命令。这会把虚构通知和回执写入该测试环境。已有业务资料的机器可直接使用上面的临时目录示例。
+
+```sh
+demo=$(mktemp -d)
+printf '%s\n' 'Parcel pickup starts on Thursday.' > "$demo/pickup.txt"
+python3 -I deploy/host.py ingest "$demo/pickup.txt"
+python3 -I deploy/host.py submit desk-1 pickup
+
+printf '%s\n' 'Parcel pickup starts on Friday.' > "$demo/pickup.txt"
+python3 -I deploy/host.py ingest "$demo/pickup.txt"
+python3 -I deploy/host.py lookup desk-1
+python3 -I deploy/host.py submit desk-1 pickup
+python3 -I deploy/host.py submit desk-1 hours || echo 'Look for conflict in the preceding JSON.'
+python3 -I deploy/host.py submit desk-2 pickup
+```
+
+Look for Thursday in the first three answers. The `hours` request should return `conflict` and exit with a nonzero status. The fresh request should quote Friday. Both notices can carry the label `[C1]` because citation numbers start over with each answer. Compare the words they quote.
+
+前三次读到的答案都是周四。同号询问 `hours` 应返回 `conflict`，这条命令会以非零状态退出。最后一个新请求才会引用周五。两次引用都可能写着 `[C1]`，因为每条回答都会重新编号。把引文里的日期放在一起，才能发现变化。
+
+**What if the first search never finished?** I’d check its state before starting another one. A crash can leave the record `pending` even after a restart. If the search raised an exception, the record may say `unconfirmed`. A lookup never starts a second search. After 24 hours from creation, the next inbox operation clears the expired reply and keeps the ID reserved. That makes the receipt useful for a short handoff. A long-term audit would need its own record.
+
+**如果第一次检索根本没做完呢？** 我会先看原请求停在哪一步。进程中断后，即使重启，原记录也可能仍是 `pending`。检索抛出异常时，记录可能是 `unconfirmed`。查询状态不会再启动一次检索。从建单算起满 24 小时，下一次收件箱操作会清除过期答复，保留原编号。这适合临时交接，长期审计需要单独留存依据。
+
 <a id="receipt"></a>
 
 ## One reply, six possible receipts · 一条回复，六种回执
 
-The [chat replay](../examples/receipt_replay.py) is a separate local example. A teammate asks whether a report is ready. The example supplies a room rule to the [dispatcher](../weflow/orchestration/agent_report_dispatcher.py). The green room is denied before a draft exists. The blue room gets one draft. A simulated sender puts it in a Python list and returns `queued`. The dispatcher now reports `delivered: true`. The entire reply is still on this computer.
+The inbox can show me the exact words an assistant prepared. To check whether they went to the right room, I need a record from the sender. The [chat replay](../examples/receipt_replay.py) illustrates this second decision locally. A teammate asks whether a report is ready. The example supplies a room rule to the [dispatcher](../weflow/orchestration/agent_report_dispatcher.py). The green room is denied before a draft exists. The blue room gets one draft. A simulated sender puts it in a Python list and returns `queued`. The dispatcher now reports `delivered: true`. The entire reply is still on this computer.
 
-[聊天回放](../examples/receipt_replay.py)是另一个独立的本地示例。有人在群里问报告好了没有。示例给[分发器](../weflow/orchestration/agent_report_dispatcher.py)传入一条群权限规则。绿组请求在起草前就被拦下，蓝组得到一份回复。模拟发送端把回复存进 Python 列表，返回 `queued`。这时分发器已经显示 `delivered: true`，而回复还在这台电脑上。
+收件箱能让我看见助手当时写了什么。要确认这些话有没有发到该去的群里，就得再看发送端的记录。[聊天回放](../examples/receipt_replay.py)用本地模拟的方式展示了这一步。有人在群里问报告好了没有。示例给[分发器](../weflow/orchestration/agent_report_dispatcher.py)传入一条群权限规则。绿组请求在起草前就被拦下，蓝组得到一份回复。模拟发送端把回复存进 Python 列表，返回 `queued`。这时分发器已经显示 `delivered: true`，而回复还在这台电脑上。
 
 Suppose the connection drops here. The queue links the dispatcher’s request to transport attempt `r1`, addressed to blue, with the text “The report is ready.” A receipt marked `sent` arrives for `r2`. It looks reassuring until you compare the IDs. Resending immediately could duplicate the first reply. Closing the case could leave the team waiting.
 
@@ -68,7 +106,7 @@ I would keep the original attempt open until I could check it with the sender. F
 
 <a id="replay"></a>
 
-## Follow the two checks locally · 在本机对照
+## Run the search and chat examples · 本机复现检索与群聊
 
 Run each example in a fresh Python 3.10+ process from the repository root. The search example needs SQLite FTS5. They use temporary databases. The chat replay uses an in-memory sender. The search example calls the service’s answer function directly, so it does not test HTTP authentication.
 
@@ -100,4 +138,4 @@ for project, domain in [
         print(project, domain, evidence["abstained"], len(evidence["citations"]))
 ```
 
-[Receipt tests · 回执测试](../tests/test_receipt_replay.py) · [Scheduled post comparison · 定时发布的另一组对照](DEPLOYMENT-STORY.md#the-same-question-for-a-scheduled-post) · [Service code · 服务端实现](../deploy/host.py)
+[Local inbox tests · 本地收件箱测试](../tests/test_durable_inbox.py) · [Receipt tests · 回执测试](../tests/test_receipt_replay.py) · [Scheduled post comparison · 定时发布的另一组对照](DEPLOYMENT-STORY.md#the-same-question-for-a-scheduled-post) · [Service code · 服务端实现](../deploy/host.py)

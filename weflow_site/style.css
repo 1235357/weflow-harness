@@ -1253,28 +1253,59 @@ summary {
 /* Keep one clear path into the comparison, even on a short phone. */
 .scope-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(21rem, 1fr);
   align-items: center;
   gap: clamp(1.2rem, 5vw, 4rem);
 }
-.message-pair { display: grid; gap: .8rem; }
-.message-pair p {
-  margin: 0;
-  width: fit-content;
-  max-width: 100%;
-  padding: .75rem 1rem;
-  border-radius: .9rem .9rem .9rem .15rem;
-  background: var(--accent-wash);
-  color: var(--accent);
-  line-height: 1.45;
+.scope-intro .hero-attribution { margin: .6rem 0 .15rem; }
+.reply-replay {
+  min-width: 0;
+  padding: clamp(.75rem, 1.6vw, 1.25rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
-.message-pair p + p {
-  justify-self: end;
-  border-radius: .9rem .9rem .15rem .9rem;
-  background: var(--surface);
+.replay-kicker { margin: 0; color: var(--muted); }
+.reply-replay h2 {
+  margin: .35rem 0 .65rem;
+  font: 560 clamp(1.4rem, 2.3vw, 1.8rem)/1.12 var(--font-display);
   color: var(--ink);
 }
-.message-pair strong { display: block; font-size: 16px; }
+.reply-bubble {
+  margin: 0;
+  padding: .55rem .85rem;
+  border-radius: .85rem .85rem .85rem .1rem;
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+.reply-bubble strong { color: var(--accent); margin-right: .35rem; }
+.reply-replay fieldset { min-inline-size: 0; padding: 0; border: 0; margin: .65rem 0 0; }
+.reply-replay legend { padding: 0; margin-bottom: .35rem; font-weight: 600; }
+.reply-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.reply-choices label { position: relative; display: flex; }
+.reply-choices input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.reply-choices span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+  border-radius: .55rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.reply-choices label:hover span { border-color: var(--accent); }
+.reply-choices input:checked + span { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.reply-choices input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .reply-choices input:checked + span { border: 3px solid Highlight; text-decoration: underline; }
+}
+#reply-result { display: block; margin-top: .7rem; min-height: 4.2em; }
+#reply-result strong { color: var(--accent); }
 .workbench-card .hero-attribution { margin: .7rem 0 0; }
 .showcase-home .hero-lead { line-height: 1.5; margin-bottom: .2rem; }
 .deployment-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
@@ -1288,8 +1319,7 @@ summary {
 }
 .showcase-home .demo-controls { flex-wrap: wrap; }
 @media (max-width: 800px) {
-  .scope-intro { grid-template-columns: minmax(0, 1fr); }
-  .message-pair { display: none; }
+  .scope-intro { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
   .site-nav a[href*="github.com/"], .site-nav a[href$="#universe"] { display: none; }
 }
 @media (max-width: 560px) {

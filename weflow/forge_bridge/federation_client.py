@@ -54,7 +54,7 @@ AGENT_CONTINUE_PROFILES: tuple[BridgeCompatibilityProfile, ...] = (
     BridgeCompatibilityProfile(
         product="ChatGPT / Dot & Google Gemini / Anthropic Claude Cloud Connectors",
         protocol="OpenAI Tunnel + Gemini/Claude Web MCP + Cloudflare Workers Relay / Tailscale HTTPS",
-        endpoint_hint="research_ssh(zye-18) -> scripts/forge-agent-bridge.py",
+        endpoint_hint="SSH to the configured Forge host",
         capabilities=("social_browser", "computer_use", "research_rsi"),
         auth_mode="OAuth 2.1 PKCE / OpenAI Tunnel + Forge API Token",
     ),
@@ -342,7 +342,7 @@ class AgentContinueFederationBridge:
         self,
         *,
         readyz_url: str = "http://127.0.0.1:39140/readyz",
-        forge_register_url: str = "http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register",
+        forge_register_url: str = "",
         agent_id: str = "agentcontinue-win-v45",
         bearer_token: str = "",
         timeout_s: float = 8.0,
@@ -353,6 +353,10 @@ class AgentContinueFederationBridge:
         self.bearer_token = bearer_token.strip()
         self.timeout_s = float(timeout_s)
 
+    def _require_registration_url(self) -> None:
+        if not self.forge_register_url.rstrip("/"):
+            raise ValueError("Set forge_register_url before contacting Forge")
+
     def probe_and_register(
         self,
         *,
@@ -362,6 +366,8 @@ class AgentContinueFederationBridge:
         host_telemetry: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Probe AgentContinue public /readyz metadata and register/heartbeat against Forge Federation."""
+        if not dry_run:
+            self._require_registration_url()
         readyz = probe_agent_continue_readyz(url=self.readyz_url, timeout_s=min(4.0, self.timeout_s))
         if not readyz.get("reachable"):
             return {"ok": False, "registered": False, "stage": "readyz_unreachable", "readyz": readyz}
@@ -418,6 +424,8 @@ class AgentContinueFederationBridge:
 
     def _heartbeat_url(self) -> str:
         base = self.forge_register_url.rstrip("/")
+        if not base:
+            return ""
         if base.endswith("/agents/register"):
             return f"{base[:-len('/agents/register')]}/agents/{self.agent_id}/heartbeat"
         return f"{base}/{self.agent_id}/heartbeat"
@@ -433,6 +441,8 @@ class AgentContinueFederationBridge:
         heartbeat_ttl_s: int | None = None,
     ) -> dict[str, Any]:
         """Send keepalive heartbeat to Forge Federation Hub, re-registering transparently on 404."""
+        if not dry_run:
+            self._require_registration_url()
         readyz = probe_agent_continue_readyz(url=self.readyz_url, timeout_s=min(4.0, self.timeout_s))
         if not readyz.get("reachable"):
             return {"ok": False, "heartbeat": False, "stage": "readyz_unreachable", "readyz": readyz}
@@ -498,6 +508,7 @@ class AgentContinueFederationBridge:
         lower_priority: bool = False,
     ) -> list[dict[str, Any]]:
         """Continuously register/heartbeat without memory/log bloat or crashes on VPN blips."""
+        self._require_registration_url()
         if lower_priority:
             apply_windows_low_power_mode()
         if trim_working_set:

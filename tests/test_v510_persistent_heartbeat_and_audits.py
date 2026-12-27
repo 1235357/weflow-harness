@@ -74,7 +74,7 @@ def test_v510_persistent_heartbeat_loop_registers_keeps_alive_and_survives_trans
         return _FakeResp({"agent_id": "agentcontinue-win-v45", "status": "online"})
 
     log_path = tmp_path / "heartbeat.jsonl"
-    bridge = AgentContinueFederationBridge()
+    bridge = AgentContinueFederationBridge(forge_register_url="https://forge.example.test/api/v1/federation/agents/register")
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         ticks = bridge.run_heartbeat_loop(
             interval_s=1.0,
@@ -113,6 +113,7 @@ def test_v510_cli_federation_heartbeat_watch(tmp_path: Path, capsys):
         with patch("time.sleep", return_value=None):
             rc = cli_main([
                 "federation-heartbeat",
+                "--forge-url", "https://forge.example.test/api/v1/federation/agents/register",
                 "--watch",
                 "--interval",
                 "1",
@@ -132,6 +133,7 @@ def test_v510_cli_federation_heartbeat_watch(tmp_path: Path, capsys):
     with patch("sys.stdout", None), patch("urllib.request.urlopen", side_effect=fake_urlopen), patch("time.sleep", return_value=None):
         rc2 = cli_main([
             "federation-heartbeat",
+            "--forge-url", "https://forge.example.test/api/v1/federation/agents/register",
             "--watch",
             "--interval",
             "1",

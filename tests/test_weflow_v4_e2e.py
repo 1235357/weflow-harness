@@ -251,7 +251,7 @@ def test_09_toonflow_asset_canvas_dag_and_task_identity():
         canvas.confirm_and_submit(draft.task_id, user_confirmed=False)
 
     canvas.confirm_and_submit(draft.task_id, user_confirmed=True)
-    canvas.mark_generated(draft.task_id, "/data/yingda/Story/episode_01/outputs/shot1.mp4")
+    canvas.mark_generated(draft.task_id, "/data/example/Story/episode_01/outputs/shot1.mp4")
     canvas.adopt_after_qc(draft.task_id, qc_passed=True, notes="Face consistent")
     assert draft.state == MediaTaskState.ADOPTED
 
@@ -264,8 +264,8 @@ def test_09_toonflow_asset_canvas_dag_and_task_identity():
 
 def test_10_forge_3_tier_failover_and_a2a_hmac_bus():
     tiers = [
-        ModelTier("qwen38-flash-next", "https://192.168.51.18:19443/v1", "nvidia/Qwen3.8-Flash-Next-FP4-Local", 262144, "campus_gateway"),
-        ModelTier("qwen4-a5000", "http://10.33.112.141:18085/v1", "qwen4-35b-a3b-ud-q4_k_m", 262144, "lan_a5000"),
+        ModelTier("qwen38-flash-next", "https://primary.example.test/v1", "nvidia/Qwen3.8-Flash-Next-FP4-Local", 262144, "campus_gateway"),
+        ModelTier("qwen4-a5000", "http://fallback.example.test/v1", "qwen4-35b-a3b-ud-q4_k_m", 262144, "lan_a5000"),
         ModelTier("qwen38-27b", "http://127.0.0.1:8763/v1", "default", 32768, "local"),
     ]
     router = FailoverRouter(tiers, mode=RoutingMode.FLASH_PRIMARY)
@@ -297,8 +297,8 @@ def test_10_forge_3_tier_failover_and_a2a_hmac_bus():
 
 def test_11_1m_native_strata_ultra_long_context_and_relay_failover():
     tiers = [
-        ModelTier("qwen38-flash-next", "https://192.168.51.18:19443/v1", "nvidia/Qwen3.8-Flash-Next-FP4-Local", 262144, "campus_gateway"),
-        ModelTier("qwen4-a5000", "http://10.33.112.141:18085/v1", "qwen4-35b-a3b-ud-q4_k_m", 1048576, "lan_a5000"),
+        ModelTier("qwen38-flash-next", "https://primary.example.test/v1", "nvidia/Qwen3.8-Flash-Next-FP4-Local", 262144, "campus_gateway"),
+        ModelTier("qwen4-a5000", "http://fallback.example.test/v1", "qwen4-35b-a3b-ud-q4_k_m", 1048576, "lan_a5000"),
         ModelTier("qwen38-27b", "http://127.0.0.1:8763/v1", "default", 32768, "local"),
     ]
     router = FailoverRouter(tiers, mode=RoutingMode.FLASH_PRIMARY)
@@ -357,13 +357,13 @@ def test_14_codriver_lease_fencing_and_client_sanitization():
     # Dual-audience client report strips IPs, internal paths, and pricing
     hub.submit_mission(
         "hongmeiren", "Confirm",
-        [{"id": "C1", "title": "Confirm SKU on 192.168.51.18:8810 price ¥396/3年 /data/yingda/db", "human_gate": "client_confirm", "audience": "client"}],
+        [{"id": "C1", "title": "Confirm SKU on 192.168.0.42:8810 price ¥396/3年 /data/example/db", "human_gate": "client_confirm", "audience": "client"}],
     )
-    rep = hub.build_client_report("hongmeiren", ["Milestone V1.5 deployed at 10.33.112.141:18085"])
+    rep = hub.build_client_report("hongmeiren", ["Milestone V1.5 deployed at 10.0.0.42:18085"])
     joined = " ".join(rep["milestones"] + rep["client_confirmations"])
-    assert "192.168.51.18" not in joined
-    assert "10.33.112.141" not in joined
-    assert "/data/yingda" not in joined
+    assert "192.168.0.42" not in joined
+    assert "10.0.0.42" not in joined
+    assert "/data/example" not in joined
     assert "¥396" not in joined
 
 

@@ -8,7 +8,7 @@ Give a coding agent with SSH access this task, or run the same commands yourself
 
 ## 1. Check the machine
 
-Use a normal SSH login on Ubuntu 22.04 or 24.04 with a home directory and user systemd. You need Git, Bash, tar, systemd and the OS Python 3.10+ with SQLite FTS5. The default service requires no pip packages, model, GPU, cloud credentials or inbound application port. A minimal cloud image may need its administrator to install `git`, `python3` and `dbus-user-session` first.
+Use a normal SSH login on Ubuntu 22.04 or 24.04 with a home directory and user systemd. You need Git, Bash, tar, flock, timeout, systemd and the OS Python 3.10+ with SQLite FTS5. The default service requires no pip packages, model, GPU, cloud credentials or inbound application port. A minimal cloud image may need its administrator to install `git`, `python3` and `dbus-user-session` first.
 
 ```sh
 id -un
@@ -84,6 +84,21 @@ with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, time
 
 Keep the token out of chat, shell arguments, logs and Git. Use SSH to run the CLI remotely. Keep the server on loopback even if you add a client. This is a single-account service, with no public ingress or multi-user identity management.
 
+
+## Recover an answer after reconnecting
+
+After importing your first memo, submit a question under a fresh ID. A lookup with that ID reads the saved answer even after a restart. Give a new question its own ID.
+
+```sh
+id="pickup-$(date +%s)"
+python3 -I deploy/host.py submit "$id" pickup
+python3 -I deploy/host.py lookup "$id"
+```
+
+Prefer the browser? From your laptop, run `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`. Open `http://127.0.0.1:18790/` and unlock the desk using the token from your own private session. Keep the tunnel open. The browser uses the same local service. [Try Thursday versus Friday, check the API and read the retention rules](docs/LOCAL-INBOX.md).
+
+The inbox stores the original answer. `ask` searches the current index. To check whether a chat message reached a gateway, use the receipt from that channel.
+
 ### Optional local generation
 
 A separately managed and trusted model on the same host can receive the question and matched excerpts. The model itself controls its data retention and network behavior. Put a file named `model.json` in the state directory, with mode 0600. Use a real served model name and the port of your local chat-completions server.
@@ -103,7 +118,7 @@ The file can also contain `api_key`. Restart the service. Check `verify` for `lo
 | Restart | `systemctl --user restart weflow-harness.service`, then run `verify`. |
 | Back up | Stop the service and finish imports. Copy the private directory `~/.local/share/weflow-harness` to encrypted storage under your control. It includes SQLite files, the token and optional configuration. |
 | Upgrade | Check local edits, take the backup, review the next revision and run `bash deploy/linux.sh` from that clean checkout. Each installation keeps its previous release. |
-| Revert | Check out the previous reviewed revision in a separate worktree and run its installer. Review unit changes first. Reverting code cannot undo schema changes. Restore a compatible backup if needed. |
+| Revert | `bash deploy/linux.sh rollback` switches to the previous verified release after a successful upgrade. Repeat to switch back. Token, index, inbox and model settings stay in place. Use `~/.local/share/weflow-harness/current/deploy/host.py` with the chosen release. Review database compatibility and back up first. Older code may lack the inbox. |
 | Stop at login and now | `systemctl --user disable --now weflow-harness.service`. Keep the unit and state for recovery. |
 
 ## Where chat begins

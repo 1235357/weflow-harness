@@ -1,8 +1,4 @@
-"""WeFlow-Harness v5.13.0 — Zero-Bloat Thin-Edge Server Offload Router.
-
-Pure-stdlib HTTP router keeping heavy compute, private GitHub proxying, RAG indexing,
-Owner Intent Brief compilation, and GPU inference off Windows onto `.18`, `.15`, and `.141`.
-"""
+"""Query a Forge service or read telemetry from a separately configured media worker."""
 from __future__ import annotations
 
 import json
@@ -12,18 +8,18 @@ from typing import Any
 
 
 class ThinEdgeOffloadRouter:
-    """Thin stdlib HTTP client offloading heavy workloads from Windows to Spartina servers."""
+    """Forward requests over HTTP without opening a local database."""
 
     def __init__(
         self,
         forge_base_url: str = "http://127.0.0.1:8767",
-        node15_base_url: str = "http://192.168.51.15:8775",
+        node15_base_url: str = "",
         token: str = "",
         *,
         timeout_s: float = 10.0,
     ) -> None:
         self.forge_base_url = forge_base_url.rstrip("/")
-        self.node15_base_url = node15_base_url.rstrip("/")
+        self.node15_base_url = node15_base_url.strip().rstrip("/")
         self.token = token.strip()
         self.timeout_s = float(timeout_s)
 
@@ -51,7 +47,7 @@ class ThinEdgeOffloadRouter:
             return json.loads(resp.read().decode("utf-8"))
 
     def fetch_offload_plan(self) -> dict[str, Any]:
-        """Fetch live Windows pressure tier + 3-server offload routing matrix from .18 Forge."""
+        """Fetch the offload plan from Forge."""
         return self._request_json(f"{self.forge_base_url}/api/v1/compute/offload-plan")
 
     def query_github_repo(
@@ -63,7 +59,7 @@ class ThinEdgeOffloadRouter:
         per_page: int = 30,
         refresh: bool = False,
     ) -> dict[str, Any]:
-        """Proxy GitHub repo queries through .18 Forge without local tokens or heavy deps."""
+        """Ask Forge to query GitHub without storing a GitHub token here."""
         params: dict[str, Any] = {
             "repo": repo,
             "resource": resource,
@@ -76,11 +72,11 @@ class ThinEdgeOffloadRouter:
         return self._request_json(f"{self.forge_base_url}/api/v1/ecosystem/github-repo?{qs}")
 
     def fetch_owner_memory(self) -> dict[str, Any]:
-        """Fetch distilled Owner Intent rules & read-only HMR-P08 status from .18 Forge."""
+        """Fetch the owner preference summary from Forge."""
         return self._request_json(f"{self.forge_base_url}/api/v1/owner-memory/overview")
 
     def compile_brief(self, project_id: str, goal: str, *, mode: str = "standard") -> dict[str, Any]:
-        """Offload stage-gated execution brief compilation to .18 Forge."""
+        """Ask Forge to compile a project brief."""
         return self._request_json(
             f"{self.forge_base_url}/api/v1/owner-memory/compile-brief",
             method="POST",
@@ -88,10 +84,12 @@ class ThinEdgeOffloadRouter:
         )
 
     def fetch_org_snapshots(self, *, probe_github: bool = False) -> dict[str, Any]:
-        """Fetch 10-field Living Fact Snapshots synthesized server-side on .18 Forge."""
+        """Fetch project snapshots from Forge."""
         suffix = "?probe_github=true" if probe_github else ""
         return self._request_json(f"{self.forge_base_url}/api/v1/ecosystem/project-snapshots{suffix}")
 
     def probe_node15_telemetry(self) -> dict[str, Any]:
-        """Read-only telemetry check of .15 8-GPU burst worker (0_mib_idle_footprint)."""
+        """Read telemetry without forwarding Forge credentials."""
+        if not self.node15_base_url:
+            raise ValueError("Set node15_base_url to the media worker URL")
         return self._request_json(f"{self.node15_base_url}/v1/telemetry", with_auth=False)

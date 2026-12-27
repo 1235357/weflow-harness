@@ -11,7 +11,10 @@ both withheld results. Report the value of Linger separately. If unavailable,
 tell the owner which dependency is missing. A foreground run ends with the process.
 Do not silently substitute it for persistent installation.
 
-The initial service provides local document search. Keep credentials on the host.
+The initial service provides local document search, a browser desk and a local inbox.
+Give the owner the SSH forwarding command in [the inbox guide](docs/LOCAL-INBOX.md).
+Review [the upgrade notes](CHANGELOG.md) before changing a running installation.
+Use the bundled synthetic checks by default. Never import documents just to verify installation. Keep credentials on the host.
 Do not connect a real account, change firewall rules, upload files, enroll a model,
 publish messages or grant access to another user as part of the default install.
 Use the synthetic [receipt replay](examples/receipt_replay.py) to explain the

@@ -82,8 +82,8 @@ def test_wechat_emoji_translation_and_sticker_pipeline():
 def test_dual_qwen_vision_failover_and_reasoning_fallback():
     client = DualQwenVisionClient(
         endpoints=[
-            {"name": "node18_primary", "url": "https://192.168.51.18:19443/v1/chat/completions", "model": "qwen-fp4"},
-            {"name": "node141_backup", "url": "http://10.33.112.141:18085/v1/chat/completions", "model": "qwen-a5000"},
+            {"name": "vision_primary", "url": "https://primary.example.test/v1/chat/completions", "model": "qwen-fp4"},
+            {"name": "vision_backup", "url": "http://fallback.example.test/v1/chat/completions", "model": "qwen-a5000"},
         ]
     )
     b64 = base64.b64encode(_make_png_bytes()).decode("ascii")
@@ -104,7 +104,7 @@ def test_dual_qwen_vision_failover_and_reasoning_fallback():
 
     def _fake_urlopen(req, timeout=28.0, context=None):
         calls.append(req.full_url)
-        if "19443" in req.full_url:
+        if "primary.example.test" in req.full_url:
             raise TimeoutError("simulated primary congestion")
         return _FakeResp({"choices": [{"message": {"content": "", "reasoning_content": "蓝底橙块测试图"}}]})
 
@@ -112,7 +112,7 @@ def test_dual_qwen_vision_failover_and_reasoning_fallback():
         res = client.analyze_media(image_base64=b64, is_sticker=False)
 
     assert res["ok"] is True
-    assert res["endpoint"] == "node141_backup"
+    assert res["endpoint"] == "vision_backup"
     assert "蓝底橙块" in res["description"]
     assert len(calls) == 2
 

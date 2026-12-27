@@ -35,9 +35,9 @@ def test_v44_rbac_rag_4tier_and_provenance_lock(tmp_path):
     assert any(h["domain"] == "welcoming_showcase" for h in w["hits"])
 
     # Guardrail redaction + ungrounded number check
-    aud = rag.validate_output("访问 192.168.51.18，全网最低价 ¥999！", target_domain="public_client", evidence_chunks=c["hits"])
+    aud = rag.validate_output("访问 192.168.0.42，全网最低价 ¥999！", target_domain="public_client", evidence_chunks=c["hits"])
     assert aud["blocked"] is True
-    assert "192.168.51.18" not in aud["sanitized_text"]
+    assert "192.168.0.42" not in aud["sanitized_text"]
     assert any(v["rule_id"] == "HC_UNGROUNDED_NUMBER" for v in aud["violations"])
 
 
@@ -47,7 +47,7 @@ def test_v44_social_adapters_and_watermark():
     xhs = validate_xiaohongshu_note(title="由内而外之光", body="侘寂玻璃莲花概念视觉预览。", hashtags=["美学"])
     assert xhs["platform_id"] == "29"
     with pytest.raises(ValueError):
-        validate_instagram_post(caption="hi", image_url="http://192.168.51.18/a.png")
+        validate_instagram_post(caption="hi", image_url="http://192.168.0.42/a.png")
     ig = validate_instagram_post(caption="Light From Within", image_url="https://studio.spartina.tech/demo.png")
     assert ig["platform_id"] == "03"
     assert check_watermark_brake(10, 10)["braked"] is True

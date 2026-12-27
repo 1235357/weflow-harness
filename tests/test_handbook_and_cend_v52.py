@@ -104,7 +104,7 @@ def test_dynamic_context_compiler_kv_prefix_and_budget(tmp_path: Path):
 
 def test_agentops_trajectory_redaction_golden_flywheel_and_evolution_gate(tmp_path: Path):
     store = TrajectoryStore(tmp_path / "agentops.db")
-    tid_ok = store.start_trace("run_1", "sales", "flash_primary", "Query product spec for 192.168.51.18")
+    tid_ok = store.start_trace("run_1", "sales", "flash_primary", "Query product spec for 192.168.0.42")
     store.record_span(
         tid_ok,
         "tool",
@@ -112,13 +112,13 @@ def test_agentops_trajectory_redaction_golden_flywheel_and_evolution_gate(tmp_pa
         tokens_in=120,
         tokens_out=60,
         latency_ms=42.5,
-        payload={"auth": "Bearer super_secret_token_123456", "gh": "ghp_secretToken9876543210", "host": "10.33.112.141"},
+        payload={"auth": "Bearer super_secret_token_123456", "gh": "ghp_secretToken9876543210", "host": "10.0.0.42"},
     )
     tr_ok = store.finish_trace(tid_ok, outcome="passed", score=0.95)
-    assert "192.168.51.18" not in tr_ok["task_summary"]
+    assert "192.168.0.42" not in tr_ok["task_summary"]
     assert "[REDACTED_TOKEN]" in json.dumps(tr_ok["spans"])
     assert "[REDACTED_GH_TOKEN]" in json.dumps(tr_ok["spans"])
-    assert "10.33.112.141" not in json.dumps(tr_ok["spans"])
+    assert "10.0.0.42" not in json.dumps(tr_ok["spans"])
 
     tid_bad = store.start_trace("run_2", "client", "a5000_primary", "Hallucinated price quote")
     store.record_span(tid_bad, "llm", "generate", tokens_in=300, tokens_out=150, latency_ms=210.0, status="error")

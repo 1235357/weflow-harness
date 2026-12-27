@@ -103,6 +103,7 @@ def test_v513_thin_edge_daemon_adaptive_interval_rotation_and_bounded_memory(tmp
     # Very tiny max_log_bytes=220 triggers log rotation onto edge.jsonl.1 cleanly
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         ticks = run_thin_edge_heartbeat(
+            forge_url="https://forge.example.test/api/v1/federation/agents/register",
             max_ticks=4,
             interval_s=240.0,
             adaptive=True,
@@ -126,7 +127,7 @@ def test_v513_thin_edge_daemon_adaptive_interval_rotation_and_bounded_memory(tmp
     assert {"tick", "ts", "ok", "status", "next_s", "ram_pct"}.issubset(first_line.keys())
 
     # Bridge run_heartbeat_loop honors max_history & adaptive_interval cleanly
-    bridge = AgentContinueFederationBridge()
+    bridge = AgentContinueFederationBridge(forge_register_url="https://forge.example.test/api/v1/federation/agents/register")
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         b_ticks = bridge.run_heartbeat_loop(
             interval_s=90.0,
@@ -165,10 +166,10 @@ def test_v513_edge_offload_router_and_cli(capsys):
         if url.endswith("/offload-plan"):
             return _FakeResp({"ok": True, "offload_policy": "all_heavy_compute_to_servers", "recommended_interval_s": 300, "routes": []})
         if url.endswith("/v1/telemetry"):
-            return _FakeResp({"ok": True, "node_id": "node-15", "vram_free_gb": 208.0})
+            return _FakeResp({"ok": True, "node_id": "media-worker", "vram_free_gb": 208.0})
         return _FakeResp({"ok": True})
 
-    router = ThinEdgeOffloadRouter("http://192.168.51.18:3001/api/forge", "http://192.168.51.15:8775")
+    router = ThinEdgeOffloadRouter("https://forge.example.test/api/forge", "https://worker.example.test")
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
         plan = router.fetch_offload_plan()
         n15 = router.probe_node15_telemetry()

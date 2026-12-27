@@ -15,7 +15,7 @@
 
 ## 自己安装
 
-推荐 Ubuntu 22.04 或 24.04，普通用户通过 SSH 直接登录。系统需要 Git、Bash、tar、带 FTS5 的 SQLite、Python 3.10 以上及 systemd 用户会话。镜像只有 root 时先由管理员准备普通账号。默认模式无需 GPU 和模型密钥。
+推荐 Ubuntu 22.04 或 24.04，普通用户通过 SSH 直接登录。系统需要 Git、Bash、tar、flock、timeout、带 FTS5 的 SQLite、Python 3.10 以上及 systemd 用户会话。镜像只有 root 时先由管理员准备普通账号。默认模式无需 GPU 和模型密钥。
 
 ```sh
 git clone https://github.com/1235357/weflow-harness.git
@@ -43,6 +43,26 @@ python3 -I deploy/host.py ask quartzite
 第一次回答里会有 `[C1]` 和周四的通知。第二次问到石英岩，如果索引里只有这份通知，助手就会暂缓回答。把同一路径下的通知改为周五，再导入一次。现在查 pickup 应当看到周五。原文和索引保存在服务器本机，删除输入文件不会同步删除索引中的副本。
 
 这个入口固定使用 team 项目和 client 身份，默认直接摘录原文。需要生成式回答时，可另接[本机模型](../DEPLOY.md#optional-local-generation)。服务端只接受一个问题，不允许请求自行切换到销售、开发或发布工具。
+
+## 找回昨天的回复
+
+假设周一问过取件时间，周二店里改了通知。客服想知道昨天答复了什么，客户却想知道现在应该哪天来。两个人都搜 pickup，查的记录不同。
+
+```sh
+id="pickup-$(date +%s)"
+python3 -I deploy/host.py submit "$id" pickup
+python3 -I deploy/host.py lookup "$id"
+```
+
+先记下编号。改完通知并再次导入后，用原编号 lookup 仍能查到先前的回答。要按新通知查询，另起一个编号或直接用 ask。原编号配上另一个问题会得到 409，旧答保留。24 小时后原答过期，下一次收件操作会清除过期答复，保留编号和指纹以识别重复请求。检索库另有查询记录，详见[本机资料说明](../SECURITY.md)。
+
+在自己的电脑运行下列命令，把示例账号和主机换成你的服务器。打开 `http://127.0.0.1:18790/`，从自己的私密 SSH 会话取用服务器上的 `~/.local/share/weflow-harness/token`，只在自己的页面输入。不要把令牌贴进对话。**Check access** 用临时样本，**Ask once** 查实际导入的文件，**Look up** 按编号读回旧答。[图解、接口和回退说明](LOCAL-INBOX.md)
+
+```sh
+ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server
+```
+
+完成过一次成功升级后，可用 `bash deploy/linux.sh rollback` 切回上一份代码。再次执行会在这两个版本之间切换。原令牌、检索库和模型配置都保留。升级前先备份，确认旧版本理解当前数据库。旧版可能没有查询旧答的入口，使用已安装版本的 `~/.local/share/weflow-harness/current/deploy/host.py` 查看可用命令。
 
 ## 如果下一步要接到微信里
 

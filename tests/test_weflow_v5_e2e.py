@@ -65,7 +65,7 @@ def test_v5_02_rbac_4_tier_fail_closed_and_provenance_lock(tmp_path: Path):
         project_id="spartina-forge",
         domain="internal_dev",
         title="服务器部署拓扑",
-        content="生产控制面部署于 192.168.51.18:8767，数据目录 /data/yingda/spartina-forge-data。",
+        content="生产控制面部署于 192.168.0.42:8767，数据目录 /data/example/spartina-forge-data。",
         provenance="verified_system",
     )
 
@@ -89,7 +89,7 @@ def test_v5_02_rbac_4_tier_fail_closed_and_provenance_lock(tmp_path: Path):
     # `sales` sees private_company, still blocked from internal_dev
     r_sales = rag.retrieve("红美人经销商大宗批发底价", caller_role="sales")
     assert any("¥88" in h["content"] for h in r_sales["hits"])
-    r_sales_dev = rag.retrieve("192.168.51.18 服务器部署拓扑", caller_role="sales")
+    r_sales_dev = rag.retrieve("192.168.0.42 服务器部署拓扑", caller_role="sales")
     assert not any(h["domain"] == "internal_dev" for h in r_sales_dev["hits"])
 
     # `dev` sees internal_dev
@@ -119,11 +119,11 @@ def test_v5_03_zero_token_hard_abstention_and_guardrails(tmp_path: Path):
     assert llm_called is False
 
     # 5 Deterministic guardrails + welcoming price isolation + numeric faithfulness
-    dirty = "这是全网第一的产品！部署在 192.168.51.18:8767 (/data/yingda/db)，报价 USD 12.5/件，密钥 sk-abcdefghijklmnopqrstuvwx"
+    dirty = "这是全网第一的产品！部署在 192.168.0.42:8767 (/data/example/db)，报价 USD 12.5/件，密钥 sk-abcdefghijklmnopqrstuvwx"
     g_wel = validate_hard_guardrails(dirty, target_domain="welcoming_showcase")
     assert g_wel["passed"] is False
-    assert "192.168.51.18" not in g_wel["sanitized_text"]
-    assert "/data/yingda" not in g_wel["sanitized_text"]
+    assert "192.168.0.42" not in g_wel["sanitized_text"]
+    assert "/data/example" not in g_wel["sanitized_text"]
     assert "USD 12.5" not in g_wel["sanitized_text"]
     assert "全网第一" not in g_wel["sanitized_text"]
     assert "sk-abcdef" not in g_wel["sanitized_text"]
@@ -327,12 +327,12 @@ def test_v5_07_harness_proxy_autonomous_publisher_mcp_and_cli(tmp_path: Path):
                     }
                 ]
             }
-        return {"choices": [{"message": {"role": "assistant", "content": "已为您生成红美人图文并投递至 REVIEW_REQUIRED 草稿箱（源节点 192.168.51.18 已自动脱敏）。"}}]}
+        return {"choices": [{"message": {"role": "assistant", "content": "已为您生成红美人图文并投递至 REVIEW_REQUIRED 草稿箱（源节点 192.168.0.42 已自动脱敏）。"}}]}
 
     proxy = HarnessedAgentProxy(rag_store=rag, studio=studio, dist_hub=dist, upstream_chat_fn=_fake_llm)
     resp = proxy.chat_completions({"model": "weflow-agent-publisher", "messages": [{"role": "user", "content": "生成红美人推广并入库草稿"}]})
     assert resp["x_weflow_harness"]["tool_calls_executed"] == 1
-    assert "192.168.51.18" not in resp["choices"][0]["message"]["content"]
+    assert "192.168.0.42" not in resp["choices"][0]["message"]["content"]
     assert len(dist.list_publications("hongmeiren")) == 2
 
     # MCP JSON-RPC Server verification

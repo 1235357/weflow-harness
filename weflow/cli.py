@@ -140,7 +140,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cvid.add_argument("--episodes", type=int, default=4)
 
     p_fh = sub.add_parser("federation-heartbeat", help="Probe local AgentContinue /readyz and register/watch heartbeat with Spartina Forge")
-    p_fh.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge/api/v1/federation/agents/register")
+    p_fh.add_argument("--forge-url", default="", help="Full Forge registration URL. Required unless using --dry-run.")
     p_fh.add_argument("--readyz-url", default="http://127.0.0.1:39140/readyz")
     p_fh.add_argument("--agent-id", default="agentcontinue-win-v45")
     p_fh.add_argument("--dry-run", action="store_true")
@@ -157,23 +157,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_fh.add_argument("--quiet", action="store_true", help="Suppress per-tick stdout output during --watch")
 
     p_es = sub.add_parser("edge-status", help="Show zero-dependency Windows edge telemetry and optional server offload plan")
-    p_es.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge")
+    p_es.add_argument("--forge-url", default="", help="Optional Forge base URL for the offload plan. Defaults to local telemetry only.")
     p_es.add_argument("--no-remote", action="store_true", help="Collect local Win32 telemetry only without hitting Forge")
 
-    p_eo = sub.add_parser("edge-offload", help="Dispatch heavy read-only queries to .18 Forge or .15 worker without local SQLite")
-    p_eo.add_argument("--forge-url", default="http://192.168.51.18:3001/api/forge")
-    p_eo.add_argument("--node15-url", default="http://192.168.51.15:8775")
+    p_eo = sub.add_parser("edge-offload", help="Query a configured Forge service or media worker")
+    p_eo.add_argument("--forge-url", default="", help="Forge base URL for all actions except node15-telemetry.")
+    p_eo.add_argument("--worker-url", "--node15-url", dest="node15_url", metavar="BASE_URL", default="", help="Media worker base URL for node15-telemetry.")
     p_eo.add_argument("--action", default="offload-plan", choices=["offload-plan", "github-repo", "owner-memory", "compile-brief", "org-snapshots", "node15-telemetry"])
-    p_eo.add_argument("--repo", default="Spartina-Technology/HongMeiRen")
+    p_eo.add_argument("--repo", default="", help="Repository in OWNER/REPO format for github-repo.")
     p_eo.add_argument("--resource", default="summary")
-    p_eo.add_argument("--project", default="spartina-forge")
+    p_eo.add_argument("--project", default="", help="Project ID for compile-brief.")
     p_eo.add_argument("--goal", default="")
 
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
     if args.cmd == "egm-freeze":
         from weflow.egm import run_egm_freeze
 
@@ -208,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         from weflow.edge_offload import ThinEdgeOffloadRouter
 
         out: dict[str, object] = {"version": __version__, "telemetry": collect_windows_edge_telemetry()}
-        if not args.no_remote:
+        if args.forge_url.strip() and not args.no_remote:
             try:
                 out["offload_plan"] = ThinEdgeOffloadRouter(forge_base_url=args.forge_url).fetch_offload_plan()
             except Exception as exc:
@@ -218,6 +219,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "edge-offload":
         from weflow.edge_offload import ThinEdgeOffloadRouter
 
+        if args.action == "node15-telemetry":
+            if not args.node15_url.strip():
+                parser.error("node15-telemetry requires --worker-url")
+        elif not args.forge_url.strip():
+            parser.error(f"{args.action} requires --forge-url")
+        if args.action == "github-repo" and not args.repo.strip():
+            parser.error("github-repo requires --repo OWNER/REPO")
+        if args.action == "compile-brief" and not args.project.strip():
+            parser.error("compile-brief requires --project")
         router = ThinEdgeOffloadRouter(forge_base_url=args.forge_url, node15_base_url=args.node15_url)
         if args.action == "offload-plan":
             _print_json(router.fetch_offload_plan())
@@ -235,6 +245,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "federation-heartbeat":
         from weflow.forge_bridge import AgentContinueFederationBridge
 
+        if not args.dry_run and not args.forge_url.strip():
+            parser.error("federation-heartbeat requires --forge-url unless using --dry-run")
         bridge = AgentContinueFederationBridge(
             readyz_url=args.readyz_url,
             forge_register_url=args.forge_url,

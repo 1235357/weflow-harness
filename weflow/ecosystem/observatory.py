@@ -433,7 +433,7 @@ class CredentialHygieneAuditor:
             "flagged_count": len(flagged_repos),
             "flagged_repos": flagged_repos,
             "grass_zero_secret_ok": not has_secret,
-            "remediation_doc": "Spartina-Technology/Grass/docs/CREDENTIAL_REMEDIATION.md",
+            "remediation_doc": "SECURITY.md",
         }
 
 

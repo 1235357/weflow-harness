@@ -4,7 +4,7 @@ from __future__ import annotations
 from html import escape
 from typing import Any
 
-
+from examples.receipt_replay import chat_replay
 from weflow_site.reading_guide import CHAPTER_SUMMARIES, PROJECT_NOTICE
 
 
@@ -13,6 +13,63 @@ PORTFOLIO_HOME_URL = "https://1235357.github.io/"
 CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
 ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html"
 UNIVERSE_URL = "https://1235357.github.io/#universe"
+
+
+def _reply_replay() -> str:
+    """Bake three observations of the same in-memory attempt into the static page."""
+    chat = chat_replay()
+    attempt = chat["attempt"]
+    request = escape(attempt["request_id"])
+    controls = []
+    for key in ("timeout", "other_request", "match"):
+        observation = chat["observations"][key]
+        seen = escape(observation["attempt"]["request_id"])
+        status = escape(observation["status"])
+        label = "Timeout" if status == "unknown" else f"{seen} &middot; {status}"
+        verdict, reason = {
+            "unconfirmed": (
+                f"Wait for {request}.", "The reply may have gone through. Sending it again could post it twice."
+            ),
+            "mismatch": (
+                f"Check {request} first.", f"{seen} is a different request. Resending {request} could post the reply twice."
+            ),
+            "send_recorded": (
+                "No need to resend.", "The ID, room and text match. The send is recorded. Who read it is still unknown."
+            ),
+        }[observation["decision"]]
+        if key == "timeout":
+            initial = f"<strong>{verdict}</strong> {reason}"
+        controls.append(
+            f'<label><input type="radio" name="receipt" id="receipt-{key}" value="{key}"'
+            f' data-verdict="{verdict}" data-reason="{reason}" aria-controls="reply-result"'
+            f'{" checked" if key == "timeout" else ""}><span>{label}</span></label>'
+        )
+    return f"""
+      <section class="reply-replay" id="reply-replay" aria-labelledby="reply-title">
+        <p class="replay-kicker">Grass &middot; Simulated chat &middot; Nothing is sent</p>
+        <h2 id="reply-title">Connection lost. Send it again?</h2>
+        <p class="reply-bubble"><strong>{escape(attempt["room"].capitalize())} room &middot; {request} queued</strong> “{escape(attempt["body"])}”</p>
+        <fieldset hidden>
+          <legend>Change the receipt</legend>
+          <div class="reply-choices">{"".join(controls)}</div>
+        </fieldset>
+        <output id="reply-result" aria-live="polite" aria-atomic="true">{initial}</output>
+      </section>
+      <script>
+        (function () {{
+          const choices = document.querySelector("#reply-replay fieldset");
+          const result = document.getElementById("reply-result");
+          function showReceipt() {{
+            const receipt = choices.querySelector("input:checked");
+            const verdict = document.createElement("strong");
+            verdict.textContent = receipt.dataset.verdict;
+            result.replaceChildren(verdict, " " + receipt.dataset.reason);
+          }}
+          choices.addEventListener("change", showReceipt);
+          window.addEventListener("pageshow", showReceipt);
+          choices.hidden = false;
+        }})();
+      </script>"""
 
 
 def render_home_html(
@@ -87,16 +144,14 @@ def render_home_html(
       <div>
       <p class="hero-eyebrow">WeFlow v{version} &middot; Sample chats</p>
       <h1>How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">Your team needs a release update. Can the assistant also read your grocery reminder?</p>
+      <p class="hero-lead">Your team asks if a report is ready. The agent can search the project chat while your personal notes stay private.</p>
+      <p class="hero-attribution">Run private search on Linux. Grass, a separate deployment, connects the agent to a team chat.</p>
       <nav class="deployment-links" aria-label="Self-hosting and deployment example">
         <a href="{escape(repo_url.rstrip('/'), quote=True)}/blob/main/DEPLOY.md">Deploy on Linux &nearr;</a>
         <a href="{CASE_STUDY_URL}#deployment-replay">Grass case study &nearr;</a>
       </nav>
       </div>
-      <aside class="message-pair" aria-label="Two fictional messages">
-        <p><strong>Project chat</strong>“The release guide is ready.”</p>
-        <p><strong>Private chat</strong>“Pick up groceries at six.”</p>
-      </aside>
+      {_reply_replay()}
     </section>
 
     <section class="workbench-card" id="demo">

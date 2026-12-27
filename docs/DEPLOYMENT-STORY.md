@@ -1,6 +1,6 @@
 # Did the team get the reply?
 
-[WeFlow Harness](../README.md) · [Run the replay](../examples/receipt_replay.py) · [Read the tests](../tests/test_receipt_replay.py)
+[WeFlow Harness](../README.md) · [Recover a saved answer](#saved-answer) · [Run the chat replay](../examples/receipt_replay.py) · [English and Chinese walkthrough](INTERVIEW.zh-CN.md#inbox) · [Read the tests](../tests/test_receipt_replay.py)
 
 A teammate asks whether a report is ready. The assistant prepares the answer and hands it to a queue. The connection drops. A second send could put the same reply in the room twice. What would you check before trying again?
 
@@ -23,7 +23,7 @@ flowchart TD
     B -->|Blue| D["Queue one reply · r1"]
     D --> E{"Receipt for this ID, room and text?"}
     E -->|No| F["Leave r1 unresolved"]
-    E -->|Yes| G{"Real send recorded?"}
+    E -->|Yes| G{"Simulated sender reports sent?"}
     G -->|Unknown or preview| F
     G -->|Sent| H["Send recorded · readership unknown"]
 ```
@@ -44,6 +44,81 @@ The replay keeps that single entry fixed and gives the example's `assess` functi
 | Everything matches | `sent` | `send_recorded` | The simulated sender recorded this reply. |
 
 The comparison lives in [the example](../examples/receipt_replay.py). It assumes a trusted source and typed inputs. For a real integration, authenticate the sender of the receipt, save the original attempt durably and check the destination and body against that record after a restart. To claim that someone read the answer, you would also need evidence from the recipient.
+
+<a id="saved-answer"></a>
+
+## The notice changed while the customer was offline
+
+Suppose a customer asks about parcel pickup. The notice says Thursday. The server saves that answer under `desk-1`, but the connection drops before the customer sees it. A minute later the depot moves pickup to Friday.
+
+The person taking over the case has two good reasons to ask about pickup. **What answer did the system prepare earlier?** Look up `desk-1`. **When should the customer come in now?** Submit the question under a fresh ID. A new search alone would hide the reason the customer might show up on Thursday.
+
+In the [Linux service](../deploy/host.py), `submit` posts to `/v1/inbox`. The [inbox](../deploy/inbox.py) records the request ID, a digest of the exact question and a `pending` state in SQLite before the search begins. The result includes the answer and its citations. The lookup route, `GET /v1/inbox/desk-1`, reads that record without invoking the search function. The ordinary `ask` command uses a separate route and creates no inbox receipt.
+
+| Action | What comes back | New searches |
+| --- | --- | ---: |
+| Submit `desk-1` with `pickup` while the notice says Thursday | `200 ready` · Thursday | 1 |
+| Replace the notice at the same path with Friday, then look up `desk-1` | `200 ready` · Thursday | 0 |
+| Submit `desk-1` with `pickup` again | The same answer and citations | 0 |
+| Try to reuse `desk-1` for `hours` | `409 conflict` | 0 |
+| Submit `desk-2` with `pickup` | `200 ready` · Friday | 1 |
+
+<details>
+<summary>Run the five steps in a temporary directory</summary>
+
+Run this block from the repository root in a Unix shell with Python 3.10+ and SQLite FTS5. The code calls the same search and receipt functions as the service. It creates an isolated index and inbox, reopens the inbox after the edit and counts every call to the search function. It needs no running server, token, model or messaging account.
+
+```sh
+python3 -I -B -S - <<'PY'
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path.cwd()))
+from deploy.host import answer, ingest, make_proxy, question
+from deploy.inbox import Inbox
+
+with TemporaryDirectory() as folder:
+    root = Path(folder)
+    notice = root / "pickup.txt"
+    calls = []
+
+    def update(day):
+        text = f"Parcel pickup starts on {day}."
+        notice.write_text(text, encoding="utf8")
+        ingest(root, notice, text)
+
+    def search(text):
+        calls.append(text)
+        return answer(make_proxy(root), question(text))
+
+    update("Thursday")
+    original = {"request_id": "desk-1", "question": "pickup"}
+    first = Inbox(root).submit(original, search)
+    update("Friday")
+    box = Inbox(root)
+    saved = box.lookup("desk-1")
+    repeat = box.submit(original, search)
+    conflict = box.submit({**original, "question": "hours"}, search)
+    fresh = box.submit({**original, "request_id": "desk-2"}, search)
+    assert saved == repeat == first
+    assert "Thursday" in first[1]["answer"] and "Friday" in fresh[1]["answer"]
+    assert conflict[0] == 409 and calls == ["pickup", "pickup"]
+    for code, row in (first, saved, repeat, conflict, fresh):
+        print(row["request_id"], code, row["state"], row.get("answer", ""))
+    print("Search calls", len(calls))
+PY
+```
+
+The output ends with `Search calls 2`. Open [the integration test](../tests/test_durable_inbox.py) to see the corresponding HTTP checks. It uses a temporary home, a loopback listener and a service restart. With pytest installed, run `python3 -m pytest -q tests/test_durable_inbox.py`.
+
+</details>
+
+A timeout also leaves room for a less convenient outcome. The worker might stop after it claims the ID and before it saves an answer. The next lookup can still say `202 pending` after a restart. A caught failure can leave `502 unconfirmed`. Neither state starts another search. Within the single account, check the original operation before deciding whether new work is appropriate. A missing ID returns `404 unknown`. An answer withheld for lack of evidence has its own state, `withheld`.
+
+The recovery window starts when the request is created. Once 24 hours have elapsed, the next inbox lookup or submission clears expired reply data and retains the ID and question digest. A lookup then returns `410 expired`. A late repeat of the same question under that ID cannot silently create a new answer.
+
+This is the same design choice behind the chat example, with different evidence. The local inbox can tell me what answer the server saved. The chat replay asks whether a sender recorded a specific message to a specific room. A saved answer alone leaves that question open.
 
 ## The same question for a scheduled post
 

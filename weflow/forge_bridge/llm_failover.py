@@ -1,10 +1,4 @@
-"""3-Tier Mutual-Backup Failover LLM Router with Zero-Restart Hot-Switch & Circuit Breaker.
-
-Mirrors the live .18 / .141 production topology:
-- Tier 1 (Primary): Campus-tunneled `nvidia/Qwen3.8-Flash-Next-FP4-Local` (262K ctx, xhigh, strict CA)
-- Tier 2 (LAN 1M MoE): `.141` RTX A5000 Strata `Qwen4-35B-A3B` (1,048,576 native 1M ctx, 20 GiB pinned-RAM FP16 KV streaming, 135.4 tok/s decode, 2801 tok/s 81K prefill, MTP + Vision, zero EasyConnect dependency)
-- Tier 3 (Local .18): Local `Qwen3.8-27B` (:8763, 32K) & `Qwen3-Coder-30B` (:8762, 32K)
-"""
+"""Choose among caller-supplied model endpoints and skip tiers in cooldown."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -25,7 +19,7 @@ class ModelTier:
     base_url: str
     model_id: str
     context_window: int
-    provider: str  # campus_gateway | lan_a5000 | local
+    provider: str
     ca_bundle: str = ""
     extra_body: dict = field(default_factory=dict)
 

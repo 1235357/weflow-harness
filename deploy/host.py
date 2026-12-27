@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 # Use this checkout, including when the operator has another WeFlow installed.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from deploy.inbox import Inbox
 from weflow import __version__
 from weflow.rag.engine import HybridRAGStore
 from weflow.harness_proxy import HarnessedAgentProxy
@@ -120,9 +121,18 @@ def probe():
         return {"pickup": "Thursday", "wholesale": "withheld", "other_project": "withheld"}
 
 
+def unique_fields(items):
+    data = dict(items)
+    if len(items) != len(data):
+        raise ValueError("Repeated key")
+    return data
+
+
 def server(root, port):
     token = read_token(root)
     proxy = make_proxy(root)
+    inbox = Inbox(root)
+    page = (ROOT / "deploy" / "console.html").read_text("utf8")
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -149,11 +159,36 @@ def server(root, port):
             return False
 
         def do_GET(self):
+            if self.path == "/":
+                # Only a static shell. Never interpolate credentials or document data.
+                if self.headers.get("Host", "").partition(":")[0] not in {"127.0.0.1", "localhost"}:
+                    return self.reply(400, {"error": "Use a loopback URL"})
+                nonce = secrets.token_hex(16)
+                body = page.replace("__NONCE__", nonce).encode("utf8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("Content-Security-Policy",
+                    f"default-src 'none'; connect-src 'self'; style-src 'nonce-{nonce}'; "
+                    f"script-src 'nonce-{nonce}'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if not self.allowed():
                 return
             if self.path == "/health":
                 self.reply(200, {"ok": True, "version": __version__, "pid": os.getpid(),
                                  "mode": "local-model" if proxy.upstream_base_url else "extractive"})
+            elif self.path.startswith("/v1/inbox/"):
+                try:
+                    self.reply(*inbox.lookup(self.path.removeprefix("/v1/inbox/")))
+                except ValueError:
+                    self.reply(400, {"error": "Invalid request ID"})
+                except sqlite3.Error:
+                    self.reply(503, {"error": "Inbox unavailable"})
             elif self.path == "/v1/models":
                 models = proxy.list_models()
                 models["data"] = [m for m in models["data"] if m["id"] == PROFILE]
@@ -170,7 +205,7 @@ def server(root, port):
         def do_POST(self):
             if not self.allowed():
                 return
-            if self.path != "/v1/chat/completions":
+            if self.path not in ("/v1/chat/completions", "/v1/inbox"):
                 return self.reply(404, {"error": "unknown route"})
             try:
                 if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
@@ -180,10 +215,12 @@ def server(root, port):
                     return self.reply(413, {"error": "expected 1 to 32768 bytes"})
                 if self.headers.get_content_type() != "application/json":
                     return self.reply(415, {"error": "expected application/json"})
-                data = json.loads(self.rfile.read(size).decode("utf8"))
+                data = json.loads(self.rfile.read(size).decode("utf8"), object_pairs_hook=unique_fields)
+                if self.path == "/v1/inbox":
+                    return self.reply(*inbox.submit(data, lambda text: answer(proxy, question(text))))
                 result = answer(proxy, data)
             except (ValueError, RecursionError):
-                return self.reply(400, {"error": "provide one user message, no role or project override"})
+                return self.reply(400, {"error": "Check the request fields and message length"})
             except Exception:
                 return self.reply(502, {"error": "could not complete the local query"})
             self.reply(200, result)
@@ -237,6 +274,10 @@ def main():
         sub.add_parser(name)
     sub.add_parser("ingest").add_argument("file", type=Path)
     sub.add_parser("ask").add_argument("question", nargs="?")
+    submit = sub.add_parser("submit")
+    submit.add_argument("request_id")
+    submit.add_argument("question", nargs="?")
+    sub.add_parser("lookup").add_argument("request_id")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("choose a non-privileged port")
@@ -257,6 +298,20 @@ def main():
         result = probe()
     elif args.command == "ingest":
         result = ingest(STATE, path, text)
+    elif args.command in ("submit", "lookup"):
+        try:
+            Inbox.check(args.request_id)
+        except ValueError:
+            parser.error("Use a short request ID starting with a letter or digit")
+        try:
+            if args.command == "submit":
+                line = args.question if args.question is not None else input()
+                result = call(STATE, args.port, "/v1/inbox", {"request_id": args.request_id, "question": line})
+            else:
+                result = call(STATE, args.port, "/v1/inbox/" + args.request_id)
+        except error.HTTPError as exc:
+            print(json.dumps(json.load(exc), ensure_ascii=False))
+            raise SystemExit(1)
     elif args.command == "ask":
         line = args.question if args.question is not None else input()
         result = call(STATE, args.port, "/v1/chat/completions", question(line))

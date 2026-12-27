@@ -43,7 +43,7 @@ ALLOWED_DOMAINS_BY_ROLE: dict[str, tuple[str, ...]] = {
 _PRIVATE_IP_RE = re.compile(
     r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|127\.0\.0\.1)(?::\d{2,5})?\b"
 )
-_INTERNAL_PATH_RE = re.compile(r"(?:/data/yingda|/[a-z0-9_\-]+/secrets|[A-Za-z]:\\(?:Users|hongmeiren|Desktop)\\[^\s\"']+)", re.IGNORECASE)
+_INTERNAL_PATH_RE = re.compile(r"(?:/data/[^\s\"']+|/[a-z0-9_\-]+/secrets|[A-Za-z]:\\[^\s\"']+)", re.IGNORECASE)
 _SECRET_TOKEN_RE = re.compile(r"\b(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9._\-]{20,})\b")
 _PRICE_QUOTE_RE = re.compile(r"(?:(?:USD|\$|¥|RMB|CNY)\s*\d+(?:\.\d+)?(?:\s*/\s*[A-Za-z0-9\u4e00-\u9fff]+)?|\d+(?:\.\d+)?\s*(?:元|美元)/(?:年|月|件|吨))")
 _CN_AD_SUPERLATIVE_RE = re.compile(r"(?:国家级|最高级|全网第一|绝对第一|世界第一|100%包治|史无前例|顶级奢华第一)")

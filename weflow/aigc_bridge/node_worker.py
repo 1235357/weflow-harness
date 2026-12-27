@@ -1,19 +1,20 @@
-"""AIGC Production Bridge & Live Node-15 8-GPU 4K/Audio Worker Client (WeFlow-Harness v5.8.0)."""
+"""Check media locally and request processing from a configured worker."""
 from __future__ import annotations
 
 import json
 import urllib.request
 from typing import Any
 
+# Legacy example capabilities, not a hardware probe or a network destination.
 NODE15_DEFAULT_SPEC: dict[str, Any] = {
-    "node_id": "node-15",
-    "host": "192.168.51.15",
-    "port": 8775,
-    "base_url": "http://192.168.51.15:8775",
-    "service": "spartina-node15-worker",
+    "node_id": "media-worker",
+    "host": "",
+    "port": None,
+    "base_url": "",
+    "service": "media-worker",
     "version": "1.1.0",
     "gpu_count": 8,
-    "gpu_inventory": "6x RTX 3090 + 2x Tesla V100S",
+    "gpu_inventory": "example",
     "vram_total_gb": 208.0,
     "idle_vram_mib": 0,
     "min_4k_resolution": (2160, 3840),
@@ -28,27 +29,27 @@ NODE15_DEFAULT_SPEC: dict[str, Any] = {
 
 
 class VoiceMusicVideoCatalog:
-    """Deterministic catalog and readiness summarizer for .18 CosyVoice/ACE-Step/Whisper/Video Engine."""
+    """Summarize speech, music and video readiness from a probe supplied by the caller."""
 
     COMPONENTS: dict[str, dict[str, str]] = {
         "cosyvoice_tts": {
             "engine": "CosyVoice-300M-Instruct",
-            "host": "192.168.51.18",
+            "host": "",
             "role": "zero-shot & instruct Mandarin/English speech synthesis",
         },
         "ace_step_music": {
             "engine": "ACE-Step",
-            "host": "192.168.51.18",
+            "host": "",
             "role": "generative BGM & short-video instrumental scoring",
         },
         "whisper_asr": {
             "engine": "Whisper ASR",
-            "host": "192.168.51.18",
+            "host": "",
             "role": "timestamped speech-to-subtitle alignment",
         },
         "ffmpeg_tools": {
             "engine": "FFmpeg + FFprobe v7.0.2",
-            "host": "192.168.51.18",
+            "host": "",
             "role": "deterministic container remuxing, probe & loudness normalization",
         },
     }
@@ -106,7 +107,7 @@ class Storefront4KPreflightGate:
         action = (
             "PASS"
             if passed
-            else f"Invoke Node-15 POST /v1/media/upscale-4k to reach >= {min_width}x{min_height} and emit blur_data_url"
+            else f"Invoke the media worker with POST /v1/media/upscale-4k to reach >= {min_width}x{min_height} and emit blur_data_url"
         )
         return {
             "gate_id": Storefront4KPreflightGate.GATE_ID,
@@ -121,7 +122,7 @@ class Storefront4KPreflightGate:
 
 
 class Node15WorkerClient:
-    """Stdlib HTTP client for the remote zero-idle-VRAM .15 8-GPU 4K/Audio worker."""
+    """Pass the base URL of a worker that supports the media API."""
 
     def __init__(
         self,
@@ -129,7 +130,7 @@ class Node15WorkerClient:
         *,
         timeout_s: float = 15.0,
     ) -> None:
-        self.base_url = base_url.rstrip("/")
+        self.base_url = base_url.strip().rstrip("/")
         self.timeout_s = float(timeout_s)
 
     def _request_json(
@@ -139,6 +140,8 @@ class Node15WorkerClient:
         *,
         timeout_s: float | None = None,
     ) -> dict[str, Any]:
+        if not self.base_url:
+            raise ValueError("Set base_url to the media worker URL")
         url = f"{self.base_url}{path}"
         if payload is None:
             req = urllib.request.Request(url, method="GET")
@@ -199,7 +202,7 @@ class Node15WorkerClient:
         output_format: str = "webp",
         timeout_s: float = 30.0,
     ) -> dict[str, Any]:
-        """Generate dual-tier WallMock Issue #17 storefront preview + 4K delivery manifest on Node-15."""
+        """Generate dual-tier WallMock Issue #17 storefront preview + 4K delivery manifest on the configured worker."""
         return self._request_json(
             "/v1/media/batch-4k-manifest",
             {

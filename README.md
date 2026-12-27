@@ -1,6 +1,6 @@
 # WeFlow Harness
 
-**Run a team assistant on your own Linux server. Decide what it can read before it answers.**
+**Run a private document assistant on one Linux server. Recover the same reply after a disconnect.**
 
 [Deploy on Linux](DEPLOY.md) · [中文部署](docs/SELF-HOST.zh-CN.md) · [Try the browser lab](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [Grass deployment story](docs/DEPLOYMENT-STORY.md) · [English / 中文 walkthrough](docs/INTERVIEW.zh-CN.md)
 
@@ -28,6 +28,19 @@ Look for **Thursday** in the sample answer. The same check withholds a staff pri
 
 **Deploying with a coding agent?** Give it this [runbook](DEPLOY.md) and access to the target VM. It can verify the installation with synthetic documents before you import anything.
 
+## Yesterday’s answer or today’s notice?
+
+On Monday the agent answered “Thursday.” On Tuesday the notice changed to Friday. A customer wants the new date. A teammate needs to know what the agent said yesterday. Use **Ask once** for the new notice or **Look up** with the original request ID for the saved reply.
+
+[Open the private desk over SSH](docs/LOCAL-INBOX.md) · [See the API](docs/LOCAL-INBOX.md#connect-a-local-client) · [Version and upgrade notes](CHANGELOG.md)
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/reply-path-mobile.svg">
+  <img src="docs/figures/reply-path.svg" alt="A new ID starts a search. Repeating it reads the saved answer. Changing the question under the same ID returns a conflict.">
+</picture>
+
+[Edit in draw.io](docs/figures/reply-path.drawio) · [Edit in Excalidraw](docs/figures/reply-path.excalidraw)
+
 ## When a reply goes missing
 
 **Grass is a private production deployment of this design.** A team member asks whether a report is ready. The agent sends its reply, then the connection drops. One person wants to try again. Another has found a receipt marked *sent*. Does it belong to this reply?
@@ -45,6 +58,10 @@ python3 -I -S examples/receipt_replay.py
 | r1 · sent, matching room and text | The gateway recorded a send. Only the recipient can confirm reading it. |
 
 The [walkthrough](docs/DEPLOYMENT-STORY.md) pairs real dispatch and registry code with a simulated sender. Live chat sessions and outbound delivery require a separate integration. The open distribution contains no production account, message history or deployment settings.
+
+### Can a running service restart?
+
+In one private installation, a desktop helper was still running after its startup file had disappeared. [Follow the observation and reproduce it with temporary files](docs/CASE-RESTART.md). The live service stayed up.
 
 ## Explore the architecture
 
@@ -98,7 +115,7 @@ python -m pytest -q tests
 ### 3. Run Browser Lab JS Engine & Design-System tests (`Node 24`)
 
 ```bash
-node --test "weflow_site/lab/tests/*.test.mjs"
+node --test "weflow_site/lab/tests/*.test.mjs" tests/console-behavior.test.mjs
 ```
 
 ### 4. Build & preview the static showcase site locally
@@ -111,6 +128,8 @@ python -m http.server 8791 --bind 127.0.0.1 -d dist
 Then open `http://127.0.0.1:8791/index.html` (embedded workbench), `http://127.0.0.1:8791/lab/index.html` (standalone Lab), or `http://127.0.0.1:8791/guide/index.html` (6-chapter Field Guide).
 
 ---
+
+[Contributing](CONTRIBUTING.md) · [Private data and reporting](SECURITY.md)
 
 ## License & Attribution
 

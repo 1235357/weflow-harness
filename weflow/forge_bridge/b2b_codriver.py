@@ -27,7 +27,7 @@ VALID_TEST_TIERS = (
 )
 
 _SENSITIVE_PATTERNS = (
-    re.compile(r"\b(?:192\.168|10\.33|127\.0)\.\d{1,3}\.\d{1,3}(?::\d+)?\b"),
+    re.compile(r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|127\.0)\.\d{1,3}\.\d{1,3}(?::\d+)?\b"),
     re.compile(r"/(?:data|opt|etc|home|var/lib)/[A-Za-z0-9._/\-]+"),
     re.compile(r"(?i)(?:sk-|ghp_|gho_|acb_|Bearer\s+)[A-Za-z0-9_\-\.]{8,}"),
     re.compile(r"¥\s*\d+(?:,\d+)*(?:\.\d+)?(?:\s*/\s*\d*\s*[年月天])?"),
@@ -79,7 +79,7 @@ class ActorLease:
 
 
 class B2BCoDriverHub:
-    """In-memory reference control plane mirroring .18 Spartina Forge packages/b2b_control.py."""
+    """In-memory reference implementation of project coordination and client reports."""
 
     def __init__(self) -> None:
         self.missions: dict[tuple[str, str], dict[str, Any]] = {}
