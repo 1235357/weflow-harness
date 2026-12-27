@@ -50,6 +50,7 @@ On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5
 ```sh
 git clone --branch self-host-v1.2.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
+git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py
 python3 -I -B -S examples/reconnect.py
 bash deploy/linux.sh
@@ -57,7 +58,9 @@ python3 -I deploy/host.py verify
 python3 -I deploy/host.py team-check
 ```
 
-Both examples run offline in temporary directories. Stop before the installer for a quick look. The installer starts a persistent user service on loopback. From your laptop, run `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`. Open **http://127.0.0.1:18790/team** to follow a job and **http://127.0.0.1:18790/reconnect** to compare four batches. To create a case in your own ledger, use the [operator walkthrough](docs/RUNTIME-MAP.md#operate).
+`verify` reports the Python library version, `6.3.0`. The commands above pin the [Linux preview `self-host-v1.2.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.2.0).
+
+Both examples run offline in temporary directories. Stop before the installer for a quick look. The installer starts a persistent user service on loopback. From your laptop, run `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`. Open **http://127.0.0.1:18790/team** to follow a job and **http://127.0.0.1:18790/reconnect** to compare four batches. To create a case in your own ledger, [submit one message twice](DEPLOY.md#first-case).
 
 <details>
 <summary>Give this to a coding agent on a fresh Linux VM</summary>
@@ -92,12 +95,12 @@ The colleague checking a past reply needs the saved answer. A customer planning 
 
 </details>
 
-Library release **6.3.0** and the Linux self-host release have separate version numbers. [Architecture explorer](https://1235357.github.io/weflow-harness/figures/weflow-architecture.archify.html) · [Restart incident](docs/CASE-RESTART.md) · [Quoted reply failure](examples/quoted_reply.py)
+[Architecture explorer](https://1235357.github.io/weflow-harness/figures/weflow-architecture.archify.html) · [Restart incident](docs/CASE-RESTART.md) · [Quoted reply failure](examples/quoted_reply.py)
 
 <details>
 <summary><strong>Inside the Python library</strong> · Retrieval, memory, tools and delivery</summary>
 
-The [self-host preview](CHANGELOG.md) uses the document search and inbox. The wider Python library reports version **6.3.0**. Start with the [architecture explorer](https://1235357.github.io/weflow-harness/figures/weflow-architecture.archify.html) or follow a decision into the code.
+Start with the [team workflow](docs/TEAM-ARCHITECTURE.md) or [trace an offline batch](docs/RECONNECT.md). The same library also decides what the agent may read, remember and send.
 
 | Decision | Where to look |
 | --- | --- |

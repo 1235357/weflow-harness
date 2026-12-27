@@ -52,6 +52,7 @@
 ```sh
 git clone --branch self-host-v1.2.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
+git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py
 python3 -I -B -S examples/reconnect.py
 bash deploy/linux.sh
@@ -59,7 +60,9 @@ python3 -I deploy/host.py verify
 python3 -I deploy/host.py team-check
 ```
 
-只想看流程，运行完两个 Python 示例就可以停下。它们使用临时目录，无需联网。继续安装后，从自己的电脑运行 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team** 追踪一张工单，或打开 **http://127.0.0.1:18790/reconnect** 对照四种重连结果。页面只展示样例。要在自己的数据库里创建、追查工单，请看[从命令行接入第一条消息](docs/GRASS-FORGE.zh-CN.md#operate)。
+`verify` 显示的 `6.3.0` 是 Python 库版本。上面固定的是[单机预发布版 `self-host-v1.2.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.2.0)。
+
+只想看流程，运行完两个 Python 示例就可以停下。它们使用临时目录，无需联网。继续安装后，从自己的电脑运行 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team** 追踪一张工单，或打开 **http://127.0.0.1:18790/reconnect** 对照四种重连结果。页面只展示样例。要在自己的数据库里创建、追查工单，请看[把同一条消息交两次](docs/SELF-HOST.zh-CN.md#first-case)。
 
 <details>
 <summary>把安装交给编程 Agent 时，复制这段话</summary>

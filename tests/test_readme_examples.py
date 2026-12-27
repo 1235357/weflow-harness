@@ -30,6 +30,32 @@ def test_both_readmes_open_the_same_release_and_local_files():
     assert "deploy/host.py verify" in commands[0]
 
 
+def test_install_guides_replay_the_same_request(tmp_path):
+    """Read data from the examples without executing shell commands from Markdown."""
+    from weflow.orchestration.team_service import TeamService
+
+    scripts = []
+    for page, guide in (("README.md", "DEPLOY.md"), ("README.zh-CN.md", "docs/SELF-HOST.zh-CN.md")):
+        readme = (ROOT / page).read_text(encoding="utf-8")
+        text = (ROOT / guide).read_text(encoding="utf-8")
+        assert f"({guide}#first-case)" in readme
+        tag = re.search(r"git clone --branch (\S+)", readme)[1]
+        assert f"git clone --branch {tag} " in text
+        assert "examples/reconnect.py" in text and "deploy/host.py team-check" in text
+        first = text.split('<a id="first-case"></a>', 1)[1]
+        scripts.append(re.search(r"```sh\n(.*?)\n```", first, re.S)[1])
+    assert scripts[0] == scripts[1]
+    data, send, retry = scripts[0].splitlines()
+    assert send == retry and '"$msg" | python3 -I deploy/host.py team' in send
+    msg = json.loads(re.fullmatch(r"msg='(.+)'", data)[1])
+    first = TeamService(tmp_path).command(msg)
+    after = TeamService(tmp_path)
+    again = after.command(msg)
+    assert first["state"] == again["state"] == "pending_approval"
+    assert first["case_id"] and first["case_id"] == again["case_id"]
+    assert len(after.command({"action": "list"})) == 1
+
+
 def test_calendar_sources_and_previews_agree(tmp_path):
     generate(tmp_path)
     for stem in ("pickup", "pickup-mobile", "pickup-zh", "pickup-zh-mobile"):
