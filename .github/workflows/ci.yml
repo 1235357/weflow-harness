@@ -56,6 +56,8 @@ jobs:
           bash deploy/linux.sh
           trap 'systemctl --user disable --now "$name"' EXIT
           first="$(readlink "$base/current")"
+          cli team-check
+          printf '%s\n' '{"action":"receive","room":"internal","message_id":"ci-cut","text":"Find the reviewed cut."}' | cli team | grep pending_approval
           first_pid="$(pid)"
           token="$(sha256sum "$base/token")"
           [[ -f "$first/deploy/inbox.py" && -f "$first/deploy/console.html" ]]

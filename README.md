@@ -1,97 +1,87 @@
 # WeFlow Harness
 
-[简体中文](README.zh-CN.md) · [Replay the pickup example](https://1235357.github.io/weflow-harness/pickup.html) · [Linux setup](DEPLOY.md) · [Grass case study](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [Preview release](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.0.0)
+**Give an AI agent a job in a team chat. Follow the work back to the same conversation, even when a worker times out.**
 
-**Run a private AI assistant on one Linux server.** Search documents your customer can read, see the source behind each answer and recover a reply after a disconnect.
+[简体中文](README.zh-CN.md) · [Open the team console](https://1235357.github.io/weflow-harness/team.html) · [Deploy on Linux](DEPLOY.md) · [Architecture](docs/TEAM-ARCHITECTURE.md) · [Source map](docs/RUNTIME-MAP.md) · [Releases](CHANGELOG.md)
 
-A customer arrives on Thursday, only to find that the depot has moved pickup to Friday. Your teammate wants to know what the assistant said yesterday. The customer wants to know when to come back.
+“Find the last cut we reviewed.” The editor has already exported v3. The team reviewed v2. When a colleague adds “Include the review date,” the agent needs to remember which cut they meant, who can see it and what the team has authorized.
+
+In the private deployment, **Grass** follows the conversation in WeChat. It decides when to speak, checks access and keeps the original request attached to the reply. **Forge** tracks approved work, attempts and results. **WeFlow Harness** lets you run the handoff on a single Linux host. The public build includes a local worker, durable case history, file verification and a receipt checker. It uses sample identities and connects to no live accounts by default.
+
+[![The Linux console compares an unreviewed v3 with the last reviewed v2](docs/figures/linux-team.jpg)](https://1235357.github.io/weflow-harness/team.html)
+
+*Captured from the self-hosted service on Linux with fictional data. Select **Dispatch** to follow a lost acknowledgement or **Reply** to see a receipt from the wrong room. The online console replays a build-time trace.*
+
+## Follow one job
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/team-mobile.svg">
+  <img src="docs/figures/team.svg" alt="A group request reaches the worker through an approval. The review belongs to cut v2. A follow-up links to the original case and needs a new decision.">
+</picture>
+
+[Edit in draw.io](docs/figures/team.drawio) · [Excalidraw](docs/figures/team.excalidraw) · [Mobile](docs/figures/team-mobile.svg) · [Regenerate](scripts/draw_team.py)
+
+### Why keep three IDs?
+
+The task can succeed while the answer goes missing. Repeating the whole job at that point could create a second cut or send two replies. Each boundary needs its own record.
+
+| When something goes wrong | What to look up | Where the decision lives |
+| --- | --- | --- |
+| The same message appears after restart | Account, room and message ID. Reject a changed payload under the same key. | [Intake and tail recovery](docs/INGRESS.md) |
+| A classifier times out | A second model may try once. System notices stop before the first model call. | [Reply policy and quote selection](docs/REPLY-POLICY.md) |
+| A worker accepts a request but the response drops | Look up the original dispatch ID. A missing result leaves the case open. | [Case transactions and permission checks](docs/TEAM-RUNTIME.md) |
+| A newer export replaces the reviewed file | Compare the attempt, manifest and actual bytes. An 11-byte v3 can replace an 11-byte v2. | [Try the same-size substitution](docs/INSPECT-DELIVERY.md) |
+| A queue accepts the reply | Match the send request ID, destination and text. Keep uncertain sends for review. | [Outbox and draft recovery](docs/OUTBOX.md) |
+
+## Run it
+
+On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5 and a systemd user session. The sample needs no GPU or model key.
+
+```sh
+git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
+cd weflow-harness
+python3 -I -B -S examples/team_workflow.py
+bash deploy/linux.sh
+python3 -I deploy/host.py verify
+python3 -I deploy/host.py team-check
+```
+
+The first Python command runs offline and creates a temporary database. Stop there for a quick look. The installer starts a persistent user service on loopback. From your laptop, run `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server` and open **http://127.0.0.1:18790/team**. Inspect the trace there. To create a case in your own ledger, use the [operator walkthrough](docs/RUNTIME-MAP.md#operate).
+
+<details>
+<summary>Give this to a coding agent on a fresh Linux VM</summary>
+
+> Install https://github.com/1235357/weflow-harness at self-host-v1.1.0. Read AGENTS.md and DEPLOY.md first. Inspect the current services and protect their data. Use the existing non-root SSH user. Verify the service PID, listener, 401 without authentication, document scope and team-check results. Create one sample case and resubmit its ID. Report the case ID, commit and logout persistence. Keep the token local, leave live accounts disconnected and give me the SSH tunnel command.
+
+</details>
+
+## Grass in operation
+
+![An isolated rendering of the Grass management cards. Health is green while the queue contains failed jobs.](docs/figures/grass-health.jpg)
+
+*Selected counters from a running Grass deployment, rendered in isolation with its console components on December 27, 2026 UTC. Account, conversation and network details were removed before rendering.*
+
+The gateway was up and Forge responded to the health check. The queue also showed 42 failed entries. A green check describes the service at the time of the probe. To answer “did **my** request succeed?”, follow one request through the [recovery case](docs/DEPLOYMENT-STORY.md). These counters give no delivery rate.
+
+The [source map](docs/RUNTIME-MAP.md) identifies shared code, adaptations and standalone components. A live WeChat desktop, authenticated channel adapter, private project permissions, Forge workers and media system are separate integrations. The sample never posts a message, grants access or renders a video.
+
+## Further reading
+
+<details>
+<summary>Document search · What did the agent say yesterday?</summary>
+
+The colleague checking a past reply needs the saved answer. A customer planning a trip needs a fresh lookup. Compare the same question before and after the pickup date changes.
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/figures/pickup-mobile.svg">
   <img src="docs/figures/pickup.svg" alt="Look up desk-1 for the original Thursday reply. Ask again as desk-2 to find the new Friday notice." width="848">
 </picture>
 
-**Look up** reads the saved answer for the original request. **Ask once** with a fresh ID searches the current notices. [Try both actions in the replay](https://1235357.github.io/weflow-harness/pickup.html).
-
-## Who can see the cost sheet?
-
-[Open the search demo](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) and select **Cost sheet**, then **Try as sales**. The cost sheet appears even though the question stays the same. The sales team can read it. A customer can’t.
-
-The demo uses fictional records and runs in your browser. The Linux preview below gives one trusted user the customer’s view. It returns cited excerpts by default. You can connect a local model for generated answers.
-
-## Start on one server
-
-Use a regular SSH login on Ubuntu 22.04 or 24.04 with Git, Python 3.10+, SQLite FTS5 and a systemd user session. The default installation needs no GPU or model key. Keep the application port closed to the internet.
-
-```sh
-git clone --branch self-host-v1.0.0 --depth 1 https://github.com/1235357/weflow-harness.git
-cd weflow-harness
-bash deploy/linux.sh
-python3 -I deploy/host.py verify
-```
-
-The installer starts a user service on `127.0.0.1:8790`. The check uses temporary records, so you can confirm access rules before importing your own files.
-
-| What the check asks for | Expected result |
-| --- | --- |
-| The pickup notice for this customer | `pickup` → **Thursday** |
-| The team's internal price sheet | `wholesale` → **withheld** |
-| A customer notice for a different project | `other_project` → **withheld** |
-| Access without a token | `unauthenticated` → **401** |
-
-[Import a document](DEPLOY.md#3-ask-about-a-document) · [Open the desk over SSH](docs/LOCAL-INBOX.md#open-your-private-desk) · [Upgrade or roll back](CHANGELOG.md)
-
-<details>
-<summary><strong>Deploy with a coding agent</strong> · Copy this request</summary>
-
-> Use my regular SSH account to install https://github.com/1235357/weflow-harness at tag `self-host-v1.0.0`. Read AGENTS.md and DEPLOY.md first. Preserve existing services and data. Keep the listener on loopback. Verify customer pickup, internal prices, cross-project access and missing authentication with sample documents. Report the commit, service PID, listener and whether the service persists after logout. Keep the token on the server. Leave live chat accounts disconnected.
-
-[Server prerequisites and troubleshooting](DEPLOY.md) · [Instructions for agents](AGENTS.md)
+[Compare the two answers](https://1235357.github.io/weflow-harness/pickup.html) · [Test access as another role](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [draw.io](docs/figures/pickup.drawio) · [Excalidraw](docs/figures/pickup.excalidraw)
 
 </details>
 
-## When a reply goes missing
-
-**Grass** is a private deployment of this design for team chats on WeChat. A teammate asks if a report is ready. The assistant submits a reply under `r1`, then loses the connection. A receipt arrives marked *sent*. Should it try again?
-
-[Change the receipt](https://1235357.github.io/weflow-harness/#reply-replay) and watch the decision change. A receipt for `r2` tells us nothing about `r1`. Even when the ID matches, the sender must confirm the room, the text and the send mode. Only the recipient can tell us whether they read the reply.
-
-<a id="can-a-running-service-restart"></a>
-
-| What went wrong? | What you can reproduce locally |
-| --- | --- |
-| [The connection dropped](docs/DEPLOYMENT-STORY.md) | Compare six receipts for one queued reply. |
-| [An adapter raised an error](docs/DEPLOYMENT-STORY.md#one-error-two-different-moments) | See how a retry can enter the same adapter twice. |
-| [A running service lost its launcher](docs/CASE-RESTART.md) | Change one filename and check what the next start would need. |
-
-The examples use fictional data. The Linux installer provides document search and a local inbox. Live WeChat access requires a separate account, gateway and delivery integration.
-
-[English and Chinese walkthrough](docs/INTERVIEW.zh-CN.md) · [Source for the receipt replay](examples/receipt_replay.py)
-
-## Explore the architecture
-
-The server fixes the project and role before it prepares an answer. A matching phrase in a private document cannot grant access to it. If the search finds too little evidence, the assistant leaves the question unanswered.
-
-<picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/self-host-mobile.svg">
-  <img alt="A local request passes through the server’s access rules and SQLite search. The result is a cited excerpt or no answer." src="docs/figures/self-host.svg">
-</picture>
-
-<a id="yesterdays-answer-or-todays-notice"></a>
-
-<details>
-<summary><strong>Yesterday’s answer or today’s notice?</strong> · Trace the request ID through SQLite</summary>
-
-The [inbox](deploy/inbox.py) reserves an ID before it searches. An exact repeat returns the saved state. Reusing that ID for a different question returns HTTP 409. After 24 hours the next inbox operation clears the answer and keeps its ID reserved.
-
-<picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/reply-path-mobile.svg">
-  <img src="docs/figures/reply-path.svg" alt="A new ID starts a search. A repeat reads the saved answer. Changing the question under the same ID causes a conflict.">
-</picture>
-
-[Run the comparison](docs/DEPLOYMENT-STORY.md#saved-answer) · [Use the API](docs/LOCAL-INBOX.md#connect-a-local-client)
-
-</details>
+Library release **6.3.0** and the Linux self-host release have separate version numbers. [Architecture explorer](https://1235357.github.io/weflow-harness/figures/weflow-architecture.archify.html) · [Restart incident](docs/CASE-RESTART.md) · [Quoted reply failure](examples/quoted_reply.py)
 
 <details>
 <summary><strong>Inside the Python library</strong> · Retrieval, memory, tools and delivery</summary>

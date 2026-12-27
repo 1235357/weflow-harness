@@ -4,7 +4,7 @@
 
 Give a coding agent with SSH access this task, or run the same commands yourself.
 
-> On my Linux VM, inspect https://github.com/1235357/weflow-harness and follow DEPLOY.md. Install the private, single-user search service. Verify an allowed lookup, a restricted lookup, an unrelated project and a missing token. Report the commit, listener, service PID and whether the service survives logout. Leave my accounts, network rules and documents untouched.
+> On my Linux VM, inspect https://github.com/1235357/weflow-harness and follow DEPLOY.md. Install the single-operator team workflow and document service. Run team-check and verify repeated intake with one message ID. Verify an allowed lookup, a restricted lookup, an unrelated project and a missing token. Report the commit, listener, service PID and whether the service survives logout. Leave my accounts, network rules and documents untouched.
 
 ## 1. Check the machine
 
@@ -22,7 +22,7 @@ A root-only console or a container without a user manager needs a regular login 
 ## 2. Install
 
 ```sh
-git clone https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 bash deploy/linux.sh
@@ -32,6 +32,7 @@ The installer runs a temporary search, archives only the runtime from the checke
 
 ```sh
 python3 -I deploy/host.py verify
+python3 -I deploy/host.py team-check
 systemctl --user show weflow-harness.service -p ActiveState -p MainPID
 ```
 
@@ -43,6 +44,8 @@ Expect `ok=true`, a PID matching MainPID, and these results. The probe creates a
 | `pickup: Thursday` | A public memo in the team project supplied a cited answer. |
 | `wholesale: withheld` | An internal memo in the same project stayed out of the answer. |
 | `other_project: withheld` | A public memo in another project stayed out too. |
+
+**Team console.** Forward the port from your laptop using `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`. Open **http://127.0.0.1:18790/team** for the six-step sample. Run the [operator commands](docs/RUNTIME-MAP.md#operate) over SSH for the persistent case ledger. `team-check` checks an external denial, intake after restart, a duplicate reservation, a mismatched attempt and an unbound export. Keep the private user directory, including both team databases, on trusted local storage.
 
 **After logout.** If `Linger=no`, the user manager can stop when the last session ends. An administrator can opt into boot and logout persistence with `sudo loginctl enable-linger "$(id -un)"` from the target user's shell. Reconnect and verify again. A service restart alone does not test a reboot.
 

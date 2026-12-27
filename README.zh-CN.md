@@ -1,110 +1,88 @@
 # WeFlow Harness
 
-[English](README.md) · [回放取件案例](https://1235357.github.io/weflow-harness/pickup.html) · [中文部署指南](docs/SELF-HOST.zh-CN.md) · [Grass 案例](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [版本记录](CHANGELOG.md)
+**在群里交代一件事，随时回到原对话追问进度、核对结果、补充要求。**
 
-**用一台 Linux 服务器搭建自己的文档助手。** 它只从客户有权查看的文件里找答案。每次答复都能追到原文，断线后还能按编号找回。
+[English](README.md) · [打开六步控制台](https://1235357.github.io/weflow-harness/team.html) · [中文部署](docs/SELF-HOST.zh-CN.md) · [技术走读](docs/GRASS-FORGE.zh-CN.md) · [源码对应表](docs/RUNTIME-MAP.md) · [版本记录](CHANGELOG.md)
 
-周四，客户到仓库取件，才发现取件日改到了周五。接班的客服想查清昨天给客户的答复，客户只想知道下次该哪天来。
+“把上次大家审过的片子找出来。”剪辑师昨天已经导出了第三版，大家上次看过的却是第二版。如果助手按文件时间排序，几秒钟就能找出一个能打开、但拿错了的文件。再有人补一句“把审片日期也带上”，它还得知道大家说的是哪一版。
+
+这正是 **Grass 和 Forge** 要一起解决的问题。Grass 在微信群里听懂这句话说给谁、来自哪个项目、自己的权限到哪里。需要团队动手时，Forge 跟踪获准的工作、每次执行和产物。等到结果回来，Grass 才能沿原来的对话，把对应版本交还给提问的人。
+
+**WeFlow Harness 是这套协作流程的单机开源实现。** 你可以用一台 Linux 主机接入结构化消息，保存工单，模拟派单中断，核对本地文件和发送回执。默认安装使用样例身份和本地执行记录。接入真实微信、远程 Forge 和制作系统还需要自己的适配器与授权。
+
+[![Linux 运行截图。第三版更新，第二版有对应的审核记录。](docs/figures/linux-team.jpg)](https://1235357.github.io/weflow-harness/team.html)
+
+*这是隔离 Linux 实例的控制台实拍，片名和记录均为虚构。点 **Dispatch** 看派单后断线怎样查回原任务。点 **Reply** 看为什么另一个群的成功回执不能结案。在线版按构建时记录的事件回放。*
+
+## 从一句话跟到一份结果
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/team-zh-mobile.svg">
+  <img src="docs/figures/team-zh.svg" alt="一条请求经过群内判断和审批，找到与审核记录相符的第二版，回到原群。补充条件沿原案发起新审批。">
+</picture>
+
+[横版](docs/figures/team-zh.svg) · [手机版](docs/figures/team-zh-mobile.svg) · [draw.io 图源](docs/figures/team-zh.drawio) · [Excalidraw 图源](docs/figures/team-zh.excalidraw) · [生成脚本](scripts/draw_team.py)
+
+### 为什么要记住三个编号？
+
+群里迟迟没有答复，可能是消息没接到，也可能是任务已经跑完，最后一条回复还卡在队列里。要是把这两种情况都当成“再试一次”，轻则群里多出两条消息，重则制作系统再花一笔钱渲染同一段片子。
+
+| 看到的现象 | 先查哪一份记录 | 代码与可复现实验 |
+| --- | --- | --- |
+| 重启后又看到同一句话 | 按账号、群和**消息编号**查入站记录。同号换正文要报冲突。 | [尾部锚点与去重](docs/INGRESS.md) |
+| 群里出现系统通知或有人引用旧话 | 先认受话人。系统通知在模型调用前停下，引用目标有歧义时暂停。 | [分类器切换与引用](docs/REPLY-POLICY.md) |
+| 刚派单就断线 | 按原**派单编号**查工作端。暂时查不到时保留待核，避免再派一次。 | [工单、事务与权限复查](docs/TEAM-RUNTIME.md) |
+| 收到的文件大小没变 | 把执行次数、产物清单和实际文件逐一对上。两个文件同为 11 字节也能是不同版本。 | [同长度替换实验](docs/INSPECT-DELIVERY.md) |
+| 发送队列显示成功 | 按**发送请求编号**核对目标群和正文。错群回执不结案。 | [发件箱与草稿保护](docs/OUTBOX.md) |
+
+## 在一台 Linux 上复现
+
+使用 Ubuntu 22.04 或 24.04 的普通 SSH 账号，准备 Git、带 SQLite FTS5 的 Python 3.10 以上版本和用户级 systemd。内置样例无需显卡或模型密钥。
+
+```sh
+git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
+cd weflow-harness
+python3 -I -B -S examples/team_workflow.py
+bash deploy/linux.sh
+python3 -I deploy/host.py verify
+python3 -I deploy/host.py team-check
+```
+
+只看流程，执行到第三行即可。脚本会在临时目录走完工单。继续安装后，从自己的电脑运行 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team**。页面只展示样例。要在自己的数据库里创建、追查工单，请看[从命令行接入第一条消息](docs/GRASS-FORGE.zh-CN.md#operate)。
+
+<details>
+<summary>把安装交给编程 Agent 时，复制这段话</summary>
+
+> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.1.0 版。先读 AGENTS.md 与 DEPLOY.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限和 team-check。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
+
+</details>
+
+## Grass 实机上，绿灯能说明什么？
+
+![Grass 原管理台的运行、队列和网关组件。健康检查通过，队列里同时保留着失败记录。](docs/figures/grass-health.jpg)
+
+*2026 年 12 月 27 日 UTC 读取实机指标，先剔除身份、对话和网络信息，再用原管理台的三个组件隔离渲染并截图。*
+
+截图里，微信进程在运行，Forge 通道探测正常。旁边却有 42 条失败记录。这两件事可以同时成立。健康检查问的是此刻服务能否响应，队列记的是过去各项工作走到了哪里。想知道自己那条消息有没有发出去，还得找到它的编号，沿[一次断线恢复](docs/DEPLOYMENT-STORY.md)往下查。不能拿这几个数计算消息送达率。
+
+[中文原理讲解](docs/GRASS-FORGE.zh-CN.md) · [哪些代码与生产版相同](docs/RUNTIME-MAP.md) · [接入真实渠道前的检查](docs/INGRESS.md)
+
+## 再往下看
+
+<details>
+<summary>资料检索示例 · 昨天的答案与今天的通知为什么不同？</summary>
+
+同事想核查昨天答了什么，客户想知道今天哪天能取件。前者沿旧编号取原答，后者重新检索。把这个区别放回工作流，就知道什么时候应该找旧任务，什么时候需要新请求。
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/figures/pickup-zh-mobile.svg">
   <img src="docs/figures/pickup-zh.svg" alt="用原编号查到周四，用新编号检索最新通知得到周五。" width="848">
 </picture>
 
-**Look up** 用原编号查昨天的答复。**Ask once** 发起一次新查询，读到更新后的通知。[切换新旧答复](https://1235357.github.io/weflow-harness/pickup.html) · [在工作台上对照两次结果](#通知改成了周五为什么还能查到周四)。
-
-## 谁能看到成本表？
-
-[在浏览器里试一试](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher)。点 **Cost sheet**，再点 **Try as sales**。搜索词没变，换成销售的身份后，客户看不到的成本表出现了。
-
-演示用虚构资料让你切换身份。下面安装的单用户服务固定使用客户权限。默认情况下，助手摘录原文、标明出处，依据不足时会暂缓回答。你也可以接入本地模型来生成答复。
-
-<details>
-<summary>查看和编辑检索流程图</summary>
-
-<picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/self-host-mobile.svg">
-  <img src="docs/figures/self-host.svg" alt="本机发来问题，服务端确定项目和读取权限，检索后返回有出处的原文，依据不足时暂缓回答。">
-</picture>
-
-[横版](docs/figures/self-host.svg) · [draw.io](docs/figures/self-host.drawio) · [Excalidraw](docs/figures/self-host.excalidraw)
-
-[竖版](docs/figures/self-host-mobile.svg) · [draw.io](docs/figures/self-host-mobile.drawio) · [Excalidraw](docs/figures/self-host-mobile.excalidraw) · [生成脚本](scripts/draw_self_host.py)
+[切换新旧通知](https://1235357.github.io/weflow-harness/pickup.html) · [权限对照](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [回放与图源](docs/DEPLOYMENT-STORY.md#saved-answer) · [draw.io](docs/figures/pickup-zh.drawio) · [Excalidraw](docs/figures/pickup-zh.excalidraw)
 
 </details>
 
-## 在一台 Linux 服务器上试用
-
-以下命令安装[自托管预发布版 `self-host-v1.0.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.0.0)。用普通用户通过 SSH 登录 Ubuntu 22.04 或 24.04。需要 Git、Bash、tar、flock、timeout、systemd 用户会话，以及支持 SQLite FTS5 的系统 Python 3.10 或更高版本。默认模式无需模型密钥或 GPU。
-
-```sh
-git clone --branch self-host-v1.0.0 --depth 1 https://github.com/1235357/weflow-harness.git
-cd weflow-harness
-bash deploy/linux.sh
-python3 -I deploy/host.py verify
-```
-
-服务只监听本机，保持公网端口关闭即可。先看 `verify` 的四项结果。它用临时样本检查访问范围，无需导入自己的文件。
-
-| 检查内容 | 预期结果 |
-| --- | --- |
-| 客户查本项目的取件通知 | `probe.pickup` 为 `Thursday` |
-| 客户查本项目的内部报价 | `probe.wholesale` 为 `withheld` |
-| 客户查另一个项目的对外通知 | `probe.other_project` 为 `withheld` |
-| 请求没有携带令牌 | `unauthenticated` 为 `401` |
-
-[打开本机工作台](docs/SELF-HOST.zh-CN.md#找回昨天的回复) · [导入第一份通知](docs/SELF-HOST.zh-CN.md#放进自己的第一份通知) · [检查退出 SSH 后服务是否继续运行](DEPLOY.md#2-install)
-
-<details>
-<summary><strong>交给编程 Agent 部署</strong> · 复制这段话</summary>
-
-> 请用我的普通 SSH 账户部署 https://github.com/1235357/weflow-harness ，检出 `self-host-v1.0.0`。先读 AGENTS.md 和 DEPLOY.md。保留现有服务和数据，只监听回环地址。用样本核对客户取件通知、内部报价、跨项目访问和缺少令牌四种结果。报告提交号、服务进程号、监听地址，以及退出 SSH 后服务能否继续运行。令牌留在服务器上，保持真实聊天账号断开。
-
-[给 Agent 的操作指引](AGENTS.md) · [安装与故障排查](DEPLOY.md)
-
-</details>
-
-## 通知改成了周五，为什么还能查到周四？
-
-**查当时的答复。** 第一次提问后记下工作台显示的请求号。断线后用 **Look up** 查这个编号，就能读回当时保存的答复和引用，日期仍是周四。
-
-**查现在的安排。** 把同一路径的通知改成周五并重新导入，点 **Ask once** 重新检索。这次会读到周五。用命令行时，换个编号再用 `submit` 提问。原编号配上不同问题会返回 `409`，答复从请求创建起保留 24 小时。
-
-[用临时目录复现这五步](docs/DEPLOYMENT-STORY.md#saved-answer) · [查看命令和返回值](docs/INTERVIEW.zh-CN.md#inbox)
-
-<details>
-<summary>查看和编辑回复流程图</summary>
-
-<picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/reply-path-mobile.svg">
-  <img src="docs/figures/reply-path.svg" alt="沿用编号查旧答，换新编号查新通知。同一编号换问题会产生冲突。">
-</picture>
-
-[横版](docs/figures/reply-path.svg) · [draw.io](docs/figures/reply-path.drawio) · [Excalidraw](docs/figures/reply-path.excalidraw)
-
-[竖版](docs/figures/reply-path-mobile.svg) · [draw.io](docs/figures/reply-path-mobile.drawio) · [Excalidraw](docs/figures/reply-path-mobile.excalidraw) · [生成脚本](scripts/draw_reply_path.py)
-
-</details>
-
-<details>
-<summary>编辑取件日历图</summary>
-
-[横版 draw.io](docs/figures/pickup-zh.drawio) · [横版 Excalidraw](docs/figures/pickup-zh.excalidraw) · [竖版 draw.io](docs/figures/pickup-zh-mobile.drawio) · [竖版 Excalidraw](docs/figures/pickup-zh-mobile.excalidraw) · [生成脚本](scripts/draw_readme.py)
-
-</details>
-
-## Grass 里的回复发出去了吗？
-
-Grass 是这套设计在团队群聊里的私有部署。群里有人问报告好了没，助手刚把回复交给发送端，连接就断了。此时再发一次，群里可能会看到两条相同的消息。
-
-[切换模拟回执](https://1235357.github.io/projects/weflow-harness.html#deployment-replay)。这次回复的编号是 `r1`。即使看到 `r2 · sent`，也得继续查 `r1`。看到 `r1 · sent` 时，还要核对群和正文，排除预演，才能确认发送端记录了这条消息。对方读过没有，还得另查。
-
-[同样的报错，为什么这次不能再试？](docs/DEPLOYMENT-STORY.md#one-error-two-different-moments) 旧版接口不接受引用参数，调用在登记之前就失败了。新版接口已经登记了请求，却在读取返回值时抛出了同一种异常。打开 [main 分支的离线示例](examples/quoted_reply.py)，就能看见贸然重试会多登记哪一笔。
-
-[六种合成回执](docs/DEPLOYMENT-STORY.md#change-one-detail)使用虚构消息，运行时不会向微信发信。上面的 Linux 安装提供文档检索和本地答复查询。接入真实群聊还需要另行配置账号、消息来源、权限和发送确认。
-
-[服务今天还在运行，下次能启动吗？](docs/CASE-RESTART.md) · [中英案例讲解](docs/INTERVIEW.zh-CN.md)
-
----
+[代码导读](docs/TEAM-ARCHITECTURE.md) · [面试讲解](docs/INTERVIEW.zh-CN.md) · [故障复盘](docs/CASE-RESTART.md) · [六种回执](examples/receipt_replay.py)
 
 [工程读本](https://1235357.github.io/weflow-harness/guide/index.html) · [参与开发](CONTRIBUTING.md) · [数据与安全](SECURITY.md) · [Apache 2.0 许可证](LICENSE) · [上游架构署名与第三方许可](https://1235357.github.io/weflow-harness/SITE-LICENSE.txt)

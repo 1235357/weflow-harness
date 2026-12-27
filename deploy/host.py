@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from deploy.inbox import Inbox
+from weflow.orchestration.team_service import TeamService, render_team
 from weflow import __version__
 from weflow.rag.engine import HybridRAGStore
 from weflow.harness_proxy import HarnessedAgentProxy
@@ -132,6 +133,8 @@ def server(root, port):
     token = read_token(root)
     proxy = make_proxy(root)
     inbox = Inbox(root)
+    team = TeamService(root)
+    sample = render_team((ROOT / "deploy" / "team.html").read_text("utf8"))
     page = (ROOT / "deploy" / "console.html").read_text("utf8")
 
     class Handler(BaseHTTPRequestHandler):
@@ -159,12 +162,12 @@ def server(root, port):
             return False
 
         def do_GET(self):
-            if self.path == "/":
+            if self.path in ("/", "/team"):
                 # Only a static shell. Never interpolate credentials or document data.
                 if self.headers.get("Host", "").partition(":")[0] not in {"127.0.0.1", "localhost"}:
                     return self.reply(400, {"error": "Use a loopback URL"})
                 nonce = secrets.token_hex(16)
-                body = page.replace("__NONCE__", nonce).encode("utf8")
+                body = (sample if self.path == "/team" else page).replace("__NONCE__", nonce).encode("utf8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("X-Content-Type-Options", "nosniff")
@@ -189,6 +192,9 @@ def server(root, port):
                     self.reply(400, {"error": "Invalid request ID"})
                 except sqlite3.Error:
                     self.reply(503, {"error": "Inbox unavailable"})
+            elif self.path == "/v1/team/check":
+                from weflow.orchestration.team_service import sample_trace
+                self.reply(200, sample_trace()["checks"])
             elif self.path == "/v1/models":
                 models = proxy.list_models()
                 models["data"] = [m for m in models["data"] if m["id"] == PROFILE]
@@ -205,7 +211,7 @@ def server(root, port):
         def do_POST(self):
             if not self.allowed():
                 return
-            if self.path not in ("/v1/chat/completions", "/v1/inbox"):
+            if self.path not in ("/v1/chat/completions", "/v1/inbox", "/v1/team"):
                 return self.reply(404, {"error": "unknown route"})
             try:
                 if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
@@ -216,6 +222,13 @@ def server(root, port):
                 if self.headers.get_content_type() != "application/json":
                     return self.reply(415, {"error": "expected application/json"})
                 data = json.loads(self.rfile.read(size).decode("utf8"), object_pairs_hook=unique_fields)
+                if self.path == "/v1/team":
+                    try:
+                        return self.reply(200, team.command(data))
+                    except (ValueError, TypeError, PermissionError, KeyError):
+                        return self.reply(400, {"error": "Invalid command, scope or case state"})
+                    except sqlite3.Error:
+                        return self.reply(503, {"error": "Team ledger unavailable"})
                 if self.path == "/v1/inbox":
                     return self.reply(*inbox.submit(data, lambda text: answer(proxy, question(text))))
                 result = answer(proxy, data)
@@ -270,7 +283,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8790)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("init", "run", "verify"):
+    for name in ("init", "run", "verify", "team", "team-check"):
         sub.add_parser(name)
     sub.add_parser("ingest").add_argument("file", type=Path)
     sub.add_parser("ask").add_argument("question", nargs="?")
@@ -296,6 +309,18 @@ def main():
         return
     if args.command == "init":
         result = probe()
+    elif args.command in ("team", "team-check"):
+        try:
+            if args.command == "team":
+                result = call(STATE, args.port, "/v1/team", json.loads(input(), object_pairs_hook=unique_fields))
+            else:
+                result = call(STATE, args.port, "/v1/team/check")
+                if result != {"external": "worker_denied", "gate": "EXPLICIT_REQUEST",
+                              "restart": True, "reservation": True, "attempt": True, "wrong_attempt": False,
+                              "reviewed": True, "unbound": False}:
+                    raise SystemExit("Unexpected workflow result")
+        except (ValueError, EOFError, error.HTTPError):
+            raise SystemExit("Check service version, permissions, command and case state")
     elif args.command == "ingest":
         result = ingest(STATE, path, text)
     elif args.command in ("submit", "lookup"):

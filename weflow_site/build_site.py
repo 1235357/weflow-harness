@@ -630,6 +630,10 @@ def build_site(
         newline="\n",
     )
 
+    from weflow.orchestration.team_service import render_team
+    (out_dir / "team.html").write_text(
+        render_team((REPO_ROOT / "deploy/team.html").read_text(encoding="utf8"), hosted=True),
+        encoding="utf8", newline="\n")
     (out_dir / "pickup.html").write_text(render_pickup(repo_url), encoding="utf-8", newline="\n")
 
     errors = validate_built_site(out_dir, public_mode=public_mode)

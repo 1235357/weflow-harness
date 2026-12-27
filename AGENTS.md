@@ -11,7 +11,11 @@ both withheld results. Report the value of Linger separately. If unavailable,
 tell the owner which dependency is missing. A foreground run ends with the process.
 Do not silently substitute it for persistent installation.
 
-The initial service provides local document search, a browser desk and a local inbox.
+Run `python3 -I deploy/host.py team-check` after verify. Confirm a duplicate sample message
+returns one case ID using [the operator guide](docs/RUNTIME-MAP.md#operate).
+The /team console always shows a synthetic trace. The role simulator is for a
+single trusted operator. Keep channel and worker adapters disconnected.
+The service also provides local document search, a browser desk and a local inbox.
 Give the owner the SSH forwarding command in [the inbox guide](docs/LOCAL-INBOX.md).
 Review [the upgrade notes](CHANGELOG.md) before changing a running installation.
 Use the bundled synthetic checks by default. Never import documents just to verify installation. Keep credentials on the host.

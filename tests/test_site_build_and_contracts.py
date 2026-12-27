@@ -63,8 +63,10 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     assert 'aria-controls="demo-stage"' in home_html
     assert 'WeFlow <em class="brush-accent">playground' in lab_html
     assert "<select" not in home_html
-    assert "How WeFlow keeps private chats out of " in home_html
-    assert '<em class="brush-accent">team AI answers<svg class="brush-underline"' in home_html
+    assert 'href="team.html"' in home_html
+    assert "From a team message to a " in home_html
+    assert (out_dir / "team.html").is_file()
+    assert '<em class="brush-accent">reviewed result<svg class="brush-underline"' in home_html
     assert "sunlit-paper-variant" in home_html
     assert "paper-variant-btn" in home_html
     assert "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html" in home_html

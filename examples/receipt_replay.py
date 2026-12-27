@@ -1,7 +1,7 @@
 """Run from a source checkout with Python 3.10+. Synthetic data, no network."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, replace
 import json
 from pathlib import Path
 import sys
@@ -12,31 +12,7 @@ if __name__ == "__main__":
 
 from weflow.distribution.growth_registry import GrowthDistributionRegistry
 from weflow.orchestration.agent_report_dispatcher import AgentReportDispatcher
-
-
-@dataclass(frozen=True)
-class Attempt:
-    request_id: str
-    room: str
-    body: str
-
-
-@dataclass(frozen=True)
-class Receipt:
-    attempt: Attempt
-    status: str
-    dry_run: bool = False
-
-
-def assess(expected: Attempt, receipt: Receipt) -> str:
-    """Illustrative adapter contract for already authenticated, typed receipts."""
-    if receipt.attempt != expected:
-        return "mismatch"
-    if receipt.dry_run or receipt.status == "dry_run":
-        return "simulation"
-    if receipt.status == "sent":
-        return "send_recorded"
-    return "unconfirmed"
+from weflow.orchestration.receipts import Attempt, Receipt, assess
 
 
 def chat_replay() -> dict:

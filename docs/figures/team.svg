@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="940" height="506" viewBox="0 0 940 506" lang="en">
+  <title>How Grass and Forge find a reviewed video cut from a WeChat request</title>
+  <desc>In this fictional example, Grass checks group access and routes an approved task to Forge. Forge assigns a worker. Cut v3 lacks a review, so v2 is the newest cut with a matching approval. After review, Grass replies with v2. The send receipt cannot tell us who read the reply. A request for the review date awaits approval.</desc>
+  <rect x="2" y="2" width="936" height="502" rx="18" stroke="#cad5d6" stroke-width="1.8" fill="#faf9f5" />
+  <text x="26" y="47" fill="#192c3c" font-size="29" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Why does the reply say v2?</text>
+  <text x="766" y="46" fill="#435867" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Fictional example</text>
+  <rect x="24" y="76" width="205" height="218" rx="17" stroke="#dff3eb" stroke-width="1.8" fill="#dff3eb" />
+  <rect x="42" y="89" width="32" height="23" rx="7" stroke="#106553" stroke-width="1.8" fill="#ffffff" />
+  <path d="M48 112l-2 6" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M46 118l9 -6" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="50" cy="98" r="1" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <circle cx="57" cy="98" r="1" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <circle cx="64" cy="98" r="1" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <rect x="56" y="104" width="28" height="20" rx="7" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <path d="M79 124l2 5" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M81 129l-7 -5" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="65" cy="114" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="74" cy="114" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <text x="99" y="116" fill="#106553" font-size="25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">WeChat</text>
+  <rect x="38" y="138" width="142" height="61" rx="12" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <text x="48" y="163" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Find the last</text>
+  <text x="48" y="185" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">verified cut.</text>
+  <rect x="73" y="204" width="142" height="83" rx="12" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <text x="83" y="229" fill="#ffffff" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Demo cut v2.</text>
+  <text x="83" y="251" fill="#ffffff" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Reference:</text>
+  <text x="83" y="273" fill="#ffffff" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">sample-02.</text>
+  <rect x="350" y="76" width="236" height="218" rx="17" stroke="#e7edfc" stroke-width="1.8" fill="#e7edfc" />
+  <path d="M388 122l0 -17" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M388 106l-14 -9" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M388 106l14 -9" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="374" cy="96" r="6" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="402" cy="96" r="6" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="388" cy="122" r="7" stroke="#214caa" stroke-width="1.8" fill="#214caa" />
+  <path d="M385 122l2 2" stroke="#ffffff" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M387 124l4 -5" stroke="#ffffff" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="425" y="116" fill="#214caa" font-size="25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Grass</text>
+  <text x="367" y="167" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Checks group access.</text>
+  <text x="367" y="191" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Routes approved work.</text>
+  <text x="367" y="239" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Replies after review.</text>
+  <text x="367" y="263" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Checks send receipts.</text>
+  <path d="M368 209l200 0" stroke="#bdcce6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="707" y="76" width="209" height="218" rx="17" stroke="#fcebdc" stroke-width="1.8" fill="#fcebdc" />
+  <rect x="733" y="94" width="31" height="35" rx="5" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <rect x="729" y="91" width="31" height="35" rx="5" stroke="#984525" stroke-width="1.8" fill="#ffffff" />
+  <rect x="738" y="88" width="13" height="7" rx="3" stroke="#984525" stroke-width="1.8" fill="#fcebdc" />
+  <path d="M735 103l2 2" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M737 105l4 -5" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M746 103l8 0" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M735 114l2 2" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M737 116l4 -5" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M746 114l8 0" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="782" y="116" fill="#984525" font-size="25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Forge</text>
+  <text x="724" y="167" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Assigns a worker.</text>
+  <text x="724" y="191" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Tracks progress.</text>
+  <text x="724" y="239" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Returns the result</text>
+  <text x="724" y="263" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">for review.</text>
+  <path d="M725 209l173 0" stroke="#e7c6af" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M236 176l107 0m-7 -5l7 5 -7 5" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M343 248l-107 0m7 -5l-7 5 7 5" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="256" y="162" fill="#214caa" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Request</text>
+  <text x="266" y="234" fill="#106553" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Reply</text>
+  <path d="M593 176l107 0m-7 -5l7 5 -7 5" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M700 248l-107 0m7 -5l-7 5 7 5" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="627" y="162" fill="#214caa" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Task</text>
+  <text x="616" y="234" fill="#106553" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Results</text>
+  <text x="28" y="355" fill="#192c3c" font-size="20" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Video reviews</text>
+  <rect x="201" y="324" width="64" height="43" rx="5" stroke="#435867" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="207" cy="332" r="1" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <circle cx="207" cy="345" r="1" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <circle cx="207" cy="358" r="1" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <circle cx="259" cy="332" r="1" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <circle cx="259" cy="345" r="1" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <circle cx="259" cy="358" r="1" stroke="#435867" stroke-width="1.8" fill="#435867" />
+  <text x="220" y="353" fill="#435867" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">v1</text>
+  <text x="285" y="340" fill="#435867" font-size="19" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">sample-01</text>
+  <text x="285" y="362" fill="#435867" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Approved</text>
+  <rect x="452" y="324" width="64" height="43" rx="5" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <circle cx="458" cy="332" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="458" cy="345" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="458" cy="358" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="510" cy="332" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="510" cy="345" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="510" cy="358" r="1" stroke="#ffffff" stroke-width="1.8" fill="#ffffff" />
+  <text x="471" y="353" fill="#ffffff" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">v2</text>
+  <circle cx="515" cy="325" r="11" stroke="#106553" stroke-width="1.8" fill="#ffffff" />
+  <path d="M510 325l4 4" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M514 329l7 -9" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="536" y="340" fill="#106553" font-size="19" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">sample-02</text>
+  <text x="536" y="362" fill="#106553" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Approved</text>
+  <rect x="703" y="324" width="64" height="43" rx="5" stroke="#984525" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="709" cy="332" r="1" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <circle cx="709" cy="345" r="1" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <circle cx="709" cy="358" r="1" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <circle cx="761" cy="332" r="1" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <circle cx="761" cy="345" r="1" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <circle cx="761" cy="358" r="1" stroke="#984525" stroke-width="1.8" fill="#984525" />
+  <text x="722" y="353" fill="#984525" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">v3</text>
+  <text x="787" y="352" fill="#984525" font-size="19" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">No review</text>
+  <text x="28" y="410" fill="#435867" font-size="19" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">The receipt shows that Grass sent the reply. It can&#8217;t tell us who read it.</text>
+  <rect x="24" y="431" width="892" height="54" rx="12" stroke="#dff3eb" stroke-width="1.8" fill="#dff3eb" />
+  <text x="40" y="464" fill="#106553" font-size="20" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Include the review date.</text>
+  <text x="316" y="463" fill="#192c3c" font-size="18" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">Grass links this follow-up to the original task and waits for approval.</text>
+</svg>

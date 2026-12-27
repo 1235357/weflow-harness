@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#fbfaf8">
+<title>WeFlow Harness · Team console</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}
+:root{--ink:#16243d;--blue:#2947a5;--border:#d7d9d5;--green:#00624f;--muted:#53617a;--paper:#fbfaf8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 "Segoe UI",sans-serif}
+main,header,footer{width:min(92%,1150px);margin:auto}
+header,footer,.line,.left{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--border)}
+.brand{font:bold 25px Georgia,serif;letter-spacing:-1px}
+.left{justify-content:flex-start}
+.small,footer{color:var(--muted);font-size:14px}
+a{color:var(--blue);text-underline-offset:3px}
+code,.label,.tag{font:600 12px/1.4 Consolas,monospace;letter-spacing:.06em;overflow-wrap:anywhere}
+.label,.tag{text-transform:uppercase;color:var(--blue)}
+.tag{background:#e3eee9;color:#155649;padding:5px 10px;border-radius:4px}
+h1,h2,p,dl{margin:0}
+h1{font:normal clamp(32px,4vw,50px)/1.12 Georgia,serif;letter-spacing:-.042em;margin-top:8px}
+h2{font:normal clamp(25px,3vw,34px)/1.13 Georgia,serif;letter-spacing:-.035em}
+.intro{margin:27px 0 24px}
+.panel{display:grid;grid-template-columns:29% 1fr;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:white}
+nav{background:#f1f2ee;border-right:1px solid var(--border);padding:22px 14px}
+nav .label{padding:0 12px;display:block;margin-bottom:13px}
+button{cursor:pointer;color:inherit;background:none;font:inherit;border:none;text-align:left;border-radius:7px}
+button:focus-visible,a:focus-visible{outline:3px solid #d45b28;outline-offset:2px}
+nav button{width:100%;padding:12px;display:flex;align-items:center;gap:14px;position:relative}
+nav button:hover{background:#e6e8e3}
+nav b{display:block;font-size:16px;font-weight:600}
+nav small{display:block;font:13px/1.55 "Segoe UI",sans-serif;color:var(--muted)}
+nav i{font:14px Consolas,monospace;border:1px solid #a6b4c9;min-width:32px;line-height:30px;text-align:center;border-radius:50%;background:var(--paper);color:var(--blue)}
+nav button[aria-current=true]{background:#243f91;color:white}
+nav button[aria-current=true] small{color:#e4eaff}
+article{min-width:0;padding:26px clamp(18px,3.2vw,40px);display:flex;flex-direction:column}
+article h2{margin:13px 0 10px}
+article p{max-width:65ch;color:#394963;min-height:3em;font-size:17px}
+#compare{margin:19px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{background:#f9f0e5;padding:17px 18px;min-width:0;border-radius:8px;color:#683718}
+.ok{background:#e5f3ed;color:#145645}
+.item b{font:normal 26px/1.2 Georgia,serif;letter-spacing:-.025em;display:block;margin:8px 0}
+.item span{display:block;font-size:14px;overflow-wrap:anywhere}
+.item svg{width:34px;height:29px}
+#evidence{border-top:1px solid var(--border);padding:12px 0;margin-top:auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#value{font-size:14px;letter-spacing:0}
+#next{background:var(--blue);color:white;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--border);padding:15px 0;color:var(--blue)}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:14px}
+footer{padding:15px 0 25px}
+@media(max-width:820px){
+.panel{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--border);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+nav .label,nav small,nav i{display:none}nav button{padding:8px 3px;min-height:40px;justify-content:center}nav b{font-size:14px}
+article{padding:18px}#compare{gap:8px}.item{padding:12px}.item b{font-size:21px}.item span{font-size:13px}
+.brand{font-size:22px}article p{font-size:16px}header{padding:13px 0}.intro{margin:17px 0}
+}
+@media(max-width:400px){article{padding:14px}nav b{font-size:13px}.label,.tag{font-size:11px}.item b{font-size:19px}#next{width:100%;text-align:center}}
+</style></head>
+<body><header><div class="left"><svg width="35" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#2543a0" stroke-width="2.6" stroke-linecap="round"><path d="M3 9q5 0 7 12t8 0 8 0 7-12M3 16q4 0 5 8t7 3m6 0q7 7 10-9"/><circle cx="18" cy="10" r="4" fill="#ffd283" stroke="#18223b"/></svg><span class="brand">WeFlow Harness</span><span class="small">/ &nbsp; Team console</span></div>
+<div class="left"><span class="tag">__ORIGIN__</span><span class="small">Sample data · Nothing is sent</span></div></header>
+<main><div class="intro"><span class="label">Studio &nbsp; / &nbsp; Project chat &nbsp; / &nbsp; Cut review</span><h1>Which cut did the team review?</h1></div>
+<div class="panel"><nav aria-label="Replay steps"><span class="label">Trace &nbsp; / &nbsp; 06 steps</span></nav>
+<article aria-live="polite"><div class="line"><span class="label" id="source"></span><span class="tag" id="state"></span></div><h2 id="heading"></h2><p id="explain"></p>
+<div id="compare"></div><div id="evidence"><span class="label">Record</span><code id="value"></code></div>
+<div class="line"><a href="https://github.com/1235357/weflow-harness/blob/main/docs/TEAM-ARCHITECTURE.md">How it works ↗</a><button id="next">Next →</button></div>
+</article></div>
+<details><summary>Inspect the recorded events and checks</summary><pre id="raw"></pre></details>
+</main>
+<footer><span>Copyright 2026 Zhentong Ye, Yingda Yu &amp; Spartina Technology</span><div class="left"><a href="https://1235357.github.io/projects/weflow-harness.html">Case study</a><a href="https://1235357.github.io/">Portfolio</a></div></footer>
+<script nonce="__NONCE__">
+const run=__TRACE__;
+const byId=id=>document.getElementById(id);
+const c=run.internal, checks=run.checks, last=run.catalog[run.catalog.length-1];
+const rows=[
+['Intake','Grass · room policy','Grass / gateway',checks.gate,'Who can request work?', 'A team member asks the editor to find the last verified cut. The same words arrive in two rooms. The gateway checks the room before giving the worker a task.',
+['External room','Withheld',checks.external],['Internal room','Review required',c.text],c.events[0].detail],
+['Approval','Grass · permission','Grass / coordinator',c.events[1].kind,'Does a second copy create a second job?', 'The operator approves this request. On restart, the gateway sees the same message again. The message ID brings it back to the existing case, even though work has already started.',
+['First arrival','One case','Approval recorded for this request'],['After restart',checks.restart?'Same case':'Check failed','Original message ID preserved'],c.case_id],
+['Dispatch','Forge · lookup','Forge / worker',c.events[5].kind,'The handoff timed out. Try again?', 'The worker saved the request before the acknowledgement was lost. A lookup initially misses. The operator waits, then finds the original task by its dispatch ID.',
+['Lost reply','Uncertain',run.after_ack_loss],['Original ID','Task found',c.task_id],c.dispatch_id],
+['Evidence','Forge · cut history','Forge / review',c.events[6].kind,'The newest cut has no review.', 'The editor exported another version after the review. The worker joins the cut number to its review record. Only a review for that exact version counts.',
+['Newest export','Cut v'+last.version,last.review||'No review on file'],['Last verified','Cut v'+run.reviews['sample-02'].version,'Review sample-02 · Accepted'],c.summary],
+['Reply','Grass · receipt','Grass / outbox',c.state,'Did the reply go to the right room?', 'A sent flag arrives with the wrong room. The agent keeps waiting. The next receipt matches the request, room and reply text. That records a send. A person may still have missed it.',
+['Other room','Mismatch',run.after_wrong_room],['Original room','Send recorded',checks.reservation?'Duplicate reservation blocked':'Check failed'],c.request_id],
+['Follow-up','Grass · new brief','Grass / conversation',run.follow_up.state,'“Include the review date.”','The new request belongs to the same conversation. It links back to the reviewed cut, but changes what the worker must return. The operator sees a fresh approval request.',
+['Original task','Preserved',c.summary],['New request','Awaiting approval',run.follow_up.text],run.follow_up.parent_id]
+];
+const nav=document.querySelector('nav');
+const draw=(ok)=>'<svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="30" height="24" rx="3"/><path d="M8 3v24M26 3v24M2 10h6M2 20h6M26 10h6M26 20h6"/><path d="'+(ok?'M11 15l4 4 8-9':'M13 15h9')+'"/></svg>';
+let index;
+function show(i){
+ index=i;
+ const r=rows[i];
+ nav.querySelectorAll("button").forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));
+ ['source','state','heading','explain'].forEach((id,k)=>byId(id).textContent=r[k+2].replaceAll('_',' '));
+ byId('compare').replaceChildren();
+ r.slice(6,8).forEach(([name,title,desc],k)=>{
+  const box=document.createElement('div');box.className=k?'item ok':'item';
+  box.innerHTML='<div class="line"><code></code>'+draw(k)+'</div><b></b><span></span>';
+  box.querySelector('code').textContent=name.toUpperCase();box.querySelector('b').textContent=title;box.querySelector('span').textContent=desc;
+  byId('compare').append(box);
+ });
+ byId('value').textContent=r[8];
+ byId('next').textContent=i===5?'Replay from intake ↻':'Next · '+rows[i+1][0]+' →';
+}
+rows.forEach((r,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<i>0'+(i+1)+'</i><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span>';
+ b.onclick=()=>show(i);nav.append(b)
+});
+byId('raw').textContent=JSON.stringify(run,null,2);
+byId('next').onclick=()=>show((index+1)%rows.length);
+show(3);
+</script></body></html>

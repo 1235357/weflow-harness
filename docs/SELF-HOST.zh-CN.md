@@ -1,8 +1,10 @@
-# 一台 Linux 云主机，先跑通一次有依据的回答
+# 在一台 Linux 云主机上跑通团队工单
 
 [项目首页](../README.md) · [完整运维手册](../DEPLOY.md) · [中英技术走读](INTERVIEW.zh-CN.md) · [微信部署案例](DEPLOYMENT-STORY.md)
 
-客户问周几能取件。内部表格上写着周四，同一行还有批发底价。助手知道日期，却不能把整张表发出去。WeFlow Harness 先限定它能查的资料，再从里面找答案。你可以在自己的服务器上把这件事跑一遍，全程使用虚构的通知。
+安装后先运行 `team-check`。在自己电脑上开隧道 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team**。先看哪一版成片有审核记录，再切到派单超时和错群回执。页面只显示虚构工单。要处理自己新建的工单，请在 SSH 里执行[接入命令](GRASS-FORGE.zh-CN.md#operate)。默认是单人模式，不接微信和外部工作端。
+
+另一个入口用于文档检索。客户问周几能取件。内部表格上写着周四，同一行还有批发底价。助手知道日期，却不能把整张表发出去。WeFlow Harness 先限定它能查的资料，再从里面找答案。你可以在自己的服务器上把这件事跑一遍，全程使用虚构的通知。
 
 <picture>
   <source media="(max-width: 760px)" srcset="figures/self-host-mobile.svg">
@@ -18,10 +20,11 @@
 推荐 Ubuntu 22.04 或 24.04，普通用户通过 SSH 直接登录。系统需要 Git、Bash、tar、flock、timeout、带 FTS5 的 SQLite、Python 3.10 以上及 systemd 用户会话。镜像只有 root 时先由管理员准备普通账号。默认模式无需 GPU 和模型密钥。
 
 ```sh
-git clone https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.1.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 bash deploy/linux.sh
 python3 -I deploy/host.py verify
+python3 -I deploy/host.py team-check
 ```
 
 看输出里的 `pickup`。它应该读到周四，即 `Thursday`。同一个客户查内部底价，`wholesale` 显示 `withheld`。换成另一个项目里可给客户看的资料，`other_project` 仍为 `withheld`。没有令牌时，服务器应返回 `401`。这些判断在临时数据库里完成。

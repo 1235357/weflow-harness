@@ -117,7 +117,7 @@ def render_home_html(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fbfaf8">
-  <title>WeFlow-Harness Lab — How WeFlow Keeps Private Chats Out of Team AI Answers</title>
+  <title>WeFlow Harness · From a team message to a reviewed result</title>
   <script>(function(){{try{{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("present")==="1"){{document.documentElement.classList.add("embedded-lab");}}if(localStorage.getItem("sunlit-paper-variant")==="forest"){{document.documentElement.setAttribute("data-paper","forest");}}}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -143,11 +143,12 @@ def render_home_html(
     <section class="hero-card scope-intro">
       <div>
       <p class="hero-eyebrow">WeFlow v{version} &middot; Sample chats</p>
-      <h1>How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">Your team asks if a report is ready. The agent can search the project chat while your personal notes stay private.</p>
-      <p class="hero-attribution">Run private search on Linux. Grass, a separate deployment, connects the agent to a team chat.</p>
+      <h1>From a team message to a <em class="brush-accent">reviewed result<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
+      <p class="hero-lead">Which cut did the team review? The newest file is v3. Only v2 has a matching review. Follow the agent from the first request to the reply.</p>
+      <p class="hero-attribution">Grass handles the conversation. Forge tracks the work. Replay their handoff on one Linux host with sample data.</p>
       <nav class="deployment-links" aria-label="Self-hosting and deployment example">
         <a href="{escape(repo_url.rstrip('/'), quote=True)}/blob/main/DEPLOY.md">Deploy on Linux &nearr;</a>
+        <a href="team.html">Open the team console &rarr;</a>
         <a href="pickup.html">Replay a lookup &rarr;</a>
         <a href="{CASE_STUDY_URL}#deployment-replay">Grass case study &nearr;</a>
       </nav>

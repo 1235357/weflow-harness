@@ -1,4 +1,20 @@
-# Who can see the answer, and did it get there?
+# From a team message to a reviewed result
+
+[Try the six-step replay](https://1235357.github.io/weflow-harness/team.html) · [中文技术走读](GRASS-FORGE.zh-CN.md) · [Source map](RUNTIME-MAP.md)
+
+I build AI agents that help a team follow a piece of work from the original conversation to the result. In our private setup, Grass handles the conversation in WeChat and Forge keeps track of the work. I wanted someone to be able to ask, “Which cut did we review?” and then keep talking about that same cut, even after someone uploaded a newer one. I worked with coding agents on the access checks and the way the system recovers a reply after a disconnect. I also wanted people to be able to inspect those decisions without access to our accounts. In the public version, you can run a small example on one Linux machine and see exactly why the agent picks version two over version three.
+
+我想解决的是团队沟通里很常见的断点。你已经在群里讲过一次需求，后来想追问进度、查看成果，或请人再改一处。如果还得自行找出工单、下载记录和当时审过的版本，再把背景讲一遍，助手并没有真正接住这件事。我提出了这套交互需求，和编程 Agent 一起落实了访问范围与回复恢复的判断。公开版用虚构的短片记录把关键决定做成可检查的流程。实机里的账号和真实工作内容留在私有环境。
+
+**If a worker times out, how do you avoid running the job twice?**
+
+I keep the dispatch ID separate from the ID of the incoming message. If the worker stored the job but its reply never came back, I can look up that dispatch before making another request. The example lets you reopen the database at exactly that point. You can see the original task come back. Then there’s a second question. Did the answer get back to the right room? A worker can finish successfully while the reply is still sitting in a queue. I check the request ID, the destination and the actual text before I treat the send as recorded.
+
+**How far does the example go?**
+
+It exercises a local worker and a sample catalog. For a real film I’d check the source job, compare the delivered file with the review record and make sure the intended viewer can play it. The public example doesn’t open a private editing system or send anything to a real group.
+
+## A smaller example from the document desk
 
 [WeFlow Harness](../README.md) · [Self-hosted search](#search) · [Saved answers](#inbox) · [Reply receipts](#receipt) · [Local replay](#replay)
 

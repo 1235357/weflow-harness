@@ -1,5 +1,18 @@
 # Self-hosted releases
 
+## self-host-v1.1.0
+
+The team workflow now ships with the Linux service. [Run the console](docs/RUNTIME-MAP.md)
+to see what happens when a handoff acknowledgement disappears. Try the operator
+CLI to persist a request. The separate [file inspector](docs/INSPECT-DELIVERY.md)
+checks the bytes of a supplied delivery against a manifest and a task status record.
+
+The earlier document endpoints and all prior example links remain available.
+This release adds team-events.db and team-cases.db under the existing state
+directory. Back up the state before upgrading. A rollback to v1.0.0 leaves
+those files on disk but cannot read team cases. Private accounts, chat desktop
+control and remote execution services are outside this installation.
+
 ## self-host-v1.0.0
 
 This release labels the **Linux installation**. The bundled Python library and the lab use the 6.3.0 API baseline. A release tag identifies the exact checkout. The private Grass installation has its own code and deployment schedule.
