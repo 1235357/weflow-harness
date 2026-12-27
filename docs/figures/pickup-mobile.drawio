@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="pickup-mobile" name="WeFlow Harness">
+    <mxGraphModel pageWidth="360" pageHeight="320" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wf2" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#cad5d6;strokeWidth=2;fillColor=#faf9f5;">
+          <mxGeometry x="2" y="2" width="356" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="wf3" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#192c3c;strokeWidth=2;fillColor=#ffda93;">
+          <mxGeometry x="19" y="23" width="32" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="wf4" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#192c3c;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="19" y="31" as="sourcePoint" />
+            <mxPoint x="51" y="31" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf5" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#192c3c;strokeWidth=2;fillColor=#faf9f5;">
+          <mxGeometry x="32" y="23" width="6" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="wf6" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#192c3c;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="44" as="sourcePoint" />
+            <mxPoint x="32" y="44" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf7" parent="1" value="When is pickup?" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=24;fontStyle=1;fontColor=#192c3c;">
+          <mxGeometry x="65" y="19" width="261" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="wf8" parent="1" value="The depot changed the date." vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=0;fontColor=#435867;">
+          <mxGeometry x="19" y="62" width="326" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="wf9" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#e7edfc;strokeWidth=2;fillColor=#e7edfc;">
+          <mxGeometry x="13" y="102" width="334" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="wf10" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#214caa;strokeWidth=2;fillColor=#214caa;">
+          <mxGeometry x="34" y="122" width="62" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="wf11" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#214caa;strokeWidth=2;fillColor=#ffffff;">
+          <mxGeometry x="30" y="118" width="62" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="wf12" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#214caa;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="135" as="sourcePoint" />
+            <mxPoint x="92" y="135" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf13" parent="1" value="" vertex="1" style="ellipse;strokeColor=#214caa;strokeWidth=2;fillColor=#214caa;">
+          <mxGeometry x="42" y="124" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="wf14" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#214caa;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="127" as="sourcePoint" />
+            <mxPoint x="45" y="112" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf15" parent="1" value="" vertex="1" style="ellipse;strokeColor=#214caa;strokeWidth=2;fillColor=#214caa;">
+          <mxGeometry x="73" y="124" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="wf16" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#214caa;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="76" y="127" as="sourcePoint" />
+            <mxPoint x="76" y="112" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf17" parent="1" value="THU" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=20;fontStyle=1;fontColor=#214caa;">
+          <mxGeometry x="40" y="144" width="48" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="wf18" parent="1" value="Look up  /  desk-1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;fontColor=#214caa;">
+          <mxGeometry x="115" y="117" width="210" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="wf19" parent="1" value="Earlier answer" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=24;fontStyle=1;fontColor=#192c3c;">
+          <mxGeometry x="115" y="144" width="225" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="wf20" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#dff3eb;strokeWidth=2;fillColor=#dff3eb;">
+          <mxGeometry x="13" y="208" width="334" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="wf21" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#106553;strokeWidth=2;fillColor=#106553;">
+          <mxGeometry x="34" y="228" width="62" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="wf22" parent="1" value="" vertex="1" style="rounded=1;arcSize=12;strokeColor=#106553;strokeWidth=2;fillColor=#ffffff;">
+          <mxGeometry x="30" y="224" width="62" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="wf23" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#106553;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="241" as="sourcePoint" />
+            <mxPoint x="92" y="241" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf24" parent="1" value="" vertex="1" style="ellipse;strokeColor=#106553;strokeWidth=2;fillColor=#106553;">
+          <mxGeometry x="42" y="230" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="wf25" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#106553;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="233" as="sourcePoint" />
+            <mxPoint x="45" y="218" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf26" parent="1" value="" vertex="1" style="ellipse;strokeColor=#106553;strokeWidth=2;fillColor=#106553;">
+          <mxGeometry x="73" y="230" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="wf27" parent="1" value="" edge="1" style="endArrow=none;strokeWidth=2;strokeColor=#106553;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="76" y="233" as="sourcePoint" />
+            <mxPoint x="76" y="218" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf28" parent="1" value="FRI" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=20;fontStyle=1;fontColor=#106553;">
+          <mxGeometry x="45" y="250" width="48" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="wf29" parent="1" value="Ask once  /  desk-2" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;fontColor=#106553;">
+          <mxGeometry x="115" y="223" width="210" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="wf30" parent="1" value="Latest notice" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontSize=24;fontStyle=1;fontColor=#192c3c;">
+          <mxGeometry x="115" y="250" width="225" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,136 +1,159 @@
 # WeFlow Harness
 
-**Run a private document assistant on one Linux server. Recover the same reply after a disconnect.**
+[简体中文](README.zh-CN.md) · [Try the demo](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [Linux setup](DEPLOY.md) · [Grass case study](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [Latest preview](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.0.0)
 
-[Deploy on Linux](DEPLOY.md) · [中文部署](docs/SELF-HOST.zh-CN.md) · [Try the browser lab](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [Grass deployment story](docs/DEPLOYMENT-STORY.md) · [English / 中文 walkthrough](docs/INTERVIEW.zh-CN.md)
+**Run a private AI assistant on one Linux server.** Search documents your customer can read, see the source behind each answer and recover a reply after a disconnect.
 
-A customer asks when a parcel will be ready. The sales team has the date in a spreadsheet alongside wholesale prices. Which source should the assistant quote? WeFlow Harness gives you a small, self-hosted service for testing that decision with your own documents. The wider Python package includes chat adapters, context management, tool selection and delivery tracking.
+Yesterday the assistant told a customer to come on Thursday. Today the depot moved pickup to Friday. Your teammate wants to know why the customer showed up early. The customer wants to know when to come back.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/self-host-mobile.svg">
-  <img alt="A local request enters WeFlow. The server fixes permissions before SQLite searches the team's documents. It returns cited excerpts or declines to answer." src="docs/figures/self-host.svg">
+  <source media="(max-width: 760px)" srcset="docs/figures/pickup-mobile.svg">
+  <img src="docs/figures/pickup.svg" alt="Look up desk-1 for the original Thursday reply. Ask again as desk-2 to find the new Friday notice." width="848">
 </picture>
 
-[Portrait](docs/figures/self-host-mobile.svg) · [Edit in draw.io](docs/figures/self-host.drawio) · [Edit in Excalidraw](docs/figures/self-host.excalidraw) · [Generate both sizes](scripts/draw_self_host.py)
+**Look up** reads the saved answer for the original request. **Ask once** with a fresh ID searches the current notices. [Follow both requests through the inbox](docs/LOCAL-INBOX.md).
+
+## Try it in your browser
+
+[Open the search demo](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) and select **Cost sheet**, then **Try as sales**. The cost sheet appears even though the question stays the same. The sales team can read it. A customer can’t.
+
+The demo uses fictional records and runs in your browser. The Linux preview below gives one trusted user the customer’s view. It returns cited excerpts by default. You can connect a local model for generated answers.
 
 ## Start on one server
 
-Use a regular SSH account on Ubuntu with Git, Python 3.10+, SQLite FTS5 and a systemd user session. The default service listens on loopback, requires a local token and runs without a model key. No application port needs to be opened to the internet.
+Use a regular SSH login on Ubuntu 22.04 or 24.04 with Git, Python 3.10+, SQLite FTS5 and a systemd user session. The default installation needs no GPU or model key. Keep the application port closed to the internet.
 
 ```sh
-git clone https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.0.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 bash deploy/linux.sh
 python3 -I deploy/host.py verify
 ```
 
-Look for **Thursday** in the sample answer. The same check withholds a staff price sheet and a memo from another project. A request without the token gets HTTP 401. [Import a file, attach a local model or keep the service running after logout](DEPLOY.md).
+The installer starts a user service on `127.0.0.1:8790`. The check uses temporary records, so you can confirm access rules before importing your own files.
 
-**Deploying with a coding agent?** Give it this [runbook](DEPLOY.md) and access to the target VM. It can verify the installation with synthetic documents before you import anything.
+| What the check asks for | Expected result |
+| --- | --- |
+| The pickup notice for this customer | `pickup` → **Thursday** |
+| The team's internal price sheet | `wholesale` → **withheld** |
+| A customer notice for a different project | `other_project` → **withheld** |
+| Access without a token | `unauthenticated` → **401** |
 
-## Yesterday’s answer or today’s notice?
+[Import a document](DEPLOY.md#3-ask-about-a-document) · [Open the desk over SSH](docs/LOCAL-INBOX.md#open-your-private-desk) · [Upgrade or roll back](CHANGELOG.md)
 
-On Monday the agent answered “Thursday.” On Tuesday the notice changed to Friday. A customer wants the new date. A teammate needs to know what the agent said yesterday. Use **Ask once** for the new notice or **Look up** with the original request ID for the saved reply.
+<details>
+<summary><strong>Deploy with a coding agent</strong> · Copy this request</summary>
 
-[Open the private desk over SSH](docs/LOCAL-INBOX.md) · [See the API](docs/LOCAL-INBOX.md#connect-a-local-client) · [Version and upgrade notes](CHANGELOG.md)
+> Use my regular SSH account to install https://github.com/1235357/weflow-harness at tag `self-host-v1.0.0`. Read AGENTS.md and DEPLOY.md first. Preserve existing services and data. Keep the listener on loopback. Verify customer pickup, internal prices, cross-project access and missing authentication with sample documents. Report the commit, service PID, listener and whether the service persists after logout. Keep the token on the server. Leave live chat accounts disconnected.
 
-<picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/reply-path-mobile.svg">
-  <img src="docs/figures/reply-path.svg" alt="A new ID starts a search. Repeating it reads the saved answer. Changing the question under the same ID returns a conflict.">
-</picture>
+[Server prerequisites and troubleshooting](DEPLOY.md) · [Instructions for agents](AGENTS.md)
 
-[Edit in draw.io](docs/figures/reply-path.drawio) · [Edit in Excalidraw](docs/figures/reply-path.excalidraw)
+</details>
 
 ## When a reply goes missing
 
-**Grass is a private production deployment of this design.** A team member asks whether a report is ready. The agent sends its reply, then the connection drops. One person wants to try again. Another has found a receipt marked *sent*. Does it belong to this reply?
+**Grass** is a private deployment of this design for team chats on WeChat. A teammate asks if a report is ready. The assistant submits a reply under `r1`, then loses the connection. A receipt arrives marked *sent*. Should it try again?
 
-[Change the receipt](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) or run the same comparison locally from the checkout.
+[Change the receipt](https://1235357.github.io/weflow-harness/#reply-replay) and watch the decision change. A receipt for `r2` tells us nothing about `r1`. Even when the ID matches, the sender must confirm the room, the text and the send mode. Only the recipient can tell us whether they read the reply.
 
-```sh
-python3 -I -S examples/receipt_replay.py
-```
+<a id="can-a-running-service-restart"></a>
 
-| The agent is waiting for r1 | What the receipt establishes |
+| What went wrong? | What you can reproduce locally |
 | --- | --- |
-| r1 · unknown | The original request still needs a status check. |
-| r2 · sent | A different request has a send record. Keep r1 open. |
-| r1 · sent, matching room and text | The gateway recorded a send. Only the recipient can confirm reading it. |
+| [The connection dropped](docs/DEPLOYMENT-STORY.md) | Compare six receipts for one queued reply. |
+| [An adapter raised an error](docs/DEPLOYMENT-STORY.md#one-error-two-different-moments) | See how a retry can enter the same adapter twice. |
+| [A running service lost its launcher](docs/CASE-RESTART.md) | Change one filename and check what the next start would need. |
 
-The [walkthrough](docs/DEPLOYMENT-STORY.md) pairs real dispatch and registry code with a simulated sender. Live chat sessions and outbound delivery require a separate integration. The open distribution contains no production account, message history or deployment settings.
+The examples use fictional data. The Linux installer provides document search and a local inbox. Live WeChat access requires a separate account, gateway and delivery integration.
 
-### Can a running service restart?
-
-In one private installation, a desktop helper was still running after its startup file had disappeared. [Follow the observation and reproduce it with temporary files](docs/CASE-RESTART.md). The live service stayed up.
+[English and Chinese walkthrough](docs/INTERVIEW.zh-CN.md) · [Source for the receipt replay](examples/receipt_replay.py)
 
 ## Explore the architecture
 
-[Switch roles in the browser](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) to see how a salesperson and a customer can get different results for the same query. This lab runs JavaScript on synthetic records exported from Python. Its scores approximate the runtime. The [field guide](https://1235357.github.io/weflow-harness/guide/index.html) traces six decisions behind the broader v6.3.0 library. The Linux service above exposes one fixed retrieval profile.
+The server fixes the project and role before it prepares an answer. A matching phrase in a private document cannot grant access to it. If the search finds too little evidence, the assistant leaves the question unanswered.
 
-| Decision | Implementation and limit |
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/self-host-mobile.svg">
+  <img alt="A local request passes through the server’s access rules and SQLite search. The result is a cited excerpt or no answer." src="docs/figures/self-host.svg">
+</picture>
+
+<a id="yesterdays-answer-or-todays-notice"></a>
+
+<details>
+<summary><strong>Yesterday’s answer or today’s notice?</strong> · Trace the request ID through SQLite</summary>
+
+The [inbox](deploy/inbox.py) reserves an ID before it searches. An exact repeat returns the saved state. Reusing that ID for a different question returns HTTP 409. After 24 hours the next inbox operation clears the answer and keeps its ID reserved.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/reply-path-mobile.svg">
+  <img src="docs/figures/reply-path.svg" alt="A new ID starts a search. A repeat reads the saved answer. Changing the question under the same ID causes a conflict.">
+</picture>
+
+[Run the comparison](docs/DEPLOYMENT-STORY.md#saved-answer) · [Use the API](docs/LOCAL-INBOX.md#connect-a-local-client)
+
+</details>
+
+<details>
+<summary><strong>Inside the Python library</strong> · Retrieval, memory, tools and delivery</summary>
+
+The [self-host preview](CHANGELOG.md) uses the document search and inbox. The wider Python library reports version **6.3.0**. Start with the [architecture explorer](https://1235357.github.io/weflow-harness/figures/weflow-architecture.archify.html) or follow a decision into the code.
+
+| Decision | Where to look |
 | --- | --- |
-| Which messages belong in the briefing? | [PowerContext](weflow/power_context/engine.py) resolves isolated and enterprise scopes. The [ledger](weflow/memory/context_ledger.py) records eligibility separately from the compact prompt. |
-| Which results can be ranked? | [HybridRAGStore](weflow/rag/engine.py) scores vectors for authorized records. SQLite returns at most 40 full-text matches across the index. Only IDs in the authorized set enter rank fusion. This cap can hide an eligible match. The browser uses a token-overlap approximation of lexical scores. |
-| Which tools appear? | The [MCP server](weflow/mcp_server.py) marks 11 of 34 tools as read-only. The [pruner](weflow/orchestration/context_cache.py) can exclude the other 23 before small-list shortcuts. A direct `tools/call` invokes a registered handler independently of this filter. |
-| What counts as delivery? | The [growth registry](weflow/distribution/growth_registry.py) defines 16 platform records. Scheduling checks the stop flag, readiness, approval and quota, then stores a local job. Reconciliation records a supplied post ID or flags an uncertain outcome for manual review. External publication needs independent evidence. |
+| What can enter a briefing? | [PowerContext](weflow/power_context/engine.py) resolves the scope. The [ledger](weflow/memory/context_ledger.py) tracks eligibility separately from the prompt. |
+| Which results can be ranked? | [Hybrid search](weflow/rag/engine.py) scores vectors for allowed records. Only allowed IDs enter rank fusion. A global limit of 40 full-text matches can hide an eligible result. The browser approximates lexical scores. |
+| Which tools can the model see? | The [MCP server](weflow/mcp_server.py) marks 11 of 34 tools read-only. The [selector](weflow/orchestration/context_cache.py) can hide the rest. Direct tool calls still need access checks. |
+| Did a scheduled post go live? | The [registry](weflow/distribution/growth_registry.py) tracks 16 platforms. Its local job records the post ID a caller supplies. Confirm publication on the destination account. |
 
----
+</details>
 
-## Diagrams and field guide
+<a id="diagrams-and-field-guide"></a>
 
-| Chapter | Title | Sanitized Diagram Source | Built Static Page |
-| :--- | :--- | :--- | :--- |
-| `01` | Decouple the harness before scaling the agents | [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) | `01-decoupled-harness-topology.html` |
-| `02` | Scope before score in RBAC hybrid recall | [`docs/diagrams/02-grass-forge-powercontext-dataflow.drawio`](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio) | `02-two-way-scope-isolation-and-rbac-rag.html` |
-| `03` | Never delete history to save context | [`docs/diagrams/03-weflow-harness-decoupling-patterns.drawio`](docs/diagrams/03-weflow-harness-decoupling-patterns.drawio) | `03-lossless-context-ledger-and-compaction.html` |
-| `04` | Annotations are not enforcement in MCP governance | [`docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio`](docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio) | `04-mcp-readonly-and-pre-prune-gates.html` |
-| `05` | Dispatch is not delivery in growth automation | [`docs/diagrams/06-spartina-ecosystem-and-growth-engine-v630.drawio`](docs/diagrams/06-spartina-ecosystem-and-growth-engine-v630.drawio) | `05-atomic-quotas-killswitch-and-honest-telemetry.html` |
-| `06` | Self-report is not verification in 0-token CI gates | [`docs/diagrams/04-multimodal-sticker-memory-transport.drawio`](docs/diagrams/04-multimodal-sticker-memory-transport.drawio) | `06-zero-token-gates-egm-and-ci-verification.html` |
+<details>
+<summary><strong>Diagrams and field guide</strong> · Editable sources and six short chapters</summary>
 
-Interactive Archify architecture explorers (generated under `weflow_site/figures/`):
-- `weflow_site/figures/weflow-architecture.archify.html`
-- `weflow_site/figures/growth-dispatch.archify.html`
+| Diagram | Landscape | Portrait |
+| --- | --- | --- |
+| [Two dates](scripts/draw_readme.py) | [draw.io](docs/figures/pickup.drawio) · [Excalidraw](docs/figures/pickup.excalidraw) | [draw.io](docs/figures/pickup-mobile.drawio) · [Excalidraw](docs/figures/pickup-mobile.excalidraw) |
+| [Private search](scripts/draw_self_host.py) | [draw.io](docs/figures/self-host.drawio) · [Excalidraw](docs/figures/self-host.excalidraw) | [draw.io](docs/figures/self-host-mobile.drawio) · [Excalidraw](docs/figures/self-host-mobile.excalidraw) |
+| [Reply lookup](scripts/draw_reply_path.py) | [draw.io](docs/figures/reply-path.drawio) · [Excalidraw](docs/figures/reply-path.excalidraw) | [draw.io](docs/figures/reply-path-mobile.drawio) · [Excalidraw](docs/figures/reply-path-mobile.excalidraw) |
 
----
+[Field guide](https://1235357.github.io/weflow-harness/guide/index.html) · [Publishing explorer](https://1235357.github.io/weflow-harness/figures/growth-dispatch.archify.html)
 
-## Develop and verify the library
+01. [Where the agent runs](https://1235357.github.io/weflow-harness/01-decoupled-harness-topology.html) · [draw.io](docs/diagrams/01-spartina-org-architecture.drawio)
+02. [Who can read the source?](https://1235357.github.io/weflow-harness/02-two-way-scope-isolation-and-rbac-rag.html) · [draw.io](docs/diagrams/02-grass-forge-powercontext-dataflow.drawio)
+03. [How memory survives a shorter prompt](https://1235357.github.io/weflow-harness/03-lossless-context-ledger-and-compaction.html) · [draw.io](docs/diagrams/03-weflow-harness-decoupling-patterns.drawio)
+04. [When to hide a tool](https://1235357.github.io/weflow-harness/04-mcp-readonly-and-pre-prune-gates.html) · [draw.io](docs/diagrams/05-agent-first-mcp-readonly-and-scheduler.drawio)
+05. [What a scheduled post proves](https://1235357.github.io/weflow-harness/05-atomic-quotas-killswitch-and-honest-telemetry.html) · [draw.io](docs/diagrams/06-spartina-ecosystem-and-growth-engine-v630.drawio)
+06. [How to verify a result](https://1235357.github.io/weflow-harness/06-zero-token-gates-egm-and-ci-verification.html) · [draw.io](docs/diagrams/04-multimodal-sticker-memory-transport.drawio)
 
-### 1. Install dependencies in a virtual environment
+</details>
 
-```bash
+<a id="develop-and-verify-the-library"></a>
+
+<details>
+<summary><strong>Develop and verify the library</strong> · Python and Node.js</summary>
+
+Use a fresh checkout of `main` for the latest examples, including the [adapter comparison](examples/quoted_reply.py). The commands below use a POSIX shell and Node.js 24. On Windows, activate the environment with `.\.venv\Scripts\Activate.ps1`.
+
+```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e ".[dev]" pillow psutil tzdata
-```
-
-### 2. Run the smoke demo and check the Python fixtures
-
-```bash
+python -m pip install -e ".[dev]" pillow psutil tzdata
 python examples/quickstart_demo.py
 python weflow_site/export_lab_fixtures.py --check
 python -m pytest -q tests
-```
-
-### 3. Run Browser Lab JS Engine & Design-System tests (`Node 24`)
-
-```bash
 node --test "weflow_site/lab/tests/*.test.mjs" tests/console-behavior.test.mjs
-```
-
-### 4. Build & preview the static showcase site locally
-
-```bash
 python weflow_site/build_site.py --out dist --public
 python -m http.server 8791 --bind 127.0.0.1 -d dist
 ```
 
-Then open `http://127.0.0.1:8791/index.html` (embedded workbench), `http://127.0.0.1:8791/lab/index.html` (standalone Lab), or `http://127.0.0.1:8791/guide/index.html` (6-chapter Field Guide).
+Open `http://127.0.0.1:8791/` to inspect the site. See the [checks on Ubuntu and Windows](https://github.com/1235357/weflow-harness/actions/workflows/ci.yml).
 
----
-
-[Contributing](CONTRIBUTING.md) · [Private data and reporting](SECURITY.md)
+</details>
 
 ## License & Attribution
 
-Copyright 2026 Zhentong Ye, Yingda Yu & Spartina Technology. Licensed under the [Apache License 2.0](LICENSE). The [site notices](https://1235357.github.io/weflow-harness/SITE-LICENSE.txt) include the upstream architecture credit. Third-party documentation site typography (`Manrope`, SIL OFL 1.1) and `Archify` figure runtime (`MIT`) notices are bundled under `weflow_site/assets/typography/` and `weflow_site/figures/`.
+Copyright 2026 Zhentong Ye, Yingda Yu & Spartina Technology. Released under the [Apache License 2.0](LICENSE). [Site notices](https://1235357.github.io/weflow-harness/SITE-LICENSE.txt) include upstream architecture credits, Manrope (SIL OFL 1.1) and Archify (MIT).
+
+[Contributing](CONTRIBUTING.md) · [Private data and security reports](SECURITY.md)

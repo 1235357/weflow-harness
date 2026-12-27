@@ -104,6 +104,12 @@ I would keep the original attempt open until I could check it with the sender. F
 
 我会保留原来的发送记录，等能向发送端核实这一次尝试的结果再决定是否重试。要让这件事在重启后仍然可行，接入时就得持久保存原记录，并核实回执来自谁。示例假定回执来源可信。即使最后一行全部吻合，群里有没有人读到，仍要看收件方的证据。
 
+### Why check before calling the sender? · 为什么先检查发送端？
+
+A test caught a case where the same error meant two very different things. An older sender rejected a quoted reply before it ran. A newer one accepted it and then failed while reading the response. When we tried again without the quote, the newer sender logged two attempts. We changed the order. Now we check what the sender accepts before calling it. If the result is unclear, we look up the original request. [See the two traces](DEPLOYMENT-STORY.md#one-error-two-different-moments).
+
+测试里有两种发送端，报出来的错一模一样。旧版不认识引用参数，还没开始就拒绝了调用。新版已经记下请求，读返回值时才出错。原先我们一看到这个错误，就去掉引用再试一次。翻开模拟记录才发现，新版已经接到了两次请求。后来我们把检查放到调用之前。调用后拿不准结果，就按原编号查。这里能确认的是模拟发送端被调用了两次，真实群里有没有重复消息，还得看现场记录。
+
 <a id="replay"></a>
 
 ## Run the search and chat examples · 本机复现检索与群聊

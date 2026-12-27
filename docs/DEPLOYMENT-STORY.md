@@ -45,6 +45,29 @@ The replay keeps that single entry fixed and gives the example's `assess` functi
 
 The comparison lives in [the example](../examples/receipt_replay.py). It assumes a trusted source and typed inputs. For a real integration, authenticate the sender of the receipt, save the original attempt durably and check the destination and body against that record after a restart. To claim that someone read the answer, you would also need evidence from the recipient.
 
+## One error, two different moments
+
+A teammate asks for the pickup time. You want the answer to appear under the original question, so you give the sender a quote. Python raises `TypeError`. Is it safe to drop the quote and call the sender again?
+
+An older sender rejects the extra argument before its code runs. A newer sender accepts the request, records it and then trips over a missing response body. Both paths raise the same error. Only one has already taken the request.
+
+Run the [small reproduction](../examples/quoted_reply.py) from a checkout of `main`. It uses two Python functions and a list. There is no network client.
+
+```sh
+python3 -I -S examples/quoted_reply.py
+```
+
+| Adapter | What the caller does | Entries in the adapter | Lookups |
+| --- | --- | --- | --- |
+| Older | Drop the quote and retry on error | 1 | 0 |
+| Older | Check the arguments first | 1 | 0 |
+| Newer | Drop the quote and retry on error | 2 | 0 |
+| Newer | Check first, then look up the failed attempt | 1 | 1 |
+
+Look at `current_naive.entries`. The first entry has the quote. The second has lost it. Both carry the same ID. In `current_checked_unknown`, the caller checks the original ID and leaves the result open. A matching send record in `current_checked_sent` changes the outcome without another attempt.
+
+This example recreates a failure found while testing Grass with a fake sender. Two entries tell us the program entered the adapter twice. The experiment cannot tell us how many messages a real person received.
+
 <a id="saved-answer"></a>
 
 ## The notice changed while the customer was offline
