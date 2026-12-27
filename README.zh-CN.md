@@ -2,7 +2,7 @@
 
 **在群里交代一件事，随时回到原对话追问进度、核对结果、补充要求。**
 
-[English](README.md) · [六步控制台](https://1235357.github.io/weflow-harness/team.html) · [重连回放](https://1235357.github.io/weflow-harness/reconnect.html) · [中文部署](docs/SELF-HOST.zh-CN.md) · [技术走读](docs/GRASS-FORGE.zh-CN.md) · [源码对应表](docs/RUNTIME-MAP.md) · [版本记录](CHANGELOG.md)
+[English](README.md) · [六步控制台](https://1235357.github.io/weflow-harness/team.html) · [重连回放](https://1235357.github.io/weflow-harness/reconnect.html) · [中文部署](docs/SELF-HOST.zh-CN.md) · [技术走读](docs/GRASS-FORGE.zh-CN.md) · [工程权衡](docs/TRADEOFFS.md) · [接入适配器](docs/LIVE-ADAPTERS.md) · [源码对应表](docs/RUNTIME-MAP.md) · [版本记录](CHANGELOG.md)
 
 “把上次大家审过的片子找出来。”剪辑师昨天已经导出了第三版，大家上次看过的却是第二版。如果助手按文件时间排序，几秒钟就能找出一个能打开、但拿错了的文件。再有人补一句“把审片日期也带上”，它还得知道大家说的是哪一版。
 
@@ -35,7 +35,7 @@
 | 收到的文件大小没变 | 把执行次数、产物清单和实际文件逐一对上。两个文件同为 11 字节也能是不同版本。 | [同长度替换实验](docs/INSPECT-DELIVERY.md) |
 | 发送队列显示成功 | 按**发送请求编号**核对目标群和正文。错群回执不结案。 | [发件箱与草稿保护](docs/OUTBOX.md) |
 
-群里刚发过的答复又出现了一遍，应该接着说话吗？[看回声判别图](docs/GRASS-FORGE.zh-CN.md#为什么助手会回复自己) · [重启补读](docs/ECHO.md) · [中文事件流](docs/MCP-EVENTS.md)
+群里刚发过的答复又出现了一遍、重启补读撞上日报、或草稿把未上线能力写成已上线时怎么办？[看回声判别图](docs/GRASS-FORGE.zh-CN.md#为什么助手会回复自己) · [引用解析与 Escape 防护](weflow/wechat/quote_context.py) · [重启补读合批](weflow/wechat/catchup.py) · [诚实宣称闸门](weflow/egm/claim_gate.py) · [双层真值台账](weflow/agentops/dual_ledger.py) · [工程权衡复盘](docs/TRADEOFFS.md) · [适配器契约](docs/LIVE-ADAPTERS.md)
 
 ## 离线时来了六条消息，回来要处理哪几条？
 
@@ -50,24 +50,25 @@
 使用 Ubuntu 22.04 或 24.04 的普通 SSH 账号，准备 Git、带 SQLite FTS5 的 Python 3.10 以上版本和用户级 systemd。内置样例无需显卡或模型密钥。
 
 ```sh
-git clone --branch self-host-v1.2.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.3.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py
 python3 -I -B -S examples/reconnect.py
+python3 -I -B -S examples/live_adapter_contract.py
 bash deploy/linux.sh
 python3 -I deploy/host.py verify
 python3 -I deploy/host.py team-check
 ```
 
-`verify` 显示的 `6.3.0` 是 Python 库版本。上面固定的是[单机预发布版 `self-host-v1.2.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.2.0)。
+`verify` 显示的 `6.3.0` 是 Python 库版本。上面固定的是[单机预发布版 `self-host-v1.3.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.3.0)。
 
-只想看流程，运行完两个 Python 示例就可以停下。它们使用临时目录，无需联网。继续安装后，从自己的电脑运行 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team** 追踪一张工单，或打开 **http://127.0.0.1:18790/reconnect** 对照四种重连结果。页面只展示样例。要在自己的数据库里创建、追查工单，请看[把同一条消息交两次](docs/SELF-HOST.zh-CN.md#first-case)。
+只想看流程，运行完三个 Python 示例就可以停下。它们使用临时目录，无需联网。继续安装后，从自己的电脑运行 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team** 追踪一张工单，或打开 **http://127.0.0.1:18790/reconnect** 对照四种重连结果。页面只展示样例。要在自己的数据库里创建、追查工单，请看[把同一条消息交两次](docs/SELF-HOST.zh-CN.md#first-case)。
 
 <details>
 <summary>把安装交给编程 Agent 时，复制这段话</summary>
 
-> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.2.0 版。先读 AGENTS.md 与 DEPLOY.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限和 team-check。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
+> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.3.0 版。先读 AGENTS.md、DEPLOY.md 与 docs/LIVE-ADAPTERS.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限、team-check 与 examples/live_adapter_contract.py。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
 
 </details>
 

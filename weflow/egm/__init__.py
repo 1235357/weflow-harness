@@ -1,6 +1,14 @@
 """Elephant-Goldfish Method (EGM) verification, cold-packet, and receipt runtime."""
 from __future__ import annotations
 
+from .claim_gate import (
+    CapabilitySpec,
+    ClaimVerdict,
+    ClaimViolation,
+    NON_LIVE_STATUSES,
+    VALID_CAPABILITY_STATUSES,
+    verify_capability_claims,
+)
 from .cli import run_egm_freeze, run_egm_packet, run_egm_verify
 from .gate import (
     DESIGN_REVIEW_ROLES,
@@ -27,11 +35,16 @@ from .receipts import (
 
 __all__ = [
     "COMPLETION_RECEIPT_REL",
+    "CapabilitySpec",
+    "ClaimVerdict",
+    "ClaimViolation",
     "DESIGN_REVIEW_ROLES",
     "EGMGateError",
+    "NON_LIVE_STATUSES",
     "READINESS_RECEIPT_REL",
     "RESOLVED_DISPOSITIONS",
     "SCHEMA_VERSION",
+    "VALID_CAPABILITY_STATUSES",
     "build_cold_review_packet",
     "build_manifest",
     "cold_review_input_paths",
@@ -46,5 +59,6 @@ __all__ = [
     "validate_current_manifest",
     "validate_readiness",
     "validate_root",
+    "verify_capability_claims",
     "verify_receipt",
 ]
