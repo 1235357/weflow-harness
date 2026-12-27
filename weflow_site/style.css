@@ -1276,7 +1276,16 @@ summary {
 }
 .message-pair strong { display: block; font-size: 16px; }
 .workbench-card .hero-attribution { margin: .7rem 0 0; }
-.showcase-home .hero-lead { line-height: 1.5; }
+.showcase-home .hero-lead { line-height: 1.5; margin-bottom: .2rem; }
+.deployment-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.deployment-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font: 600 1rem/1.35 var(--font-ui);
+  text-underline-offset: .22em;
+}
 .showcase-home .demo-controls { flex-wrap: wrap; }
 @media (max-width: 800px) {
   .scope-intro { grid-template-columns: minmax(0, 1fr); }

@@ -239,10 +239,10 @@ def test_mcp_24_tools_and_cli_v52(tmp_path: Path):
         ["cend-video-series", "--ip", "SpartinaTest", "--brief", "极简光影壁纸", "--episodes", "3"],
     ):
         proc = subprocess.run(
-            [sys.executable, "-m", "weflow.cli", "--state-dir", str(tmp_path / "cli_state"), *cmd],
+            [sys.executable, "-X", "utf8", "-m", "weflow.cli", "--state-dir", str(tmp_path / "cli_state"), *cmd],
             cwd=str(repo_root),
             capture_output=True,
-            text=True,
+            encoding="utf-8",
             check=True,
         )
         out_json = json.loads(proc.stdout)

@@ -1,23 +1,54 @@
-# WeFlow-Harness
+# WeFlow Harness
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-234ccf)](https://1235357.github.io/weflow-harness/)
+**Run a team assistant on your own Linux server. Decide what it can read before it answers.**
 
-[Try the five-stage lab](https://1235357.github.io/weflow-harness/lab/index.html) · [Read the field guide](https://1235357.github.io/weflow-harness/guide/index.html)
+[Deploy on Linux](DEPLOY.md) · [中文部署](docs/SELF-HOST.zh-CN.md) · [Try the browser lab](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [Grass deployment story](docs/DEPLOYMENT-STORY.md) · [English / 中文 walkthrough](docs/INTERVIEW.zh-CN.md)
 
-**WeFlow-Harness v6.3.0** separates desktop messaging, scoped storage and tool selection. Consider a team assistant asked for a customer briefing. It needs to decide which records the caller can see, how much evidence supports an answer and which actions the assistant may propose.
+A customer asks when a parcel will be ready. The sales team has the date in a spreadsheet alongside wholesale prices. Which source should the assistant quote? WeFlow Harness gives you a small, self-hosted service for testing that decision with your own documents. The wider Python package includes chat adapters, context management, tool selection and delivery tracking.
 
-[Search for the cost sheet](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher). The client can search one of four sample records. Select **Try as sales** to keep the same words and search three records. The cost sheet now appears. Choose **Unrelated words** and the search stops for both roles.
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/self-host-mobile.svg">
+  <img alt="A local request enters WeFlow. The server fixes permissions before SQLite searches the team's documents. It returns cited excerpts or declines to answer." src="docs/figures/self-host.svg">
+</picture>
 
-The lab runs JavaScript against public samples exported from Python. Its word scores and token counts are simulated. Opening an example from the overview starts that stage with its sample data. Your edits stay in the page. The lab never connects to a chat client, calls a model or publishes a post.
+[Portrait](docs/figures/self-host-mobile.svg) · [Edit in draw.io](docs/figures/self-host.drawio) · [Edit in Excalidraw](docs/figures/self-host.excalidraw) · [Generate both sizes](scripts/draw_self_host.py)
 
-![WeFlow-Harness Architecture](docs/diagrams/01-spartina-org-architecture.svg)
+## Start on one server
 
-> Editable diagram source: [`docs/diagrams/01-spartina-org-architecture.drawio`](docs/diagrams/01-spartina-org-architecture.drawio) · Subsystem blog & decomposition: [`docs/ARCHITECTURE-BLOG.md`](docs/ARCHITECTURE-BLOG.md) · Architecture baseline: [`weflow_harness_the_grass_agent.md`](weflow_harness_the_grass_agent.md) · Interactive six-chapter guide: see the table below.
+Use a regular SSH account on Ubuntu with Git, Python 3.10+, SQLite FTS5 and a systemd user session. The default service listens on loopback, requires a local token and runs without a model key. No application port needs to be opened to the internet.
 
----
+```sh
+git clone https://github.com/1235357/weflow-harness.git
+cd weflow-harness
+bash deploy/linux.sh
+python3 -I deploy/host.py verify
+```
 
-## What the runtime checks
+Look for **Thursday** in the sample answer. The same check withholds a staff price sheet and a memo from another project. A request without the token gets HTTP 401. [Import a file, attach a local model or keep the service running after logout](DEPLOY.md).
+
+**Deploying with a coding agent?** Give it this [runbook](DEPLOY.md) and access to the target VM. It can verify the installation with synthetic documents before you import anything.
+
+## When a reply goes missing
+
+**Grass is a private production deployment of this design.** A team member asks whether a report is ready. The agent sends its reply, then the connection drops. One person wants to try again. Another has found a receipt marked *sent*. Does it belong to this reply?
+
+[Change the receipt](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) or run the same comparison locally from the checkout.
+
+```sh
+python3 -I -S examples/receipt_replay.py
+```
+
+| The agent is waiting for r1 | What the receipt establishes |
+| --- | --- |
+| r1 · unknown | The original request still needs a status check. |
+| r2 · sent | A different request has a send record. Keep r1 open. |
+| r1 · sent, matching room and text | The gateway recorded a send. Only the recipient can confirm reading it. |
+
+The [walkthrough](docs/DEPLOYMENT-STORY.md) pairs real dispatch and registry code with a simulated sender. Live chat sessions and outbound delivery require a separate integration. The open distribution contains no production account, message history or deployment settings.
+
+## Explore the architecture
+
+[Switch roles in the browser](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) to see how a salesperson and a customer can get different results for the same query. This lab runs JavaScript on synthetic records exported from Python. Its scores approximate the runtime. The [field guide](https://1235357.github.io/weflow-harness/guide/index.html) traces six decisions behind the broader v6.3.0 library. The Linux service above exposes one fixed retrieval profile.
 
 | Decision | Implementation and limit |
 | --- | --- |
@@ -28,7 +59,7 @@ The lab runs JavaScript against public samples exported from Python. Its word sc
 
 ---
 
-## Diagrams & Six-Chapter Field Guide
+## Diagrams and field guide
 
 | Chapter | Title | Sanitized Diagram Source | Built Static Page |
 | :--- | :--- | :--- | :--- |
@@ -45,11 +76,13 @@ Interactive Archify architecture explorers (generated under `weflow_site/figures
 
 ---
 
-## Quickstart & Local Verification
+## Develop and verify the library
 
-### 1. Install dependencies
+### 1. Install dependencies in a virtual environment
 
 ```bash
+python -m venv .venv
+. .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -e ".[dev]" pillow psutil tzdata
 ```

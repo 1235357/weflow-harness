@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1024" height="526" viewBox="0 0 1024 526">
+  <title>A self-hosting example for WeFlow Harness</title>
+  <desc>Local questions use a server-defined project and role. SQLite FTS5 searches public_client records for evidence. The service cites excerpts or abstains.</desc>
+  <rect x="2" y="2" width="1020" height="522" rx="18" stroke="#cad5d6" stroke-width="1.8" fill="#faf9f5" />
+  <text x="34" y="50" fill="#192c3c" font-size="32" font-family="Arial, sans-serif" font-weight="bold">WeFlow Harness</text>
+  <text x="750" y="44" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">SELF-HOSTED SEARCH</text>
+  <rect x="25" y="81" width="974" height="351" rx="14" stroke="#cad5d6" stroke-width="1.8" fill="#ffffff" />
+  <text x="48" y="123" fill="#192c3c" font-size="24" font-family="Arial, sans-serif" font-weight="bold">Linux ECS instance</text>
+  <text x="551" y="122" fill="#435867" font-size="19" font-family="Arial, sans-serif" font-weight="normal">One unprivileged user  &#183;  systemd --user</text>
+  <rect x="44" y="149" width="290" height="177" rx="10" stroke="#ecf1fe" stroke-width="1.8" fill="#ecf1fe" />
+  <rect x="61" y="166" width="36" height="30" rx="4" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <path d="M62 173l34 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M68 179l6 5" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M74 184l-6 5" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M80 189l8 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="113" y="189" fill="#214caa" font-size="22" font-family="Arial, sans-serif" font-weight="bold">Ask locally</text>
+  <text x="60" y="227" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">Use the CLI or send a local</text>
+  <text x="60" y="251" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">HTTP request with the</text>
+  <text x="60" y="275" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">server&#8217;s token.</text>
+  <text x="60" y="306" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">127.0.0.1:8790</text>
+  <path d="M338 237l24 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="367" y="149" width="290" height="177" rx="10" stroke="#e6f4ee" stroke-width="1.8" fill="#e6f4ee" />
+  <circle cx="402" cy="176" r="10" stroke="#106553" stroke-width="1.8" fill="#ffffff" />
+  <rect x="387" y="176" width="30" height="22" rx="4" stroke="#106553" stroke-width="1.8" fill="#ffffff" />
+  <circle cx="402" cy="185" r="2" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <path d="M402 186l0 5" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="436" y="189" fill="#106553" font-size="22" font-family="Arial, sans-serif" font-weight="bold">Enforce scope</text>
+  <text x="383" y="227" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">The server sets the project</text>
+  <text x="383" y="251" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">and role. A request cannot</text>
+  <text x="383" y="275" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">override either setting.</text>
+  <text x="383" y="306" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">project=team  &#183;  role=client</text>
+  <path d="M661 237l24 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="690" y="149" width="290" height="177" rx="10" stroke="#ecf1fe" stroke-width="1.8" fill="#ecf1fe" />
+  <rect x="711" y="165" width="23" height="30" rx="4" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <path d="M716 172l12 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M716 178l12 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="733" cy="187" r="8" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <path d="M739 193l6 6" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="759" y="189" fill="#214caa" font-size="22" font-family="Arial, sans-serif" font-weight="bold">Find sources</text>
+  <text x="706" y="227" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">Search public_client only.</text>
+  <text x="706" y="251" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">Keep the source reference</text>
+  <text x="706" y="275" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">for each matching excerpt.</text>
+  <text x="706" y="306" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">SQLite FTS5</text>
+  <path d="M57 351l0 48" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="70" y="368" fill="#106553" font-size="20" font-family="Arial, sans-serif" font-weight="bold">Evidence found</text>
+  <text x="70" y="394" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Return excerpts with citations.</text>
+  <path d="M535 351l0 48" stroke="#984525" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="548" y="368" fill="#984525" font-size="20" font-family="Arial, sans-serif" font-weight="bold">Too little evidence</text>
+  <text x="548" y="394" fill="#192c3c" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Abstain from answering.</text>
+  <text x="44" y="485" fill="#214caa" font-size="21" font-family="Arial, sans-serif" font-weight="bold">Optional private model</text>
+  <text x="396" y="484" fill="#435867" font-size="19" font-family="Arial, sans-serif" font-weight="normal">Chat and outbound delivery need separate integrations.</text>
+</svg>

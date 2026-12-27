@@ -37,6 +37,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]" pillow psutil tzdata
 
+      - name: Exercise user service on a disposable Ubuntu runner
+        if: runner.os == 'Linux' && runner.environment == 'github-hosted' && github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          sudo systemctl start "user@$(id -u).service"
+          bash deploy/linux.sh
+          trap 'systemctl --user disable --now weflow-harness.service' EXIT
+          bash deploy/linux.sh | grep 'Already running WeFlow revision'
+          printf 'Pickup on Thursday.\n' > "$RUNNER_TEMP/parcel.txt"
+          /usr/bin/python3 -I -S deploy/host.py ingest "$RUNNER_TEMP/parcel.txt"
+          systemctl --user restart weflow-harness.service
+          for i in {1..12}; do
+            if /usr/bin/python3 -I -S deploy/host.py verify 2>/dev/null; then break; fi
+            sleep 1
+          done
+          /usr/bin/python3 -I -S deploy/host.py ask pickup | grep 'Thursday'
+
       - name: Verify fixture parity with Python runtime
         run: python weflow_site/export_lab_fixtures.py --check
 

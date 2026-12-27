@@ -88,6 +88,10 @@ def render_home_html(
       <p class="hero-eyebrow">WeFlow v{version} &middot; Sample chats</p>
       <h1>How WeFlow keeps private chats out of <em class="brush-accent">team AI answers<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
       <p class="hero-lead">Your team needs a release update. Can the assistant also read your grocery reminder?</p>
+      <nav class="deployment-links" aria-label="Self-hosting and deployment example">
+        <a href="{escape(repo_url.rstrip('/'), quote=True)}/blob/main/DEPLOY.md">Deploy on Linux &nearr;</a>
+        <a href="{CASE_STUDY_URL}#deployment-replay">Grass case study &nearr;</a>
+      </nav>
       </div>
       <aside class="message-pair" aria-label="Two fictional messages">
         <p><strong>Project chat</strong>“The release guide is ready.”</p>

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "weflow-harness"
 version = "6.3.0"
-description = "WeFlow-Harness v6.3.0 (Phase AB) — Open-Source Agent-First Super Harness featuring MiniMax-Code Lossless SQLite+JSONL Context Ledger & Segment Compaction, Scoped RSI Cold-Read, Growth Distribution Engine V1.0 (44-Channel Matrix Architecture, Atomic Quotas, Kill-Switch & Honest N/A Reporting), MCP readOnlyHint Annotations, and Draw.io Architecture Diagrams"
+description = "Self-hosted team assistant framework with scoped retrieval, tool selection and delivery tracking"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

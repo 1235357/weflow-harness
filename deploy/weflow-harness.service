@@ -1,0 +1,15 @@
+[Unit]
+Description=WeFlow Harness private retrieval service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -S -B %h/.local/share/weflow-harness/current/deploy/host.py run
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+Environment=PYTHONUTF8=1
+
+[Install]
+WantedBy=default.target
