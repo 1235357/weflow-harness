@@ -81,7 +81,7 @@ else
   else
     mkdir -p "$base/releases"
     target="$(mktemp -d "$base/releases/$revision.XXXXXXXX")"
-    git archive "$revision" -- deploy/host.py deploy/inbox.py deploy/console.html deploy/team.html weflow | tar -xf - -C "$target"
+    git archive "$revision" -- deploy/host.py deploy/inbox.py deploy/console.html deploy/team.html deploy/reconnect.html weflow | tar -xf - -C "$target"
   fi
 fi
 if (( ! running )); then

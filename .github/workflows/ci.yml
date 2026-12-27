@@ -57,6 +57,16 @@ jobs:
           trap 'systemctl --user disable --now "$name"' EXIT
           first="$(readlink "$base/current")"
           cli team-check
+          /usr/bin/python3 -I -B -S examples/reconnect.py > "$RUNNER_TEMP/reconnect.json"
+          python - <<'PY' > "$RUNNER_TEMP/window.json"
+          import json, time
+          now = int(time.time())
+          print(json.dumps(dict(action="catch_up", room="internal", batch_id="ci-window",
+             messages=[dict(message_id="ci-a", text="Check subtitles", at=now-20),
+                       dict(message_id="ci-b", text="Check the date", at=now-10)],
+             answers=[dict(reply_to="ci-a", room="internal", status="sent", at=now-5)])))
+          PY
+          cli team < "$RUNNER_TEMP/window.json" > "$RUNNER_TEMP/first.json"
           printf '%s\n' '{"action":"receive","room":"internal","message_id":"ci-cut","text":"Find the reviewed cut."}' | cli team | grep pending_approval
           first_pid="$(pid)"
           token="$(sha256sum "$base/token")"
@@ -89,6 +99,15 @@ jobs:
           [[ "$(readlink "$base/current")" == "$upgraded" ]]
           [[ "$(sha256sum "$base/token")" == "$token" ]]
           cli verify
+          cli team < "$RUNNER_TEMP/window.json" > "$RUNNER_TEMP/second.json"
+          python - "$RUNNER_TEMP" <<'PY'
+          import json, sys, pathlib
+          root = pathlib.Path(sys.argv[1])
+          a, b = [json.loads((root/name).read_text()) for name in ("first.json", "second.json")]
+          assert not a["replayed"] and b == dict(a, replayed=True)
+          assert a["case"]["text"] == "Check the date" and a["state"] == "pending_approval"
+          print("One pending case across rollback and upgrade")
+          PY
           cli lookup ci-demo | grep 'Thursday'
           cli ask pickup | grep 'Thursday'
 

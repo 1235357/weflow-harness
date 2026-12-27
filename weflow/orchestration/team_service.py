@@ -7,9 +7,10 @@ import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import time
 
 from weflow.wechat.ingress import Room, Message
-from weflow.wechat.echo import EchoIngress
+from weflow.wechat.reconnect import ReconnectInbox
 from weflow.wechat.event_store import EventStore
 from weflow.wechat.outbound import plain_text_binding
 from weflow.wechat.debounce import evaluate_fast_gate
@@ -21,12 +22,12 @@ from weflow.orchestration.team_workflow import TeamWorkflow, replay
 class TeamService:
     """An owner controls a private sample ledger. Room identities are fixtures."""
 
-    def __init__(self, root):
+    def __init__(self, root, *, clock=time.time):
         root = Path(root)
-        self.ingress = EchoIngress(root / "team-events.db", [
+        self.ingress = ReconnectInbox(root / "team-events.db", [
             Room("demo", name, "assistant", internal=name == "internal", worker_id="editor")
             for name in ("internal", "external")
-        ])
+        ], clock=clock)
         self.ledger = TeamWorkflow(root / "team-cases.db")
 
     def command(self, data):
@@ -34,6 +35,15 @@ class TeamService:
             raise ValueError("Expected an object")
         fields = data.copy()
         action = fields.pop("action", None)
+        if action == "catch_up":
+            plan = self.ingress.plan_batch("demo", "member", fields)
+            case = None
+            if plan.anchor_id:
+                case = self.ledger.apply("receive", room=fields["room"],
+                                         message_id=plan.anchor_id, text=plan.text)
+            return {"state": case["state"] if case else "quiet", "case": case,
+                    "anchor_id": plan.anchor_id, "decisions": plan.decisions,
+                    "replayed": plan.replayed}
         if action == "get":
             return self.ledger.get(**fields)
         if action == "list" and not fields:
@@ -118,4 +128,6 @@ def render_team(template: str, *, hosted=False):
     data = json.dumps(sample_trace(), separators=(",", ":"), ensure_ascii=True).replace("<", r"\u003c")
     if hosted:
         template = template.replace(' nonce="__NONCE__"', '')
-    return template.replace("__TRACE__", data).replace("__ORIGIN__", "Pages snapshot" if hosted else "Local SQLite")
+    return (template.replace("__TRACE__", data)
+            .replace("__RECONNECT__", "reconnect.html" if hosted else "/reconnect")
+            .replace("__ORIGIN__", "Pages snapshot" if hosted else "Local SQLite"))

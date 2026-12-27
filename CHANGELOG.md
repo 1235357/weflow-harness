@@ -1,12 +1,29 @@
 # Self-hosted releases
 
+## self-host-v1.2.0
+
+An operator can [replay one batch after a restart](docs/RECONNECT.md) through
+the team API. One to thirty addressed messages share a room. A later reply
+can remove its exact target from the brief. Remaining requests reach one
+approval step. Use the same batch ID and input to recover an interrupted write.
+
+The sender index now recognizes split messages, mentions and partial sends.
+An explicit short reply quoting the assistant stays eligible. The Linux
+snapshot library checks the chat header, search overlay and expanded editor.
+The new `/reconnect` page shows synthetic observations and has no send action.
+
+The installer keeps both team databases. Back them up together before upgrading.
+Existing signatures still work with the previous comparison fields. Extra
+fragments are indexed on new writes. Older releases cannot accept `catch_up`.
+Keep the original batch payload available through an upgrade or rollback.
+
 ## self-host-v1.1.1
 
 The Linux team ledger now holds suspected outbound echoes after a matching
 send receipt. An optional adapter can read overlapping pages of history,
 recheck a quote after a window change and decode UTF-8 event streams.
 The embedded initializer creates a private token even when a caller bypasses
-the CLI's umask. The Ubuntu tests exposed this in v1.1.0. Use v1.1.1 for new installs.
+the CLI's umask. The Ubuntu tests exposed this in v1.1.0.
 
 ## self-host-v1.1.0
 

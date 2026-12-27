@@ -11,7 +11,7 @@ state="$HOME/.local/share/weflow-harness"
 service="$HOME/.config/systemd/user/weflow-harness.service"
 mkdir -p "$HOME" "$fixture" "$src/deploy" "$src/weflow"
 cp "$root/deploy/weflow-harness.service" "$src/deploy/"
-touch "$src/deploy/inbox.py" "$src/deploy/console.html" "$src/deploy/team.html" "$src/weflow/__init__.py"
+touch "$src/deploy/inbox.py" "$src/deploy/console.html" "$src/deploy/team.html" "$src/deploy/reconnect.html" "$src/weflow/__init__.py"
 
 # Insert fakes in a throwaway copy, before the installer executes any commands.
 cat > "$src/deploy/linux.sh" <<'MOCK'
@@ -84,6 +84,7 @@ version 2 first
 run
 first="$(readlink "$state/current")"
 [[ -e "$first/deploy/inbox.py" && -e "$first/deploy/console.html" && -e "$first/deploy/team.html" && -e "$first/weflow/__init__.py" ]]
+[[ -e "$first/deploy/reconnect.html" ]]
 cmp "$service" "$src/deploy/weflow-harness.service"
 for f in token rag.db model.json; do echo "keep-$f" > "$state/$f"; done
 reject rollback

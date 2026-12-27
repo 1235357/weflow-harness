@@ -2,7 +2,7 @@
 
 **Give an AI agent a job in a team chat. Follow the work back to the same conversation, even when a worker times out.**
 
-[简体中文](README.zh-CN.md) · [Open the team console](https://1235357.github.io/weflow-harness/team.html) · [Deploy on Linux](DEPLOY.md) · [Architecture](docs/TEAM-ARCHITECTURE.md) · [Source map](docs/RUNTIME-MAP.md) · [Releases](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [Team console](https://1235357.github.io/weflow-harness/team.html) · [Replay a restart](https://1235357.github.io/weflow-harness/reconnect.html) · [Linux setup](DEPLOY.md) · [Architecture](docs/TEAM-ARCHITECTURE.md) · [Source map](docs/RUNTIME-MAP.md) · [Releases](CHANGELOG.md)
 
 “Find the last cut we reviewed.” The editor has already exported v3. The team reviewed v2. When a colleague adds “Include the review date,” the agent needs to remember which cut they meant, who can see it and what the team has authorized.
 
@@ -35,25 +35,34 @@ The task can succeed while the answer goes missing. Repeating the whole job at t
 
 What if the gateway sees the reply again under a new ID? [Follow the echo filter](docs/ECHO.md), [recheck the quote target](weflow/wechat/desktop_checks.py) or [reassemble a split MCP response](docs/MCP-EVENTS.md).
 
+## Six messages came in while the editor was away
+
+Two say “Ready yet?” One looks like a copy of the assistant’s last message. The other quotes the assistant and asks for an update. Then a teammate answers the question about the title cards. The editor still needs to check the review date.
+
+[![The Linux desk keeps the quoted follow-up and the date question in one pending case. Reopening the database returns the same ID.](docs/figures/linux-reconnect.jpg)](https://1235357.github.io/weflow-harness/reconnect.html)
+
+**[Change which message got a reply](https://1235357.github.io/weflow-harness/reconnect.html)** on this synthetic Linux example. Try **Titles in another room**. Three messages now need attention, but they still form one case. [Read the transaction sequence, inspect the sample records and run it locally](docs/RECONNECT.md).
+
 ## Run it
 
 On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5 and a systemd user session. The sample needs no GPU or model key.
 
 ```sh
-git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.2.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 python3 -I -B -S examples/team_workflow.py
+python3 -I -B -S examples/reconnect.py
 bash deploy/linux.sh
 python3 -I deploy/host.py verify
 python3 -I deploy/host.py team-check
 ```
 
-The first Python command runs offline and creates a temporary database. Stop there for a quick look. The installer starts a persistent user service on loopback. From your laptop, run `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server` and open **http://127.0.0.1:18790/team**. Inspect the trace there. To create a case in your own ledger, use the [operator walkthrough](docs/RUNTIME-MAP.md#operate).
+Both examples run offline in temporary directories. Stop before the installer for a quick look. The installer starts a persistent user service on loopback. From your laptop, run `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`. Open **http://127.0.0.1:18790/team** to follow a job and **http://127.0.0.1:18790/reconnect** to compare four batches. To create a case in your own ledger, use the [operator walkthrough](docs/RUNTIME-MAP.md#operate).
 
 <details>
 <summary>Give this to a coding agent on a fresh Linux VM</summary>
 
-> Install https://github.com/1235357/weflow-harness at self-host-v1.1.1. Read AGENTS.md and DEPLOY.md first. Inspect the current services and protect their data. Use the existing non-root SSH user. Verify the service PID, listener, 401 without authentication, document scope and team-check results. Create one sample case and resubmit its ID. Report the case ID, commit and logout persistence. Keep the token local, leave live accounts disconnected and give me the SSH tunnel command.
+> Install https://github.com/1235357/weflow-harness at self-host-v1.2.0. Read AGENTS.md and DEPLOY.md first. Inspect the current services and protect their data. Use the existing non-root SSH user. Verify the service PID, listener, 401 without authentication, document scope and team-check results. Create one sample case and resubmit its ID. Report the case ID, commit and logout persistence. Keep the token local, leave live accounts disconnected and give me the SSH tunnel command.
 
 </details>
 

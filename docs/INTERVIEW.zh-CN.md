@@ -14,6 +14,14 @@ I keep the dispatch ID separate from the ID of the incoming message. If the work
 
 It exercises a local worker and a sample catalog. For a real film I’d check the source job, compare the delivered file with the review record and make sure the intended viewer can play it. The public example doesn’t open a private editing system or send anything to a real group.
 
+## What happens if the agent restarts halfway through?
+
+One problem I wanted to solve was what happens when a team keeps talking while the agent is offline. By the time it comes back, someone may already have answered part of the request. In the [public replay](https://1235357.github.io/weflow-harness/reconnect.html), two people ask about the title cards and the review date. If the reply covers the title cards, the editor still needs the question about the date. Change which message the reply points to and you get a different brief.
+
+There's a less obvious failure, too. The service can remember seeing a message and stop before it opens a case. If you only check for duplicate messages, the queue looks clean and the editor never sees the work. The public version saves the decisions for that batch. When the adapter retries the same input, it can finish opening the case or return the one it already created. That still leaves a separate question for the sender. Did the right conversation actually get the result?
+
+有人问为什么需要两份记录，可以从接班人的处境开始讲。看到“消息已经读过”，并不代表工作已经有人接手。先用错群回执解释哪些内容要留下，再用两次写入之间的中断解释为什么必须带着原批次重试。公开演示用虚构消息，说明的是程序行为。实际生产数据和本人独立完成的验证需要另有依据。
+
 ## A smaller example from the document desk
 
 [WeFlow Harness](../README.md) · [Self-hosted search](#search) · [Saved answers](#inbox) · [Reply receipts](#receipt) · [Local replay](#replay)

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="360" height="618" viewBox="0 0 360 618" lang="en">
+  <title>Four reconnect outcomes</title>
+  <desc>M5 in this room &#8594; M4, M6 (1) | M6 in this room &#8594; M4, M5 (1) | M5 in another room &#8594; M4, M5, M6 (1) | External request &#8594;  (0)</desc>
+  <rect x="2" y="2" width="356" height="614" rx="18" stroke="#cad5d6" stroke-width="1.8" fill="#faf9f5" />
+  <text x="18" y="34" fill="#192c3c" font-size="22" font-family="Arial, sans-serif" font-weight="bold">What still needs a reply?</text>
+  <text x="18" y="64" fill="#435867" font-size="16" font-family="Arial, sans-serif" font-weight="bold">M4 Status    M5 Titles    M6 Date</text>
+  <text x="20" y="110" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">M5 in this room</text>
+  <rect x="21" y="127" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="31" y="150" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="75" y="127" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="85" y="150" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="129" y="127" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="139" y="150" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="183" y="127" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="193" y="150" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <path d="M194 157l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="237" y="127" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="247" y="150" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <rect x="291" y="127" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="301" y="150" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <path d="M302 157l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="22" y="189" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4 + M6  &#8594;  1 case</text>
+  <text x="20" y="234" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">M6 in this room</text>
+  <rect x="21" y="251" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="31" y="274" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="75" y="251" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="85" y="274" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="129" y="251" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="139" y="274" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="183" y="251" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="193" y="274" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <path d="M194 281l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="237" y="251" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="247" y="274" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <path d="M248 281l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="291" y="251" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="301" y="274" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <text x="22" y="313" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4 + M5  &#8594;  1 case</text>
+  <text x="20" y="358" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">M5 in another room</text>
+  <rect x="21" y="375" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="31" y="398" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="75" y="375" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="85" y="398" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="129" y="375" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="139" y="398" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="183" y="375" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="193" y="398" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <path d="M194 405l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="237" y="375" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="247" y="398" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <path d="M248 405l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="291" y="375" width="47" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="301" y="398" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <path d="M302 405l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="22" y="437" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4 + M5 + M6  &#8594;  1 case</text>
+  <text x="20" y="482" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">External request</text>
+  <rect x="21" y="499" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="31" y="522" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="75" y="499" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="85" y="522" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="129" y="499" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="139" y="522" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="183" y="499" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="193" y="522" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <rect x="237" y="499" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="247" y="522" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <rect x="291" y="499" width="47" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="301" y="522" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <text x="22" y="561" fill="#984525" font-size="17" font-family="Arial, sans-serif" font-weight="bold">No request  &#8594;  0 cases</text>
+  <text x="20" y="598" fill="#435867" font-size="16" font-family="Arial, sans-serif" font-weight="bold">Underlined messages need review.</text>
+</svg>

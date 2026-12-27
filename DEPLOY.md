@@ -22,7 +22,7 @@ A root-only console or a container without a user manager needs a regular login 
 ## 2. Install
 
 ```sh
-git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.2.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 bash deploy/linux.sh
@@ -87,6 +87,13 @@ with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, time
 
 Keep the token out of chat, shell arguments, logs and Git. Use SSH to run the CLI remotely. Keep the server on loopback even if you add a client. This is a single-account service, with no public ingress or multi-user identity management.
 
+
+## Recover a team conversation
+
+Run `python3 -I -B -S examples/reconnect.py` to compare four temporary ledgers.
+Open **http://127.0.0.1:18790/reconnect** through the same tunnel to inspect the decisions.
+The [operator example](docs/RECONNECT.md#follow-a-real-local-transaction) writes one
+sample case to the installed service. Save the original input until you confirm its ID.
 
 ## Recover an answer after reconnecting
 

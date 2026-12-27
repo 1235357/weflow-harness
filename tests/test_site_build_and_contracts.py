@@ -66,6 +66,10 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     assert 'href="team.html"' in home_html
     assert "From a team message to a " in home_html
     assert (out_dir / "team.html").is_file()
+    assert 'href="reconnect.html"' in (out_dir / "team.html").read_text(encoding="utf8")
+    reconnect = (out_dir / "reconnect.html").read_text(encoding="utf8")
+    assert 'href="team.html"' in reconnect and "M6" in reconnect
+    assert "__TRACE__" not in reconnect and "__NONCE__" not in reconnect
     assert '<em class="brush-accent">reviewed result<svg class="brush-underline"' in home_html
     assert "sunlit-paper-variant" in home_html
     assert "paper-variant-btn" in home_html

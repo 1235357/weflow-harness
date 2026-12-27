@@ -23,3 +23,7 @@ Do not connect a real account, change firewall rules, upload files, enroll a mod
 publish messages or grant access to another user as part of the default install.
 Use the synthetic [receipt replay](examples/receipt_replay.py) to explain the
 Grass deployment example. No production checkout or credentials are required.
+Run `python3 -I -B -S examples/reconnect.py` from the checkout. Verify one case
+after replay in the first three scenarios and zero in the external room. Show
+the owner `/reconnect` through the tunnel. To recover a real interrupted batch,
+use the original envelope as described in [batch recovery](docs/RECONNECT.md).

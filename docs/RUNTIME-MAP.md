@@ -42,6 +42,7 @@ The owner CLI reads the token on the host. It calls `POST /v1/team` with one JSO
 | Action | Fields besides action | What changes |
 | --- | --- | --- |
 | receive | room, message_id, text | Accepted event creates a pending case |
+| [catch_up](RECONNECT.md#follow-a-real-local-transaction) | room, batch_id, messages, optional answers | Save one decision per message in an ordered batch of 1–30. Open at most one case. Retry with the original envelope. |
 | approve / reject | case_id, also reason on rejection | Record a decision |
 | dispatch | case_id, optional blocked=true | The test worker persists the brief. With blocked set, its acknowledgement disappears |
 | verify | case_id, found=true | Look up the original persisted worker task |
@@ -57,7 +58,7 @@ The service stores messages in `team-events.db` and cases in `team-cases.db` und
 
 ## Source correspondence
 
-The source reference is the **R23** Grass deployment inspected on 2026-12-27 UTC. A production process, a source file and a feature exercised by the default Linux service are different evidence. This table distinguishes them. A private comparison checks three complete files and selected functions in the adapted modules. The open repository builds without the private checkout.
+The source reference is **Grass R24**, inspected on 2026-12-27 UTC. The table distinguishes code shared with the deployment, rules adapted for a single operator and services that require a separate connection. A private comparison checks three complete files and selected functions in adapted modules. The open repository builds without the private checkout.
 
 | Source responsibility | Public implementation | Relationship and default use |
 | --- | --- | --- |
@@ -68,6 +69,8 @@ The source reference is the **R23** Grass deployment inspected on 2026-12-27 UTC
 | Reviewed export | [video_evidence.py](../weflow/forge_bridge/video_evidence.py) | Adapted. The caller must supply a project. A legacy preview alone cannot bind an exact revision. |
 | Delivery and retry | [outbox.py](../weflow/orchestration/outbox.py) | Adapted. No preset recipients. The [optional sender](OUTBOX.md) requires your transport. The sample case queue is separate. |
 | Linux observation, address and quote rules | [ingress.py](../weflow/wechat/ingress.py), [reply_policy.py](../weflow/wechat/reply_policy.py) | Portable policy. Ingress runs on operator intake. Classification and editor checks are callable library paths. A desktop login or authenticated event adapter is external. |
+| Conversation recovery and echoes | [reconnect.py](../weflow/wechat/reconnect.py), [echo.py](../weflow/wechat/echo.py) | Adapted. The service compares stored outbound fragments and groups pending messages. The public operator supplies explicit reply IDs. Production can also use conversation history. |
+| Desktop observations and turn boundaries | [linux_snapshot.py](../weflow/wechat/linux_snapshot.py), [conversation.py](../weflow/wechat/conversation.py) | Selected functions for comparing headers, search overlays, quote previews and conversational cues. They accept observed data. A channel adapter collects it. |
 | Admission, dispatch, review and follow-up | [team_service.py](../weflow/orchestration/team_service.py), [team_workflow.py](../weflow/orchestration/team_workflow.py) | Local workflow. Forge's remote scheduler, signed approval service and private connectors remain separate. |
 | Memory and improvements | [memory](../weflow/memory), [RSI](../weflow/rsi), [tool selection](../weflow/orchestration/context_cache.py) | Library components. A suggestion requires a separate review before it can change policy. The sample never promotes it. |
 

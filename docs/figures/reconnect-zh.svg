@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="930" height="390" viewBox="0 0 930 390" lang="zh-CN">
+  <title>&#26029;&#32447;&#24674;&#22797;&#30340;&#22235;&#31181;&#32467;&#26524;</title>
+  <desc>&#26412;&#32676;&#22238;&#22797; M5 &#8594; M4, M6 (1) | &#26412;&#32676;&#22238;&#22797; M6 &#8594; M4, M5 (1) | &#21035;&#30340;&#32676;&#22238;&#22797; M5 &#8594; M4, M5, M6 (1) | &#22806;&#37096;&#32676;&#30340;&#35831;&#27714; &#8594;  (0)</desc>
+  <rect x="2" y="2" width="926" height="386" rx="18" stroke="#cad5d6" stroke-width="1.8" fill="#faf9f5" />
+  <text x="25" y="45" fill="#192c3c" font-size="28" font-family="Arial, sans-serif" font-weight="bold">&#37325;&#36830;&#21518;&#65292;&#36824;&#35201;&#22788;&#29702;&#21738;&#20960;&#26465;&#65311;</text>
+  <text x="26" y="81" fill="#435867" font-size="18" font-family="Arial, sans-serif" font-weight="normal">&#20845;&#26465;&#28040;&#24687;&#30456;&#21516;&#12290;M4 &#36861;&#38382;&#36827;&#24230;&#65292;M5 &#26680;&#23454;&#29255;&#22836;&#23383;&#24149;&#65292;M6 &#26680;&#23454;&#23457;&#29255;&#26085;&#26399;&#12290;</text>
+  <text x="28" y="120" fill="#214caa" font-size="16" font-family="Arial, sans-serif" font-weight="bold">&#22238;&#25191;&#25351;&#21521;</text>
+  <text x="273" y="120" fill="#214caa" font-size="16" font-family="Arial, sans-serif" font-weight="bold">&#36827;&#20837;&#21516;&#19968;&#24352;&#24037;&#21333;&#30340;&#28040;&#24687;</text>
+  <text x="682" y="120" fill="#214caa" font-size="16" font-family="Arial, sans-serif" font-weight="bold">&#37325;&#21551;&#21518;&#24037;&#21333;&#25968;</text>
+  <text x="28" y="164" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">&#26412;&#32676;&#22238;&#22797; M5</text>
+  <rect x="278" y="141" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="288" y="164" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="338" y="141" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="348" y="164" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="398" y="141" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="408" y="164" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="458" y="141" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="468" y="164" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <path d="M469 171l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="518" y="141" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="528" y="164" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <rect x="578" y="141" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="588" y="164" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <path d="M589 171l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M638 159l28 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="687" y="165" fill="#106553" font-size="22" font-family="Arial, sans-serif" font-weight="bold">1</text>
+  <text x="726" y="163" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#21407;&#24037;&#21333;</text>
+  <text x="28" y="217" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">&#26412;&#32676;&#22238;&#22797; M6</text>
+  <rect x="278" y="194" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="288" y="217" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="338" y="194" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="348" y="217" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="398" y="194" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="408" y="217" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="458" y="194" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="468" y="217" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <path d="M469 224l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="518" y="194" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="528" y="217" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <path d="M529 224l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="578" y="194" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="588" y="217" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <path d="M638 212l28 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="687" y="218" fill="#106553" font-size="22" font-family="Arial, sans-serif" font-weight="bold">1</text>
+  <text x="726" y="216" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#21407;&#24037;&#21333;</text>
+  <text x="28" y="270" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">&#21035;&#30340;&#32676;&#22238;&#22797; M5</text>
+  <rect x="278" y="247" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="288" y="270" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="338" y="247" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="348" y="270" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="398" y="247" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="408" y="270" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="458" y="247" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="468" y="270" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <path d="M469 277l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="518" y="247" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="528" y="270" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <path d="M529 277l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="578" y="247" width="50" height="36" rx="8" stroke="#214caa" stroke-width="1.8" fill="#e7edfc" />
+  <text x="588" y="270" fill="#214caa" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <path d="M589 277l24 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M638 265l28 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="687" y="271" fill="#106553" font-size="22" font-family="Arial, sans-serif" font-weight="bold">1</text>
+  <text x="726" y="269" fill="#106553" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#21407;&#24037;&#21333;</text>
+  <text x="28" y="323" fill="#192c3c" font-size="18" font-family="Arial, sans-serif" font-weight="normal">&#22806;&#37096;&#32676;&#30340;&#35831;&#27714;</text>
+  <rect x="278" y="300" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="288" y="323" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M1</text>
+  <rect x="338" y="300" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="348" y="323" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M2</text>
+  <rect x="398" y="300" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="408" y="323" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M3</text>
+  <rect x="458" y="300" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="468" y="323" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M4</text>
+  <rect x="518" y="300" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="528" y="323" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M5</text>
+  <rect x="578" y="300" width="50" height="36" rx="8" stroke="#efeee9" stroke-width="1.8" fill="#efeee9" />
+  <text x="588" y="323" fill="#435867" font-size="17" font-family="Arial, sans-serif" font-weight="bold">M6</text>
+  <path d="M638 318l28 0m-7 -5l7 5 -7 5" stroke="#435867" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="687" y="324" fill="#984525" font-size="22" font-family="Arial, sans-serif" font-weight="bold">0</text>
+  <text x="726" y="322" fill="#984525" font-size="17" font-family="Arial, sans-serif" font-weight="bold">&#26080;&#27966;&#21333;&#26435;&#38480;</text>
+  <text x="27" y="370" fill="#435867" font-size="16" font-family="Arial, sans-serif" font-weight="bold">&#19979;&#21010;&#32447;&#34920;&#31034;&#24453;&#22788;&#29702;&#28040;&#24687;&#12290;&#27599;&#34892;&#29992;&#29420;&#31435;&#26679;&#20363;&#25968;&#25454;&#24211;&#36816;&#34892;&#65292;&#20877;&#29992;&#21407;&#32534;&#21495;&#37325;&#35797;&#12290;</text>
+</svg>

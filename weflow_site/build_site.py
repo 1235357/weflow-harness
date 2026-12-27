@@ -631,6 +631,10 @@ def build_site(
     )
 
     from weflow.orchestration.team_service import render_team
+    from weflow.orchestration.reconnect_trace import render_reconnect
+    (out_dir / "reconnect.html").write_text(
+        render_reconnect((REPO_ROOT / "deploy/reconnect.html").read_text(encoding="utf8"), hosted=True),
+        encoding="utf8", newline="\n")
     (out_dir / "team.html").write_text(
         render_team((REPO_ROOT / "deploy/team.html").read_text(encoding="utf8"), hosted=True),
         encoding="utf8", newline="\n")

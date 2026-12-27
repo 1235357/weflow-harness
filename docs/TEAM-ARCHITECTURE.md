@@ -27,11 +27,13 @@ From a checkout of `main`, run these examples with Python 3.10 or later.
 python -I -B -S examples/team_workflow.py
 python -I -B -S examples/receipt_replay.py
 python -I -B -S examples/quoted_reply.py
+python -I -B -S examples/reconnect.py
 ```
 
 1. **Did the worker accept the brief?** In the team replay, follow `internal.events` from `ack_blocked` through `lookup_missing` to `verified`. A worker record already exists. After reopening SQLite, the router recovers the worker’s `task_id` with the original `dispatch_id`. A missing response is a reason to look up that request. Resubmitting could start a second job.
 2. **Did the reply leave the queue?** The [dispatcher](../weflow/orchestration/agent_report_dispatcher.py) reports `delivered: true` for a queued draft. A receipt for the wrong room leaves the case at `awaiting_receipt`. The [receipt replay](../examples/receipt_replay.py) checks the reply’s `request_id`, destination, text and send mode. `send_recorded` describes the sender’s observation. Recipient confirmation remains separate.
 3. **Can the sender drop a quote and retry?** An adapter can accept the reply before raising `TypeError`. The [quote replay](../examples/quoted_reply.py) shows how retrying enters the adapter twice. Grass checks quote support first and looks up the original attempt on that error.
+4. **What if the desk restarts between writes?** The message ledger can remember an entire batch while the case ledger is empty. The [reconnect replay](RECONNECT.md) follows two separate writes and shows why the adapter needs the original input to finish the job.
 
 In the team replay, compare `catalog` with `internal.summary`, then open `follow_up`. The request for the review date points back to the original case through `parent_id`. Its state is `pending_approval`. The previous send receipt covers only the first reply.
 

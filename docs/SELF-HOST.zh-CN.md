@@ -20,7 +20,7 @@
 推荐 Ubuntu 22.04 或 24.04，普通用户通过 SSH 直接登录。系统需要 Git、Bash、tar、flock、timeout、带 FTS5 的 SQLite、Python 3.10 以上及 systemd 用户会话。镜像只有 root 时先由管理员准备普通账号。默认模式无需 GPU 和模型密钥。
 
 ```sh
-git clone --branch self-host-v1.1.1 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.2.0 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 bash deploy/linux.sh
 python3 -I deploy/host.py verify
@@ -70,5 +70,7 @@ ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server
 ## 如果下一步要接到微信里
 
 Grass 是同一架构在真实团队中的私有生产实例。收到一条消息以后，先得知道谁在什么会话里问，再决定可以读什么。回复时还会遇到另一个问题。消息交给网关后连接断开了，重新发送会不会发重？
+
+沿用同一条隧道，打开 **http://127.0.0.1:18790/reconnect** 看重连后哪几条消息进了工单。运行 `python3 -I -B -S examples/reconnect.py` 可在临时目录里核对四组结果。要写入本机工单库，请按[批次恢复示例](RECONNECT.md#follow-a-real-local-transaction)保存原始请求，重试后核对工单号。
 
 在[互动案例](https://1235357.github.io/projects/weflow-harness.html#deployment-replay)里只换一张回执，就能看到答案为什么会改变。运行 `python3 -I -S examples/receipt_replay.py` 可以核对六种合成回执。公开包自带模拟和 Windows 桌面后端，企业微信适配器可规范化输入。要让真实微信端自动收发，还需要在自己的环境里接好登录、事件来源、权限映射和发送确认。

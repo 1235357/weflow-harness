@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from deploy.inbox import Inbox
 from weflow.orchestration.team_service import TeamService, render_team
+from weflow.orchestration.reconnect_trace import render_reconnect
 from weflow import __version__
 from weflow.rag.engine import HybridRAGStore
 from weflow.harness_proxy import HarnessedAgentProxy
@@ -137,7 +138,9 @@ def server(root, port):
     inbox = Inbox(root)
     team = TeamService(root)
     sample = render_team((ROOT / "deploy" / "team.html").read_text("utf8"))
+    reconnect = render_reconnect((ROOT / "deploy" / "reconnect.html").read_text("utf8"))
     page = (ROOT / "deploy" / "console.html").read_text("utf8")
+    views = {"/": page, "/team": sample, "/reconnect": reconnect}
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -164,12 +167,12 @@ def server(root, port):
             return False
 
         def do_GET(self):
-            if self.path in ("/", "/team"):
+            if self.path in views:
                 # Only a static shell. Never interpolate credentials or document data.
                 if self.headers.get("Host", "").partition(":")[0] not in {"127.0.0.1", "localhost"}:
                     return self.reply(400, {"error": "Use a loopback URL"})
                 nonce = secrets.token_hex(16)
-                body = (sample if self.path == "/team" else page).replace("__NONCE__", nonce).encode("utf8")
+                body = views[self.path].replace("__NONCE__", nonce).encode("utf8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("X-Content-Type-Options", "nosniff")

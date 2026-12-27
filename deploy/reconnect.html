@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#fbfaf8">
+<title>What still needs an answer? · WeFlow Harness</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}
+:root{--ink:#19233b;--blue:#2243ac;--line:#dbd8d0;--paper:#fbfaf8;--green:#16604f;--muted:#525e73}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{width:min(1152px,92%);margin:auto}
+header,footer,nav,.type,.keys,.edge,.stripe,.stamp{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+header,footer{padding:1rem 0;justify-content:space-between}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;margin-top:2rem}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+.type{font:600 1.38rem Georgia,serif;letter-spacing:-.045em}
+.type svg{width:37px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.04em;font-weight:500;line-height:1.13}
+h1{font-size:clamp(2.15rem,4.6vw,3.6rem);margin:.3em 0 .26em}
+h1 em{color:var(--blue)}
+.lead{font-size:1.065rem;max-width:72ch;color:#364056}
+.kicker,.number,.label,.when,.count{font:600 .79rem/1.5 ui-monospace,"Cascadia Code",monospace;letter-spacing:.03em}
+.kicker,.label{color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.intro{margin:2.1rem 0 1.35rem}
+fieldset{margin:0;border:0;padding:0}
+legend{padding:0;margin:0 0 .6rem;font-weight:600}
+.keys{gap:.45rem}
+button{cursor:pointer;border:1px solid #bbbfc8;background:#fffefa;border-radius:8px;color:var(--ink);font-family:inherit;font-size:.95rem;line-height:1.4;font-weight:600;min-height:44px;padding:.56em 1.15em}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}
+:focus-visible{outline:3px solid #a03d19;outline-offset:4px}
+.board{display:grid;grid-template-columns:1.28fr 1fr;gap:1.15rem;align-items:start;margin:1.3rem 0}
+section,aside{border:1px solid var(--line);border-radius:16px;background:#fffefa;min-width:0;overflow:hidden}
+.edge{justify-content:space-between;padding:1.05rem 1.25rem .95rem}
+h2{font-size:1.58rem}
+.count{color:var(--muted)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;align-items:center;grid-template-columns:3.7rem auto max-content;gap:.3rem;min-height:61px;border-top:1px solid #e4e2db;padding:.7rem 1.15rem;border-left:4px solid transparent}
+li[data-kind=included]{border-left-color:var(--blue);background:#f0f3fe}
+li[data-kind=already_answered]{border-left-color:var(--green);background:#f0f8f4}
+li[data-kind=worker_denied]{background:#f8f5f0}
+.number{color:var(--muted);font-size:.84rem}
+.when{display:block;font-size:.7rem;font-weight:500}
+.quote{font-size:.84rem;color:var(--muted);border-left:2px solid #959baa;padding-left:.52rem;margin:.3rem 0 .05rem}
+.flag{font-size:.77rem;font-weight:650;color:#526075;text-align:right}
+[data-kind=included] .flag{color:var(--blue)}
+[data-kind=already_answered] .flag{color:var(--green)}
+aside{padding:1.15rem 1.3rem 1.25rem}
+aside h2{font-size:1.85rem;margin:.22em 0 .35em}
+#why{color:#32405b}
+.stripe{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:.55rem;margin:.9rem 0;border-block:1px solid var(--line);padding:1rem 0}
+.stripe b{display:block;color:var(--blue);font:500 2.15rem/1.1 Georgia,serif}
+.stripe span{font-size:.83rem;color:var(--muted)}
+.stripe svg{min-width:15px;width:100%;max-width:52px;color:#7e89a2}
+#brief{padding-left:.9rem;border-left:3px solid var(--blue);margin:.45rem 0 .85rem;line-height:1.38}
+#brief p+p{margin-top:.5em}
+.stamp{padding-top:.85rem;border-top:1px solid var(--line);justify-content:space-between;font-size:.9rem}
+#restart{font-size:.91rem;color:var(--green);margin-top:.65rem}
+#quick{display:none}.note{font-size:.87rem;color:var(--muted)}
+@media(max-width:940px){#quick{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0 0;padding:.7rem .9rem;border-radius:9px;background:#eaf0fc;color:#1d397a;font-weight:600}#quick a{font-size:.93rem;padding:.25rem}}
+details{margin:.95rem auto}
+summary{cursor:pointer;color:var(--blue);font-weight:600;padding:.5rem 0}
+pre{font-size:.86rem;overflow:auto;background:#f0f0eb;padding:1rem;border-radius:8px;max-height:24rem}
+.foot{margin:1rem 0;color:var(--muted);max-width:84ch}
+@media(max-width:940px){.board{grid-template-columns:1fr}li{padding:.73rem .85rem}.intro{margin-top:1.5rem}aside{padding:1.1rem}}
+@media(max-width:580px){.keys{display:grid;grid-template-columns:1fr 1fr}button{padding:.5rem}header{gap:.4rem}.intro{margin-top:1rem}.kicker{font-size:.72rem}.lead{font-size:1rem}li{grid-template-columns:3rem 1fr}li .number{grid-row:1/3;align-self:start}.flag{grid-column:2;text-align:left}.edge{gap:.25rem}nav{font-size:.91rem}.board{gap:.9rem}footer{font-size:.8rem}.stripe{gap:.25rem}}
+</style>
+</head>
+<body>
+<header><div class="type"><svg viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="#2543a0" stroke-width="2.6" stroke-linecap="round"><path d="M3 9q5 0 7 12t8 0 8 0 7-12M3 16q4 0 5 8t7 3m6 0q7 7 10-9"/><circle cx="18" cy="10" r="4" fill="#ffd283" stroke="#18223b"/></svg>WeFlow Harness</div>
+<nav aria-label="Related"><a href="__TEAM__">Team console</a><a href="https://github.com/1235357/weflow-harness/blob/main/docs/RECONNECT.md">Source guide ↗</a></nav></header>
+<main>
+<div class="intro"><div class="kicker">__ORIGIN__ &nbsp; / &nbsp; Reconnect &nbsp; / &nbsp; Sample data</div>
+<h1>What still needs <em>an answer?</em></h1>
+<p class="lead">The editor comes back online to six messages. A teammate has already answered one. Change the reply record and see which requests reach the editor.</p></div>
+<fieldset><legend>Which request did the team answer?</legend>
+<div class="keys" id="scenes">
+<button data-id="titles" aria-pressed="true">Title cards</button>
+<button data-id="date" aria-pressed="false">Review date</button>
+<button data-id="wrong_room" aria-pressed="false">Titles in another room</button>
+<button data-id="external" aria-pressed="false">Try an external room</button>
+</div></fieldset>
+<div id="quick"><span id="mobile"></span><a href="#queue">View result ↓</a></div>
+<noscript>Use JavaScript for this replay, or run examples/reconnect.py to read all four traces.</noscript>
+<div class="board">
+<section aria-label="Message history"><div class="edge"><h2 id="room">Project chat</h2><span class="count" id="target"></span></div><ol id="history"></ol></section>
+<aside id="queue" aria-live="polite" aria-atomic="true" tabindex="-1">
+<div class="label">Editor’s queue</div><h2 id="outcome"></h2><p id="why"></p>
+<div class="stripe"><div><b id="seen"></b><span>messages</span></div>
+<svg viewBox="0 0 42 16" aria-hidden="true"><path d="M1 9Q18 5 39 8M32 2L40 8 31 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+<div><b id="kept"></b><span>included</span></div>
+<svg viewBox="0 0 42 16" aria-hidden="true"><path d="M1 9Q18 5 39 8M32 2L40 8 31 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+<div><b id="total"></b><span id="units"></span></div></div>
+<h3 class="label" id="anchor"></h3><div id="brief"></div>
+<div class="stamp"><span>After a restart</span><button id="retry" aria-expanded="false" aria-controls="restart">Compare IDs</button></div>
+<div id="restart" hidden></div>
+</aside></div>
+<p class="foot">M3 and M4 start with the same words. In the internal room, M3 matches a recent send. The short reply in M4 quotes the assistant, so it stays in the brief. A text match alone can still misidentify a speaker.</p>
+<details><summary>Inspect the SQLite replay</summary><p>Each scenario ran in a separate temporary directory. A new service instance reopened both databases one hour later. The controls switch between these recorded results. Nothing is sent.</p><pre id="raw" tabindex="0"></pre></details>
+</main>
+<footer><span>Copyright 2026 Zhentong Ye, Yingda Yu &amp; Spartina Technology</span><nav aria-label="Project"><a href="https://1235357.github.io/projects/weflow-harness.html">Case study</a><a href="https://1235357.github.io/">Portfolio</a></nav></footer>
+<script nonce="__NONCE__">
+const trace = __TRACE__;
+const el = id => document.getElementById(id);
+const add = (container, tag, text, css='') => {
+  const child=document.createElement(tag);
+  child.className=css;
+  child.textContent=text;
+  container.append(child);
+  return child;
+};
+const reasons={stale:'Over 30 min',system_notice:'Room notice',outbound_echo_candidate:'Possible echo',included:'In brief',already_answered:'Answered',worker_denied:'No worker access'};
+const notes={
+  titles:'M5 already has a reply in this room. M4 and the question about the date still need attention.',
+  date:'The reply points to M6 instead. The question about the title cards moves back into the brief.',
+  wrong_room:'The reply names M5 but belongs to another room. Both questions and the short follow-up stay in the brief.',
+  external:'The worker can take requests only from the internal room. These messages stay out of the queue.'
+};
+function show(scene) {
+  const data=trace.scenes[scene];
+  document.querySelectorAll('#scenes button').forEach(b=>b.setAttribute('aria-pressed', String(scene===b.dataset.id)));
+  el('room').textContent=data.room==='internal'?'Project chat':'External chat';
+  el('target').textContent='Reply → '+data.answer.reply_to+' · '+data.answer.room;
+  el('history').replaceChildren();
+  el('brief').replaceChildren();
+  for (const row of data.decisions) {
+    const item=trace.messages.find(m=>m.message_id===row.message_id);
+    const li=add(el('history'),'li','');
+    li.dataset.kind=row.reason;
+    const index=add(li,'div',item.message_id,'number');
+    const seconds=trace.now-item.at;
+    add(index,'span',Math.floor(seconds/60)+'m'+(seconds%60 ? ' '+seconds%60+'s':''),'when');
+    const [text,quote]=item.text.split('\n');
+    const body=add(li,'div',text);
+    if(quote) add(body,'div',quote,'quote');
+    add(li,'span',reasons[row.reason]||row.reason,'flag');
+    if(row.reason==='included') add(el('brief'),'p',row.message_id+' · '+text);
+  }
+  el('seen').textContent=trace.messages.length;
+  el('kept').textContent=data.decisions.filter(d=>d.reason==='included').length;
+  el('total').textContent=data.count;
+  const selected=data.decisions.filter(d=>d.reason==='included').map(d=>d.message_id);
+  el('mobile').textContent=selected.length ? selected.join(' + ')+' → '+data.count+' case' : 'Worker access denied · 0 cases';
+  el('units').textContent=data.count===1?'case':'cases';
+  el('outcome').textContent=data.state==='pending_approval'?'One case awaits approval.':data.state==='quiet'?'No case opened.':data.state;
+  el('why').textContent=notes[scene];
+  el('anchor').textContent=data.anchor?'Brief · linked to '+data.anchor:'No brief';
+  el('restart').hidden=true;
+  el('retry').setAttribute('aria-expanded','false');
+  el('restart').textContent=data.case_id
+    ? 'First '+data.case_id.slice(0,15)+'…  /  Retry '+(data.after_id||'missing').slice(0,15)+'…  ·  '+
+      (data.replayed && data.case_id===data.after_id?'Full IDs match.':'Check the trace.')
+    : 'Retry left '+data.count+' cases in the ledger.';
+  el('raw').textContent=JSON.stringify({messages:trace.messages,observation:data},null,2);
+}
+el('retry').onclick=()=>{
+  el('restart').hidden=!el('restart').hidden;
+  el('retry').setAttribute('aria-expanded',String(!el('restart').hidden));
+};
+document.querySelectorAll('#scenes button').forEach(b=>b.onclick=()=>show(b.dataset.id));
+show('titles');
+</script></body></html>
