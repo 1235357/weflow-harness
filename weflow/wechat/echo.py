@@ -23,6 +23,8 @@ _QUOTE_TAIL = re.compile(
 _MORE = re.compile(r"(?:\.{3}\s*More|…\s*更多)\s*$", re.IGNORECASE)
 _INVISIBLE = re.compile(r"[\s\u23ce\u2005\u200b\u200c\u200d\ufeff\ufe0f\u00a0]+")
 _STATES = {"queued", "sending", "sent", "partial", "failed", "unknown", "dry_run"}
+DEFAULT_PERSISTENT_ECHO_WINDOW_S: float = 2592000.0  # 30-day persistent echo TTL opt-in
+DEFAULT_PERSISTENT_ECHO_LIMIT: int = 1000
 
 
 def _parse(text: str) -> tuple[str, bool, str]:

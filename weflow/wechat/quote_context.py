@@ -53,6 +53,38 @@ def split_quote_envelope(text: str) -> tuple[str, str, str]:
     return (raw, "", "")
 
 
+_PREFIXED_PAREN_QUOTE_EN_RE = re.compile(
+    r"^\s*(?:"
+    r"\(Quote\s+(?P<s1>[^\r\n]{1,64}?)(?:'s|’s|'|’)?\s+message[^\S\r\n]*[:：]\s*(?P<q1>[^)]+?)\)"
+    r"|（Quote\s+(?P<s2>[^\r\n]{1,64}?)(?:'s|’s|'|’)?\s+message[^\S\r\n]*[:：]\s*(?P<q2>[^）]+?)）"
+    r")\s*(?P<body>.+)$",
+    re.DOTALL | re.IGNORECASE,
+)
+_PREFIXED_PAREN_QUOTE_ZH_RE = re.compile(
+    r"^\s*(?:"
+    r"\(引用\s*(?P<s1>[^\r\n]{1,64}?)\s*(?:的消息)?[^\S\r\n]*[:：]\s*(?P<q1>[^)]+?)\)"
+    r"|（引用\s*(?P<s2>[^\r\n]{1,64}?)\s*(?:的消息)?[^\S\r\n]*[:：]\s*(?P<q2>[^）]+?)）"
+    r")\s*(?P<body>.+)$",
+    re.DOTALL,
+)
+
+
+def parse_prefixed_paren_quote(text: str) -> tuple[str, str, str]:
+    """Parse single- or multi-line parenthesized quote prefixes without swallowing trailing body."""
+    raw = str(text or "").strip()
+    if not raw:
+        return ("", "", "")
+    for pat in (_PREFIXED_PAREN_QUOTE_EN_RE, _PREFIXED_PAREN_QUOTE_ZH_RE):
+        match = pat.match(raw)
+        if match is not None:
+            sender = (match.group("s1") or match.group("s2") or "").strip()
+            qtext = (match.group("q1") or match.group("q2") or "").strip()
+            body = (match.group("body") or "").strip()
+            if sender and body:
+                return (body, sender, qtext)
+    return (raw, "", "")
+
+
 def _normalize_actor_name(name: str) -> str:
     cleaned = str(name or "").strip().lstrip("@\u2005").strip()
     return re.sub(r"\s+", " ", cleaned).casefold()
