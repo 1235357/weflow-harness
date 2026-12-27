@@ -23,7 +23,8 @@ def test_both_readmes_open_the_same_release_and_local_files():
             path = ROOT / unquote(url.path)
             assert path.is_file() and path.resolve().is_relative_to(ROOT), (name, path)
         assert page.count("<details>") == page.count("</details>")
-        assert "pickup-mobile.svg" in page and "pickup.svg" in page
+        stem = "pickup-zh" if ".zh-" in name else "pickup"
+        assert f"{stem}-mobile.svg" in page and f"{stem}.svg" in page
     assert commands[0] == commands[1]
     assert re.search(r"git clone --branch self-host-v\d+\.\d+\.\d+\b", commands[0])
     assert "deploy/host.py verify" in commands[0]
@@ -31,7 +32,7 @@ def test_both_readmes_open_the_same_release_and_local_files():
 
 def test_calendar_sources_and_previews_agree(tmp_path):
     generate(tmp_path)
-    for stem in ("pickup", "pickup-mobile"):
+    for stem in ("pickup", "pickup-mobile", "pickup-zh", "pickup-zh-mobile"):
         for suffix in (".svg", ".drawio", ".excalidraw"):
             path = tmp_path / (stem + suffix)
             raw = path.read_text(encoding="utf-8")
@@ -40,5 +41,12 @@ def test_calendar_sources_and_previews_agree(tmp_path):
                 assert json.loads(raw)["elements"]
             else:
                 ET.fromstring(raw)
-            for value in ("THU", "FRI", "desk-1", "desk-2"):
-                assert value in raw
+            if suffix == ".excalidraw":
+                labels = [obj.get("text", "") for obj in json.loads(raw)["elements"]]
+            elif suffix == ".drawio":
+                labels = [elem.get("value", "") for elem in ET.fromstring(raw).iter("mxCell")]
+            else:
+                labels = [elem.text for elem in ET.fromstring(raw).iter("{http://www.w3.org/2000/svg}text")]
+            days = ("周四", "周五") if "-zh" in stem else ("THU", "FRI")
+            for value in (*days, "desk-1", "desk-2"):
+                assert any(value in label for label in labels)

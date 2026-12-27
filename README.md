@@ -1,19 +1,19 @@
 # WeFlow Harness
 
-[简体中文](README.zh-CN.md) · [Try the demo](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [Linux setup](DEPLOY.md) · [Grass case study](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [Latest preview](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.0.0)
+[简体中文](README.zh-CN.md) · [Replay the pickup example](https://1235357.github.io/weflow-harness/pickup.html) · [Linux setup](DEPLOY.md) · [Grass case study](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [Preview release](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.0.0)
 
 **Run a private AI assistant on one Linux server.** Search documents your customer can read, see the source behind each answer and recover a reply after a disconnect.
 
-Yesterday the assistant told a customer to come on Thursday. Today the depot moved pickup to Friday. Your teammate wants to know why the customer showed up early. The customer wants to know when to come back.
+A customer arrives on Thursday, only to find that the depot has moved pickup to Friday. Your teammate wants to know what the assistant said yesterday. The customer wants to know when to come back.
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/figures/pickup-mobile.svg">
   <img src="docs/figures/pickup.svg" alt="Look up desk-1 for the original Thursday reply. Ask again as desk-2 to find the new Friday notice." width="848">
 </picture>
 
-**Look up** reads the saved answer for the original request. **Ask once** with a fresh ID searches the current notices. [Follow both requests through the inbox](docs/LOCAL-INBOX.md).
+**Look up** reads the saved answer for the original request. **Ask once** with a fresh ID searches the current notices. [Try both actions in the replay](https://1235357.github.io/weflow-harness/pickup.html).
 
-## Try it in your browser
+## Who can see the cost sheet?
 
 [Open the search demo](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) and select **Cost sheet**, then **Try as sales**. The cost sheet appears even though the question stays the same. The sales team can read it. A customer can’t.
 

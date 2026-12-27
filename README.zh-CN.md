@@ -1,17 +1,17 @@
 # WeFlow Harness
 
-[English](README.md) · [在线演示](https://1235357.github.io/weflow-harness/lab/index.html?stage=search#stage-switcher) · [中文部署指南](docs/SELF-HOST.zh-CN.md) · [Grass 案例](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [版本记录](CHANGELOG.md)
+[English](README.md) · [回放取件案例](https://1235357.github.io/weflow-harness/pickup.html) · [中文部署指南](docs/SELF-HOST.zh-CN.md) · [Grass 案例](https://1235357.github.io/projects/weflow-harness.html#deployment-replay) · [版本记录](CHANGELOG.md)
 
-**用一台 Linux 服务器搭建自己的文档助手。** 客服能查到答复的出处，断线后也能找回原话。客户只能看到获准公开给他的资料。
+**用一台 Linux 服务器搭建自己的文档助手。** 它只从客户有权查看的文件里找答案。每次答复都能追到原文，断线后还能按编号找回。
 
-昨天，客服告诉客户周四来取件。今天，仓库把取件日改到了周五。接班的同事要弄清楚客户为什么会早到一天，客户只想知道下次该哪天来。
+周四，客户到仓库取件，才发现取件日改到了周五。接班的客服想查清昨天给客户的答复，客户只想知道下次该哪天来。
 
 <picture>
-  <source media="(max-width: 760px)" srcset="docs/figures/pickup-mobile.svg">
-  <img src="docs/figures/pickup.svg" alt="查旧单得到周四，用新单查现在的取件通知得到周五。" width="848">
+  <source media="(max-width: 760px)" srcset="docs/figures/pickup-zh-mobile.svg">
+  <img src="docs/figures/pickup-zh.svg" alt="用原编号查到周四，用新编号检索最新通知得到周五。" width="848">
 </picture>
 
-**Look up** 用原编号查昨天的答复。**Ask once** 发起一次新查询，读到更新后的通知。[在工作台上对照两次结果](#通知改成了周五为什么还能查到周四)。
+**Look up** 用原编号查昨天的答复。**Ask once** 发起一次新查询，读到更新后的通知。[切换新旧答复](https://1235357.github.io/weflow-harness/pickup.html) · [在工作台上对照两次结果](#通知改成了周五为什么还能查到周四)。
 
 ## 谁能看到成本表？
 
@@ -89,7 +89,7 @@ python3 -I deploy/host.py verify
 <details>
 <summary>编辑取件日历图</summary>
 
-[横版 draw.io](docs/figures/pickup.drawio) · [横版 Excalidraw](docs/figures/pickup.excalidraw) · [竖版 draw.io](docs/figures/pickup-mobile.drawio) · [竖版 Excalidraw](docs/figures/pickup-mobile.excalidraw) · [生成脚本](scripts/draw_readme.py)
+[横版 draw.io](docs/figures/pickup-zh.drawio) · [横版 Excalidraw](docs/figures/pickup-zh.excalidraw) · [竖版 draw.io](docs/figures/pickup-zh-mobile.drawio) · [竖版 Excalidraw](docs/figures/pickup-zh-mobile.excalidraw) · [生成脚本](scripts/draw_readme.py)
 
 </details>
 

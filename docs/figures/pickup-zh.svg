@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="848" height="222" viewBox="0 0 848 222">
+  <title>&#21738;&#22825;&#21462;&#20214;&#65311;</title>
+  <desc>&#26597; desk-1 &#24471;&#21040;&#21608;&#22235;&#12290;&#25442;&#26032;&#32534;&#21495; desk-2 &#26816;&#32034;&#26356;&#26032;&#21518;&#30340;&#36890;&#30693;&#65292;&#24471;&#21040;&#21608;&#20116;&#12290;</desc>
+  <rect x="2" y="2" width="844" height="218" rx="18" stroke="#cad5d6" stroke-width="1.8" fill="#faf9f5" />
+  <rect x="31" y="27" width="32" height="27" rx="3" stroke="#192c3c" stroke-width="1.8" fill="#ffda93" />
+  <path d="M31 35l32 0" stroke="#192c3c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="44" y="27" width="6" height="13" rx="1" stroke="#192c3c" stroke-width="1.8" fill="#faf9f5" />
+  <path d="M36 48l8 0" stroke="#192c3c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="77" y="50" fill="#192c3c" font-size="27" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">&#21738;&#22825;&#21462;&#20214;&#65311;</text>
+  <text x="365" y="48" fill="#435867" font-size="19" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="normal">&#20179;&#24211;&#25226;&#21462;&#20214;&#26085;&#20174;&#21608;&#22235;&#25913;&#21040;&#20102;&#21608;&#20116;&#12290;</text>
+  <rect x="24" y="80" width="392" height="116" rx="13" stroke="#e7edfc" stroke-width="1.8" fill="#e7edfc" />
+  <rect x="53" y="110" width="62" height="62" rx="8" stroke="#214caa" stroke-width="1.8" fill="#214caa" />
+  <rect x="49" y="106" width="62" height="62" rx="8" stroke="#214caa" stroke-width="1.8" fill="#ffffff" />
+  <path d="M49 123l62 0" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="64" cy="115" r="3" stroke="#214caa" stroke-width="1.8" fill="#214caa" />
+  <path d="M64 115l0 -15" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="95" cy="115" r="3" stroke="#214caa" stroke-width="1.8" fill="#214caa" />
+  <path d="M95 115l0 -15" stroke="#214caa" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="60" y="152" fill="#214caa" font-size="20" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">&#21608;&#22235;</text>
+  <text x="140" y="117" fill="#214caa" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Look up  /  desk-1</text>
+  <text x="140" y="157" fill="#192c3c" font-size="28" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">&#24403;&#26102;&#30340;&#31572;&#22797;</text>
+  <rect x="432" y="80" width="392" height="116" rx="13" stroke="#dff3eb" stroke-width="1.8" fill="#dff3eb" />
+  <rect x="461" y="110" width="62" height="62" rx="8" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <rect x="457" y="106" width="62" height="62" rx="8" stroke="#106553" stroke-width="1.8" fill="#ffffff" />
+  <path d="M457 123l62 0" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="472" cy="115" r="3" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <path d="M472 115l0 -15" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="503" cy="115" r="3" stroke="#106553" stroke-width="1.8" fill="#106553" />
+  <path d="M503 115l0 -15" stroke="#106553" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="468" y="152" fill="#106553" font-size="20" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">&#21608;&#20116;</text>
+  <text x="548" y="117" fill="#106553" font-size="17" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">Ask once  /  desk-2</text>
+  <text x="548" y="157" fill="#192c3c" font-size="28" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-weight="bold">&#26368;&#26032;&#30340;&#36890;&#30693;</text>
+</svg>

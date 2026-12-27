@@ -28,6 +28,7 @@ ASSETS_SRC = SITE_SRC / "assets"
 DIAGRAMS_SRC = REPO_ROOT / "docs" / "diagrams"
 
 from weflow_site.home_renderer import render_home_html
+from weflow_site.pickup import render_pickup
 from weflow_site.readable_architecture import render_accessible_panel_list
 from weflow_site.reading_guide import PROJECT_NOTICE, render_guide_html
 from weflow_site.sanitization import scan_tier_b
@@ -628,6 +629,8 @@ def build_site(
         encoding="utf-8",
         newline="\n",
     )
+
+    (out_dir / "pickup.html").write_text(render_pickup(repo_url), encoding="utf-8", newline="\n")
 
     errors = validate_built_site(out_dir, public_mode=public_mode)
     if errors:

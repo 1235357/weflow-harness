@@ -148,6 +148,7 @@ def render_home_html(
       <p class="hero-attribution">Run private search on Linux. Grass, a separate deployment, connects the agent to a team chat.</p>
       <nav class="deployment-links" aria-label="Self-hosting and deployment example">
         <a href="{escape(repo_url.rstrip('/'), quote=True)}/blob/main/DEPLOY.md">Deploy on Linux &nearr;</a>
+        <a href="pickup.html">Replay a lookup &rarr;</a>
         <a href="{CASE_STUDY_URL}#deployment-replay">Grass case study &nearr;</a>
       </nav>
       </div>

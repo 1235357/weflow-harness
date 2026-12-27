@@ -72,6 +72,8 @@ This example recreates a failure found while testing Grass with a fake sender. T
 
 ## The notice changed while the customer was offline
 
+[Switch between the saved reply and a fresh search](https://1235357.github.io/weflow-harness/pickup.html) or run `python3 -I -B -S examples/pickup_replay.py` from `main`. The page displays the five-step example’s four outcomes after the edit. The build runs the example locally with synthetic data.
+
 Suppose a customer asks about parcel pickup. The notice says Thursday. The server saves that answer under `desk-1`, but the connection drops before the customer sees it. A minute later the depot moves pickup to Friday.
 
 The person taking over the case has two good reasons to ask about pickup. **What answer did the system prepare earlier?** Look up `desk-1`. **When should the customer come in now?** Submit the question under a fresh ID. A new search alone would hide the reason the customer might show up on Thursday.

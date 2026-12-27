@@ -41,6 +41,8 @@ All three databases contain the date. Only the first supplies evidence for this 
 
 ## Why would Thursday still be the right answer? · 为什么查出来还是周四？
 
+[打开取件回放](https://1235357.github.io/weflow-harness/pickup.html)，先看 **Look up**，再切换到 **Ask once**。留意新检索的次数。
+
 The first answer says Thursday. The connection drops, and the depot moves pickup to Friday. If I’m covering the support desk, I want to know why someone might arrive a day early. I look up the original request, `desk-1`, and I can see the Thursday answer and the notice it quoted. Then I ask the same question under `desk-2` to check what I should tell the customer now. Friday is the current pickup date. Thursday explains what the system prepared before the call dropped. I still have to find out whether the customer saw it.
 
 助手刚答完周四就断了线。仓库随后把取件日改为周五。假如我接手客服工单，第一件事是弄清楚，客户为什么可能早到一天。我用原编号 `desk-1` 调出当时保存的答复和引用，再用新编号 `desk-2` 重新问一遍，确认现在该怎么说。周五告诉我今天的安排，周四解释了系统当时给出的答复。客户有没有看到那句“周四”，还得另查。
