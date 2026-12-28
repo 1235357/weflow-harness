@@ -254,3 +254,92 @@ def snapshot_guard(nodes, room, *, frame_x, frame_y, expected_snippet, input_y,
     if _quote_norm(expected_snippet) not in _quote_norm(preview["preview_text"]):
         return "unverified_preview"
     return "check_target_id"
+
+
+def find_mention_popup_items(
+    nodes: list[dict],
+    *,
+    frame_x: float = 0.0,
+    frame_y: float = 0.0,
+    input_x: float | None = None,
+    input_y: float | None = None,
+) -> list[dict]:
+    """Return visible list-item rows inside a floating `@` mention popup."""
+    items: list[dict] = []
+    in_popup = False
+    for n in nodes:
+        if n.get("depth") == 0:
+            role = n.get("role")
+            name = (n.get("name") or "").strip()
+            top_frame = (n.get("top_frame") or "").strip()
+            in_popup = (
+                role != "frame"
+                and not name
+                and not top_frame
+                and n.get("w", 0) > 0
+                and n.get("h", 0) > 0
+            )
+            continue
+        if not in_popup:
+            continue
+        if n.get("role") != "list item" or not _node_is_visible(n):
+            continue
+        w = n.get("w", 0)
+        h = n.get("h", 0)
+        x = n.get("x", 0)
+        y = n.get("y", 0)
+        if w < 60 or h < 16 or h > 80:
+            continue
+        if frame_x > 0 and x < frame_x + 120:
+            continue
+        if input_x is not None and x < input_x - 200:
+            continue
+        if input_y is not None and not (frame_y - 40 <= y <= input_y + 120):
+            continue
+        first_line = (n.get("name") or "").replace("\r\n", "\n").split("\n", 1)[0].strip()
+        if not first_line:
+            continue
+        items.append(n)
+    unique = {(n.get("x"), n.get("y"), n.get("w"), n.get("h")): n for n in items}
+    return sorted(unique.values(), key=lambda n: (n.get("y", 0), n.get("x", 0)))
+
+
+def find_mention_popup_match(
+    nodes: list[dict],
+    target_name: str,
+    *,
+    frame_x: float = 0.0,
+    frame_y: float = 0.0,
+    input_x: float | None = None,
+    input_y: float | None = None,
+) -> tuple[dict | None, str, list[str]]:
+    """Fail-closed exact member match inside a floating `@` mention popup."""
+    wanted = (target_name or "").strip().lstrip("@").strip()
+    if not wanted:
+        return None, "mention_target_empty", []
+    items = find_mention_popup_items(
+        nodes,
+        frame_x=frame_x,
+        frame_y=frame_y,
+        input_x=input_x,
+        input_y=input_y,
+    )
+    if not items:
+        return None, "mention_popup_not_found", []
+    candidates: list[str] = []
+    exact_hits: list[dict] = []
+    casefold_hits: list[dict] = []
+    wanted_cf = wanted.casefold()
+    for item in items:
+        label = (item.get("name") or "").replace("\r\n", "\n").split("\n", 1)[0].strip()
+        candidates.append(label)
+        if label == wanted:
+            exact_hits.append(item)
+        elif label.casefold() == wanted_cf:
+            casefold_hits.append(item)
+    pool = exact_hits if exact_hits else casefold_hits
+    if len(pool) == 1:
+        return pool[0], "ok", candidates
+    if len(pool) > 1:
+        return None, "mention_popup_ambiguous", candidates
+    return None, "mention_popup_target_mismatch", candidates

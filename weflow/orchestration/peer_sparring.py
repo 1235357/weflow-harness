@@ -224,9 +224,176 @@ def compute_sparring_metrics(
     }
 
 
+def epoch_to_iso_utc(ts: Any) -> str | None:
+    """Convert a Unix epoch timestamp (int/float) into an ISO-8601 UTC string, or None."""
+    if ts is None or isinstance(ts, bool):
+        return None
+    try:
+        val = float(ts)
+    except (TypeError, ValueError):
+        return None
+    if val <= 0.0:
+        return None
+    try:
+        return datetime.fromtimestamp(val, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+def compute_mention_mode_stats(
+    sessions: Sequence[Mapping[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Compute honest A/B reply stats split by `leading_prefix` vs `native_picker`."""
+    buckets: dict[str, dict[str, Any]] = {
+        "leading_prefix": {"sent": 0, "replied": 0, "latencies": []},
+        "native_picker": {"sent": 0, "replied": 0, "latencies": []},
+    }
+    for row in sessions:
+        if not isinstance(row, Mapping):
+            continue
+        if str(row.get("status") or "").strip().lower() != "sent":
+            continue
+        raw_mode = str(row.get("mention_mode") or "leading_prefix").strip()
+        mode = raw_mode if raw_mode in buckets else "leading_prefix"
+        bucket = buckets[mode]
+        bucket["sent"] += 1
+        if bool(row.get("peer_replied")):
+            bucket["replied"] += 1
+            lat = row.get("peer_reply_latency_s")
+            if lat is not None:
+                try:
+                    f_lat = float(lat)
+                    if f_lat >= 0.0:
+                        bucket["latencies"].append(f_lat)
+                except (TypeError, ValueError):
+                    pass
+
+    out: dict[str, dict[str, Any]] = {}
+    for mode, data in buckets.items():
+        sent = int(data["sent"])
+        replied = int(data["replied"])
+        lats = data["latencies"]
+        out[mode] = {
+            "sent": sent,
+            "replied": replied,
+            "reply_rate": round(replied / sent, 4) if sent > 0 else None,
+            "avg_reply_latency_s": round(sum(lats) / len(lats), 2) if lats else None,
+        }
+    return out
+
+
+def compute_rsi_gate_metrics_7d(
+    sessions: Sequence[Mapping[str, Any]],
+    *,
+    now_ts: float | None = None,
+    window_days: int = 7,
+    min_reply_samples: int = 3,
+    intel_errors_12h: int | None = None,
+    reply_inflight: int | None = None,
+    work_admission: str | None = None,
+    grounded_honesty_rate_7d: float | None = None,
+    ungrounded_claims_7d: int | None = None,
+) -> dict[str, Any]:
+    """Compute strictly honest 7-day empirical RSI gate metrics (null when sample insufficient)."""
+    days = max(1, int(window_days))
+    min_samples = max(1, int(min_reply_samples))
+    now_val = float(time.time() if now_ts is None else now_ts)
+    cutoff = now_val - days * 86400.0
+
+    sample_count = 0
+    replied_count = 0
+    compliant_count = 0
+    native_sent = 0
+    native_replied = 0
+    leading_sent = 0
+    leading_replied = 0
+
+    for row in sessions:
+        if not isinstance(row, Mapping):
+            continue
+        if str(row.get("status") or "").strip().lower() != "sent":
+            continue
+        ts_val = row.get("sent_at") or row.get("scheduled_for") or row.get("created_at")
+        if ts_val is None:
+            continue
+        try:
+            f_ts = float(ts_val)
+        except (TypeError, ValueError):
+            continue
+        if f_ts < cutoff or f_ts > now_val + 60.0:
+            continue
+        sample_count += 1
+        replied = bool(row.get("peer_replied"))
+        if replied:
+            replied_count += 1
+        if int(row.get("mention_index", -1)) == 0:
+            compliant_count += 1
+        mode = str(row.get("mention_mode") or "leading_prefix").strip()
+        if mode == "native_picker":
+            native_sent += 1
+            if replied:
+                native_replied += 1
+        else:
+            leading_sent += 1
+            if replied:
+                leading_replied += 1
+
+    reply_rate_7d = (
+        round(replied_count / sample_count, 4) if sample_count >= min_samples else None
+    )
+    compliance_pct = (
+        round(100.0 * compliant_count / sample_count, 1) if sample_count > 0 else None
+    )
+
+    zero_noise_pass: bool | None
+    if intel_errors_12h is None or reply_inflight is None or work_admission is None:
+        zero_noise_pass = None
+    else:
+        zero_noise_pass = bool(
+            int(intel_errors_12h) == 0
+            and int(reply_inflight) == 0
+            and str(work_admission).strip().lower() == "open"
+        )
+
+    honesty_rate = None
+    if grounded_honesty_rate_7d is not None:
+        try:
+            honesty_rate = round(max(0.0, min(1.0, float(grounded_honesty_rate_7d))), 4)
+        except (TypeError, ValueError):
+            honesty_rate = None
+    ungrounded = None
+    if ungrounded_claims_7d is not None:
+        try:
+            ungrounded = max(0, int(ungrounded_claims_7d))
+        except (TypeError, ValueError):
+            ungrounded = None
+
+    return {
+        "window_days": days,
+        "status": "ready" if sample_count >= min_samples else "insufficient_data",
+        "reply_rate_7d": reply_rate_7d,
+        "sample_count_7d": sample_count,
+        "replied_count_7d": replied_count,
+        "native_picker_sent_7d": native_sent,
+        "native_picker_replied_7d": native_replied,
+        "leading_prefix_sent_7d": leading_sent,
+        "leading_prefix_replied_7d": leading_replied,
+        "grounded_honesty_rate_7d": honesty_rate,
+        "ungrounded_claims_7d": ungrounded,
+        "intel_errors_12h": None if intel_errors_12h is None else max(0, int(intel_errors_12h)),
+        "reply_inflight": None if reply_inflight is None else max(0, int(reply_inflight)),
+        "work_admission": None if work_admission is None else str(work_admission),
+        "zero_noise_pass": zero_noise_pass,
+        "leading_mention_compliance_pct": compliance_pct,
+    }
+
+
 __all__ = [
+    "compute_mention_mode_stats",
     "compute_next_slot_cst",
+    "compute_rsi_gate_metrics_7d",
     "compute_sparring_metrics",
+    "epoch_to_iso_utc",
     "evaluate_sparring_followup_turn",
     "extract_peer_sparring_signal",
     "format_leading_peer_mention",
