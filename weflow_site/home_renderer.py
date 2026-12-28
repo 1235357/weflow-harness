@@ -184,20 +184,21 @@ def render_home_html(
         <article class="card-tile">
           <div>
             <div class="card-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 116" fill="none">
-                <rect x="4" y="12" width="90" height="92" rx="6" fill="#ebf0fc" stroke="#002fa7" stroke-width="1.5"/>
-                <text x="14" y="42" font-size="11" font-weight="700" fill="#002fa7">ROLE SCOPE</text>
-                <text x="14" y="62" font-size="12" fill="#181715">Filter domain</text>
-                <text x="14" y="80" font-size="11" fill="#585653">before top-k</text>
-                <path d="M96 58h24" stroke="#002fa7" stroke-width="1.8"/><polygon points="115,53 123,58 115,63" fill="#002fa7"/>
-                <rect x="124" y="12" width="92" height="92" rx="6" fill="#fffefa" stroke="#181715" stroke-width="1.4"/>
-                <text x="134" y="42" font-size="11" font-weight="700" fill="#181715">FTS5 + RRF</text>
-                <text x="134" y="62" font-size="12" fill="#155e4a">Rank eligible</text>
-                <text x="134" y="80" font-size="11" fill="#585653">40-hit window</text>
-                <path d="M218 58h22" stroke="#155e4a" stroke-width="1.8"/><polygon points="235,53 243,58 235,63" fill="#155e4a"/>
-                <rect x="244" y="24" width="72" height="68" rx="6" fill="#edf6f3" stroke="#155e4a" stroke-width="1.5"/>
-                <text x="254" y="54" font-size="11" font-weight="700" fill="#155e4a">VISIBLE</text>
-                <text x="254" y="72" font-size="11" fill="#181715">No crowd-out</text>
+              <svg viewBox="0 0 320 116" fill="none" text-anchor="middle" font-size="13">
+                <rect x="3" y="12" width="92" height="92" rx="6" fill="#ebf0fc" stroke="#002fa7" stroke-width="1.5"/>
+                <text x="49" y="42" font-weight="700" fill="#002fa7">Role scope</text>
+                <text x="49" y="62" fill="#181715">Filter first</text>
+                <text x="49" y="80" fill="#585653">before top-k</text>
+                <path d="M97 58h14" stroke="#002fa7" stroke-width="1.8"/><polygon points="106,53 114,58 106,63" fill="#002fa7"/>
+                <rect x="116" y="12" width="92" height="92" rx="6" fill="#fffefa" stroke="#181715" stroke-width="1.4"/>
+                <text x="162" y="42" font-weight="700" fill="#181715">FTS5 + RRF</text>
+                <text x="162" y="62" fill="#155e4a">Rank up to</text>
+                <text x="162" y="80" fill="#585653">40 hits</text>
+                <path d="M210 58h14" stroke="#155e4a" stroke-width="1.8"/><polygon points="219,53 227,58 219,63" fill="#155e4a"/>
+                <rect x="229" y="12" width="88" height="92" rx="6" fill="#edf6f3" stroke="#155e4a" stroke-width="1.5"/>
+                <text x="273" y="42" font-weight="700" fill="#155e4a">Visible</text>
+                <text x="273" y="62" fill="#181715">Public</text>
+                <text x="273" y="80" fill="#181715">notice</text>
               </svg>
             </div>
             <div class="card-kicker">01 &middot; Search &amp; RBAC</div>
@@ -212,19 +213,20 @@ def render_home_html(
         <article class="card-tile">
           <div>
             <div class="card-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 116" fill="none">
-                <rect x="4" y="20" width="88" height="76" rx="6" fill="#f8f3e7" stroke="#7d5612" stroke-width="1.5"/>
-                <text x="14" y="48" font-size="11" font-weight="700" fill="#7d5612">SHARED LINK</text>
-                <text x="14" y="68" font-size="11" fill="#181715">Long quote tail</text>
-                <path d="M94 58h24" stroke="#7d5612" stroke-width="1.8"/><polygon points="113,53 121,58 113,63" fill="#7d5612"/>
-                <rect x="122" y="12" width="100" height="92" rx="6" fill="#ebf0fc" stroke="#002fa7" stroke-width="1.5"/>
-                <text x="132" y="40" font-size="11" font-weight="700" fill="#002fa7">READ GATE</text>
-                <text x="132" y="60" font-size="11" fill="#181715">#js_content +</text>
-                <text x="132" y="78" font-size="11" fill="#585653">primary ref URL</text>
-                <path d="M224 58h20" stroke="#155e4a" stroke-width="1.8"/><polygon points="239,53 247,58 239,63" fill="#155e4a"/>
-                <rect x="248" y="24" width="68" height="68" rx="6" fill="#edf6f3" stroke="#155e4a" stroke-width="1.5"/>
-                <text x="256" y="54" font-size="11" font-weight="700" fill="#155e4a">GROUNDED</text>
-                <text x="256" y="72" font-size="11" fill="#181715">Reply draft</text>
+              <svg viewBox="0 0 320 116" fill="none" text-anchor="middle" font-size="13">
+                <rect x="3" y="12" width="92" height="92" rx="6" fill="#f8f3e7" stroke="#7d5612" stroke-width="1.5"/>
+                <text x="49" y="42" font-weight="700" fill="#7d5612">Shared link</text>
+                <text x="49" y="62" fill="#181715">Long quote</text>
+                <text x="49" y="80" fill="#181715">at the end</text>
+                <path d="M97 58h14" stroke="#7d5612" stroke-width="1.8"/><polygon points="106,53 114,58 106,63" fill="#7d5612"/>
+                <rect x="116" y="12" width="92" height="92" rx="6" fill="#ebf0fc" stroke="#002fa7" stroke-width="1.5"/>
+                <text x="162" y="42" font-weight="700" fill="#002fa7">Read gate</text>
+                <text x="162" y="62" fill="#181715">#js_content</text>
+                <text x="162" y="80" fill="#585653">Source URL</text>
+                <path d="M210 58h14" stroke="#155e4a" stroke-width="1.8"/><polygon points="219,53 227,58 219,63" fill="#155e4a"/>
+                <rect x="229" y="12" width="88" height="92" rx="6" fill="#edf6f3" stroke="#155e4a" stroke-width="1.5"/>
+                <text x="273" y="54" font-weight="700" fill="#155e4a">Grounded</text>
+                <text x="273" y="74" fill="#181715">Reply draft</text>
               </svg>
             </div>
             <div class="card-kicker">02 &middot; Deep Reading (v1.3.9)</div>
@@ -239,18 +241,20 @@ def render_home_html(
         <article class="card-tile">
           <div>
             <div class="card-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 116" fill="none">
-                <rect x="4" y="20" width="88" height="76" rx="6" fill="#fffefa" stroke="#181715" stroke-width="1.4"/>
-                <text x="14" y="48" font-size="11" font-weight="700" fill="#181715">SQLITE QUOTA</text>
-                <text x="14" y="68" font-size="11" fill="#585653">BEGIN IMMEDIATE</text>
-                <path d="M94 58h24" stroke="#181715" stroke-width="1.8"/><polygon points="113,53 121,58 113,63" fill="#181715"/>
-                <rect x="122" y="20" width="90" height="76" rx="6" fill="#faf1ef" stroke="#9e3b28" stroke-width="1.5"/>
-                <text x="132" y="48" font-size="11" font-weight="700" fill="#9e3b28">TIMEOUT?</text>
-                <text x="132" y="68" font-size="11" fill="#181715">No receipt</text>
-                <path d="M214 58h22" stroke="#9e3b28" stroke-width="1.8"/><polygon points="231,53 239,58 231,63" fill="#9e3b28"/>
-                <rect x="240" y="20" width="76" height="76" rx="6" fill="#f8f3e7" stroke="#7d5612" stroke-width="1.5"/>
-                <text x="248" y="48" font-size="11" font-weight="700" fill="#7d5612">HOLD</text>
-                <text x="248" y="68" font-size="11" fill="#181715">Manual check</text>
+              <svg viewBox="0 0 320 116" fill="none" text-anchor="middle" font-size="13">
+                <rect x="3" y="12" width="92" height="92" rx="6" fill="#fffefa" stroke="#181715" stroke-width="1.4"/>
+                <text x="49" y="42" font-weight="700" fill="#181715">SQLite quota</text>
+                <text x="49" y="62" fill="#585653">BEGIN</text>
+                <text x="49" y="80" fill="#585653">IMMEDIATE</text>
+                <path d="M97 58h14" stroke="#181715" stroke-width="1.8"/><polygon points="106,53 114,58 106,63" fill="#181715"/>
+                <rect x="116" y="12" width="92" height="92" rx="6" fill="#faf1ef" stroke="#9e3b28" stroke-width="1.5"/>
+                <text x="162" y="54" font-weight="700" fill="#9e3b28">Timeout?</text>
+                <text x="162" y="74" fill="#181715">No receipt</text>
+                <path d="M210 58h14" stroke="#9e3b28" stroke-width="1.8"/><polygon points="219,53 227,58 219,63" fill="#9e3b28"/>
+                <rect x="229" y="12" width="88" height="92" rx="6" fill="#f8f3e7" stroke="#7d5612" stroke-width="1.5"/>
+                <text x="273" y="42" font-weight="700" fill="#7d5612">Hold</text>
+                <text x="273" y="62" fill="#181715">Manual</text>
+                <text x="273" y="80" fill="#181715">check</text>
               </svg>
             </div>
             <div class="card-kicker">03 &middot; Publishing &amp; Receipts</div>
