@@ -43,6 +43,10 @@ Two say “Ready yet?” One looks like a copy of the assistant’s last message
 
 **[Change which message got a reply](https://1235357.github.io/weflow-harness/reconnect.html)** on this synthetic Linux example. Try **Titles in another room**. Three messages now need attention, but they still form one case. [Read the transaction sequence, inspect the sample records and run it locally](docs/RECONNECT.md).
 
+## Why can a client open a notice but miss it in search?
+
+From a checkout of `main`, run `python -I -B -S examples/notice_cutoff.py` with Python 3.10+ and SQLite FTS5. [The experiment](examples/notice_cutoff.py) compares both Python searches on synthetic data without a model. Move one public notice past 40 internal memos, then add a second public notice at the start. Check which **names** come back. A nonempty result can still be incomplete.
+
 ## Run it
 
 On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5 and a systemd user session. The sample needs no GPU or model key.

@@ -9,6 +9,7 @@ Implements:
 """
 from __future__ import annotations
 
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -56,7 +57,7 @@ class WeFlowRBACHybridRAG:
     def __init__(self, db_path: str | Path) -> None:
         self.db_path = str(db_path)
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        with self._conn() as conn:
+        with closing(self._conn()) as conn, conn:
             conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS chunks (
@@ -95,7 +96,7 @@ class WeFlowRBACHybridRAG:
         dom = domain if domain in VALID_DOMAINS else "internal_dev"
         prov = provenance if provenance in PROVENANCE_RANK else "verified_system"
         rank = PROVENANCE_RANK[prov]
-        with self._conn() as conn:
+        with closing(self._conn()) as conn, conn:
             if fact_key:
                 rows = conn.execute("SELECT provenance FROM chunks WHERE fact_key=?", (fact_key,)).fetchall()
                 if rows and rank < max(PROVENANCE_RANK.get(r["provenance"], 1) for r in rows):
@@ -117,7 +118,7 @@ class WeFlowRBACHybridRAG:
         if project_id:
             params.append(project_id)
         hits: list[dict[str, Any]] = []
-        with self._conn() as conn:
+        with closing(self._conn()) as conn, conn:
             if terms:
                 fq = " OR ".join(f'"{t}"' for t in terms)
                 sql = f"SELECT rowid AS id, bm25(chunks_fts) AS r FROM chunks_fts WHERE chunks_fts MATCH ? AND domain IN ({ph})"
