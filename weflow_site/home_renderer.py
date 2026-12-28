@@ -96,13 +96,16 @@ def render_home_html(
             f"""
             <article class="card-tile">
               <div>
+                <a class="card-visual" href="{slug}.html" aria-hidden="true" tabindex="-1">
+                  <img class="card-thumb" loading="lazy" decoding="async" src="figures/drawio/{escape(ch["diagram"])}.svg" alt="">
+                </a>
                 <div class="card-kicker">Appendix {num}</div>
                 <h3>{title}</h3>
                 <p>{summary}</p>
               </div>
               <div class="cta-row">
                 <a class="primary-link" href="{slug}.html">Open Appendix {num}</a>
-                <a class="nav-link" href="figures/drawio/{escape(ch["diagram"])}.svg">View SVG</a>
+                <a class="nav-link" href="figures/drawio/{escape(ch["diagram"])}.svg">Full SVG</a>
               </div>
             </article>
             """
@@ -142,10 +145,10 @@ def render_home_html(
   <main class="site-main">
     <section class="hero-card scope-intro">
       <div>
-      <p class="hero-eyebrow">WeFlow v{version} &middot; Sample chats</p>
+      <p class="hero-eyebrow">self-host-v1.3.9 &middot; Engine v{version} &middot; Sample chats</p>
       <h1>From a team message to a <em class="brush-accent">reviewed result<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">Which cut did the team review? The newest file is v3. Only v2 has a matching review. Follow the agent from the first request to the reply.</p>
-      <p class="hero-attribution">Grass handles the conversation. Forge tracks the work. Replay their handoff on one Linux host with sample data.</p>
+      <p class="hero-lead">Newest on disk is v3, yet only v2 passed review. Trace how the agent checks room permissions, reads linked articles before replying, and guards uncertain receipts.</p>
+      <p class="hero-attribution">Grass follows team conversations; Forge tracks background tasks. Replay their handoff offline on one Linux host.</p>
       <nav class="deployment-links" aria-label="Self-hosting and deployment example">
         <a href="{escape(repo_url.rstrip('/'), quote=True)}/blob/main/DEPLOY.md">Deploy on Linux &nearr;</a>
         <a href="team.html">Open the team console &rarr;</a>
@@ -175,15 +178,31 @@ def render_home_html(
 
     <section class="surface-card" id="figures">
       <div class="section-head">
-        <h2>Follow a message through WeFlow</h2>
+        <h2>Three visual boundaries in one request</h2>
       </div>
-      <p class="section-lead">The first diagram follows a search. The second follows a post that needs approval.</p>
       <div class="cards-grid">
         <article class="card-tile">
           <div>
-            <div class="card-kicker">Search</div>
-            <h3>Where does a search begin?</h3>
-            <p>Trace a request from the chat window to the records the assistant can read.</p>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 116" fill="none">
+                <rect x="4" y="12" width="90" height="92" rx="6" fill="#ebf0fc" stroke="#002fa7" stroke-width="1.5"/>
+                <text x="14" y="42" font-size="11" font-weight="700" fill="#002fa7">ROLE SCOPE</text>
+                <text x="14" y="62" font-size="12" fill="#181715">Filter domain</text>
+                <text x="14" y="80" font-size="11" fill="#585653">before top-k</text>
+                <path d="M96 58h24" stroke="#002fa7" stroke-width="1.8"/><polygon points="115,53 123,58 115,63" fill="#002fa7"/>
+                <rect x="124" y="12" width="92" height="92" rx="6" fill="#fffefa" stroke="#181715" stroke-width="1.4"/>
+                <text x="134" y="42" font-size="11" font-weight="700" fill="#181715">FTS5 + RRF</text>
+                <text x="134" y="62" font-size="12" fill="#155e4a">Rank eligible</text>
+                <text x="134" y="80" font-size="11" fill="#585653">40-hit window</text>
+                <path d="M218 58h22" stroke="#155e4a" stroke-width="1.8"/><polygon points="235,53 243,58 235,63" fill="#155e4a"/>
+                <rect x="244" y="24" width="72" height="68" rx="6" fill="#edf6f3" stroke="#155e4a" stroke-width="1.5"/>
+                <text x="254" y="54" font-size="11" font-weight="700" fill="#155e4a">VISIBLE</text>
+                <text x="254" y="72" font-size="11" fill="#181715">No crowd-out</text>
+              </svg>
+            </div>
+            <div class="card-kicker">01 &middot; Search &amp; RBAC</div>
+            <h3>Filter access before ranking</h3>
+            <p>Prevent private memos from crowding out a public notice inside a bounded keyword batch.</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/weflow-architecture.archify.html">Explore diagram</a>
@@ -192,9 +211,51 @@ def render_home_html(
         </article>
         <article class="card-tile">
           <div>
-            <div class="card-kicker">Publishing</div>
-            <h3>What can stop a post?</h3>
-            <p>Follow a scheduled post through approval and the daily limit. See why a timeout calls for a manual check.</p>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 116" fill="none">
+                <rect x="4" y="20" width="88" height="76" rx="6" fill="#f8f3e7" stroke="#7d5612" stroke-width="1.5"/>
+                <text x="14" y="48" font-size="11" font-weight="700" fill="#7d5612">SHARED LINK</text>
+                <text x="14" y="68" font-size="11" fill="#181715">Long quote tail</text>
+                <path d="M94 58h24" stroke="#7d5612" stroke-width="1.8"/><polygon points="113,53 121,58 113,63" fill="#7d5612"/>
+                <rect x="122" y="12" width="100" height="92" rx="6" fill="#ebf0fc" stroke="#002fa7" stroke-width="1.5"/>
+                <text x="132" y="40" font-size="11" font-weight="700" fill="#002fa7">READ GATE</text>
+                <text x="132" y="60" font-size="11" fill="#181715">#js_content +</text>
+                <text x="132" y="78" font-size="11" fill="#585653">primary ref URL</text>
+                <path d="M224 58h20" stroke="#155e4a" stroke-width="1.8"/><polygon points="239,53 247,58 239,63" fill="#155e4a"/>
+                <rect x="248" y="24" width="68" height="68" rx="6" fill="#edf6f3" stroke="#155e4a" stroke-width="1.5"/>
+                <text x="256" y="54" font-size="11" font-weight="700" fill="#155e4a">GROUNDED</text>
+                <text x="256" y="72" font-size="11" fill="#181715">Reply draft</text>
+              </svg>
+            </div>
+            <div class="card-kicker">02 &middot; Deep Reading (v1.3.9)</div>
+            <h3>Read the article before replying</h3>
+            <p>Extract <code>#js_content</code>, primary reference links, and long quoted tails so replies never guess from a headline.</p>
+          </div>
+          <div class="cta-row">
+            <a class="primary-link" href="{escape(repo_url.rstrip('/'), quote=True)}/releases">v1.3.9 Releases &nearr;</a>
+            <a class="nav-link" href="reconnect.html">Reconnect replay</a>
+          </div>
+        </article>
+        <article class="card-tile">
+          <div>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 116" fill="none">
+                <rect x="4" y="20" width="88" height="76" rx="6" fill="#fffefa" stroke="#181715" stroke-width="1.4"/>
+                <text x="14" y="48" font-size="11" font-weight="700" fill="#181715">SQLITE QUOTA</text>
+                <text x="14" y="68" font-size="11" fill="#585653">BEGIN IMMEDIATE</text>
+                <path d="M94 58h24" stroke="#181715" stroke-width="1.8"/><polygon points="113,53 121,58 113,63" fill="#181715"/>
+                <rect x="122" y="20" width="90" height="76" rx="6" fill="#faf1ef" stroke="#9e3b28" stroke-width="1.5"/>
+                <text x="132" y="48" font-size="11" font-weight="700" fill="#9e3b28">TIMEOUT?</text>
+                <text x="132" y="68" font-size="11" fill="#181715">No receipt</text>
+                <path d="M214 58h22" stroke="#9e3b28" stroke-width="1.8"/><polygon points="231,53 239,58 231,63" fill="#9e3b28"/>
+                <rect x="240" y="20" width="76" height="76" rx="6" fill="#f8f3e7" stroke="#7d5612" stroke-width="1.5"/>
+                <text x="248" y="48" font-size="11" font-weight="700" fill="#7d5612">HOLD</text>
+                <text x="248" y="68" font-size="11" fill="#181715">Manual check</text>
+              </svg>
+            </div>
+            <div class="card-kicker">03 &middot; Publishing &amp; Receipts</div>
+            <h3>Hold ambiguous timeouts</h3>
+            <p>Atomic daily quotas plus fail-closed manual reconciliation when a connection drops mid-send.</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/growth-dispatch.archify.html">Explore diagram</a>
@@ -231,7 +292,7 @@ def render_home_html(
         </div>
       </div>
       <div class="footer-meta">
-        <span>WeFlow-Harness v{version} &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
+        <span>WeFlow-Harness self-host-v1.3.9 (Core v{version}) &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
         <span><a href="SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="guide/index.html">Local Appendices</a></span>
       </div>
     </div>
