@@ -35,6 +35,53 @@ _AUTHOR_META_RE = re.compile(
 _DIV_TOKEN_RE = re.compile(r"<div\b[^>]*>|</div>", re.IGNORECASE)
 
 
+_URL_RE = re.compile(r"https?://[^\s<>\"'\)\]\u3000-\u303f\uff00-\uffef]+", re.IGNORECASE)
+_COMMENT_TAIL_RE = re.compile(r"\n+\s*留言\s*\n+\s*(?:写留言|还没有留言).*$", re.DOTALL)
+_PRIORITY_DOMAINS = ("github.com", "gitlab.com", "arxiv.org", "huggingface.co", "docs.", "openai.com", "anthropic.com")
+_SKIP_DOMAINS = ("mp.weixin.qq.com", "weixin.qq.com", "support.weixin.qq.com", "localhost", "127.0.0.1")
+
+
+def clean_copied_article_text(text: str) -> str:
+    """Strip trailing reader comment boilerplate while preserving paragraph breaks."""
+    raw = str(text or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    raw = _COMMENT_TAIL_RE.sub("", raw).strip()
+    lines = [re.sub(r"[ \t\f\v]+", " ", ln).strip() for ln in raw.splitlines()]
+    out: list[str] = []
+    blank = 0
+    for ln in lines:
+        if not ln:
+            blank += 1
+            if blank <= 1:
+                out.append("")
+        else:
+            blank = 0
+            out.append(ln)
+    return "\n".join(out).strip()
+
+
+def extract_primary_reference_urls(text: str, *, limit: int = 2) -> list[str]:
+    """Extract up to ``limit`` high-signal public reference URLs (GitHub/arXiv/docs first)."""
+    from urllib.parse import urlsplit
+
+    seen: set[str] = set()
+    scored: list[tuple[int, int, str]] = []
+    for idx, m in enumerate(_URL_RE.finditer(str(text or ""))):
+        url = m.group(0).rstrip(".,;。，；").strip()
+        if not url or url in seen:
+            continue
+        try:
+            host = (urlsplit(url).hostname or "").lower()
+        except ValueError:
+            continue
+        if not host or any(skip in host for skip in _SKIP_DOMAINS):
+            continue
+        seen.add(url)
+        prio = 0 if any(p in host for p in _PRIORITY_DOMAINS) else 1
+        scored.append((prio, idx, url))
+    scored.sort(key=lambda item: (item[0], item[1]))
+    return [u for _, _, u in scored[: max(0, int(limit))]]
+
+
 def extract_balanced_div_by_id(raw_html: str, element_id: str) -> str:
     """Extract inner HTML of a div with matching ``id``, balancing nested divs."""
     start_m = re.search(

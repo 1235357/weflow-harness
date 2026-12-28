@@ -107,7 +107,7 @@ def parse_chat_history_item(raw_text: str, *, sender_hint: str = "") -> dict[str
     body = working
 
     last_colon_match = None
-    for m in re.finditer(r"(?<=\s)([^\s:：\n]{1,32}):\s+([^\n]{2,180})$", working):
+    for m in re.finditer(r"(?<=\s)([^\s:：\n]{1,32}):\s+([^\n]{2,1600})$", working):
         cand_sender = m.group(1).strip()
         if cand_sender.lower() in {"http", "https", "来源", "公众号", "发布日期", "提示", "结论", "说明"}:
             continue
