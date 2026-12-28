@@ -7,6 +7,8 @@ from weflow.orchestration.peer_sparring import (
     compute_mention_mode_stats,
     compute_rsi_gate_metrics_7d,
     epoch_to_iso_utc,
+    evaluate_sparring_followup_turn,
+    should_skip_sparring_for_recent_activity,
 )
 from weflow.wechat.linux_snapshot import (
     find_mention_popup_items,
@@ -94,3 +96,16 @@ def test_mention_mode_stats_and_rsi_gate_metrics_honesty():
     assert gate_ready["native_picker_sent_7d"] == 2
     assert gate_ready["native_picker_replied_7d"] == 2
     assert gate_ready["status"] == "ready"
+
+
+def test_unlimited_zero_cooldown_sparring_mode():
+    ok, reason = evaluate_sparring_followup_turn(
+        turns_used=50, last_turn_ts=1000.0, now_ts=1001.0, max_turns=0, min_spacing_s=0.0,
+    )
+    assert ok is True and reason == "allowed"
+    ok_none, _ = evaluate_sparring_followup_turn(
+        turns_used=99, last_turn_ts=1000.0, now_ts=1000.1, max_turns=None, min_spacing_s=0.0,
+    )
+    assert ok_none is True
+    skip, _ = should_skip_sparring_for_recent_activity(1000.0, now_ts=1005.0, active_window_s=0.0)
+    assert skip is False

@@ -114,15 +114,20 @@ def evaluate_sparring_followup_turn(
     turns_used: int,
     last_turn_ts: float | None,
     now_ts: float,
-    max_turns: int = 3,
+    max_turns: int | None = 3,
     min_spacing_s: float = 60.0,
 ) -> tuple[bool, str]:
-    """Enforce max turns per sparring session and minimum spacing between follow-up replies."""
+    """Enforce max turns per sparring session and minimum spacing between follow-up replies.
+
+    `max_turns <= 0` (or `None`) allows unlimited follow-up turns;
+    `min_spacing_s <= 0.0` disables follow-up spacing cooldown.
+    """
     used = max(0, int(turns_used))
-    cap = max(1, int(max_turns))
-    if used >= cap:
-        return False, f"sparring_turn_cap_reached:{used}/{cap}"
-    if last_turn_ts is not None:
+    if max_turns is not None and int(max_turns) > 0:
+        cap = int(max_turns)
+        if used >= cap:
+            return False, f"sparring_turn_cap_reached:{used}/{cap}"
+    if float(min_spacing_s) > 0.0 and last_turn_ts is not None:
         elapsed = float(now_ts) - float(last_turn_ts)
         if elapsed < float(min_spacing_s):
             remaining = max(1, int(round(float(min_spacing_s) - elapsed)))
