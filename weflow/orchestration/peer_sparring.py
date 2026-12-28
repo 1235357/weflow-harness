@@ -393,6 +393,182 @@ def compute_rsi_gate_metrics_7d(
     }
 
 
+_SPARRING_QUOTE_TAIL_RE = re.compile(
+    r"(?:\r?\n|\u23ce)[\s\u2005\u00a0]*(?:Quote\s+|引用\s*).*$",
+    re.DOTALL | re.IGNORECASE,
+)
+_LEADING_MENTION_STRIP_RE = re.compile(
+    r"^(?:@[^\s\u2005,:：，]{1,24}[\s\u2005,:：，]*)+"
+)
+_INLINE_MENTION_STRIP_RE = re.compile(
+    r"@[^\s\u2005,:：，]{1,24}(?:[\u2005 \t]*[:：,，]?[\u2005 \t]*|(?=[\n\r]|$))"
+)
+_COMPOUND_PCT_LABEL_RE = re.compile(
+    r"\bp50/p95(?:/p99)?(?:/max)?\b",
+    re.IGNORECASE,
+)
+_SINGLE_PCT_LABEL_RE = re.compile(
+    r"\bp(?:50|75|90|95|99|999)\b",
+    re.IGNORECASE,
+)
+_CLOSING_ACK_SUBSTANTIVE_RE = re.compile(
+    r"(?:但|不过|另外|顺便|顺带|换个话题|聊聊|请教|想问|问下|问一下|怎么看|如何|为什么|能不能|要不要|是否|如果|假如|有个问题)"
+)
+_CLOSING_ACK_PURE_TOKENS = frozenset({
+    "好",
+    "好的",
+    "好嘞",
+    "好滴",
+    "收到",
+    "嗯",
+    "嗯嗯",
+    "行",
+    "行的",
+    "成",
+    "妥",
+    "明白",
+    "了解",
+    "没问题",
+    "可以",
+    "ok",
+    "okay",
+    "先这样",
+    "就这样",
+    "就这么定",
+    "就这么收",
+    "就这么收着",
+    "先到这儿",
+    "先到这里",
+    "收在这儿",
+    "收在这里",
+    "多谢",
+    "谢谢",
+    "辛苦",
+    "辛苦了",
+})
+_CLOSING_ACK_WAIT_RE = re.compile(
+    r"(?:我等你"
+    r"|等你(?:的)?(?:p50/p95(?:/p99)?(?:/max)?\s*)?(?:样本|数据|结果|消息|实测|分布|回执|分位数)?"
+    r"|(?:样本|数据|结果|实测|差值).{0,8}(?:到了|出来|回来|跑出来|齐了).{0,8}(?:再聊|再对|再看|再说|找我)"
+    r"|(?:这次|这轮|今天|先)?(?:就)?(?:到这(?:儿|里)?|收在这(?:儿|里)?|到此为止)"
+    r"|(?:那就|就这样|就这么)(?:定下来|定了|收着|收了|说定了)"
+    r"|那就等(?:数据|样本|实测))",
+    re.IGNORECASE,
+)
+_PLACEHOLDER_PROMISE_RE = re.compile(
+    r"(?:等数据"
+    r"|等.{0,10}(?:样本|数据|差值).{0,12}(?:出来|跑出来|齐了|到了)"
+    r"|样本一(?:到|出来)"
+    r"|样本(?:出来|齐了|跑出来)"
+    r"|四个分位数"
+    r"|p50/p95(?:/p99)?(?:/max)?"
+    r"|台账.{0,14}空"
+    r"|不(?:再)?重复占位"
+    r"|不空口占位)",
+    re.IGNORECASE,
+)
+_WAITING_PLACEHOLDER_CORE_RE = re.compile(
+    r"(?:等数据|样本一(?:到|出来)|样本(?:出来|齐了|跑出来)|四个分位数|台账.{0,14}空|不(?:再)?重复占位|不空口占位)",
+    re.IGNORECASE,
+)
+
+
+def is_closing_courtesy_ack(text: str) -> bool:
+    """Detect short (`<= 40` chars) waiting/closing courtesy acks with no `?`/`？` and no new numeric metric."""
+    body = _SPARRING_QUOTE_TAIL_RE.sub("", str(text or "")).strip()
+    body = _LEADING_MENTION_STRIP_RE.sub("", body).strip()
+    if not body or len(body) > 40:
+        return False
+    if "?" in body or "？" in body:
+        return False
+    scrubbed_pct = _COMPOUND_PCT_LABEL_RE.sub("", body)
+    if re.search(r"\d", scrubbed_pct):
+        return False
+    if _CLOSING_ACK_SUBSTANTIVE_RE.search(body):
+        return False
+    clauses = [
+        c.strip().lower()
+        for c in re.split(r"[\s\u2005\u00a0,，.。!！~～、;；:：…]+", body)
+        if c.strip()
+    ]
+    if clauses and all(c in _CLOSING_ACK_PURE_TOKENS for c in clauses):
+        return True
+    if _CLOSING_ACK_WAIT_RE.search(body):
+        return True
+    return False
+
+
+def is_repetitive_outbound_promise(
+    candidate: str,
+    recent_outbound: list[str],
+    *,
+    jaccard_threshold: float = 0.58,
+) -> tuple[bool, str]:
+    """Check character-bigram Jaccard + repeated waiting-placeholder promises against recent outbound turns.
+
+    Never suppresses a candidate that introduces genuinely new measured numeric metrics
+    absent from `recent_outbound`.
+    """
+    def _clean_surface(raw: str) -> str:
+        no_quote = _SPARRING_QUOTE_TAIL_RE.sub("", str(raw or ""))
+        no_mention = _INLINE_MENTION_STRIP_RE.sub(" ", no_quote)
+        return re.sub(r"[\s\u2005\u00a0]+", " ", no_mention).strip()
+
+    def _extract_metrics(surface: str) -> set[str]:
+        no_pct_names = _SINGLE_PCT_LABEL_RE.sub(" ", surface)
+        return {m.group(0) for m in re.finditer(r"\d+(?:\.\d+)?", no_pct_names)}
+
+    def _norm_chars(surface: str) -> str:
+        return re.sub(r"[\s\W_]+", "", surface.lower(), flags=re.UNICODE)
+
+    def _bigrams(norm_s: str) -> set[str]:
+        if not norm_s:
+            return set()
+        if len(norm_s) == 1:
+            return {norm_s}
+        return {norm_s[i : i + 2] for i in range(len(norm_s) - 1)}
+
+    cand_surface = _clean_surface(candidate)
+    if not cand_surface:
+        return False, ""
+    window = [_clean_surface(item) for item in list(recent_outbound or ())[-8:]]
+    window = [w for w in window if w]
+    if not window:
+        return False, ""
+
+    cand_metrics = _extract_metrics(cand_surface)
+    recent_metrics: set[str] = set()
+    for prev_surface in window:
+        recent_metrics.update(_extract_metrics(prev_surface))
+    if cand_metrics - recent_metrics:
+        return False, ""
+
+    cand_bi = _bigrams(_norm_chars(cand_surface))
+    max_sim = 0.0
+    if cand_bi:
+        for prev_surface in window:
+            prev_bi = _bigrams(_norm_chars(prev_surface))
+            if not prev_bi:
+                continue
+            union_n = len(cand_bi | prev_bi)
+            if union_n > 0:
+                sim = len(cand_bi & prev_bi) / union_n
+                if sim > max_sim:
+                    max_sim = sim
+    if max_sim >= float(jaccard_threshold):
+        return True, f"bigram_jaccard:{max_sim:.2f}"
+
+    has_question = ("?" in cand_surface or "？" in cand_surface)
+    if has_question and not _WAITING_PLACEHOLDER_CORE_RE.search(cand_surface):
+        return False, ""
+
+    cand_ph = _PLACEHOLDER_PROMISE_RE.search(cand_surface)
+    if cand_ph is not None and any(_PLACEHOLDER_PROMISE_RE.search(prev_s) for prev_s in window):
+        return True, f"repeated_placeholder_promise:{cand_ph.group(0)[:24]}"
+
+    return False, ""
+
+
 __all__ = [
     "compute_mention_mode_stats",
     "compute_next_slot_cst",
@@ -402,6 +578,8 @@ __all__ = [
     "evaluate_sparring_followup_turn",
     "extract_peer_sparring_signal",
     "format_leading_peer_mention",
+    "is_closing_courtesy_ack",
+    "is_repetitive_outbound_promise",
     "select_next_sparring_topic",
     "should_skip_sparring_for_recent_activity",
 ]
