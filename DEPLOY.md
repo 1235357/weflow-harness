@@ -4,7 +4,7 @@
 
 Give a coding agent with SSH access this task, or run the same commands yourself.
 
-> Install https://github.com/1235357/weflow-harness at self-host-v1.3.0 on my Linux VM. Read AGENTS.md, DEPLOY.md and docs/LIVE-ADAPTERS.md. Inspect existing services and data before installing as a regular SSH user. Run verify, team-check and examples/live_adapter_contract.py. Submit one fictional message twice and compare the case IDs. Confirm a 401 without a token and a withheld cross-project lookup. Report the commit, listener, service PID, logout persistence settings and SSH tunnel command. Keep credentials on the host and preserve existing services, accounts, network rules and documents.
+> Install https://github.com/1235357/weflow-harness at self-host-v1.3.9 on my Linux VM. Read AGENTS.md, DEPLOY.md and docs/LIVE-ADAPTERS.md. Inspect existing services and data before installing as a regular SSH user. Run verify, team-check and examples/live_adapter_contract.py. Submit one fictional message twice and compare the case IDs. Confirm a 401 without a token and a withheld cross-project lookup. Report the commit, listener, service PID, logout persistence settings and SSH tunnel command. Keep credentials on the host and preserve existing services, accounts, network rules and documents.
 
 ## 1. Check the machine
 
@@ -22,7 +22,7 @@ A root-only console or a container without a user manager needs a regular login 
 ## 2. Install
 
 ```sh
-git clone --branch self-host-v1.3.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.3.9 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py

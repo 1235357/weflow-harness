@@ -65,6 +65,9 @@ def test_public_site_build_manifest_links_light_theme_and_sanitization(tmp_path:
     assert "<select" not in home_html
     assert 'href="team.html"' in home_html
     assert "From a team message to a " in home_html
+    assert "v3</b><span>Newest export<small>No review" in home_html
+    assert "v2</b><span>Approved<small>sample-02" in home_html
+    assert "/tree/self-host-v1.3.9" in home_html
     assert (out_dir / "team.html").is_file()
     assert 'href="reconnect.html"' in (out_dir / "team.html").read_text(encoding="utf8")
     reconnect = (out_dir / "reconnect.html").read_text(encoding="utf8")

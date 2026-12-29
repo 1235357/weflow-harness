@@ -65,3 +65,41 @@ def test_scoped_memory_consolidation_protects_human_keys_and_blocks_private_dms(
     assert res.pruned_stale_auto == 1
     assert res.deduped_auto == 1
     assert res.dropped_ineligible == 2
+
+def test_retire_only_the_named_summary_and_keep_confirmed_decisions() -> None:
+    room_a = MemoryRecord("a", "cut", "Old export.", "internal_full", "auto")
+    room_b = MemoryRecord("b", "cut", "Old export.", "internal_full", "auto")
+    confirmed = MemoryRecord("c", "cut", "Wait for review.", "tech_exchange", "owner_confirmed")
+    same_text = MemoryRecord("c", "other", "New export.", "tech_exchange", "auto")
+    clobber = MemoryRecord("c", "cut", "New export.", "tech_exchange", "auto")
+    retire = frozenset({("a", "cut"), ("c", "cut")})
+    result = consolidate_scoped_memories(
+        [room_a, room_b, confirmed, clobber, same_text], [room_a, clobber],
+        stale_auto_slots=retire,
+    )
+    assert set(result.retained) == {room_b, confirmed, same_text}
+    assert result.pruned_stale_auto == 4
+    assert consolidate_scoped_memories(result.retained, stale_auto_slots=retire).retained == result.retained
+    assert consolidate_scoped_memories([confirmed], [clobber]).retained == (confirmed,)
+
+
+def test_final_text_dedupe_forgets_a_superseded_signature() -> None:
+    old = MemoryRecord("a", "cut", "One.", "internal_full", "auto")
+    new = MemoryRecord("a", "cut", "Two.", "internal_full", "auto")
+    another = MemoryRecord("a", "extra", "one.", "internal_full", "auto")
+    twin = MemoryRecord("a", "other", "  TWO. ", "internal_full", "auto")
+    result = consolidate_scoped_memories([old, another], [new, twin])
+    assert result.retained == (new, another)
+    assert result.deduped_auto == 1
+
+
+def test_private_and_untrusted_candidates_cannot_enter_the_digest() -> None:
+    excluded = [
+        MemoryRecord("a", "hidden", "Keep out.", "internal_full", "owner_confirmed", isolated=True),
+        MemoryRecord("b", "hidden", "Keep out.", "internal_full", "human", rsi_eligible=False),
+        MemoryRecord("c", "hidden", "Keep out.", "client_scoped", "owner_confirmed"),
+    ]
+    counterfeit = MemoryRecord("a", "pinned", "Untrusted.", "internal_full", "owner_confirmed")
+    result = consolidate_scoped_memories(excluded, [counterfeit])
+    assert result.retained == ()
+    assert result.dropped_ineligible == 4

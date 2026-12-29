@@ -5,6 +5,7 @@ from html import escape
 from typing import Any
 
 from examples.receipt_replay import chat_replay
+from weflow.orchestration.team_workflow import last_verified_cut, replay
 from weflow_site.reading_guide import CHAPTER_SUMMARIES, PROJECT_NOTICE
 
 
@@ -13,6 +14,24 @@ PORTFOLIO_HOME_URL = "https://1235357.github.io/"
 CASE_STUDY_URL = "https://1235357.github.io/projects/weflow-harness.html"
 ENGINEERING_NOTES_URL = "https://1235357.github.io/agent-delivery-handbook/notes/blog-weflow-harness.html"
 UNIVERSE_URL = "https://1235357.github.io/#universe"
+
+
+def _review_strip() -> str:
+    """Render the actual offline catalog and verify the winning cut against its reply."""
+    trace = replay()
+    picked = last_verified_cut(trace["catalog"], trace["reviews"])
+    newest = max(trace["catalog"], key=lambda c: c["version"])
+    if (picked is None or newest["review"] is not None or
+            trace["internal"]["body"] != f"Demo cut v{picked['version']}. Reference: {picked['review']}."):
+        raise ValueError("Update the review comparison to match the team replay")
+    return f"""
+      <figure class="cut-comparison">
+        <figcaption>“Which cut did the team last approve?”</figcaption>
+        <div class="film-pair">
+          <div><b>v{int(newest['version'])}</b><span>Newest export<small>No review</small></span></div>
+          <div><b>v{int(picked['version'])}</b><span>Approved<small>{escape(picked['review'])}</small></span></div>
+        </div>
+      </figure>"""
 
 
 def _reply_replay() -> str:
@@ -146,13 +165,13 @@ def render_home_html(
   <main class="site-main">
     <section class="hero-card scope-intro">
       <div>
-      <p class="hero-eyebrow">self-host-v1.3.9 &middot; Engine v{version} &middot; Sample chats</p>
+      <p class="hero-eyebrow">WeFlow Harness &middot; Engine v{version} &middot; Sample chats</p>
       <h1>From a team message to a <em class="brush-accent">reviewed result<svg class="brush-underline" viewBox="0 0 290 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q131 -4 286 7 M46 16Q185 2 264 11"/></svg></em></h1>
-      <p class="hero-lead">Newest on disk is v3, yet only v2 passed review. Trace how the agent checks room permissions, reads linked articles before replying, and guards uncertain receipts.</p>
-      <p class="hero-attribution">Grass follows team conversations; Forge tracks background tasks. Replay their handoff offline on one Linux host.</p>
+      {_review_strip()}
+      <p class="hero-attribution">Grass checks who asked. Forge tracks the job. The review ID tells Grass which file to send back.</p>
       <nav class="deployment-links" aria-label="Self-hosting and deployment example">
+        <a href="team.html">Trace the job &rarr;</a>
         <a href="{escape(repo_url.rstrip('/'), quote=True)}/blob/main/DEPLOY.md">Deploy on Linux &nearr;</a>
-        <a href="team.html">Open the team console &rarr;</a>
         <a href="pickup.html">Replay a lookup &rarr;</a>
         <a href="{CASE_STUDY_URL}#deployment-replay">Grass case study &nearr;</a>
       </nav>
@@ -204,7 +223,7 @@ def render_home_html(
             </div>
             <div class="card-kicker">01 &middot; Search &amp; RBAC</div>
             <h3>Filter access before ranking</h3>
-            <p>Prevent private memos from crowding out a public notice inside a bounded keyword batch.</p>
+            <p>Forty private memos fill the search results. Where did the public notice go?</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/weflow-architecture.archify.html">Explore diagram</a>
@@ -232,10 +251,10 @@ def render_home_html(
             </div>
             <div class="card-kicker">02 &middot; Deep Reading (v1.3.9)</div>
             <h3>Read the article before replying</h3>
-            <p>Extract <code>#js_content</code>, primary reference links, and long quoted tails so replies never guess from a headline.</p>
+            <p>Follow a shared link past the headline. Check which article text and references make it into the draft.</p>
           </div>
           <div class="cta-row">
-            <a class="primary-link" href="{escape(repo_url.rstrip('/'), quote=True)}/releases">v1.3.9 Releases &nearr;</a>
+            <a class="primary-link" href="{escape(repo_url.rstrip('/'), quote=True)}/tree/self-host-v1.3.9">v1.3.9 source &nearr;</a>
             <a class="nav-link" href="reconnect.html">Reconnect replay</a>
           </div>
         </article>
@@ -259,8 +278,8 @@ def render_home_html(
               </svg>
             </div>
             <div class="card-kicker">03 &middot; Publishing &amp; Receipts</div>
-            <h3>Hold ambiguous timeouts</h3>
-            <p>Atomic daily quotas plus fail-closed manual reconciliation when a connection drops mid-send.</p>
+            <h3>A send times out</h3>
+            <p>Check the original request before spending another slot in the daily quota.</p>
           </div>
           <div class="cta-row">
             <a class="primary-link" href="figures/growth-dispatch.archify.html">Explore diagram</a>
@@ -297,7 +316,7 @@ def render_home_html(
         </div>
       </div>
       <div class="footer-meta">
-        <span>WeFlow-Harness self-host-v1.3.9 (Core v{version}) &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
+        <span>WeFlow Harness (Core v{version}) &middot; Apache-2.0 &middot; {escape(PROJECT_NOTICE)}</span>
         <span><a href="SITE-LICENSE.txt">Licenses &amp; Notices</a> &middot; <a href="guide/index.html">Local Appendices</a></span>
       </div>
     </div>

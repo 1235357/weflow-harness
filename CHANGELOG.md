@@ -1,5 +1,14 @@
 # Self-hosted releases
 
+## Main after self-host-v1.3.9
+
+- Replay a bounded keyword search and compare the two places where a room filter can run.
+- Check draft readback, worker readiness and scoped memory in a second offline demo. Retire summaries by namespace and key, preserve confirmed decisions and compare the remaining text after replacements.
+
+## self-host-v1.3.1 through self-host-v1.3.9
+
+[Compare the nine tags with v1.3.0](https://github.com/1235357/weflow-harness/compare/self-host-v1.3.0...self-host-v1.3.9). The early changes handle repeated messages, mention selection, and the end of a conversation. The later changes add history parsing, daily summaries and article extraction. The [v1.3.9 source](https://github.com/1235357/weflow-harness/tree/self-host-v1.3.9) includes primary reference links and longer quoted passages.
+
 ## self-host-v1.3.0
 
 Adds five Python 3.10+ standard-library runtime guards derived from Grass R25

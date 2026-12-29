@@ -27,8 +27,9 @@ def main() -> int:
 
     consolidation = consolidate_scoped_memories(
         existing=[
-            MemoryRecord("conv:eng", "release_rule", "Pin reviewed cut v2.", "internal_full", "human"),
-            MemoryRecord("conv:eng", "auto_old", "Stale auto note.", "internal_full", "auto"),
+            MemoryRecord("conv:eng", "release_rule", "Pin reviewed cut v2.", "internal_full", "owner_confirmed"),
+            MemoryRecord("conv:eng", "review", "Stale auto note.", "internal_full", "auto"),
+            MemoryRecord("conv:art", "review", "Palette approved.", "tech_exchange", "auto"),
             MemoryRecord("conv:eng", "dup_1", "Sync finished.", "tech_exchange", "auto"),
             MemoryRecord("conv:eng", "dup_2", "sync   finished.", "tech_exchange", "auto"),
             MemoryRecord("conv:dm", "private_note", "1-on-1 message.", "isolated_private", "auto", isolated=True),
@@ -37,7 +38,7 @@ def main() -> int:
             MemoryRecord("conv:eng", "release_rule", "Auto overwrite attempt.", "internal_full", "auto"),
             MemoryRecord("conv:client", "ticket_1", "Client room turn.", "client_scoped", "auto", rsi_eligible=False),
         ],
-        stale_auto_keys=frozenset({"auto_old"}),
+        stale_auto_slots=frozenset({("conv:eng", "review")}),
     )
 
     print(
@@ -48,6 +49,7 @@ def main() -> int:
                 "healthy_only_state": healthy_only.state,
                 "ready_idle_dispatch": ready_idle.dispatch_ready,
                 "retained_keys": [r.key for r in consolidation.retained],
+                "retained_slots": [[r.namespace, r.key, r.source] for r in consolidation.retained],
                 "pruned_stale_auto": consolidation.pruned_stale_auto,
                 "deduped_auto": consolidation.deduped_auto,
                 "dropped_ineligible": consolidation.dropped_ineligible,

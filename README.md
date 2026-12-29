@@ -4,7 +4,13 @@
 
 [简体中文](README.zh-CN.md) · [Team console](https://1235357.github.io/weflow-harness/team.html) · [Replay a restart](https://1235357.github.io/weflow-harness/reconnect.html) · [5-stage lab](https://1235357.github.io/weflow-harness/) · [Linux setup](DEPLOY.md) · [Architecture](docs/TEAM-ARCHITECTURE.md) · [Trade-offs](docs/TRADEOFFS.md) · [Source map](docs/RUNTIME-MAP.md) · [Releases](CHANGELOG.md)
 
-“Find the last cut we reviewed.” Disk already holds `v3`, yet only `v2` passed review. **Grass** tracks room permissions and links follow-up replies to the original request; **Forge** tracks approved work, attempts, and file digests. **WeFlow Harness** packages that handoff for one Linux host using synthetic identities (`0` live messaging accounts connected by default).
+“Find the last cut we reviewed.” The editor has already saved `v3`. The review still points to `v2`. **Grass** checks the room and the person asking. **Forge** tracks the approved job and the file it produced. WeFlow Harness lets you replay both sides on one host.
+
+```bash
+python3 -I -B -S examples/team_workflow.py
+```
+
+Run this from the repo with Python 3.10+. The internal room gets `Demo cut v2`. The external room gets `policy_denied`. A receipt from the wrong room leaves the case `awaiting_receipt`. All messages and accounts are fictional.
 
 [![The Linux console compares an unreviewed v3 with the last reviewed v2](docs/figures/linux-team.jpg)](https://1235357.github.io/weflow-harness/team.html)
 
@@ -25,31 +31,37 @@
 | Newer export overwrites reviewed cut | Match attempt ID, manifest, and SHA-256 bytes (`11 B` `v3` vs `11 B` `v2`) | [Delivery proof](docs/INSPECT-DELIVERY.md) · [`claim_gate.py`](weflow/egm/claim_gate.py) |
 | Uncertain send or desktop focus shift | Match outbox request ID and verify normalized composer paste readback before clicking Send | [Outbox recovery](docs/OUTBOX.md) · [`operator_guards.py`](weflow/agentops/operator_guards.py) |
 
-## Three operational guards between a healthy process and a safe send
+## What can the agent do next?
 
-A `200 OK` health check does not prove an upstream worker is ready, that the desktop input box still holds the planned reply, or that historical room summaries are safe to merge into periodic digests. Run `python -I -B -S examples/operator_guards_demo.py` to test all three guards offline:
+[Run the three checks](examples/operator_guards_demo.py) on `main` with `python3 -I -B -S examples/operator_guards_demo.py`.
 
-![Three Operational Guards Between a Healthy Process and a Safe Send](docs/figures/operator-guards.svg)
+![A changed draft blocks Send, a healthy process still needs a readiness signal, and only eligible room notes enter the digest.](docs/figures/operator-guards.svg)
 
-*Editable diagram: [`docs/figures/operator-guards.drawio`](docs/figures/operator-guards.drawio) · Module: [`weflow/agentops/operator_guards.py`](weflow/agentops/operator_guards.py).*
+The editor has started typing. A worker answers a health check. Two rooms both have a note named `review`. Each decision needs a different piece of evidence.
 
-- **Pre-send paste readback (`verify_paste_readback`):** Normalizes CRLF/trailing spaces and halts before clicking Send (`paste_readback_mismatch_preserved_for_inspection`) if focus changed or an unsent human draft occupies the input box.
-- **Positive-evidence readiness (`evaluate_positive_readiness`):** Requires explicit `ready=True` and `busy=False` within freshness bounds; `{status: "healthy"}` alone stays `unverified`, separate from `probe_unreachable`.
-- **Prune-before-merge memory hygiene (`consolidate_scoped_memories`):** Prunes and deduplicates stale auto-summaries first, never overwrites human-curated keys, and drops `isolated_private` / `client_scoped` turns (`0` DM leaks).
+| Before the agent… | What the example checks |
+| --- | --- |
+| Clicks Send | Read the draft back. If it changed or cannot be read, leave it in place. |
+| Assigns work | Look for a fresh readiness signal. A process that only says `healthy` stays `unverified`. |
+| Updates the digest | Retire `(conv:eng, review)`. Keep `(conv:art, review)` and the owner's confirmed rule. |
 
-## Reconnect batch & keyword cutoff counterexamples
+[Edit the diagram](docs/figures/operator-guards.drawio) · [Read the checks](weflow/agentops/operator_guards.py) · [Try the counterexamples](tests/test_operator_guards.py)
+
+Use `stale_auto_slots` to retire a note in one room. The older `stale_auto_keys` option applies to every room.
+
+## Six messages arrive while the agent is offline
 
 [![The Linux desk keeps the quoted follow-up and the date question in one pending case. Reopening the database returns the same ID.](docs/figures/linux-reconnect.jpg)](https://1235357.github.io/weflow-harness/reconnect.html)
 
 - **Six messages during a disconnect:** [Toggle which reply arrived](https://1235357.github.io/weflow-harness/reconnect.html) (`docs/RECONNECT.md`) to see why a self-echo and a quoted follow-up with identical trailing text take opposite paths (`docs/ECHO.md`).
-- **Role-filtered search cutoff:** Run `python -I -B -S examples/notice_cutoff.py` (`weflow/rag/rbac_hybrid_rag.py`) to see how ranking `40` internal memos before applying role filters hides a public notice that SQL pre-filtering preserves (while closing SQLite handles cleanly after each transaction).
+- **Search on `main`.** Run `python3 -I -B -S examples/notice_cutoff.py`. Forty internal memos fill a keyword search. [Filter by room first](weflow/rag/rbac_hybrid_rag.py) and the public notice appears.
 
-## Run it
+## Install the pinned Linux version
 
-On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5 and a systemd user session (no GPU or API key required):
+The tag below pins the installer and team replay. Use `main` for the two newer Python examples above. On Ubuntu 22.04 or 24.04, use a regular SSH login, Python 3.10+ with SQLite FTS5 and a systemd user session (no GPU or API key required):
 
 ```sh
-git clone --branch self-host-v1.3.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.3.9 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py
@@ -60,7 +72,7 @@ python3 -I deploy/host.py verify
 python3 -I deploy/host.py team-check
 ```
 
-`verify` reports the Python library version, `6.3.0` (pinned above to [`self-host-v1.3.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.3.0)). Forward loopback via `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`, open `http://127.0.0.1:18790/team` or `/reconnect`, and [submit one message twice](DEPLOY.md#first-case) to test idempotency.
+[`self-host-v1.3.9`](https://github.com/1235357/weflow-harness/tree/self-host-v1.3.9) checks out `12aac02`. The `6.3.0` in `verify` identifies the Python library. Forward loopback via `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`, open `http://127.0.0.1:18790/team` or `/reconnect`, and [submit one message twice](DEPLOY.md#first-case) to test idempotency.
 
 ![An isolated rendering of the Grass management cards. Health is green while the queue contains failed jobs.](docs/figures/grass-health.jpg)
 

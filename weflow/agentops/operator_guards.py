@@ -146,7 +146,7 @@ class MemoryRecord:
     key: str
     text: str
     scope: str
-    source: str  # "human" | "auto"
+    source: str  # Only "auto" can be overwritten or retired by this pass.
     rsi_eligible: bool = True
     isolated: bool = False
 
@@ -164,62 +164,49 @@ def consolidate_scoped_memories(
     fresh_candidates: Iterable[MemoryRecord] = (),
     *,
     stale_auto_keys: frozenset[str] = frozenset(),
+    stale_auto_slots: frozenset[tuple[str, str]] = frozenset(),
 ) -> MemoryConsolidationResult:
-    """Prune and dedupe stale auto summaries first, protect human entries, and drop isolated rooms."""
-    human_by_slot: dict[tuple[str, str], MemoryRecord] = {}
-    auto_by_slot: dict[tuple[str, str], MemoryRecord] = {}
-    seen_auto_text: set[tuple[str, str]] = set()
-    pruned_stale = 0
-    deduped = 0
-    dropped_ineligible = 0
+    """Build an eligible digest without mutating the input records.
 
-    def _eligible(rec: MemoryRecord) -> bool:
-        return (
-            not rec.isolated
-            and rec.rsi_eligible
-            and rec.scope in ELIGIBLE_RSI_SCOPES
-            and bool(rec.text.strip())
-        )
+    Retire (namespace, key) pairs. The legacy stale_auto_keys option applies to
+    every namespace. Only the existing store can supply curated decisions.
+    """
+    curated: dict[tuple[str, str], MemoryRecord] = {}
+    automatic: dict[tuple[str, str], MemoryRecord] = {}
+    pruned_stale = deduped = dropped_ineligible = 0
 
-    for rec in existing:
-        slot = (rec.namespace, rec.key)
-        if rec.source == "human":
-            if not rec.isolated and rec.scope in ELIGIBLE_RSI_SCOPES:
-                human_by_slot[slot] = rec
-            else:
+    for records, fresh in ((existing, False), (fresh_candidates, True)):
+        for rec in records:
+            if (
+                rec.isolated or not rec.rsi_eligible or rec.scope not in ELIGIBLE_RSI_SCOPES
+                or not rec.text.strip() or (fresh and rec.source != "auto")
+            ):
                 dropped_ineligible += 1
+                continue
+            slot = (rec.namespace, rec.key)
+            if rec.source != "auto":
+                curated[slot] = rec
+            elif slot in stale_auto_slots or rec.key in stale_auto_keys:
+                pruned_stale += 1
+            elif not fresh and slot in automatic:
+                deduped += 1
+            else:
+                automatic[slot] = rec
+
+    # Compare the final values only. A replaced or shadowed entry must not
+    # suppress the same text at another key.
+    merged = list(curated.values())
+    seen: set[tuple[str, str]] = set()
+    for slot, rec in automatic.items():
+        if slot in curated:
             continue
-        if not _eligible(rec):
-            dropped_ineligible += 1
-            continue
-        if rec.key in stale_auto_keys:
-            pruned_stale += 1
-            continue
-        sig = (rec.namespace, " ".join(rec.text.split()).lower())
-        if sig in seen_auto_text or slot in auto_by_slot:
+        signature = (rec.namespace, " ".join(rec.text.split()).casefold())
+        if signature in seen:
             deduped += 1
             continue
-        seen_auto_text.add(sig)
-        auto_by_slot[slot] = rec
+        seen.add(signature)
+        merged.append(rec)
 
-    for cand in fresh_candidates:
-        if not _eligible(cand):
-            dropped_ineligible += 1
-            continue
-        slot = (cand.namespace, cand.key)
-        if slot in human_by_slot:
-            # Never overwrite a human-curated memory key with an automated summary
-            continue
-        sig = (cand.namespace, " ".join(cand.text.split()).lower())
-        if sig in seen_auto_text and slot not in auto_by_slot:
-            deduped += 1
-            continue
-        seen_auto_text.add(sig)
-        auto_by_slot[slot] = cand
-
-    merged = list(human_by_slot.values()) + [
-        rec for slot, rec in auto_by_slot.items() if slot not in human_by_slot
-    ]
     return MemoryConsolidationResult(
         retained=tuple(merged),
         pruned_stale_auto=pruned_stale,

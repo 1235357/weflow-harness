@@ -4,11 +4,15 @@
 
 [English](README.md) · [六步控制台](https://1235357.github.io/weflow-harness/team.html) · [重连回放](https://1235357.github.io/weflow-harness/reconnect.html) · [中文部署](docs/SELF-HOST.zh-CN.md) · [技术走读](docs/GRASS-FORGE.zh-CN.md) · [工程权衡](docs/TRADEOFFS.md) · [接入适配器](docs/LIVE-ADAPTERS.md) · [源码对应表](docs/RUNTIME-MAP.md) · [版本记录](CHANGELOG.md)
 
-“把上次大家审过的片子找出来。”剪辑师昨天已经导出了第三版，大家上次看过的却是第二版。如果助手按文件时间排序，几秒钟就能找出一个能打开、但拿错了的文件。再有人补一句“把审片日期也带上”，它还得知道大家说的是哪一版。
+“把上次大家审过的片子找出来。”剪辑师刚导出第三版，上次审过的却是第二版。**Grass** 确认谁在哪个群提了要求，**Forge** 跟踪获准的任务和导出的文件。要把片子交回原群，助手还得对上审片记录。
 
-这正是 **Grass 和 Forge** 要一起解决的问题。Grass 在微信群里听懂这句话说给谁、来自哪个项目、自己的权限到哪里。需要团队动手时，Forge 跟踪获准的工作、每次执行和产物。等到结果回来，Grass 才能沿原来的对话，把对应版本交还给提问的人。
+在仓库根目录用 Python 3.10 或更高版本跑一次，消息和账号都是虚构的。
 
-**WeFlow Harness 是这套协作流程的单机开源实现。** 你可以用一台 Linux 主机接入结构化消息，保存工单，模拟派单中断，核对本地文件和发送回执。默认安装使用样例身份和本地执行记录。接入真实微信、远程 Forge 和制作系统还需要自己的适配器与授权。
+```bash
+python3 -I -B -S examples/team_workflow.py
+```
+
+看输出里的三个地方。内部群拿到 `Demo cut v2`，外部群得到 `policy_denied`。如果回执来自另一个群，原工单仍在等确认（`awaiting_receipt`）。连接真实微信和远程 Forge 需要[另接适配器并取得授权](docs/LIVE-ADAPTERS.md)。
 
 [![Linux 运行截图。第三版更新，第二版有对应的审核记录。](docs/figures/linux-team.jpg)](https://1235357.github.io/weflow-harness/team.html)
 
@@ -35,7 +39,16 @@
 | 收到的文件大小没变 | 把执行次数、产物清单和实际文件逐一对上。两个文件同为 11 字节也能是不同版本。 | [同长度替换实验](docs/INSPECT-DELIVERY.md) |
 | 发送队列显示成功 | 按**发送请求编号**核对目标群和正文。错群回执不结案。 | [发件箱与草稿保护](docs/OUTBOX.md) |
 
-群里刚发过的答复又出现了一遍、重启补读撞上日报、或草稿把未上线能力写成已上线时怎么办？[看回声判别图](docs/GRASS-FORGE.zh-CN.md#为什么助手会回复自己) · [引用解析与 Escape 防护](weflow/wechat/quote_context.py) · [重启补读合批](weflow/wechat/catchup.py) · [诚实宣称闸门](weflow/egm/claim_gate.py) · [双层真值台账](weflow/agentops/dual_ledger.py) · [工程权衡复盘](docs/TRADEOFFS.md) · [适配器契约](docs/LIVE-ADAPTERS.md)
+[重启补读](weflow/wechat/catchup.py) · [引用与回声](docs/GRASS-FORGE.zh-CN.md#为什么助手会回复自己) · [如何判断能否宣布完成](weflow/egm/claim_gate.py) · [两份记录怎么对](weflow/agentops/dual_ledger.py)
+
+<details>
+<summary>两个群都有一条名为 review 的摘要，只删哪一条？</summary>
+
+剪辑组换了片子，设计组的配色意见仍然有效。只按 `review` 清理，两个群都会丢记录。在 `main` 上运行 `python3 -I -B -S examples/operator_guards_demo.py`，把群和记录名一起交给 `stale_auto_slots`。输出里 `conv:eng` 的旧摘要消失，`conv:art` 的同名记录还在，负责人确认过的发布规则也还在。旧参数 `stale_auto_keys` 会作用于所有群。
+
+[机制图](docs/figures/operator-guards.svg) · [读实现](weflow/agentops/operator_guards.py) · [看反例](tests/test_operator_guards.py)
+
+</details>
 
 ## 离线时来了六条消息，回来要处理哪几条？
 
@@ -47,10 +60,12 @@
 
 ## 在一台 Linux 上复现
 
+下面固定到 `12aac02`。上面的摘要清理实验和 `examples/notice_cutoff.py` 在后续的 `main` 上，单机版标签里还没有。
+
 使用 Ubuntu 22.04 或 24.04 的普通 SSH 账号，准备 Git、带 SQLite FTS5 的 Python 3.10 以上版本和用户级 systemd。内置样例无需显卡或模型密钥。
 
 ```sh
-git clone --branch self-host-v1.3.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.3.9 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py
@@ -61,14 +76,14 @@ python3 -I deploy/host.py verify
 python3 -I deploy/host.py team-check
 ```
 
-`verify` 显示的 `6.3.0` 是 Python 库版本。上面固定的是[单机预发布版 `self-host-v1.3.0`](https://github.com/1235357/weflow-harness/releases/tag/self-host-v1.3.0)。
+`verify` 显示的 `6.3.0` 是 Python 库版本。上面固定的是[单机版标签 `self-host-v1.3.9`](https://github.com/1235357/weflow-harness/tree/self-host-v1.3.9)。
 
 只想看流程，运行完三个 Python 示例就可以停下。它们使用临时目录，无需联网。继续安装后，从自己的电脑运行 `ssh -N -L 127.0.0.1:18790:127.0.0.1:8790 user@your-server`，打开 **http://127.0.0.1:18790/team** 追踪一张工单，或打开 **http://127.0.0.1:18790/reconnect** 对照四种重连结果。页面只展示样例。要在自己的数据库里创建、追查工单，请看[把同一条消息交两次](docs/SELF-HOST.zh-CN.md#first-case)。
 
 <details>
 <summary>把安装交给编程 Agent 时，复制这段话</summary>
 
-> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.3.0 版。先读 AGENTS.md、DEPLOY.md 与 docs/LIVE-ADAPTERS.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限、team-check 与 examples/live_adapter_contract.py。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
+> 请在我的 Linux 云主机上安装 https://github.com/1235357/weflow-harness 的 self-host-v1.3.9 版。先读 AGENTS.md、DEPLOY.md 与 docs/LIVE-ADAPTERS.md，检查已有服务和数据，用普通 SSH 账号部署。核对进程、监听地址、无凭据返回 401、文档权限、team-check 与 examples/live_adapter_contract.py。用样例新建一条工单，再提交一次相同编号，报告工单号、提交版本、退出登录后能否常驻和本机隧道命令。令牌留在主机上，保留原服务及网络设置，不连接真实账号。
 
 </details>
 

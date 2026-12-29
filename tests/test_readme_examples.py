@@ -14,6 +14,8 @@ def test_both_readmes_open_the_same_release_and_local_files():
     commands = []
     for name in ("README.md", "README.zh-CN.md"):
         page = (ROOT / name).read_text(encoding="utf-8")
+        assert "```bash\npython3 -I -B -S examples/team_workflow.py\n```" in page
+        assert "Demo cut v2" in page and "awaiting_receipt" in page and "policy_denied" in page
         commands.append(re.search(r"```sh\n(.*?)\n```", page, re.S)[1])
         links = re.findall(r'\]\(([^)]+)\)|(?:src|srcset)="([^"]+)"', page)
         for href, src in links:

@@ -6,14 +6,14 @@
 
 ## 把这段话交给能登录服务器的编程 Agent
 
-> 请在我的 Linux 主机上部署 https://github.com/1235357/weflow-harness 的 self-host-v1.3.0 版。先读 AGENTS.md、DEPLOY.md 和 docs/LIVE-ADAPTERS.md，检查端口、已有服务和数据。用普通 SSH 用户安装，运行 verify、team-check 和 examples/live_adapter_contract.py。用同一条虚构消息提交两次，核对工单号。确认无令牌时返回 401、跨项目检索被拒，报告提交号、监听地址、进程号、退出 SSH 后的常驻条件和隧道命令。保留现有配置，令牌留在主机上。不要开放公网端口或连接真实账号。
+> 请在我的 Linux 主机上部署 https://github.com/1235357/weflow-harness 的 self-host-v1.3.9 版。先读 AGENTS.md、DEPLOY.md 和 docs/LIVE-ADAPTERS.md，检查端口、已有服务和数据。用普通 SSH 用户安装，运行 verify、team-check 和 examples/live_adapter_contract.py。用同一条虚构消息提交两次，核对工单号。确认无令牌时返回 401、跨项目检索被拒，报告提交号、监听地址、进程号、退出 SSH 后的常驻条件和隧道命令。保留现有配置，令牌留在主机上。不要开放公网端口或连接真实账号。
 
 ## 自己安装
 
 推荐 Ubuntu 22.04 或 24.04，普通用户通过 SSH 直接登录。系统需要 Git、Bash、tar、flock、timeout、带 FTS5 的 SQLite、Python 3.10 以上及 systemd 用户会话。镜像只有 root 时先由管理员准备普通账号。默认模式无需 GPU 和模型密钥。
 
 ```sh
-git clone --branch self-host-v1.3.0 --depth 1 https://github.com/1235357/weflow-harness.git
+git clone --branch self-host-v1.3.9 --depth 1 https://github.com/1235357/weflow-harness.git
 cd weflow-harness
 git rev-parse HEAD
 python3 -I -B -S examples/team_workflow.py

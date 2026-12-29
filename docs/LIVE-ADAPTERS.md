@@ -75,13 +75,13 @@ Inspect [examples/live_adapter_contract.py](../examples/live_adapter_contract.py
 
 Copy this prompt to a coding agent operating on a fresh Ubuntu 22.04/24.04 cloud VM (clean ECS) over SSH:
 
-> Install https://github.com/1235357/weflow-harness at tag `self-host-v1.3.0` on this Ubuntu VM using the existing non-root SSH user. Read `AGENTS.md`, `DEPLOY.md`, and `docs/LIVE-ADAPTERS.md` first. Inspect running services and open ports before changing anything, and leave existing services, firewall rules, and private accounts untouched. Deploy the loopback user service on `127.0.0.1:8790` via `bash deploy/linux.sh`, then run the one-command verification suite below. Confirm `unauthenticated: 401`, document scope isolation (`pickup: Thursday`, `wholesale: withheld`, `other_project: withheld`), `team-check`, and `examples/live_adapter_contract.py` (`all_checks_passed: true`). Keep the generated token strictly on the host (never paste it into chat), leave live chat accounts disconnected, and report the installed commit SHA, service PID, linger status, and local SSH tunnel command.
+> Install https://github.com/1235357/weflow-harness at tag `self-host-v1.3.9` on this Ubuntu VM using the existing non-root SSH user. Read `AGENTS.md`, `DEPLOY.md`, and `docs/LIVE-ADAPTERS.md` first. Inspect running services and open ports before changing anything, and leave existing services, firewall rules, and private accounts untouched. Deploy the loopback user service on `127.0.0.1:8790` via `bash deploy/linux.sh`, then run the one-command verification suite below. Confirm `unauthenticated: 401`, document scope isolation (`pickup: Thursday`, `wholesale: withheld`, `other_project: withheld`), `team-check`, and `examples/live_adapter_contract.py` (`all_checks_passed: true`). Keep the generated token strictly on the host (never paste it into chat), leave live chat accounts disconnected, and report the installed commit SHA, service PID, linger status, and local SSH tunnel command.
 
 ---
 
 ## 4. One-Command Verification
 
-From the checked-out `self-host-v1.3.0` directory on Linux (after running `bash deploy/linux.sh`):
+From the checked-out `self-host-v1.3.9` directory on Linux (after running `bash deploy/linux.sh`):
 
 ```sh
 python3 -I -B -S examples/live_adapter_contract.py && python3 -I -B -S examples/team_workflow.py && python3 -I -B -S examples/reconnect.py && python3 -I deploy/host.py verify && python3 -I deploy/host.py team-check
