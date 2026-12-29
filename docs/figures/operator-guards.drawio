@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="operator-guards" name="Operator Guards">
+    <mxGraphModel dx="1160" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="640" background="#F7F5F0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_title" value="&lt;b&gt;Three Operational Guards Between a Healthy Process and a Safe Send&lt;/b&gt;" style="role=header;fillColor=none;strokeColor=none;fontSize=21;fontColor=#1B1E23;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="16" width="1100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="Check composer readback before clicking Send, require positive readiness fields, and prune stale memory before RSI merge." style="role=header;fillColor=none;strokeColor=none;fontSize=13;fontColor=#525B6B;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="48" width="1100" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone_in" value="&lt;b&gt;1 · Live Runtime Signal&lt;/b&gt;" style="container=1;rounded=1;fillColor=#EEF4FF;strokeColor=#93C5FD;strokeWidth=1.5;fontSize=15;fontColor=#1E3A8A;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="84" width="346" height="492" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_check" value="&lt;b&gt;2 · Deterministic Contract&lt;/b&gt;" style="container=1;rounded=1;fillColor=#FEF9E7;strokeColor=#FDE047;strokeWidth=1.5;fontSize=15;fontColor=#854D0E;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="407" y="84" width="346" height="492" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_out" value="&lt;b&gt;3 · Pass vs. Fail-Closed Halt&lt;/b&gt;" style="container=1;rounded=1;fillColor=#ECFDF3;strokeColor=#86EFAC;strokeWidth=1.5;fontSize=15;fontColor=#166534;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="784" y="84" width="346" height="492" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w1" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Desktop Input Readback&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Planned reply vs composer text&lt;br&gt;Focus shift or existing draft&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#1D4ED8;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_in">
+          <mxGeometry x="16" y="50" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="b01" value="01" style="ellipse=1;aspect=fixed;stepBadge=1;fillColor=#1D4ED8;strokeColor=#FFFDF9;strokeWidth=2;fontSize=12;fontColor=#FFFDF9;fontStyle=1;" vertex="1" parent="zone_in">
+          <mxGeometry x="298" y="38" width="26" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w2" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Worker Health Probe&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;HTTP 200 status=healthy or HTML&lt;br&gt;Loopback vs remote ECONNREFUSED&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#1D4ED8;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_in">
+          <mxGeometry x="16" y="198" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="b02" value="02" style="ellipse=1;aspect=fixed;stepBadge=1;fillColor=#1D4ED8;strokeColor=#FFFDF9;strokeWidth=2;fontSize=12;fontColor=#FFFDF9;fontStyle=1;" vertex="1" parent="zone_in">
+          <mxGeometry x="298" y="186" width="26" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w3" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Multi-Room Memory Ledger&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;1,099 historical summary rows&lt;br&gt;4 ACL scopes + private DMs&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#1D4ED8;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_in">
+          <mxGeometry x="16" y="346" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="b03" value="03" style="ellipse=1;aspect=fixed;stepBadge=1;fillColor=#1D4ED8;strokeColor=#FFFDF9;strokeWidth=2;fontSize=12;fontColor=#FFFDF9;fontStyle=1;" vertex="1" parent="zone_in">
+          <mxGeometry x="298" y="334" width="26" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g1" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Paste Readback Gate&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Normalize CRLF &amp; trailing space&lt;br&gt;Require exact match before click&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#CA8A04;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_check">
+          <mxGeometry x="16" y="50" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Positive Readiness Gate&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Require ready=true &amp; busy=false&lt;br&gt;healthy alone stays unverified&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#CA8A04;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_check">
+          <mxGeometry x="16" y="198" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Scoped Memory Prune&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Prune &amp; dedupe stale auto rows&lt;br&gt;Keep human keys; drop DMs&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#CA8A04;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_check">
+          <mxGeometry x="16" y="346" width="314" height="126" as="geometry" />
+        </mxCell>
+
+        <mxCell id="o1" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Preserve Draft on Mismatch&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Halt click; keep box untouched&lt;br&gt;Code: paste_readback_mismatch&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#FCA5A5;strokeWidth=1.4;dashed=1;accentColor=#B91C1C;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_out">
+          <mxGeometry x="16" y="50" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Honest Service Matrix&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Separates unreachable vs idle&lt;br&gt;Dispatches only on ready=true&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#15803D;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_out">
+          <mxGeometry x="16" y="198" width="314" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="&lt;b&gt;&lt;font color='#1B1E23' style='font-size:15px'&gt;Scoped Digest (0 DM Leaks)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color='#2E3440' style='font-size:13px'&gt;Retains human + eligible rooms&lt;br&gt;0 isolated_private rows in RSI&lt;/font&gt;" style="rounded=1;fillColor=#FFFDF9;strokeColor=#D6D1C4;strokeWidth=1.4;accentColor=#15803D;fontSize=13;fontColor=#2E3440;align=left;verticalAlign=top;spacingTop=11;spacingLeft=16;" vertex="1" parent="zone_out">
+          <mxGeometry x="16" y="346" width="314" height="126" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ew1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="w1" target="g1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ew2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="w2" target="g2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ew3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="w3" target="g3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eo1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#B91C1C;strokeWidth=2;dashed=1;dashPattern=6 4;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="g1" target="o1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eo2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#15803D;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="g2" target="o2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eo3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#15803D;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="g3" target="o3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="ftr_legend" value="Run offline via python -I -B -S examples/operator_guards_demo.py (zero network calls, stdlib only)." style="role=footer;rounded=1;fillColor=#EFECE4;strokeColor=#D6D1C4;fontSize=13;fontColor=#525B6B;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="592" width="1100" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

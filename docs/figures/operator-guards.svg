@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640" role="img">
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b1e23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-15803d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/></marker>
+    <marker id="arrow-1d4ed8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D4ED8"/></marker>
+    <marker id="arrow-b91c1c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect data-role="canvas-bg" x="0" y="0" width="1160" height="640" rx="12" fill="#F7F5F0" stroke="#d6d1c4" stroke-width="1"/>
+  <g data-role="zone" data-vertex="zone_in" data-bbox="30,84,346,492">
+    <rect x="30" y="84" width="346" height="492" rx="12" fill="#EEF4FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="44.0" y="107.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1E3A8A"><tspan xml:space="preserve" font-weight="700">1 · Live Runtime Signal</tspan></text>
+  </g>
+  <g data-role="zone" data-vertex="zone_check" data-bbox="407,84,346,492">
+    <rect x="407" y="84" width="346" height="492" rx="12" fill="#FEF9E7" stroke="#FDE047" stroke-width="1.5"/>
+    <text x="421.0" y="107.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#854D0E"><tspan xml:space="preserve" font-weight="700">2 · Deterministic Contract</tspan></text>
+  </g>
+  <g data-role="zone" data-vertex="zone_out" data-bbox="784,84,346,492">
+    <rect x="784" y="84" width="346" height="492" rx="12" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.5"/>
+    <text x="798.0" y="107.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#166534"><tspan xml:space="preserve" font-weight="700">3 · Pass vs. Fail-Closed Halt</tspan></text>
+  </g>
+  <g data-role="header" data-vertex="hdr_title" data-bbox="30,16,1100,30">
+    <text x="32.0" y="37.3" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="21" font-weight="400" fill="#1B1E23"><tspan xml:space="preserve" font-weight="700">Three Operational Guards Between a Healthy Process and a Safe Send</tspan></text>
+  </g>
+  <g data-role="header" data-vertex="hdr_sub" data-bbox="30,48,1100,22">
+    <text x="32.0" y="62.0" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#525B6B"><tspan xml:space="preserve">Check composer readback before clicking Send, require positive readiness fields, and prune stale memory before RSI merge.</tspan></text>
+  </g>
+  <g data-role="footer" data-vertex="ftr_legend" data-bbox="30,592,1100,30">
+    <rect x="30" y="592" width="1100" height="30" rx="8" fill="#EFECE4" stroke="#D6D1C4" stroke-width="1"/>
+    <text x="44.0" y="610.0" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#525B6B"><tspan xml:space="preserve">Run offline via python -I -B -S examples/operator_guards_demo.py (zero network calls, stdlib only).</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="w1" data-bbox="46,134,314,126">
+    <rect x="46" y="134" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="47" y="142" width="4" height="110" rx="2" fill="#1D4ED8"/>
+    <text x="62.0" y="158.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Desktop Input Readback</tspan></text>
+    <text x="62.0" y="177.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Planned reply vs composer text</tspan></text>
+    <text x="62.0" y="195.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Focus shift or existing draft</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="w2" data-bbox="46,282,314,126">
+    <rect x="46" y="282" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="47" y="290" width="4" height="110" rx="2" fill="#1D4ED8"/>
+    <text x="62.0" y="306.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Worker Health Probe</tspan></text>
+    <text x="62.0" y="325.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">HTTP 200 status=healthy or HTML</tspan></text>
+    <text x="62.0" y="343.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Loopback vs remote ECONNREFUSED</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="w3" data-bbox="46,430,314,126">
+    <rect x="46" y="430" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="47" y="438" width="4" height="110" rx="2" fill="#1D4ED8"/>
+    <text x="62.0" y="454.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Multi-Room Memory Ledger</tspan></text>
+    <text x="62.0" y="473.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">1,099 historical summary rows</tspan></text>
+    <text x="62.0" y="491.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">4 ACL scopes + private DMs</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="g1" data-bbox="423,134,314,126">
+    <rect x="423" y="134" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="424" y="142" width="4" height="110" rx="2" fill="#CA8A04"/>
+    <text x="439.0" y="158.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Paste Readback Gate</tspan></text>
+    <text x="439.0" y="177.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Normalize CRLF &amp; trailing space</tspan></text>
+    <text x="439.0" y="195.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Require exact match before click</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="g2" data-bbox="423,282,314,126">
+    <rect x="423" y="282" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="424" y="290" width="4" height="110" rx="2" fill="#CA8A04"/>
+    <text x="439.0" y="306.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Positive Readiness Gate</tspan></text>
+    <text x="439.0" y="325.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Require ready=true &amp; busy=false</tspan></text>
+    <text x="439.0" y="343.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">healthy alone stays unverified</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="g3" data-bbox="423,430,314,126">
+    <rect x="423" y="430" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="424" y="438" width="4" height="110" rx="2" fill="#CA8A04"/>
+    <text x="439.0" y="454.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Scoped Memory Prune</tspan></text>
+    <text x="439.0" y="473.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Prune &amp; dedupe stale auto rows</tspan></text>
+    <text x="439.0" y="491.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Keep human keys; drop DMs</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="o1" data-bbox="800,134,314,126">
+    <rect x="800" y="134" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#FCA5A5" stroke-width="1.4" stroke-dasharray="5 3" filter="url(#card-shadow)"/>
+    <rect x="801" y="142" width="4" height="110" rx="2" fill="#B91C1C"/>
+    <text x="816.0" y="158.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Preserve Draft on Mismatch</tspan></text>
+    <text x="816.0" y="177.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Halt click; keep box untouched</tspan></text>
+    <text x="816.0" y="195.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Code: paste_readback_mismatch</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="o2" data-bbox="800,282,314,126">
+    <rect x="800" y="282" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="801" y="290" width="4" height="110" rx="2" fill="#15803D"/>
+    <text x="816.0" y="306.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Honest Service Matrix</tspan></text>
+    <text x="816.0" y="325.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Separates unreachable vs idle</tspan></text>
+    <text x="816.0" y="343.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Dispatches only on ready=true</tspan></text>
+  </g>
+  <g data-role="card" data-vertex="o3" data-bbox="800,430,314,126">
+    <rect x="800" y="430" width="314" height="126" rx="10" fill="#FFFDF9" stroke="#D6D1C4" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="801" y="438" width="4" height="110" rx="2" fill="#15803D"/>
+    <text x="816.0" y="454.8" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-weight="700" fill="#1B1E23" font-size="15">Scoped Digest (0 DM Leaks)</tspan></text>
+    <text x="816.0" y="473.7" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">Retains human + eligible rooms</tspan></text>
+    <text x="816.0" y="491.6" text-anchor="start" font-family="'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#2E3440"><tspan xml:space="preserve" font-size="13">0 isolated_private rows in RSI</tspan></text>
+  </g>
+  <g data-role="edge" data-edge="ew1">
+    <path d="M 360.0 197.0 L 423.0 197.0" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1d4ed8)"/>
+  </g>
+  <g data-role="edge" data-edge="ew2">
+    <path d="M 360.0 345.0 L 423.0 345.0" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1d4ed8)"/>
+  </g>
+  <g data-role="edge" data-edge="ew3">
+    <path d="M 360.0 493.0 L 423.0 493.0" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1d4ed8)"/>
+  </g>
+  <g data-role="edge" data-edge="eo1">
+    <path d="M 737.0 197.0 L 800.0 197.0" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-b91c1c)"/>
+  </g>
+  <g data-role="edge" data-edge="eo2">
+    <path d="M 737.0 345.0 L 800.0 345.0" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-15803d)"/>
+  </g>
+  <g data-role="edge" data-edge="eo3">
+    <path d="M 737.0 493.0 L 800.0 493.0" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-15803d)"/>
+  </g>
+  <g data-role="step-badge" data-vertex="b01" data-bbox="328,122,26,26">
+    <circle cx="341.0" cy="135.0" r="13.0" fill="#1D4ED8" stroke="#FFFDF9" stroke-width="2"/>
+    <text x="341.0" y="139.3" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFDF9"><tspan xml:space="preserve">01</tspan></text>
+  </g>
+  <g data-role="step-badge" data-vertex="b02" data-bbox="328,270,26,26">
+    <circle cx="341.0" cy="283.0" r="13.0" fill="#1D4ED8" stroke="#FFFDF9" stroke-width="2"/>
+    <text x="341.0" y="287.3" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFDF9"><tspan xml:space="preserve">02</tspan></text>
+  </g>
+  <g data-role="step-badge" data-vertex="b03" data-bbox="328,418,26,26">
+    <circle cx="341.0" cy="431.0" r="13.0" fill="#1D4ED8" stroke="#FFFDF9" stroke-width="2"/>
+    <text x="341.0" y="435.3" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFDF9"><tspan xml:space="preserve">03</tspan></text>
+  </g>
+</svg>
