@@ -507,7 +507,12 @@ def test_poller_exponential_backoff_short_circuit_jitter_and_instant_reset() -> 
 
 
 def test_asset_router_cb_module_passes_tier_b_sanitization() -> None:
-    src_path = Path(__file__).resolve().parents[1] / "weflow" / "agentops" / "asset_router_cb.py"
-    raw = src_path.read_text(encoding="utf-8")
-    assert scan_tier_b(raw, label="asset_router_cb.py", forbid_cjk_home=True) == []
-    assert "MERSCO" not in raw and "美思格" not in raw
+    repo_root = Path(__file__).resolve().parents[1]
+    for rel in (
+        "weflow/agentops/asset_router_cb.py",
+        "examples/asset_router_cb_demo.py",
+        "tests/test_asset_router_cb.py",
+    ):
+        raw = (repo_root / rel).read_text(encoding="utf-8")
+        assert scan_tier_b(raw, label=rel, forbid_cjk_home=True) == []
+        assert raw.isascii(), f"Expected pure ASCII in sanitized public file {rel}"
