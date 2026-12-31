@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio_helper.py" modified="2026-12-31T00:00:00.000Z" version="24.0.0" type="device">
+  <diagram id="asset-router-circuit-breaker" name="Asset Router, Vision Circuit Breaker, MCP 404 Retry, and Poller Backoff">
+    <mxGraphModel dx="980" dy="384" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="384" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Unified project asset router, local vision circuit breaker, MCP 404 retry, and poller backoff" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#000000;fontStyle=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="940" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel_router" value="(a) Unified project asset router" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#f4f5f7;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="48" width="268" height="292" as="geometry"/>
+        </mxCell>
+        <mxCell id="scope_check" value="Fail-closed scope gate&#xa;enterprise=1, isolated=0, allowlist" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dc8969;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_router">
+          <mxGeometry x="16" y="40" width="236" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="atomic_copy" value="0600 atomic byte-copy&#xa;Zero symlinks + SHA-256 dedup" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1b76d2;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_router">
+          <mxGeometry x="16" y="136" width="236" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="meta_guard" value="Redacted .meta.json sidecar&#xa;Stickers: intent only, no archive" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_router">
+          <mxGeometry x="16" y="226" width="236" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_scope_copy" value="verified" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="panel_router" source="scope_check" target="atomic_copy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_copy_meta" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="panel_router" source="atomic_copy" target="meta_guard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel_cb" value="(b) Local vision circuit breaker" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#eef2f7;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="328" y="48" width="324" height="292" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_closed" value="Closed&#xa;35s timeout" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_cb">
+          <mxGeometry x="16" y="40" width="110" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_open" value="Open (300s)&#xa;0 calls sent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dc8969;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_cb">
+          <mxGeometry x="198" y="40" width="110" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_ok" value="Caption JSON&#xa;visual_intent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1b76d2;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_cb">
+          <mxGeometry x="16" y="138" width="110" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_half" value="Half-open&#xa;1 probe only" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#483e8c;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_cb">
+          <mxGeometry x="198" y="138" width="110" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_rule" value="Half-open failure re-opens for 300s" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_cb">
+          <mxGeometry x="16" y="226" width="292" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cb_trip" value="2 fails" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="panel_cb" source="cb_closed" target="cb_open">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cb_cool" value="300s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="panel_cb" source="cb_open" target="cb_half">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cb_pass" value="ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="panel_cb" source="cb_half" target="cb_ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cb_reset" value="reset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="panel_cb" source="cb_ok" target="cb_closed">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel_retry" value="(c) MCP 404 retry and poller backoff" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#faf2ee;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="692" y="48" width="268" height="292" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_disc" value="MCP discovery HTTP 404&#xa;1 fresh initialize + tools/list" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1b76d2;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_retry">
+          <mxGeometry x="16" y="40" width="236" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_call" value="MCP tools/call HTTP 404&#xa;Clear session; never replay" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dc8969;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_retry">
+          <mxGeometry x="16" y="136" width="236" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="poller_bo" value="Poller backoff: 3s, 15s, 60s&#xa;Bounded jitter; instant reset" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#483e8c;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_retry">
+          <mxGeometry x="16" y="226" width="236" height="48" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_scope_cb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="scope_check" target="cb_closed">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Run offline: python3 -I -B -S examples/asset_router_cb_demo.py (stdlib only, zero network calls)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="352" width="940" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

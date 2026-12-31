@@ -1,6 +1,25 @@
 """AgentOps Trajectory Tracing, Golden Dataset Flywheel & Controlled Self-Evolution (Handbook Ch. 13, 21, 23)."""
 from __future__ import annotations
 
+from .asset_router_cb import (
+    AssetRouteResult,
+    BoundedPollerBackoff,
+    LocalVisionCircuitBreaker,
+    McpDiscoveryResult,
+    McpHttpResponse,
+    McpSessionRetryClient,
+    McpToolCallError,
+    PollerCycleResult,
+    UnifiedProjectAssetRouter,
+    VisionCallResult,
+    WINDOW_MISSING_BACKOFF_STEPS,
+    classify_project_bucket,
+    classify_visual_intent,
+    map_project_id_to_bucket,
+    parse_local_vision_payload,
+    translate_text_emojis_idempotent,
+    verify_enterprise_asset_scope,
+)
 from .dual_ledger import DualStageLatencyLedger, STAGE_LATENCY_FIELDS, StageLatencyRecord, is_tool_result_ok
 from .eval_flywheel import EvalReport, EvolutionGateDecision, GoldenCase, GoldenEvalFlywheel
 from .memory_dag import (
@@ -31,6 +50,8 @@ from .tracer import TrajectoryStore, redact_sensitive
 
 __all__ = [
     "AppendOnlyMemoryDagLedger",
+    "AssetRouteResult",
+    "BoundedPollerBackoff",
     "CanonicalManifestResult",
     "DualStageLatencyLedger",
     "ELIGIBLE_RSI_SCOPES",
@@ -38,9 +59,15 @@ __all__ = [
     "EvolutionGateDecision",
     "GoldenCase",
     "GoldenEvalFlywheel",
+    "LocalVisionCircuitBreaker",
+    "McpDiscoveryResult",
+    "McpHttpResponse",
+    "McpSessionRetryClient",
+    "McpToolCallError",
     "MemoryConsolidationResult",
     "MemoryRecord",
     "PasteReadbackDecision",
+    "PollerCycleResult",
     "PositiveReadinessVerdict",
     "PreparedContextBundle",
     "PreparedContextItem",
@@ -48,16 +75,25 @@ __all__ = [
     "StageLatencyRecord",
     "TrajectoryStore",
     "UNTRUSTED_TRUST_LEVEL",
+    "UnifiedProjectAssetRouter",
+    "VisionCallResult",
+    "WINDOW_MISSING_BACKOFF_STEPS",
     "apply_canonical_manifest",
+    "classify_project_bucket",
+    "classify_visual_intent",
     "consolidate_scoped_memories",
     "estimate_prompt_tokens",
     "evaluate_positive_readiness",
     "is_isolated_scope",
     "is_tool_result_ok",
+    "map_project_id_to_bucket",
     "normalize_composer_text",
+    "parse_local_vision_payload",
     "redact_sensitive",
     "render_untrusted_context_block",
     "sanitize_untrusted_content",
+    "translate_text_emojis_idempotent",
+    "verify_enterprise_asset_scope",
     "verify_paste_readback",
     "wrap_untrusted_context",
 ]

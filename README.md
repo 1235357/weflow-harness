@@ -59,6 +59,16 @@ Mutating old summaries erases audit history; appending forever overflows the con
 
 [Edit the diagram](docs/figures/memory-dag-fts5.drawio) · [Read the ledger](weflow/agentops/memory_dag.py) · [Run the tests](tests/test_memory_dag.py)
 
+## Route assets safely and stop dead-endpoint retry storms
+
+[Run the resilience demo](examples/asset_router_cb_demo.py) on `main` with `python3 -I -B -S examples/asset_router_cb_demo.py`.
+
+![Fail-closed room scope gates feed a 0600 atomic byte-copy router and a 3-state local vision circuit breaker. MCP discovery retries HTTP 404 once while tools/call never replays, and the poller backs off from 3s to 15s to 60s with instant reset.](docs/figures/asset-router-circuit-breaker.svg)
+
+`UnifiedProjectAssetRouter` checks room provenance (`enterprise_access=1`, `isolated=0`, allowlisted workspace) before reading bytes, writes `0600` atomic copies with zero symlinks and SHA-256 deduplication, and classifies stickers without archiving them. `LocalVisionCircuitBreaker` enforces a `35s` timeout, opens for `300s` after `2` consecutive failures with zero transport calls during cooldown, and admits one half-open probe on expiry. `McpSessionRetryClient` retries stale-session HTTP `404` strictly once on discovery while refusing to replay `tools/call`. `BoundedPollerBackoff` steps missing-window polls through `3s`, `15s`, and `60s` with optional bounded jitter and resets immediately on recovery.
+
+[Edit the diagram](docs/figures/asset-router-circuit-breaker.drawio) · [Read the module](weflow/agentops/asset_router_cb.py) · [Run the tests](tests/test_asset_router_cb.py)
+
 ## Six messages arrive while the agent is offline
 
 [![The Linux desk keeps the quoted follow-up and the date question in one pending case. Reopening the database returns the same ID.](docs/figures/linux-reconnect.jpg)](https://1235357.github.io/weflow-harness/reconnect.html)
