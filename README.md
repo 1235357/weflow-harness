@@ -49,6 +49,16 @@ The editor has started typing. A worker answers a health check. Two rooms both h
 
 Use `stale_auto_slots` to retire a note in one room. The older `stale_auto_keys` option applies to every room.
 
+## Keep history immutable without bloating the prompt
+
+[Run the ledger demo](examples/memory_dag_demo.py) on `main` with `python3 -I -B -S examples/memory_dag_demo.py`.
+
+![Append-only raw turns feed surface summaries, collapse into one DAG checkpoint with supersedes edges and SQLite FTS5 search, and wrap external quotes inside an untrusted_evidence data-only fence.](docs/figures/memory-dag-fts5.svg)
+
+Mutating old summaries erases audit history; appending forever overflows the context window. `AppendOnlyMemoryDagLedger` blocks `UPDATE` and `DELETE` via SQLite triggers, collapses long summary chains into one checkpoint node linked by `supersedes` edges, indexes active summaries in SQLite FTS5 per room scope, and fences quoted text inside `<untrusted_evidence trust="data_only">` so breakout tags stay plain data.
+
+[Edit the diagram](docs/figures/memory-dag-fts5.drawio) · [Read the ledger](weflow/agentops/memory_dag.py) · [Run the tests](tests/test_memory_dag.py)
+
 ## Six messages arrive while the agent is offline
 
 [![The Linux desk keeps the quoted follow-up and the date question in one pending case. Reopening the database returns the same ID.](docs/figures/linux-reconnect.jpg)](https://1235357.github.io/weflow-harness/reconnect.html)

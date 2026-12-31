@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio_helper.py" modified="2026-12-31T00:00:00.000Z" version="24.0.0" type="device">
+  <diagram id="memory-dag-fts5" name="Memory DAG and FTS5">
+    <mxGraphModel dx="960" dy="356" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="356" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Append-only memory DAG, scoped full-text search, and PreparedContext fence" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#000000;fontStyle=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="920" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel_store" value="(a) Append-only ledger" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#f4f5f7;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="48" width="244" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="turns" value="raw_turns (SQLite log)&#xa;Abort on update or delete" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="panel_store">
+          <mxGeometry x="16" y="40" width="212" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="scope_gate" value="Scope isolation gate&#xa;Reject private rooms" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dc8969;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_store">
+          <mxGeometry x="16" y="140" width="212" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="manifest" value="Manifest: prune then merge" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_store">
+          <mxGeometry x="16" y="210" width="212" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_scope" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="panel_store" source="scope_gate" target="turns">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel_dag" value="(b) Summary DAG and index" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#eef2f7;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="302" y="48" width="356" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="leaves" value="Surface summaries&#xa;s1, s2, ..., s7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="panel_dag">
+          <mxGeometry x="16" y="40" width="136" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ckpt" value="DAG checkpoint&#xa;1 active summary" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1b76d2;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=12;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="panel_dag">
+          <mxGeometry x="204" y="40" width="136" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="edges" value="supersedes edges&#xa;Immutable lineage" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_dag">
+          <mxGeometry x="16" y="140" width="136" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="fts" value="SQLite FTS5 index&#xa;Scoped BM25 lookup" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#483e8c;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_dag">
+          <mxGeometry x="204" y="140" width="136" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="audit_note" value="Active query hides superseded; audit keeps all" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_dag">
+          <mxGeometry x="16" y="210" width="324" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_leaf_ckpt" value="&gt; 6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="panel_dag" source="leaves" target="ckpt">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_leaf_edge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="panel_dag" source="leaves" target="edges">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ckpt_fts" value="insert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="panel_dag" source="ckpt" target="fts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel_ctx" value="(c) PreparedContext fence" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#faf2ee;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=12;fontColor=#000000;fontStyle=0;shadow=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="696" y="48" width="244" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="bundle" value="Bounded prompt bundle&#xa;Active node + recent tail" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1b76d2;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=12;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="panel_ctx">
+          <mxGeometry x="16" y="40" width="212" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="fence" value="untrusted_evidence&#xa;trust=&quot;data_only&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#483e8c;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_ctx">
+          <mxGeometry x="16" y="140" width="212" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext" value="External quote sanitizer&#xa;Escape breakout tags" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dc8969;strokeColor=#000000;strokeWidth=1.2;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="panel_ctx">
+          <mxGeometry x="16" y="210" width="212" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ext_fence" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="panel_ctx" source="ext" target="fence">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_fence_bundle" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="panel_ctx" source="fence" target="bundle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_store_dag" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="turns" target="leaves">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_dag_ctx" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;curved=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=6;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ckpt" target="bundle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Run offline: python3 -I -B -S examples/memory_dag_demo.py (stdlib SQLite FTS5, zero network calls)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#000000;fontStyle=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="322" width="920" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

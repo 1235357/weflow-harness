@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+  <defs>
+    <marker id="arrow-block" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#000000"/></marker>
+    <marker id="arrow-open" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,4 L1,7" fill="none" stroke="#000000" stroke-width="1.3"/></marker>
+    <filter id="drop-shadow" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.28"/></filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="360" fill="#ffffff"/>
+  <text x="24" y="28.36" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14px" font-weight="400" font-style="normal" fill="#000000"><tspan x="24" dy="0">Append-only memory DAG, scoped full-text search, and PreparedContext fence</tspan></text>
+  <rect x="20" y="48" width="244" height="264" rx="0" ry="0" fill="#f4f5f7" stroke="#000000" stroke-width="1"/>
+  <text x="30" y="65.04" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#000000"><tspan x="30" dy="0">(a) Append-only ledger</tspan></text>
+  <rect x="302" y="48" width="356" height="264" rx="0" ry="0" fill="#eef2f7" stroke="#000000" stroke-width="1"/>
+  <text x="312" y="65.04" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#000000"><tspan x="312" dy="0">(b) Summary DAG and index</tspan></text>
+  <rect x="696" y="48" width="244" height="264" rx="0" ry="0" fill="#faf2ee" stroke="#000000" stroke-width="1"/>
+  <text x="706" y="65.04" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#000000"><tspan x="706" dy="0">(c) PreparedContext fence</tspan></text>
+  <text x="24" y="335.64" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#000000"><tspan x="24" dy="0">Run offline: python3 -I -B -S examples/memory_dag_demo.py (stdlib SQLite FTS5, zero network calls).</tspan></text>
+  <rect x="36" y="88" width="212" height="60" rx="0" ry="0" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="142" y="113.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#000000"><tspan x="142" dy="0">raw_turns (SQLite log)</tspan><tspan x="142" dy="15.36">Abort on update or delete</tspan></text>
+  <rect x="36" y="188" width="212" height="48" rx="0" ry="0" fill="#dc8969" stroke="#000000" stroke-width="1.2"/>
+  <text x="142" y="207.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#000000"><tspan x="142" dy="0">Scope isolation gate</tspan><tspan x="142" dy="14.08">Reject private rooms</tspan></text>
+  <rect x="36" y="258" width="212" height="38" rx="0" ry="0" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="142" y="279.64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#000000"><tspan x="142" dy="0">Manifest: prune then merge</tspan></text>
+  <rect x="318" y="88" width="136" height="60" rx="0" ry="0" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="386" y="113.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#000000"><tspan x="386" dy="0">Surface summaries</tspan><tspan x="386" dy="15.36">s1, s2, ..., s7</tspan></text>
+  <rect x="506" y="88" width="136" height="60" rx="0" ry="0" fill="#1b76d2" stroke="#000000" stroke-width="1.2"/>
+  <text x="574" y="113.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#ffffff"><tspan x="574" dy="0">DAG checkpoint</tspan><tspan x="574" dy="15.36">1 active summary</tspan></text>
+  <rect x="318" y="188" width="136" height="48" rx="0" ry="0" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="386" y="207.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#000000"><tspan x="386" dy="0">supersedes edges</tspan><tspan x="386" dy="14.08">Immutable lineage</tspan></text>
+  <rect x="506" y="188" width="136" height="48" rx="0" ry="0" fill="#483e8c" stroke="#000000" stroke-width="1.2"/>
+  <text x="574" y="207.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#ffffff"><tspan x="574" dy="0">SQLite FTS5 index</tspan><tspan x="574" dy="14.08">Scoped BM25 lookup</tspan></text>
+  <rect x="318" y="258" width="324" height="38" rx="0" ry="0" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+  <text x="480" y="279.64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#000000"><tspan x="480" dy="0">Active query hides superseded; audit keeps all</tspan></text>
+  <rect x="712" y="88" width="212" height="60" rx="0" ry="0" fill="#1b76d2" stroke="#000000" stroke-width="1.2"/>
+  <text x="818" y="113.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12px" font-weight="400" font-style="normal" fill="#ffffff"><tspan x="818" dy="0">Bounded prompt bundle</tspan><tspan x="818" dy="15.36">Active node + recent tail</tspan></text>
+  <rect x="712" y="188" width="212" height="48" rx="0" ry="0" fill="#483e8c" stroke="#000000" stroke-width="1.2"/>
+  <text x="818" y="207.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#ffffff"><tspan x="818" dy="0">untrusted_evidence</tspan><tspan x="818" dy="14.08">trust=&quot;data_only&quot;</tspan></text>
+  <rect x="712" y="258" width="212" height="38" rx="0" ry="0" fill="#dc8969" stroke="#000000" stroke-width="1.2"/>
+  <text x="818" y="272.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" font-weight="400" font-style="normal" fill="#000000"><tspan x="818" dy="0">External quote sanitizer</tspan><tspan x="818" dy="14.08">Escape breakout tags</tspan></text>
+  <path d="M142,188 L142,148" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+  <path d="M454,118 L506,118" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+  <rect x="467.76" y="110.5" width="24.48" height="15" fill="#ffffff" stroke="none"/>
+  <text x="480" y="121.74" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" fill="#000000">&gt; 6</text>
+  <path d="M386,148 L386,188" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-block)"/>
+  <path d="M574,148 L574,188" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+  <rect x="552.52" y="160.5" width="42.96" height="15" fill="#ffffff" stroke="none"/>
+  <text x="574" y="171.74" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11px" fill="#000000">insert</text>
+  <path d="M818,258 L818,236" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+  <path d="M818,188 L818,148" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+  <path d="M248,118 L318,118" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+  <path d="M642,118 L712,118" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow-block)"/>
+</svg>
