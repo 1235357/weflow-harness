@@ -74,7 +74,7 @@ Mutating old summaries erases audit history; appending forever overflows the con
 [![The Linux desk keeps the quoted follow-up and the date question in one pending case. Reopening the database returns the same ID.](docs/figures/linux-reconnect.jpg)](https://1235357.github.io/weflow-harness/reconnect.html)
 
 - **Six messages during a disconnect:** [Toggle which reply arrived](https://1235357.github.io/weflow-harness/reconnect.html) (`docs/RECONNECT.md`) to see why a self-echo and a quoted follow-up with identical trailing text take opposite paths (`docs/ECHO.md`).
-- **Search on `main`.** Run `python3 -I -B -S examples/notice_cutoff.py`. Forty internal memos fill a keyword search. [Filter by room first](weflow/rag/rbac_hybrid_rag.py) and the public notice appears.
+- **Search on `main`.** Run `python3 -I -B -S examples/notice_cutoff.py`. [The old query](https://github.com/1235357/weflow-harness/blob/a69aff76b4e908637cd0858f2dc75d386489ffd5/examples/notice_cutoff.py) could miss a public notice behind 40 private memos. [The revised query](weflow/rag/engine.py) reserves those 40 slots for eligible matches. Check that both public records survive the last run.
 
 ## Install the pinned Linux version
 

@@ -57,7 +57,7 @@ CHAPTER_PANEL_SPECS: dict[str, dict] = {
     },
     "ch02": {
         "title": "Two-way scope isolation and dual-floor abstention",
-        "legend": "Solid arrows: intersect up to 40 global FTS matches with authorized IDs before rank fusion. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
+        "legend": "Solid arrows: filter by role and project before selecting up to 40 keyword matches. Dashed path: abstention gate when both topVec < 0.64 and topBm25 < 4.5 (or < 0.35 without vectors).",
         "panels": [
             {
                 "key": "scope",
@@ -65,7 +65,7 @@ CHAPTER_PANEL_SPECS: dict[str, dict] = {
                 "nodes": [
                     {"id": "role", "label": "1. Role Resolver", "sub": ["client / sales / dev", "Unknown fails closed"], "tone": "cobalt", "badge": ""},
                     {"id": "acl", "label": "2. Scope & Provenance", "sub": ["Holds isolated scopes", "user_fact beats AI"], "tone": "warm", "badge": "S"},
-                    {"id": "fts", "label": "3. Hybrid Score Matrix", "sub": ["FTS cap: 40 matches", "RRF weighted merge"], "tone": "cobalt", "badge": ""},
+                    {"id": "fts", "label": "3. Hybrid Score Matrix", "sub": ["Up to 40 eligible hits", "RRF weighted merge"], "tone": "cobalt", "badge": ""},
                 ],
                 "edges": [
                     {"id": "e1", "from": "role", "to": "acl", "label": "Allowed domains", "dashed": False},

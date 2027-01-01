@@ -2,7 +2,7 @@
 
 ## Main after self-host-v1.3.9
 
-- Replay a bounded keyword search and compare the two places where a room filter can run.
+- Hybrid search applies the role and optional project filter before the 40-match keyword limit. BM25 chooses the candidates and chunk IDs break ties. The shared index still supplies word frequencies. See [the offline comparison](examples/notice_cutoff.py).
 - Check draft readback, worker readiness and scoped memory in a second offline demo. Retire summaries by namespace and key, preserve confirmed decisions and compare the remaining text after replacements.
 
 ## self-host-v1.3.1 through self-host-v1.3.9

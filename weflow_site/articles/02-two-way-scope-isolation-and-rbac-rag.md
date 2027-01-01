@@ -20,9 +20,11 @@ Now imagine the client can open that guide directly and still gets an empty sear
 
 In the Python search, a record has an ID. Think of two lists of IDs. The first contains the records a client can read in this project. The second contains the matches for the words they typed. A record has to appear on both lists to get a keyword score.
 
-In `weflow/rag/engine.py`, `HybridRAGStore.retrieve` rejects unknown roles. It compares vectors only for permitted records. The keyword search, however, asks SQLite for up to 40 matches across the index, then checks the IDs against the first list. A matching record can miss the cut before it gets a score.
+In `weflow/rag/engine.py`, `HybridRAGStore.retrieve` rejects unknown roles. Both searches use the same permitted domains and optional project. SQLite sorts eligible keyword matches by BM25, breaks ties by chunk ID and keeps up to 40. The engine adds a word overlap score to those candidates before it combines the two rankings.
 
-In a local run with vectors off, the search term appeared in 39 internal records and one public guide. The guide came back. With one more internal record inserted before it, the database handed back 40 internal IDs. The client saw an empty list. That run exposed a missing answer without exposing any private text. The query specifies no order, so another run can return a different group of 40.
+At revision `a69aff7`, 40 private memos could fill the entire keyword batch before the access check. A customer then missed a public notice that contained the exact search word. That query left the order unspecified. Run `python3 -I -B -S examples/notice_cutoff.py` on the revised branch. In the last example, both public records should appear. A check for any result would miss the loss of one of them.
+
+The index still counts word frequencies across projects. The new query can examine more matches before it picks 40. Measure latency on your own collection.
 
 Compare `WeFlowRBACHybridRAG.retrieve` in `weflow/rag/rbac_hybrid_rag.py`. It puts the domain condition inside the database query, before the limit. An unknown role gets the public client view. To reproduce a report, record which of these two functions ran.
 

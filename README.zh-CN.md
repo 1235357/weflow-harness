@@ -60,6 +60,8 @@ python3 -I -B -S examples/team_workflow.py
 
 ## 在一台 Linux 上复现
 
+在当前 `main` 运行 `python3 -I -B -S examples/notice_cutoff.py`。旧版在取 40 条关键词命中后才排除私有备忘录，可能漏掉公开通知。新版先按角色和指定项目筛选，再按 BM25 选取最多 40 条。最后一组应同时找到 `notice` 和 `update`。
+
 下面固定到 `12aac02`。上面的摘要清理实验和 `examples/notice_cutoff.py` 在后续的 `main` 上，单机版标签里还没有。
 
 使用 Ubuntu 22.04 或 24.04 的普通 SSH 账号，准备 Git、带 SQLite FTS5 的 Python 3.10 以上版本和用户级 systemd。内置样例无需显卡或模型密钥。

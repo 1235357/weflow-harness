@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from examples.notice_cutoff import compare
+from examples.notice_cutoff import ObservedStore, compare
 from weflow.rag.rbac_hybrid_rag import WeFlowRBACHybridRAG
 
 
@@ -37,9 +37,42 @@ class NoticeCutoffTest(unittest.TestCase):
             expected = {"notice", "update"} if result.layout == "both ends" else {"notice"}
             self.assertEqual(set(result.standalone), expected)
             self.assertEqual(set(result.hybrid), set(result.in_batch) & expected)
-            self.assertEqual(len(result.in_batch), 40)
+            self.assertCountEqual(result.in_batch, expected)
+            self.assertCountEqual(result.hybrid, expected)
             self.assertEqual(len(result.hybrid), len(set(result.hybrid)))
-        # Changing top_k alone cannot put a missing document back into a fixed batch.
+        # Both display limits must preserve the only eligible match.
         self.assertEqual([r.top_k for r in rows[1:3]], [1, 50])
-        if rows[1].in_batch == rows[2].in_batch:
-            self.assertEqual(rows[1].hybrid, rows[2].hybrid)
+        self.assertEqual(rows[1].hybrid, rows[2].hybrid)
+
+    def test_other_projects_and_roles_do_not_consume_the_keyword_budget(self):
+        with TemporaryDirectory() as directory:
+            store = ObservedStore(Path(directory) / "mix.db")
+            for i in range(42):
+                for project, domain in (("other", "public_client"), ("shipping", "private_company")):
+                    store.ingest_text(project_id=project, domain=domain, title="memo",
+                                      content="Wednesday", chunk_id=f"{project}-{i:02d}")
+            store.ingest_text(project_id="shipping", domain="public_client", title="notice",
+                              content="Wednesday", chunk_id="notice")
+            result = store.retrieve("Wednesday", project_id="shipping", caller_role="client")
+            self.assertEqual(store.batch, ["notice"])
+            self.assertEqual([hit["section"] for hit in result["hits"]], ["notice"])
+            store.batch.clear()
+            store.retrieve("Wednesday", caller_role="client")
+            self.assertEqual(len(store.batch), 40)
+            self.assertTrue(all(cid.startswith("other-") or cid == "notice" for cid in store.batch))
+            store.batch.clear()
+            store.retrieve("Wednesday", project_id="shipping", caller_role="sales")
+            self.assertEqual(len(store.batch), 40)
+            self.assertTrue(any(cid.startswith("shipping-") for cid in store.batch))
+            self.assertFalse(any(cid.startswith("other-") for cid in store.batch))
+
+    def test_rank_before_cap_and_break_ties_by_id(self):
+        with TemporaryDirectory() as directory:
+            store = ObservedStore(Path(directory) / "rank.db")
+            for i in reversed(range(43)):
+                store.ingest_text(project_id="shipping", domain="public_client", title="memo",
+                                  content="Wednesday", chunk_id=f"memo-{i:02d}")
+            store.ingest_text(project_id="shipping", domain="public_client", title="memo",
+                              content="Wednesday " * 6, chunk_id="strong")
+            store.retrieve("Wednesday", caller_role="client")
+            self.assertEqual(store.batch, ["strong"] + [f"memo-{i:02d}" for i in range(39)])

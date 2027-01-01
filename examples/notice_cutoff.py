@@ -1,8 +1,8 @@
 """Run `python -I -B -S examples/notice_cutoff.py` from a main checkout.
 
 Two real search engines, temporary SQLite files and invented delivery notices.
-No embeddings or external services. SQLite does not promise a particular order
-for the hybrid keyword scan. Compare the local observations, not a golden list.
+No embeddings or external services. Compare the two sets of returned names.
+For the previous, unordered keyword scan, run the same file at a69aff7.
 """
 from __future__ import annotations
 
@@ -102,4 +102,4 @@ if __name__ == "__main__":
         public = sum(name in row.standalone for name in row.in_batch)
         batch = f"{public}/{len(row.in_batch)}"
         print(f"{row.memos:5}  {row.layout:11}  {row.top_k:5}  {left:15}  {batch:15}  {right}")
-    print("Without ORDER BY, the 40 shared keyword matches can vary.")
+    print("Keyword limit: 40 eligible matches, ordered by BM25 then chunk ID.")

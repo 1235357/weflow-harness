@@ -57,9 +57,9 @@ To isolate the effect of access, each run starts with a fresh SQLite database co
 | `team` | `private_company` | Abstained · 暂不作答 | 0 |
 | `other` | `public_client` | Abstained · 暂不作答 | 0 |
 
-All three databases contain the date. Only the first supplies evidence for this caller. There is another reason an eligible record might be missing. The [search engine](../weflow/rag/engine.py) takes up to 40 full-text hits across the index and keeps only eligible IDs for rank fusion. On a crowded index, an eligible hit can fall outside that set. The small comparison above isolates scope. It does not measure recall on a large collection.
+All three databases contain the date. Only the first supplies evidence for this caller. [Hybrid search](../weflow/rag/engine.py) now reserves 40 keyword slots for eligible matches. More than 40 eligible hits can still compete for those slots. This small example tests access, leaving recall on a large collection open.
 
-三份库里都写着日期，只有第一份能给这位客户提供依据。资料变多以后，还会遇到另一种情况。[检索器](../weflow/rag/engine.py)从整个索引最多取 40 条全文命中，再让其中符合权限的记录参与合并排序。如果一条符合权限的记录没进入这 40 条，助手同样可能答不上来。上面的对照只能检验权限这一项，衡量大量资料下能找回多少，还需要单独验证。
+三份库里都写着日期，只有第一份能给这位客户提供依据。现在[检索器](../weflow/rag/engine.py)只让符合权限和项目条件的记录竞争 40 个关键词候选名额。符合条件的记录超过 40 条时仍然可能漏掉一条通知。这个小例子只检验访问范围。
 
 <a id="inbox"></a>
 

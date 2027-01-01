@@ -249,7 +249,7 @@ function renderRagStage(root) {
     </div>
     <details class="inspection">
       <summary>How does the search work?</summary>
-      <p>The browser counts matching words in permitted examples. It never calls a model. The Python implementation checks up to 40 SQLite full-text matches against the permitted records before combining rankings.</p>
+      <p>The browser counts matching words in permitted examples. It never calls a model. The Python engine selects up to 40 eligible keyword matches before combining rankings.</p>
       <div id="rag-ranks"></div>
       <div class="control-group">
         <label class="checkbox-row" for="rag-vec-mode">

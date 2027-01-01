@@ -185,7 +185,7 @@ def build_diagram_specs() -> list[DiagramSpec]:
             diagram_id="weflow-scope-rbac-rag",
             name="WeFlow Two-Way Scope Isolation and RBAC Hybrid Recall",
             title="Scope Before Score: Two-Way Isolation & Fail-Closed Hybrid Recall",
-            subtitle="HybridRAGStore checks eligible IDs before rank fusion. The lexical search reads up to 40 global matches.",
+            subtitle="Both paths use the same access rules. Up to 40 eligible keyword matches enter the next step.",
             width=1160,
             height=740,
             lanes=(
@@ -199,7 +199,7 @@ def build_diagram_specs() -> list[DiagramSpec]:
                 Box("b_scope", "PowerContext Scope Check", ("enterprise_access: true/false", "Isolated scopes require match", "Prevents cross-boundary leak"), 440, 108, 320, 110, "warm"),
                 Box("b_prov", "Toonflow Provenance Lock", ("user_fact (3) > system (2) > ai (1)", "Rejects lower-rank overwrites", "Checks existing chunk ID"), 810, 108, 300, 110, "emerald"),
                 Box("b_tok", "CJK Bigram + ASCII Tokenizer", ("weflow/rag/engine.py", "Splits ASCII + 2-char CJK runs", "Exact-token boundaries intact"), 90, 274, 300, 110, "cobalt"),
-                Box("b_fts", "SQLite FTS5 BM25 Table", ("Global MATCH LIMIT 40", "Keep allowed IDs only", "Add token overlap to BM25"), 440, 274, 320, 110, "cobalt"),
+                Box("b_fts", "SQLite FTS5 BM25 Table", ("Filter role and project", "Top 40 by BM25 then ID", "Add token overlap to BM25"), 440, 274, 320, 110, "cobalt"),
                 Box("b_vec", "Normalized Dense Vectors", ("L2-normalized embedding matrix", "Computes cosine cos(q, d)", "Optional CPU embedding tier"), 810, 274, 300, 110, "slate"),
                 Box("b_rrf", "Reciprocal Rank Fusion (RRF)", ("1/(60+rank_bm25) + 1/(60+rank_vec)", "Multiplied by (1 + 0.04*prov)", "Ranks eligible candidates only"), 90, 442, 470, 110, "emerald"),
                 Box("b_guard", "Hard Guardrails & Number Check", ("Redacts 127.0.0.1 / /etc / sk-*", "Checks currencies vs chunks", "Audit-logged in SQLite"), 610, 442, 500, 110, "warm"),

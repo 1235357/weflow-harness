@@ -440,9 +440,10 @@ class HybridRAGStore:
         bm25_scores: dict[str, float] = {}
         rows_by_id: dict[str, sqlite3.Row] = {}
 
+        scope = f"domain IN ({placeholders}){proj_sql}"
         with self._lock, self._connect() as conn:
             cand_rows = conn.execute(
-                f"SELECT * FROM rag_chunks WHERE domain IN ({placeholders}){proj_sql}",
+                f"SELECT * FROM rag_chunks WHERE {scope}",
                 params,
             ).fetchall()
             for r in cand_rows:
@@ -454,8 +455,13 @@ class HybridRAGStore:
             if fts_expr and rows_by_id:
                 q_tok_set = set(q_toks)
                 fts_rows = conn.execute(
-                    "SELECT chunk_id, -bm25(rag_fts) AS score FROM rag_fts WHERE rag_fts MATCH ? LIMIT 40",
-                    (fts_expr,),
+                    # Apply the same reader and project scope before allocating keyword slots.
+                    f"""SELECT rag_fts.chunk_id AS chunk_id, -bm25(rag_fts) AS score
+                        FROM rag_fts JOIN rag_chunks USING (chunk_id)
+                        WHERE rag_fts MATCH ? AND {scope}
+                        ORDER BY score DESC, rag_fts.chunk_id ASC
+                        LIMIT 40""",
+                    (fts_expr, *params),
                 ).fetchall()
                 for fr in fts_rows:
                     cid = fr["chunk_id"]
